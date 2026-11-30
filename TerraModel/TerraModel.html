@@ -200,6 +200,7 @@ html.ts-embed .brand small{display:none}
         <button id="bNew">Nouvelle maquette (vide)</button>
         <button id="bOpen">Ouvrir un fichier…<span class="k">.json</span></button>
         <button id="bImp">Importer…<span class="k">DWG, DXF, OBJ, DAE, glTF</span></button>
+        <button id="bBgM">Image de fond…<span class="k">plan scanné, vue aérienne</span></button>
         <button id="bSave">Enregistrer une copie<span class="k">Ctrl+S</span></button>
         <hr>
         <button id="bIfc">Exporter en IFC (BIM)<span class="k">Revit, ArchiCAD…</span></button>
@@ -222,6 +223,7 @@ html.ts-embed .brand small{display:none}
         <button id="bSunM">Ombres du soleil…</button>
         <hr>
         <label><input type="checkbox" id="oKeys"> Raccourcis clavier sur les outils</label>
+        <label title="Faces et arêtes masquées, arêtes adoucies : affichées en tireté et sélectionnables"><input type="checkbox" id="oHid"> Géométrie cachée</label>
         <label class="ounit">Unité des longueurs <select id="unit2" class="btn"><option value="m">m</option><option value="cm">cm</option><option value="mm">mm</option></select></label>
         <div class="mh">Projet</div>
         <select class="btn" id="proj" hidden aria-label="Projet de la maquette" title="Projet de la maquette" style="margin:2px 8px 6px"></select>
@@ -243,8 +245,8 @@ html.ts-embed .brand small{display:none}
       <button class="tb" data-tool="erase" title="Gomme (E) : clic sur une arête ou une face"><svg viewBox="0 0 24 24"><path d="M4 16l9-9 7 7-5 5H8z"/><path d="M9 11l7 7"/><path d="M8 19h12"/></svg><span class="lb">Gomme</span><kbd>E</kbd></button>
       <button class="tb" data-tool="paint" title="Peindre (B) : matériaux et couleurs ; Alt : pipette"><svg viewBox="0 0 24 24"><path d="M4 11l7-7 8 8-7 7z"/><path d="M4 11c-1 2-1 4 1 4s3-3 3-3"/><path d="M19 15s2 2.5 2 3.5a2 2 0 0 1-4 0c0-1 2-3.5 2-3.5z" fill="currentColor"/></svg><span class="lb">Peindre</span><kbd>B</kbd></button>
       <div class="sep"></div>
-      <div class="dd" id="ddMore"><button class="tb" id="bMore" title="Autres outils : arc, polygone, décalage, rotation, échelle, suivez-moi, mètre, cotation, texte, coupe" aria-haspopup="true"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span class="lb">Plus</span></button><div class="menu more" id="mMore" hidden><div class="mh">Tracer</div><button class="mt" data-tool="arc" title="Arc (A) : début, fin, flèche"><svg viewBox="0 0 24 24"><path d="M4 18a8 8 0 0 1 16 0"/><circle cx="4" cy="18" r="1.6"/><circle cx="20" cy="18" r="1.6"/></svg><span>Arc</span><kbd>A</kbd></button><button class="mt" data-tool="poly" title="Polygone (G)"><svg viewBox="0 0 24 24"><path d="M12 3.5l7.4 4.25v8.5L12 20.5l-7.4-4.25v-8.5z"/></svg><span>Polygone</span><kbd>G</kbd></button>
-<button class="mt" data-tool="arc3" title="Arc par trois points : début, point de passage, fin"><svg viewBox="0 0 24 24"><path d="M4 17a9 9 0 0 1 16 0"/><circle cx="4" cy="17" r="1.6"/><circle cx="12" cy="8.2" r="1.6"/><circle cx="20" cy="17" r="1.6"/></svg><span>Arc 3 points</span></button><div class="mh">Modifier</div><button class="mt" data-tool="offset" title="Décalage (F) : clic sur une face"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16"/><rect x="7.5" y="8.5" width="9" height="7" stroke-dasharray="2 1.6"/></svg><span>Décalage</span><kbd>F</kbd></button><button class="mt" data-tool="rotate" title="Rotation (Q) : centre, départ, angle"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.1-5"/><path d="M17.5 2.5l-.6 4.6-4.5-1"/><circle cx="12" cy="12" r="1.6"/></svg><span>Rotation</span><kbd>Q</kbd></button><button class="mt" data-tool="scale" title="Échelle (S) : point fixe, référence, facteur ; négatif : symétrie"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="10" height="10"/><path d="M8 3h13v13" stroke-dasharray="2 1.6"/><path d="M13 11l6-6M15 5h4v4"/></svg><span>Échelle</span><kbd>S</kbd></button><button class="mt" data-tool="follow" title="Suivez-moi (U) : sélectionnez le chemin, puis cliquez le profil"><svg viewBox="0 0 24 24"><path d="M4 20V9a5 5 0 0 1 5-5h11"/><path d="M2 20h5v-4H2zM17 2v5h4V2z" fill="currentColor" fill-opacity=".25"/></svg><span>Suivez-moi</span><kbd>U</kbd></button>
+      <div class="dd" id="ddMore"><button class="tb" id="bMore" title="Autres outils : arc, polygone, secteur, main levée, décalage, rotation, échelle, suivez-moi, axes, mètre, cotation, texte, coupe" aria-haspopup="true"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span class="lb">Plus</span></button><div class="menu more" id="mMore" hidden><div class="mh">Tracer</div><button class="mt" data-tool="arc" title="Arc (A) : début, fin, flèche"><svg viewBox="0 0 24 24"><path d="M4 18a8 8 0 0 1 16 0"/><circle cx="4" cy="18" r="1.6"/><circle cx="20" cy="18" r="1.6"/></svg><span>Arc</span><kbd>A</kbd></button><button class="mt" data-tool="poly" title="Polygone (G)"><svg viewBox="0 0 24 24"><path d="M12 3.5l7.4 4.25v8.5L12 20.5l-7.4-4.25v-8.5z"/></svg><span>Polygone</span><kbd>G</kbd></button>
+<button class="mt" data-tool="arc3" title="Arc par trois points : début, point de passage, fin"><svg viewBox="0 0 24 24"><path d="M4 17a9 9 0 0 1 16 0"/><circle cx="4" cy="17" r="1.6"/><circle cx="12" cy="8.2" r="1.6"/><circle cx="20" cy="17" r="1.6"/></svg><span>Arc 3 points</span></button><button class="mt" data-tool="pie" title="Secteur (camembert) : centre, début de l'arc, angle"><svg viewBox="0 0 24 24"><path d="M12 12V3a9 9 0 0 1 8.5 12z"/></svg><span>Secteur</span></button><button class="mt" data-tool="free" title="Main levée : appuyer et glisser pour tracer"><svg viewBox="0 0 24 24"><path d="M3 17c3-6 5 2 8-3s4-7 6-4 2 5 4 3"/></svg><span>Main levée</span></button><div class="mh">Modifier</div><button class="mt" data-tool="offset" title="Décalage (F) : clic sur une face"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16"/><rect x="7.5" y="8.5" width="9" height="7" stroke-dasharray="2 1.6"/></svg><span>Décalage</span><kbd>F</kbd></button><button class="mt" data-tool="rotate" title="Rotation (Q) : centre, départ, angle"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.1-5"/><path d="M17.5 2.5l-.6 4.6-4.5-1"/><circle cx="12" cy="12" r="1.6"/></svg><span>Rotation</span><kbd>Q</kbd></button><button class="mt" data-tool="scale" title="Échelle (S) : point fixe, référence, facteur ; négatif : symétrie"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="10" height="10"/><path d="M8 3h13v13" stroke-dasharray="2 1.6"/><path d="M13 11l6-6M15 5h4v4"/></svg><span>Échelle</span><kbd>S</kbd></button><button class="mt" data-tool="follow" title="Suivez-moi (U) : sélectionnez le chemin, puis cliquez le profil"><svg viewBox="0 0 24 24"><path d="M4 20V9a5 5 0 0 1 5-5h11"/><path d="M2 20h5v-4H2zM17 2v5h4V2z" fill="currentColor" fill-opacity=".25"/></svg><span>Suivez-moi</span><kbd>U</kbd></button><button class="mt" data-tool="axes" title="Axes : nouvelle origine, direction de l'axe rouge, plan rouge-vert (façade biaise)"><svg viewBox="0 0 24 24"><path d="M5 19V6M5 19h13M5 19l-3 3"/><path d="M3 8l2-2 2 2M16 17l2 2-2 2"/></svg><span>Axes</span></button>
 <button class="mt" id="bSolid" title="Intersection des faces, union, soustraction, intersection de volumes : sélectionnez d'abord"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="11" height="11"/><rect x="10" y="10" width="11" height="11" fill="currentColor" fill-opacity=".25"/></svg><span>Solides…</span></button><div class="mh">Faisabilité</div>
 <button class="mt" id="bEnv" title="Enveloppe constructible : parcelle, reculs, hauteur, emprise et pleine terre repris du PLU"><svg viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M6 20V9l6-4 6 4v11" stroke-dasharray="2.2 1.6"/><path d="M9 20v-6h6v6"/></svg><span>Enveloppe du PLU</span></button>
 <button class="mt" id="bTerrain" title="Terrain à partir des courbes de niveau sélectionnées (traits ou tracé importé)"><svg viewBox="0 0 24 24"><path d="M2 18l6-7 4 4 3-3 7 6z"/><path d="M5 13c3-2 5-2 8 0s5 2 8 0" stroke-dasharray="2 1.6"/></svg><span>Terrain</span></button>
@@ -273,6 +275,7 @@ html.ts-embed .brand small{display:none}
             <button id="bStruct">Structure et infos sur l'entité…</button>
             <button id="bComp">Composants de la maquette…</button>
             <button id="bNiv">Niveaux et surfaces de plancher…</button>
+            <button id="bBg">Images de fond…</button>
             <hr>
             <button id="bZPrev">Zoom précédent</button>
             <button id="bProj">Perspective</button>
@@ -295,7 +298,7 @@ html.ts-embed .brand small{display:none}
         <div class="vsel r" id="vsel"></div>
         <div id="vlist"></div>
       </aside>
-      <aside class="vpanel" id="dispP" hidden aria-label="Affichage"></aside><aside class="vpanel" id="structP" hidden aria-label="Structure de la maquette"></aside><aside class="vpanel" id="solP" hidden aria-label="Solides"></aside><aside class="vpanel" id="envP" hidden aria-label="Enveloppe constructible"></aside><aside class="vpanel" id="matP" hidden aria-label="Matériaux"></aside><aside class="vpanel" id="sunP" hidden aria-label="Ombres"></aside><aside class="vpanel" id="compP" hidden aria-label="Composants"></aside><aside class="vpanel" id="imgP" hidden aria-label="Image"></aside><aside class="vpanel" id="nivP" hidden aria-label="Niveaux"></aside><div id="annot"></div>
+      <aside class="vpanel" id="dispP" hidden aria-label="Affichage"></aside><aside class="vpanel" id="bgP" hidden aria-label="Images de fond"></aside><aside class="vpanel" id="texP" hidden aria-label="Position de la texture"></aside><aside class="vpanel" id="structP" hidden aria-label="Structure de la maquette"></aside><aside class="vpanel" id="solP" hidden aria-label="Solides"></aside><aside class="vpanel" id="envP" hidden aria-label="Enveloppe constructible"></aside><aside class="vpanel" id="matP" hidden aria-label="Matériaux"></aside><aside class="vpanel" id="sunP" hidden aria-label="Ombres"></aside><aside class="vpanel" id="compP" hidden aria-label="Composants"></aside><aside class="vpanel" id="imgP" hidden aria-label="Image"></aside><aside class="vpanel" id="nivP" hidden aria-label="Niveaux"></aside><div id="annot"></div>
       <div class="ctxbar" id="ctxBar" hidden></div><div class="ctxbar iso" id="isoBar" hidden></div><div class="selbar" id="selBar" hidden></div><div class="imp" id="imp" hidden></div>
       <div class="info" id="info"></div>
       <div class="help" id="help" hidden></div>
@@ -311,6 +314,7 @@ html.ts-embed .brand small{display:none}
 </div>
 <input type="file" id="impIn" accept=".dxf,.dwg,.obj,.dae,.gltf,.glb,.skp" hidden>
 <input type="file" id="texIn" accept="image/*" hidden>
+<input type="file" id="bgIn" accept="image/png,image/jpeg,image/webp" hidden>
 <input type="file" id="fileIn" accept=".json,application/json" hidden>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script src="../TerraChantier/projets-api.js"></script>
@@ -339,9 +343,9 @@ const vdist = (a, b) => vlen(vsub(a, b));
 function newModel() { return { v: {}, f: {}, l: {}, n: 1 }; }
 const cloneModel = M => JSON.parse(JSON.stringify(M));
 function addV(M, p) { for (const k in M.v) if (vdist(M.v[k], p) < TOL) return +k; const id = M.n++; M.v[id] = [p[0], p[1], p[2]]; return id; }
-function addF(M, f) { const id = M.n++; M.f[id] = { o: f.o.slice(), h: (f.h || []).map(x => x.slice()) }; if (f.m) M.f[id].m = f.m; return id; }
+function addF(M, f) { const id = M.n++; M.f[id] = { o: f.o.slice(), h: (f.h || []).map(x => x.slice()) }; if (f.m) M.f[id].m = f.m; if (f.tx) M.f[id].tx = f.tx; return id; }
 const loopsOf = f => [f.o, ...f.h];
-const revF = f => { const r = { o: f.o.slice().reverse(), h: f.h.map(x => x.slice().reverse()) }; if (f.m) r.m = f.m; return r; };
+const revF = f => { const r = { o: f.o.slice().reverse(), h: f.h.map(x => x.slice().reverse()) }; if (f.m) r.m = f.m; if (f.hid) r.hid = f.hid; if (f.tx) r.tx = f.tx; return r; };
 const ekey = (a, b) => a < b ? a + '|' + b : b + '|' + a;
 
 function newell(M, L) {
@@ -702,6 +706,7 @@ function makeGroup(M, fs, es, gids, nom) {
     for (const k in G0.m.l || {}) { const [a, b] = G0.m.l[k]; sub.l[sub.n++] = [v2(a), v2(b)]; }
     delete M.G[g]; }
   for (const k of fset) delete M.f[k]; for (const lk of lines) delete M.l[lk];
+  if (M.es) { const es = {}; for (const k in M.es) { const [a, b] = k.split('|'); if (map.has(+a) && map.has(+b)) es[ekey(map.get(+a), map.get(+b))] = M.es[k]; } if (Object.keys(es).length) sub.es = es; }
   cleanup(M); weld(sub); normFaces(sub);
   const gid = 'g' + (M.n++); M.G[gid] = { nom: nom || 'Groupe ' + (Object.keys(M.G).length + 1), t, m: sub, soft }; return gid;
 }
@@ -710,6 +715,7 @@ function explodeGroup(M, gid) {
   const g = M.G && M.G[gid]; if (!g) return false; const map = {}; for (const k in g.m.v) map[k] = addV(M, vadd(g.m.v[k], g.t));
   for (const k in g.m.f) { const f = g.m.f[k]; addF(M, { o: f.o.map(i => map[i]), h: (f.h || []).map(L => L.map(i => map[i])), m: f.m || g.mat }); }
   for (const k in g.m.l || {}) { const [a, b] = g.m.l[k]; M.l[M.n++] = [map[a], map[b]]; }
+  for (const k in g.m.es || {}) { const [a, b] = k.split('|'); if (map[a] != null && map[b] != null) { M.es = M.es || {}; M.es[ekey(map[a], map[b])] = g.m.es[k]; } }
   delete M.G[gid]; cleanup(M); return true;
 }
 /* maquette tirée de triangles (import) : sommets soudés, triangles coplanaires voisins réunis en faces */
@@ -969,13 +975,16 @@ function edgeKinds(P, voisines) { const n = P.length; return P.map((p, i) => { c
 /* volume de l'enveloppe : le polygone en plan à l'altitude z0, monté de h */
 function prismModel(Q, z0, h) { const M = newModel(); const f = addShape(M, Q.map(p => [p[0], p[1], z0]), [0, 0, 1], null); if (f != null && h > 0) pushPull(M, f, h); return M; }
 /* ================= Surfaces courbes (0.13.1) : facettes voisines à moins de 25° l'une de l'autre (cylindre, arc tiré, terrain) ================= */
-const SMOOTH_COS = Math.cos(25 * Math.PI / 180);
+/* angle de lissage réglable (0.16) : M.smA en degrés, 25° par défaut ; arêtes marquées à la main : M.es[clé] = 's' adoucie, 'h' dure, 'x' masquée */
+let SMOOTH_COS = Math.cos(25 * Math.PI / 180);
+function setSmoothAngle(deg) { const a = isFinite(+deg) ? Math.max(0, Math.min(90, +deg)) : 25; SMOOTH_COS = Math.cos(a * Math.PI / 180); return a; }
 /* surface courbe qui contient la face fid : facettes reliées par une arête adoucie ; la face seule si elle n'en a pas */
 function smoothGroup(M, fid) {
   const ef = edgeFaces(M), N = new Map(), nf = k => { if (!N.has(k)) N.set(k, faceN(M, M.f[k])); return N.get(k); }, out = new Set([String(fid)]), st = [String(fid)];
   while (st.length) { const k = st.pop(), f = M.f[k]; if (!f) continue;
     for (const L of loopsOf(f)) for (let i = 0; i < L.length; i++) { const fs = ef.get(ekey(L[i], L[(i + 1) % L.length])); if (!fs || fs.length !== 2) continue;
-      for (const g of fs) { if (out.has(g)) continue; const c = vdot(nf(k), nf(g)); if (c > SMOOTH_COS && c < 1 - 1e-6) { out.add(g); st.push(g); } } } }
+      const fl = M.es && M.es[ekey(L[i], L[(i + 1) % L.length])]; if (fl === 'h') continue;
+      for (const g of fs) { if (out.has(g)) continue; const c = vdot(nf(k), nf(g)); if (fl === 's' || (c > SMOOTH_COS && c < 1 - 1e-6)) { out.add(g); st.push(g); } } } }
   return out;
 }
 /* toute la surface courbe décalée de d le long de ses normales (rayon d'un cylindre agrandi ou réduit) ; les faces voisines (dessus, dessous) restent dans leur plan */
@@ -1051,9 +1060,63 @@ function planarArrange(M, keys, prio) {
   cleanup(M); return best ? best.id : null;
 }
 
+/* ================= 0.16 : lot 1 des fonctions de SketchUp ================= */
+/* orienter les faces : à partir de fid, chaque face voisine (arête commune à deux faces) est retournée si elle parcourt l'arête dans le même sens ; rend le nombre de faces retournées */
+function orientFrom(M, fid) {
+  const ef = edgeFaces(M), done = new Set([String(fid)]), st = [String(fid)]; let n = 0;
+  while (st.length) { const k = st.pop(), f = M.f[k]; if (!f) continue;
+    for (const L of loopsOf(f)) for (let i = 0; i < L.length; i++) { const a = L[i], b = L[(i + 1) % L.length], fs = ef.get(ekey(a, b)); if (!fs || fs.length !== 2) continue;
+      const g = fs[0] === k ? fs[1] : fs[0]; if (done.has(g) || !M.f[g]) continue; done.add(g);
+      if (dirEdges(M.f[g]).has(a + '>' + b)) { M.f[g] = revF(M.f[g]); n++; } st.push(g); } }
+  return n;
+}
+/* copie de la sélection transformée par A autour de c (rotation : réseau polaire) ; les groupes sont recopiés */
+function copyXformSel(M, t, c, A) {
+  const P = p => vadd(c, matV(A, vsub(p, c))), map = new Map(), mv = id => { if (!map.has(id)) map.set(id, addV(M, P(M.v[id]))); return map.get(id); }, made = [], flip = matDet(A) < 0;
+  const src = (t.f || []).filter(k => M.f[k]).map(k => M.f[k]), edges = (t.e || []).map(e => String(e).split('|').map(Number)).filter(([a, b]) => M.v[a] && M.v[b]);
+  for (const f of src) { let g = { o: f.o.map(mv), h: f.h.map(L => L.map(mv)), m: f.m }; if (flip) g = revF(g); made.push(addF(M, g)); }
+  const lines = []; for (const [a, b] of edges) { const A2 = mv(a), B2 = mv(b); M.l[M.n++] = [A2, B2]; lines.push([A2, B2]); }
+  if (made.length === 1) imprint(M, made[0]);
+  if (made.length || lines.length) cleanup(M);
+  for (const [a, b] of lines) if (M.v[a] && M.v[b]) splitByPath(M, [a, b]);
+  for (const g of t.g || []) { const G0 = M.G && M.G[g]; if (!G0) continue; const id = 'g' + (M.n++), C = JSON.parse(JSON.stringify(G0)); C.t = P(G0.t); xformModel(C.m, A); if (C.def) C.R = matMul(A, C.R || I3()); C.nom = G0.nom + ' (copie)'; delete C.lock; M.G[id] = C; }
+  return true;
+}
+/* secteur (camembert) : centre c, début a0 de l'arc, angle ang (radians) autour de n ; nseg segments */
+function piePts(c, a0, n, ang, nseg) { const out = [c.slice()]; for (let i = 0; i <= nseg; i++) out.push(rotP(a0, c, n, ang * i / nseg)); return out; }
+/* tracé à main levée : points trop proches ou alignés retirés (tolérance tol) */
+function simplifyPath(P, tol) {
+  if (P.length < 3) return P.slice(); const keep = new Array(P.length).fill(false); keep[0] = keep[P.length - 1] = true;
+  const rec = (i, j) => { if (j <= i + 1) return; const a = P[i], b = P[j], u = vsub(b, a), L = vlen(u); let bd = -1, bk = -1;
+    for (let k = i + 1; k < j; k++) { const w = vsub(P[k], a), d = L < 1e-12 ? vlen(w) : vlen(vcross(w, u)) / L; if (d > bd) { bd = d; bk = k; } }
+    if (bd > tol) { keep[bk] = true; rec(i, bk); rec(bk, j); } };
+  rec(0, P.length - 1); return P.filter((_, i) => keep[i]);
+}
+
+/* ================= 0.17 : lot 2 (présentation) ================= */
+/* segments de coupe enchaînés en contours fermés (les chaînes ouvertes, faces non fermées, sont laissées) */
+function chainLoops(segs, tol = 1e-5) {
+  const key = p => p.map(v => Math.round(v / tol)).join(','), out = new Map(), used = new Array(segs.length).fill(false), loops = [];
+  segs.forEach(([a], i) => { const k = key(a); if (!out.has(k)) out.set(k, []); out.get(k).push(i); });
+  for (let i = 0; i < segs.length; i++) { if (used[i]) continue; const L = [segs[i][0]], k0 = key(segs[i][0]); used[i] = true; let cur = segs[i][1], ok = false;
+    for (let g = 0; g < segs.length + 2; g++) { const k = key(cur); if (k === k0) { ok = true; break; } const nx = (out.get(k) || []).find(j => !used[j]); if (nx == null) break; used[nx] = true; L.push(cur); cur = segs[nx][1]; }
+    if (ok && L.length >= 3) loops.push(L); }
+  return loops;
+}
+/* zones pleines d'une coupe : contours extérieurs et leurs trous (règle pair-impair), en 2D dans le repère (u, v) du plan */
+function sectionRegions(loops, u, v) {
+  const L2 = loops.map(L => L.map(p => [vdot(p, u), vdot(p, v)])), depth = L2.map((L, i) => L2.reduce((d, M2, j) => d + (j !== i && pip2(L[0], M2) ? 1 : 0), 0));
+  const regs = []; L2.forEach((L, i) => { if (depth[i] % 2) return; regs.push({ o: L, h: L2.filter((H, j) => depth[j] === depth[i] + 1 && pip2(H[0], L)) }); });
+  return regs;
+}
+/* coordonnées de texture d'un point (U, V en mètres dans le repère de la face), avec la position propre de la face : décalage x, y, rotation a (degrés), échelle s */
+function texUV(tx, U, V) { if (!tx) return [U, V]; const a = -(+tx.a || 0) * Math.PI / 180, s = +tx.s || 1, t = s * (+tx.k || 1), x = U - (+tx.x || 0), y = V - (+tx.y || 0); return [(x * Math.cos(a) - y * Math.sin(a)) / s, (x * Math.sin(a) + y * Math.cos(a)) / t]; }
+/* réglage de la texture autour d'un point fixe (U0, V0) : rotation da (degrés) et facteur k ; le point de l'image sous le point fixe ne bouge pas */
+function texAbout(tx, U0, V0, da, k) { const r = da * Math.PI / 180, wx = U0 - (+tx.x || 0), wy = V0 - (+tx.y || 0), c = Math.cos(r), s = Math.sin(r); return { ...tx, x: U0 - k * (wx * c - wy * s), y: V0 - k * (wx * s + wy * c), a: (+tx.a || 0) + da, s: (+tx.s || 1) * k }; }
+
 </script>
 <script>
-const APP_VERSION = '0.15';
+const APP_VERSION = '0.17';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const NF2 = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 /* unités : la maquette est en mètres ; les longueurs s'affichent et se saisissent dans l'unité choisie (m, cm, mm) ; surfaces en m², volumes en m³ */
@@ -1070,6 +1133,8 @@ const ST = { ctx: null, root: null, scenes: [], scene: null, units: 'm', tool: '
 const KEY = 'terramodel-maquettes', OLDKEY = 'terramodel', LIBRE = 'libre';
 const HAS_TSP = typeof TSP !== 'undefined', HAS_LINK = typeof TSLink !== 'undefined';
 const PR = { rid: LIBRE, projet: null, recs: {}, pushT: null };
+/* images de fond (0.16) : pixels gardés à part (IMGD[id] = data URL), hors de la pile d'annulation ; la maquette n'en garde que la pose (M.img) */
+const IMGD = {};
 function loadRecs() {
   try { PR.recs = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { PR.recs = {}; }
   if (!Object.keys(PR.recs).length) { try { const o = JSON.parse(localStorage.getItem(OLDKEY) || 'null'); if (o && o.model) PR.recs[LIBRE] = { id: LIBRE, projetId: null, nom: 'Maquette sans projet', model: o.model, cam: o.cam, segs: o.segs }; } catch (e) {} }
@@ -1083,7 +1148,7 @@ let saveT = null;
 function save() {
   clearTimeout(saveT); saveT = setTimeout(() => {
     const old = PR.recs[PR.rid];
-    PR.recs[PR.rid] = { id: PR.rid, projetId: PR.rid === LIBRE ? null : PR.rid, nom: PR.projet ? projLabel(PR.projet) : (old && old.nom) || 'Maquette sans projet', version: APP_VERSION, maj: new Date().toISOString(), model: rootModel(), segs: ST.segs, units: UNIT, scenes: ST.scenes, surf: { ...surfaces(flatModel(sansTerrain(rootModel()))), niveaux: ST.ctx ? (old && old.surf && old.surf.niveaux) : nivAreas().map(n => ({ nom: n.nom, z: n.z, surface: Math.round(n.sdp * 100) / 100, brute: Math.round(n.brute * 100) / 100 })), emprise: ST.ctx ? (old && old.surf && old.surf.emprise) : Math.round(empriseM() * 100) / 100 }, style: ST.style, cam: camJSON() };
+    PR.recs[PR.rid] = { id: PR.rid, projetId: PR.rid === LIBRE ? null : PR.rid, nom: PR.projet ? projLabel(PR.projet) : (old && old.nom) || 'Maquette sans projet', version: APP_VERSION, maj: new Date().toISOString(), model: rootModel(), segs: ST.segs, units: UNIT, scenes: ST.scenes, imgs: imgsOf(rootModel()), surf: { ...surfaces(flatModel(sansTerrain(rootModel()))), niveaux: ST.ctx ? (old && old.surf && old.surf.niveaux) : nivAreas().map(n => ({ nom: n.nom, z: n.z, surface: Math.round(n.sdp * 100) / 100, brute: Math.round(n.brute * 100) / 100 })), emprise: ST.ctx ? (old && old.surf && old.surf.emprise) : Math.round(empriseM() * 100) / 100 }, style: ST.style, aff: affOf(), cam: camJSON() };
     storeRecs(); if (HAS_LINK) { clearTimeout(PR.pushT); PR.pushT = setTimeout(() => TSLink.push('terramodel', 'maquettes', syncView(), { projet: r => r.projetId }), 1500); }
   }, 300);
 }
@@ -1092,7 +1157,7 @@ const projLabel = p => HAS_TSP && TSP.label ? TSP.label(p) : (p.nom || p.code ||
 async function pullRemote() {
   if (!HAS_LINK) return; let res; try { res = await TSLink.pull('terramodel', 'maquettes', syncView()); } catch (e) { return; } if (!res || !res.changed) return;
   const before = JSON.stringify(M);
-  for (const [rid, data] of res.recs) PR.recs[rid] = { ...data, cam: PR.recs[rid] && PR.recs[rid].cam };
+  for (const [rid, data] of res.recs) { PR.recs[rid] = { ...data, cam: PR.recs[rid] && PR.recs[rid].cam }; if (data && data.imgs) Object.assign(IMGD, data.imgs); }
   for (const rid of res.removed || []) delete PR.recs[rid];
   storeRecs(); const cur = PR.recs[PR.rid];
   if (cur && JSON.stringify(cur.scenes || []) !== JSON.stringify(ST.scenes)) { ST.scenes = cur.scenes || []; renderScenes(); }
@@ -1119,7 +1184,7 @@ async function projUI() {
   if (PR.rid !== LIBRE && !list.some(p => p.id === PR.rid)) sel.insertAdjacentHTML('beforeend', `<option value="${PR.rid}" selected>Projet ${PR.rid}</option>`);
 }
 /* après une action, retour à l'outil Sélection (sauf peindre, gommer, naviguer) ; la cote tapée juste après corrige encore l'action */
-const AUTO_BACK = new Set(['rect', 'circle', 'poly', 'arc', 'arc3', 'line', 'push', 'move', 'rotate', 'scale', 'offset', 'follow', 'tape', 'proto', 'dim', 'text', 'text3d', 'section', 'paste']);
+const AUTO_BACK = new Set(['rect', 'circle', 'poly', 'arc', 'arc3', 'pie', 'free', 'axes', 'bgscale', 'bgmove', 'line', 'push', 'move', 'rotate', 'scale', 'offset', 'follow', 'tape', 'proto', 'dim', 'text', 'text3d', 'section', 'paste']);
 function backToSelect() { setTimeout(() => { const t = ST.tool, T = TOOLS[t]; if (AUTO_BACK.has(t) && !(T && T.busy && T.busy())) setTool('select', true); }, 0); }
 function doOp(fn) { backToSelect(); const before = JSON.stringify(M), m = JSON.parse(before); const r = fn(m); if (r === false) return r; const lk = lockedChanged(M, m); if (lk) { setStatus('« ' + lk + ' » est verrouillé : déverrouillez-le d\'abord (barre de sélection ou Structure)', 'err'); return false; } try { inheritMat(M, m); } catch (e) {} pushUndo(before); M = m; ST.last = null; changed(); return r; }
 /* groupes verrouillés : leur géométrie, leur position et leur matériau ne changent pas (nom, balise, masquage restent libres) */
@@ -1127,7 +1192,7 @@ function lockedChanged(a, b) { for (const g in a.G || {}) { const A = a.G[g]; if
 function pushUndo(before) { ST.undo.push(before); if (ST.undo.length > 200) ST.undo.shift(); ST.redo.length = 0; }
 function undo() { cancelTool(); if (!ST.undo.length) return; ST.redo.push(JSON.stringify(M)); M = JSON.parse(ST.undo.pop()); ST.last = null; clearSel(); changed(); }
 function redo() { cancelTool(); if (!ST.redo.length) return; ST.undo.push(JSON.stringify(M)); M = JSON.parse(ST.redo.pop()); ST.last = null; clearSel(); changed(); }
-function changed() { PL.fit = null; for (const g of [...ST.sel.g]) if (!M.G || !M.G[g]) ST.sel.g.delete(g); ctxBar(); selBar(); for (const k of [...ST.sel.f]) if (!M.f[k]) ST.sel.f.delete(k); for (const e of [...ST.sel.e]) { const [a, b] = e.split('|'); if (!M.v[a] || !M.v[b]) ST.sel.e.delete(e); } rebuild(); save(); info(); $('#bUndo').disabled = !ST.undo.length; $('#bRedo').disabled = !ST.redo.length; }
+function changed() { PL.fit = null; setSmoothAngle(rootM().smA); applyAxes(); for (const g of [...ST.sel.g]) if (!M.G || !M.G[g]) ST.sel.g.delete(g); ctxBar(); selBar(); for (const k of [...ST.sel.f]) if (!M.f[k]) ST.sel.f.delete(k); for (const e of [...ST.sel.e]) { const [a, b] = e.split('|'); if (!M.v[a] || !M.v[b]) ST.sel.e.delete(e); } rebuild(); save(); info(); $('#bUndo').disabled = !ST.undo.length; $('#bRedo').disabled = !ST.redo.length; }
 
 /* ================= Scène 3D ================= */
 const cv = $('#cv'), view = $('#view');
@@ -1158,7 +1223,7 @@ const mat = {
 };
 function applyTheme() {
   scene.background = new THREE.Color(css('--view') || '#E6E9EB'); mat.front.color.set(css('--face') || '#F2EFE9'); mat.back.color.set(css('--back') || '#A9B7C6'); mat.edge.color.set(css('--edge') || '#2A2723');
-  buildGrid(); req();
+  buildGrid(); envApply(); req();
 }
 /* sol : grille de 1 m (traits de 10 m plus marqués) et axes rouge (X), vert (Y), bleu (Z) */
 let gridObj = null;
@@ -1172,9 +1237,10 @@ function buildGrid() {
   g.add(ax([0, 0, 0], [500, 0, 0], 0xC62828)); g.add(ax([0, 0, 0], [-500, 0, 0], 0xC62828, true));
   g.add(ax([0, 0, 0], [0, 500, 0], 0x2E7D32)); g.add(ax([0, 0, 0], [0, -500, 0], 0x2E7D32, true));
   g.add(ax([0, 0, 0], [0, 0, 500], 0x1F4FC4)); g.add(ax([0, 0, 0], [0, 0, -500], 0x1F4FC4, true));
-  g.position.z = -0.002; g.renderOrder = -1; gridObj = g; scene.add(g);
+  { const A = AXES, o = vsub(AXO, vmul(A[2], 0.002)); g.matrixAutoUpdate = false; g.matrix.set(A[0][0], A[1][0], A[2][0], o[0], A[0][1], A[1][1], A[2][1], o[1], A[0][2], A[1][2], A[2][2], o[2], 0, 0, 0, 1); }
+  g.renderOrder = -1; gridObj = g; scene.add(g);
 }
-let rq = false; function req() { if (rq) return; rq = true; requestAnimationFrame(() => { rq = false; renderer.render(scene, camera); updateAnnot(); }); }
+let rq = false; function req() { if (rq) return; rq = true; requestAnimationFrame(() => { rq = false; preRender(); renderer.render(scene, camera); updateAnnot(); }); }
 /* onglets des vues à gauche de la barre de vue ; en dessous quand la place manque */
 function layoutBars() { const sc = $('#scenes'), vb = document.querySelector('.viewbar'); if (!sc || !vb) return; const free = view.clientWidth - vb.offsetWidth - 24; if (free > 260 && vb.offsetHeight < 40) { sc.style.right = (vb.offsetWidth + 16) + 'px'; sc.style.top = '8px'; } else { sc.style.right = '8px'; sc.style.top = (vb.offsetHeight + 12) + 'px'; } }
 function resize() { layoutBars(); const w = view.clientWidth, h = view.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camP.aspect = w / h; camP.updateProjectionMatrix(); camO.left = -w / h; camO.right = w / h; camO.top = 1; camO.bottom = -1; camO.updateProjectionMatrix(); req(); }
@@ -1192,18 +1258,20 @@ function faceGeo(m, keys, tag, acc, smooth) {
   /* ombrage lissé : la normale d'un sommet est la moyenne des faces voisines à moins de 25° (facettes d'un cylindre) */
   let VN = null; if (smooth) { VN = new Map(); for (const k in m.f) { const n = faceN(m, m.f[k]); for (const id of loopsOf(m.f[k]).flat()) { if (!VN.has(id)) VN.set(id, []); VN.get(id).push(n); } } }
   const vn = (id, n) => { if (!VN) return n; let s = [0, 0, 0]; for (const g of VN.get(id) || []) if (vdot(g, n) > SMOOTH_COS) s = vadd(s, g); return vlen(s) > 1e-9 ? vnorm(s) : n; };
-  for (const k of keys) { const f = m.f[k]; if (!f) continue; const { tris, ids, n } = triFace(m, f);
+  for (const k of keys) { const f = m.f[k]; if (!f || (f.hid && !ST.showHid)) continue; const { tris, ids, n } = triFace(m, f);
     const bs = acc ? null : basis(n);
-    for (const t of tris) { let ia = ids[t[0]], ib = ids[t[1]], ic = ids[t[2]], a = m.v[ia], b = m.v[ib], c = m.v[ic]; if (vdot(vcross(vsub(b, a), vsub(c, a)), n) < 0) { [b, c] = [c, b]; [ib, ic] = [ic, ib]; } pos.push(...a, ...b, ...c); if (VN) nor.push(...vn(ia, n), ...vn(ib, n), ...vn(ic, n)); else for (let i = 0; i < 3; i++) nor.push(...n); tf.push(tag || k); if (bs) for (const p of [a, b, c]) uv.push(vdot(p, bs.u), vdot(p, bs.v)); } }
+    for (const t of tris) { let ia = ids[t[0]], ib = ids[t[1]], ic = ids[t[2]], a = m.v[ia], b = m.v[ib], c = m.v[ic]; if (vdot(vcross(vsub(b, a), vsub(c, a)), n) < 0) { [b, c] = [c, b]; [ib, ic] = [ic, ib]; } pos.push(...a, ...b, ...c); if (VN) nor.push(...vn(ia, n), ...vn(ib, n), ...vn(ic, n)); else for (let i = 0; i < 3; i++) nor.push(...n); tf.push(tag || k); if (bs) for (const p of [a, b, c]) uv.push(...texUV(f.tx, vdot(p, bs.u), vdot(p, bs.v))); } }
   if (acc) return;
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); return { g, tf };
 }
 function linesGeo(m, edges) { const p = []; for (const [a, b] of edges) p.push(...m.v[a], ...m.v[b]); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); return g; }
 /* arêtes adoucies : entre deux faces presque dans le prolongement (facettes d'un cylindre), l'arête n'est pas dessinée */
-function visibleEdges(m, soft) {
-  const ef = edgeFaces(m), N = {}; for (const k in m.f) N[k] = faceN(m, m.f[k]);
-  return modelEdges(m).filter(([a, b]) => { const fs = ef.get(ekey(a, b)); if (!fs || fs.length !== 2) return true; const c = vdot(N[fs[0]], N[fs[1]]); return !(c > Math.cos(25 * Math.PI / 180) && (soft || c < 1 - 1e-6)); });
+function visibleEdges(m, soft, withHid) {
+  const ef = edgeFaces(m), N = {}, es = m.es || {}; for (const k in m.f) N[k] = faceN(m, m.f[k]);
+  return modelEdges(m).filter(([a, b]) => { const k = ekey(a, b), fl = es[k]; if (fl === 'x' || fl === 's') return !!withHid; const fs = ef.get(k); if (fl === 'h') return true; if (!fs || fs.length !== 2) return true; const c = vdot(N[fs[0]], N[fs[1]]); return !(c > SMOOTH_COS && (soft || c < 1 - 1e-6)); });
 }
+/* arêtes masquées ou adoucies à la main : dessinées en tireté quand la géométrie cachée est affichée */
+function hiddenEdges(m) { const es = m.es || {}, E = []; for (const [a, b] of modelEdges(m)) { const fl = es[ekey(a, b)]; if (fl === 'x' || fl === 's') E.push([a, b]); } return E; }
 /* groupes : géométrie placée (cache par groupe) */
 const GC = new Map();
 function gWorld(g) { const k = JSON.stringify(g.t) + '|' + g.m.n + '|' + Object.keys(g.m.f).length + '|' + Object.keys(g.m.l || {}).length; const c = GC.get(g); if (c && c.k === k) return c.w; const w = shiftModel(g.m, g.t); w.l = w.l || {}; GC.set(g, { k, w }); return w; }
@@ -1216,6 +1284,7 @@ function show(m) {
   if (ST.ctx && ST.root) { // groupe ouvert : le reste de la maquette en grisé
     const r = ST.root, rg = faceGeo(r, Object.keys(r.f)).g; grp.add(new THREE.Mesh(rg, mat.ghost), new THREE.LineSegments(linesGeo(r, visibleEdges(r)), mat.ghostEdge));
     for (const gid in r.G || {}) { if (gid === ST.ctx || !gVis(r, gid)) continue; const w = gWorld(r.G[gid]); grp.add(new THREE.Mesh(faceGeo(w, Object.keys(w.f)).g, mat.ghost), new THREE.LineSegments(linesGeo(w, visibleEdges(w, r.G[gid].soft)), mat.ghostEdge)); } }
+  if (ST.showHid) hidOverlay(grp, m);
   G.group = grp; scene.add(grp); req();
 }
 function rebuild() {
@@ -1223,8 +1292,8 @@ function rebuild() {
   if (G.pick) G.pick.geometry.dispose(); const acc = { pos: [], nor: [], tf: [] }; if (!isoOn()) faceGeo(M, Object.keys(M.f), null, acc); G.GP = []; G.GE = [];
   for (const gid in M.G || {}) { if (!gVis3(M, gid)) continue; const w = gWorld(M.G[gid]); faceGeo(w, Object.keys(w.f), 'g:' + gid, acc); for (const k in w.v) G.GP.push(w.v[k]); for (const [a, b] of modelEdges(w)) G.GE.push({ pa: w.v[a], pb: w.v[b], g: gid }); }
   const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.Float32BufferAttribute(acc.pos, 3)); pg.setAttribute('normal', new THREE.Float32BufferAttribute(acc.nor, 3)); G.pick = new THREE.Mesh(pg, mat.pick); G.tf = acc.tf;
-  G.E = isoOn() ? [] : visibleEdges(M).map(([a, b]) => ({ a, b, pa: M.v[a], pb: M.v[b], k: ekey(a, b) })); G.V = isoOn() ? [] : Object.keys(M.v).map(Number);
-  drawSel(); hover(null); applyCut(); buildAnno(); dispPanel(); nivPanel(); applySun(); matPanel(); compPanel(); sunPanel(); structPanel(); isoBar(); arcInfo(); envPanel();
+  G.E = isoOn() ? [] : visibleEdges(M, false, ST.showHid).map(([a, b]) => ({ a, b, pa: M.v[a], pb: M.v[b], k: ekey(a, b) })); G.V = isoOn() ? [] : Object.keys(M.v).map(Number);
+  drawSel(); hover(null); applyCut(); buildAnno(); bgShow(); profPrep(); texPanel(); dispPanel(); bgPanel(); nivPanel(); applySun(); matPanel(); compPanel(); sunPanel(); structPanel(); isoBar(); arcInfo(); envPanel();
 }
 /* surbrillance : face ou arête survolée, sélection */
 let hoverObj = null, selObj = null, hovKey = '';
@@ -1373,14 +1442,14 @@ function uniqName(base) { const names = new Set(ST.scenes.map(s => s.nom)); let 
 function sceneAdd() {
   const VN = { iso: 'Perspective', axo: 'Axonométrie', top: 'Plan', front: 'Élévation sud', right: 'Élévation est', back: 'Élévation nord', left: 'Élévation ouest', bottom: 'Dessous' };
   const nom = ST.view && VN[ST.view] ? uniqName(VN[ST.view]) : uniqName('');
-  const sc = { id: newId(), nom, cam: camJSON(), img: thumb() }; ST.scenes.push(sc); ST.scene = sc.id; ST.dirty = false; renderScenes(); save(); setStatus('Vue « ' + nom + ' » enregistrée', 'ok');
+  const sc = { id: newId(), nom, cam: camJSON(), img: thumb(), st: sceneState() }; ST.scenes.push(sc); ST.scene = sc.id; ST.dirty = false; renderScenes(); save(); setStatus('Vue « ' + nom + ' » enregistrée', 'ok');
 }
-function cameraAdd(c) { const sc = { id: newId(), ...(c || camFromView(uniqName('Caméra'))) }; if (!sc.nom) sc.nom = uniqName('Caméra'); ST.scenes.push(sc); ST.scene = sc.id; ST.dirty = false; renderScenes(); save(); return sc; }
-function sceneGo(id, noAnim, shot) { const sc = ST.scenes.find(s => s.id === id); if (!sc) return; ST.scene = id; ST.dirty = false; renderScenes(); applyCam(isCam(sc) ? camView(sc) : sc.cam, !noAnim, () => { if (shot || !sc.img) { sc.img = thumb(); renderPanel(); } renderScenes(); save(); }); }
+function cameraAdd(c) { const sc = { id: newId(), st: sceneState(), ...(c || camFromView(uniqName('Caméra'))) }; if (!sc.nom) sc.nom = uniqName('Caméra'); ST.scenes.push(sc); ST.scene = sc.id; ST.dirty = false; renderScenes(); save(); return sc; }
+function sceneGo(id, noAnim, shot) { const sc = ST.scenes.find(s => s.id === id); if (!sc) return; if (sc.st && !sc.noSt) sceneApply(sc.st); ST.scene = id; ST.dirty = false; renderScenes(); applyCam(isCam(sc) ? camView(sc) : sc.cam, !noAnim, () => { if (shot || !sc.img) { sc.img = thumb(); renderPanel(); } renderScenes(); save(); }); }
 function sceneStep(k) { const n = ST.scenes.length; if (!n) return; const i = ST.scenes.findIndex(s => s.id === ST.scene); sceneGo(ST.scenes[i < 0 ? (k > 0 ? 0 : n - 1) : (i + k + n) % n].id); }
 function sceneAct(id, a) {
   const i = ST.scenes.findIndex(s => s.id === id); if (i < 0) return; const sc = ST.scenes[i];
-  if (a === 'upd') { if (isCam(sc)) { Object.assign(sc, camFromView(sc.nom)); sceneGo(id, true, true); } else { sc.cam = camJSON(); sc.img = thumb(); ST.scene = id; ST.dirty = false; } setStatus('« ' + sc.nom + ' » mise à jour', 'ok'); }
+  if (a === 'upd') { sc.st = sceneState(); if (isCam(sc)) { Object.assign(sc, camFromView(sc.nom)); sceneGo(id, true, true); } else { sc.cam = camJSON(); sc.img = thumb(); ST.scene = id; ST.dirty = false; } setStatus('« ' + sc.nom + ' » mise à jour', 'ok'); }
   else if (a === 'del') { if (!confirm('Supprimer « ' + sc.nom + ' » ?')) return; ST.scenes.splice(i, 1); if (ST.scene === id) ST.scene = null; }
   else if (a === 'ren') { const n = prompt('Nom', sc.nom); if (!n || !n.trim()) return; sc.nom = n.trim().slice(0, 60); }
   else if (a === 'up' || a === 'down') { const j = i + (a === 'up' ? -1 : 1); if (j < 0 || j >= ST.scenes.length) return; ST.scenes.splice(i, 1); ST.scenes.splice(j, 0, sc); }
@@ -1458,7 +1527,7 @@ function renderPanel() {
     <div class="r"><img class="vth" alt="" src="${sc.img || ''}"${sc.img ? '' : ' data-empty'}><div class="vtx"><span class="k">${isCam(sc) ? SVG_CAM + 'Caméra' : 'Vue'}</span><input type="text" data-k="nom" value="${escH(sc.nom)}" aria-label="Nom"></div></div>
     ${isCam(sc) ? `<div class="r"><label>Focale <select data-k="f">${FOCALES.map(f => `<option value="${f}"${+sc.f === f ? ' selected' : ''}>${f} mm</option>`).join('')}</select></label><label>Hauteur d'œil <input type="number" step="0.1" min="0" data-k="h" value="${sc.h}"> m</label><label title="0° : visée horizontale, verticales droites ; positif vers le haut">Inclinaison <input type="number" step="1" min="-80" max="80" data-k="t" value="${+sc.t || 0}"> °</label></div>
     <div class="r mono">X ${NF2.format(sc.x)} · Y ${NF2.format(sc.y)} m, visée ${Math.round((90 - Math.atan2(sc.ty - sc.y, sc.tx - sc.x) * 180 / Math.PI + 360) % 360)}° (nord 0°, est 90°)</div>` : `<div class="r mono">${sc.cam && sc.cam.o ? 'Vue parallèle' : 'Perspective'}${sc.cam && sc.cam.vue ? ' · ' + escH(($('#vSel option[value="' + sc.cam.vue + '"]') || {}).textContent || '') : ''}</div>`}
-    <div class="r"><button class="btn sm" data-a="go">Voir</button><button class="btn sm pri" data-a="upd" title="Enregistrer le point de vue actuel dans cette vue">Mettre à jour</button>${isCam(sc) ? '' : '<button class="btn sm" data-a="tocam" title="Transformer en caméra (focale, hauteur d\'œil, inclinaison)">En caméra</button>'}<span class="grow"></span><button class="btn sm" data-a="up" title="Monter" ${i ? '' : 'disabled'}>↑</button><button class="btn sm" data-a="down" title="Descendre" ${i < ST.scenes.length - 1 ? '' : 'disabled'}>↓</button><button class="btn sm danger" data-a="del" title="Supprimer">×</button></div></div>`).join('') || '<div class="hint0">Aucune vue. « + Vue actuelle » garde le point de vue de l\'écran ; sur le plan, glissez depuis un endroit vide pour poser une caméra.</div>';
+    ${sceneStHtml(sc)}<div class="r"><button class="btn sm" data-a="go">Voir</button><button class="btn sm pri" data-a="upd" title="Enregistrer le point de vue et l'affichage actuels dans cette vue">Mettre à jour</button>${isCam(sc) ? '' : '<button class="btn sm" data-a="tocam" title="Transformer en caméra (focale, hauteur d\'œil, inclinaison)">En caméra</button>'}<span class="grow"></span><button class="btn sm" data-a="up" title="Monter" ${i ? '' : 'disabled'}>↑</button><button class="btn sm" data-a="down" title="Descendre" ${i < ST.scenes.length - 1 ? '' : 'disabled'}>↓</button><button class="btn sm danger" data-a="del" title="Supprimer">×</button></div></div>`).join('') || '<div class="hint0">Aucune vue. « + Vue actuelle » garde le point de vue de l\'écran ; sur le plan, glissez depuis un endroit vide pour poser une caméra.</div>';
   const sel = ST.scenes.find(x => x.id === PL.sel && isCam(x)), bar = $('#vsel');
   if (bar) bar.innerHTML = sel ? `<span>${SVG_CAM}<b>${escH(sel.nom)}</b> sélectionnée</span><span class="grow"></span><button class="btn sm" data-a="go">Voir</button><button class="btn sm danger" data-a="del">Supprimer</button>` : '<span class="hint0">Touchez une caméra pour la sélectionner ; glissez depuis un endroit vide pour en poser une.</span>';
   drawPlan();
@@ -1500,7 +1569,8 @@ function toScreen(p) { const v = new THREE.Vector3(...p).project(camera); if (v.
 function rayPlane(o, d, p0, n) { const den = vdot(d, n); if (Math.abs(den) < 1e-9) return null; const t = vdot(vsub(p0, o), n) / den; return t > 0 ? vadd(o, vmul(d, t)) : null; }
 /* paramètre s du point P0 + s·u le plus proche de la droite o + t·d */
 function lineRay(P0, u, o, d) { const w = vsub(P0, o), a = vdot(u, u), b = vdot(u, d), c = vdot(d, d), dd = vdot(u, w), e = vdot(d, w), den = a * c - b * b; return Math.abs(den) < 1e-12 ? 0 : (b * e - c * dd) / den; }
-const AXES = [[1, 0, 0], [0, 1, 0], [0, 0, 1]], AXC = ['#D02020', '#1E9A2E', '#2040D0', '#C026D3', '#C026D3', '#D97706'], AXN = ['Axe rouge', 'Axe vert', 'Axe bleu', 'Parallèle à l\'arête', 'Perpendiculaire à l\'arête', 'Tangente à l\'arc'];
+/* axes de la maquette (0.16) : repositionnables (M.ax = { o, u, v, w }) ; AXES et AXO suivent la maquette ouverte */
+const AXES = [[1, 0, 0], [0, 1, 0], [0, 0, 1]], AXO = [0, 0, 0], AXC = ['#D02020', '#1E9A2E', '#2040D0', '#C026D3', '#C026D3', '#D97706'], AXN = ['Axe rouge', 'Axe vert', 'Axe bleu', 'Parallèle à l\'arête', 'Perpendiculaire à l\'arête', 'Tangente à l\'arc'];
 const SNAPLAB = { end: 'Extrémité', mid: 'Milieu', edge: 'Sur l\'arête', face: 'Sur la face', ground: '', plane: '' };
 /* o.from : point de départ (inférences d'axe) ; o.plane : {o, n} plan de tracé imposé ; o.excl : sommets ignorés */
 function snap(sx, sy, o = {}) { const s = snap0(sx, sy, o); ST.lastSnap = s; return s; }
@@ -1537,7 +1607,7 @@ function snap0(sx, sy, o = {}) {
   if (eb) return { ...eb, p: proj(eb.p), fid: hit && hit.fid };
   if (hit && (!o.plane || onPl(hit.p))) return { p: hit.p, type: 'face', fid: hit.fid };
   if (o.plane) { const q = rayPlane(r.o, r.d, o.plane.o, o.plane.n); if (q) return { p: q, type: 'plane' }; return null; }
-  const q = rayPlane(r.o, r.d, [0, 0, 0], [0, 0, 1]); return q ? { p: q, type: 'ground' } : null;
+  const q = rayPlane(r.o, r.d, AXO, AXES[2]) || rayPlane(r.o, r.d, AXO, vmul(AXES[2], -1)); return q ? { p: q, type: 'ground' } : null;
 }
 /* intersection de deux arêtes (ou guides) proches du curseur */
 function edgeCross(sx, sy, EE, vis) {
@@ -1557,14 +1627,16 @@ function marker(s, extra) {
 }
 /* plan de tracé : face visée, sinon le sol, sinon un plan horizontal passant par le point */
 function planeAt(s) {
-  let fid = s.fid; if (fid && M.f[fid]) { const f = M.f[fid], n = faceN(M, f); if (Math.abs(vdot(n, vsub(s.p, M.v[f.o[0]]))) < 1e-4) { const b = basis(n); return { o: s.p, n, u: b.u, v: b.v, fid }; } }
+  let fid = s.fid; if (fid && M.f[fid]) { const f = M.f[fid], n = faceN(M, f); if (Math.abs(vdot(n, vsub(s.p, M.v[f.o[0]]))) < 1e-4) { const b = axBasis(n); return { o: s.p, n, u: b.u, v: b.v, fid }; } }
   if (s.type === 'end' || s.type === 'mid' || s.type === 'edge') { // sommet ou arête : une face qui le contient et qui fait face à la caméra
     const c = isO() ? vsub(s.p, vmul(fwd(), 100)) : camPos(); let best = null;
     for (const k in M.f) { const f = M.f[k], n = faceN(M, f); if (Math.abs(vdot(n, vsub(s.p, M.v[f.o[0]]))) > 1e-4 || classifyPoint(M, f, s.p, 1e-4) === 'out') continue; const sc = vdot(n, vnorm(vsub(c, s.p))); if (!best || sc > best.sc) best = { k, n, sc }; }
-    if (best && best.sc > 0.05) { const b = basis(best.n); return { o: s.p, n: best.n, u: b.u, v: b.v, fid: best.k }; }
+    if (best && best.sc > 0.05) { const b = axBasis(best.n); return { o: s.p, n: best.n, u: b.u, v: b.v, fid: best.k }; }
   }
-  return { o: s.p, n: [0, 0, 1], u: [1, 0, 0], v: [0, 1, 0], fid: null };
+  return { o: s.p, n: AXES[2].slice(), u: AXES[0].slice(), v: AXES[1].slice(), fid: null };
 }
+/* repère d'un plan de normale n, aligné sur les axes de la maquette (rectangle sur une façade biaise : côtés le long des axes) */
+function axBasis(n) { let u; const w = AXES[2]; if (Math.abs(vdot(n, w)) > 0.9) u = vnorm(vsub(AXES[0], vmul(n, vdot(n, AXES[0])))); else u = vnorm(vcross(w, n)); return { u, v: vcross(n, u) }; }
 
 /* ================= Saisie des cotes ================= */
 /* longueur tapée : unité explicite (350cm, 3500 mm, 3,5 m) ou, sans unité, l'unité choisie en bas à droite */
@@ -1574,10 +1646,11 @@ const vcb = $('#vcb');
 function vcbShow(label, val) { $('#vcbL').textContent = label + ' (' + UNIT + ')'; if (document.activeElement !== vcb || !vcb.value) vcb.value = val == null ? '' : val; }
 function vcbApply() {
   const t = vcb.value.trim(); if (!t) return; const T = TOOLS[ST.tool];
-  let done = false;
+  let done = false; const XYZ = parseCoord(t);
+  if (XYZ) { done = !!(T && T.coord && T.coord(XYZ)); vcb.value = ''; cv.focus(); if (!done) setStatus(T && T.coord ? 'Coordonnées non applicables à cette étape' : 'Coordonnées [x;y;z] ou <x;y;z> : outils Ligne, Déplacer, Rectangle, Cercle, Polygone, Secteur', 'err'); else { setStatus(''); vcb.classList.add('flash'); setTimeout(() => vcb.classList.remove('flash'), 300); } return; }
   if (T && T.vcb && ((T.busy && T.busy()) || T.vcbAlways)) done = T.vcb(t);
   else if (ST.last && ST.last.arr && /^\s*(?:[x*]\s*\d+|\d+\s*[x*]|\/\s*\d+)\s*$/i.test(t)) { const A = ST.last.arr, n = Math.min(200, parseInt(t.replace(/\D/g, ''), 10)), div = t.includes('/');
-    if (n >= 1) { M = JSON.parse(ST.last.before); for (let i = 1; i <= n; i++) moveAny(M, A.t, vmul(A.dir, div ? A.len * i / n : A.len * i), true); changed(); done = true; } }
+    if (n >= 1) { M = JSON.parse(ST.last.before); for (let i = 1; i <= n; i++) { const k = div ? A.len * i / n : A.len * i; if (A.rot) copyXformSel(M, A.t, A.c, rotMat(A.u, k * Math.PI / 180)); else moveAny(M, A.t, vmul(A.dir, k), true); } changed(); done = true; } }
   else if (ST.last) { const v = ST.last.parse(t); if (v != null) { M = JSON.parse(ST.last.before); ST.last.apply(M, v); try { inheritMat(JSON.parse(ST.last.before), M); } catch (e) {} if (ST.last.arr) ST.last.arr.len = v; changed(); done = true; } }
   vcb.value = ''; cv.focus(); const arrMsg = done && ST.last && ST.last.arr && /^\s*(?:[x*]\s*\d+|\d+\s*[x*]|\/\s*\d+)\s*$/i.test(t);
   if (arrMsg) { setStatus(t.includes('/') ? 'Copies réparties' : 'Copies au même pas', 'ok'); return; }
@@ -1846,10 +1919,10 @@ function cancelTool() { const T = TOOLS[ST.tool]; if (T && T.reset) T.reset(); m
 function setTool(t, keep) {
   if (!TOOLS[t]) return; cancelTool(); ST.tool = t; $$('[data-tool]').forEach(b => b.classList.toggle('on', b.dataset.tool === t)); { const bm = $('#bMore'); if (bm) bm.classList.toggle('on', !!document.querySelector('#mMore [data-tool="' + t + '"]')); }
   const T = TOOLS[t]; hint(T.hint()); vcbShow(T.label || 'Mesures', '');
-  const sg = t === 'circle' || t === 'poly' || t === 'arc' || t === 'arc3'; $('#segsL').hidden = !sg; if (sg) { $('#segsT').textContent = t === 'poly' ? 'Côtés' : 'Segments'; $('#segs').value = ST.segs[t === 'arc3' ? 'arc' : t]; } ST.lock = null; if (!keep && ST.last && ST.last.arr) ST.last.arr = null; updateAnnot();
+  const sg = t === 'circle' || t === 'poly' || t === 'arc' || t === 'arc3' || t === 'pie'; $('#segsL').hidden = !sg; if (sg) { $('#segsT').textContent = t === 'poly' ? 'Côtés' : 'Segments'; $('#segs').value = ST.segs[t === 'arc3' || t === 'pie' ? 'arc' : t]; } ST.lock = null; if (!keep && ST.last && ST.last.arr) ST.last.arr = null; updateAnnot();
   cv.style.cursor = t === 'orbit' || t === 'pan' || t === 'look' || t === 'walk' ? 'grab' : t === 'select' ? 'default' : 'crosshair'; hover(null);
   if (T.start) T.start();
-  if (t === 'paint') { ['dispP', 'nivP', 'sunP', 'compP', 'imgP', 'structP', 'solP'].forEach(id => $('#' + id).hidden = true); $('#matP').hidden = false; matPanel(); }
+  if (t === 'paint') { ['dispP', 'nivP', 'sunP', 'compP', 'imgP', 'structP', 'solP', 'bgP', 'texP'].forEach(id => $('#' + id).hidden = true); $('#matP').hidden = false; matPanel(); }
 }
 
 /* ================= Souris, toucher ================= */
@@ -1916,7 +1989,7 @@ document.addEventListener('keydown', ev => {
   if (ctrl) return;
   // chiffres, signe, séparateurs : saisie des cotes, comme dans SketchUp (on tape sans cliquer dans la case)
   if (ST.last && ST.last.arr && /^[x*/]$/i.test(k) && !(TOOLS[ST.tool].busy && TOOLS[ST.tool].busy())) { ev.preventDefault(); vcb.value = k; vcb.focus(); return; }
-  if (/^[0-9.,;\-+]$/.test(k)) { ev.preventDefault(); if (document.activeElement !== vcb) vcb.value = ''; vcb.focus(); vcb.value += k; return; }
+  if (/^[0-9.,;\-+\[\]<>]$/.test(k)) { ev.preventDefault(); if (document.activeElement !== vcb) vcb.value = ''; vcb.focus(); vcb.value += k; return; }
   if (k === 'Escape' && document.querySelector('.menu:not([hidden])')) { $$('.menu').forEach(x => x.hidden = true); return; }
   if (k === 'Escape' && !$('#home').hidden && PR.opened) { showHome(false); return; }
   if (k === 'Escape') { const T = TOOLS[ST.tool]; if (T.busy && T.busy()) cancelTool(); else if (!ST.sel.f.size && !ST.sel.e.size && !ST.sel.g.size && isoOn()) isoSet(null); else if (ST.ctx && !ST.sel.f.size && !ST.sel.e.size) exitGroup(); else clearSel(); hint(T.hint()); return; }
@@ -1960,12 +2033,15 @@ function buildAnno() {
   for (const p of gp) { const s = .12; dl.push(p[0] - s, p[1], p[2], p[0] + s, p[1], p[2], p[0], p[1] - s, p[2], p[0], p[1] + s, p[2], p[0], p[1], p[2] - s, p[0], p[1], p[2] + s); }
   for (const k in M.an || {}) { const a = M.an[k];
     if (a.k === 'dim') { const A2 = vadd(a.a, a.o), B2 = vadd(a.b, a.o), on = vlen(a.o) > 1e-9 ? vmul(vnorm(a.o), .15) : [0, 0, 0], u = vnorm(vsub(a.b, a.a)), t = vmul(vnorm(vadd(u, vnorm(a.o.some(Boolean) ? a.o : [0, 0, 1]))), .12);
-      dl.push(...a.a, ...vadd(A2, on), ...a.b, ...vadd(B2, on), ...A2, ...B2, ...vsub(A2, t), ...vadd(A2, t), ...vsub(B2, t), ...vadd(B2, t)); }
-    else if (a.k === 'txt' && vdist(a.a, a.q) > 1e-6) dl.push(...a.a, ...a.q); }
+      dl.push(...a.a, ...vadd(A2, on), ...a.b, ...vadd(B2, on), ...A2, ...B2); dimEnds(dl, A2, B2, u, a.o, t); }
+    else if (a.k === 'txt' && vdist(a.a, a.q) > 1e-6) dl.push(...a.a, ...a.q);
+    else if (a.k === 'rad') { const A0 = a.dia ? vsub(vmul(a.c, 2), a.a) : a.c; dl.push(...A0, ...a.a, ...a.a, ...a.q); } }
   if (dl.length) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(dl, 3)); grp.add(new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0x1f3a5f }))); }
   // traits de coupe
   const c = cutPlane(); if (c) { const fm = flatModel(visModel(M)); for (const [p, q] of sliceModel(fm, c.n, vdot(c.n, c.p))) { const e = vmul(c.n, -2e-3); cl.push(...vadd(p, e), ...vadd(q, e)); }
-    if (cl.length) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(cl, 3)); const ln = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0xb3261e })); ln.renderOrder = 6; grp.add(ln); } }
+    if (cl.length) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(cl, 3)); const ln = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0xb3261e })); ln.renderOrder = 6; grp.add(ln); }
+    cutFill(grp, fm, c); }
+  annoMore(grp, dl);
   anno.obj = grp; scene.add(grp); updateAnnot();
 }
 /* maquette sans les groupes masqués (balises, masquer) */
@@ -1974,12 +2050,12 @@ const isTerrain = g => !!(g && (g.terrain || g.relief || g.plu || g.tag === 'Ter
 function sansTerrain(m) { if (!m.G) return m; const r = { ...m, G: {} }; for (const g in m.G) if (!isTerrain(m.G[g])) r.G[g] = m.G[g]; return r; }
 function visModel(m) { if (!m.G) return m; const r = { ...m, G: {} }; for (const g in m.G) if (gVis(m, g)) r.G[g] = m.G[g]; return r; }
 /* étiquettes HTML des cotations et textes, replacées à chaque image */
-function annText(a) { if (a.k === 'dim') return fmtL(vdist(a.a, a.b)); if (a.t) return a.t; const f = a.fid && M.f[a.fid]; return f ? fmtA(faceArea(M, f)) : (a.last || '?'); }
+function annText(a) { if (a.k === 'dim') return a.t || fmtL(vdist(a.a, a.b)); if (a.k === 'rad') return a.t || (a.dia ? 'Ø ' + fmtL(2 * a.r) : 'R ' + fmtL(a.r)); if (a.t) return a.t; const f = a.fid && M.f[a.fid]; return f ? fmtA(faceArea(M, f)) : (a.last || '?'); }
 function updateAnnot() {
   const box = $('#annot'); if (!box) return; const ids = Object.keys(M.an || {}); box.classList.toggle('act', ST.tool === 'erase' || ST.tool === 'text');
   if (box.childElementCount !== ids.length || box.dataset.k !== ids.join('')) { box.innerHTML = ids.map(k => `<span class="lbl" data-an="${k}"></span>`).join(''); box.dataset.k = ids.join(''); }
   for (const el of box.children) { const a = M.an[el.dataset.an]; if (!a) continue; const p = a.k === 'dim' ? vadd(vmul(vadd(a.a, a.b), .5), a.o) : a.q, s = toScreen(p);
-    if (!s || clipped(p)) { el.hidden = true; continue; } el.hidden = false; const t = annText(a); if (el.textContent !== t) el.textContent = t; el.style.left = s[0] + 'px'; el.style.top = s[1] + 'px'; el.className = 'lbl ' + a.k; }
+    if (!s || clipped(p)) { el.hidden = true; continue; } el.hidden = false; const t = annText(a); if (el.textContent !== t) el.textContent = t; el.style.left = s[0] + 'px'; el.style.top = s[1] + 'px'; el.className = 'lbl ' + a.k; lblStyle(el, a); }
 }
 /* ---- Mètre : mesurer ; depuis une arête : ligne de construction parallèle ; depuis un point : point de construction ---- */
 TOOLS.tape = {
@@ -2036,28 +2112,30 @@ TOOLS.offset = {
 /* ---- Rotation : centre, direction de départ, angle (rapporteur dans le plan de la face visée) ---- */
 TOOLS.rotate = {
   s: null, label: 'Angle',
-  hint() { return !this.s ? 'Clic : centre de rotation (rapporteur horizontal ; sur une face, dans son plan ; flèches : rouge, vert, bleu) · tourne la sélection, à défaut ce qui est sous le clic' : !this.s.r0 ? 'Clic : direction de départ' : 'Clic : angle (crans de 15°) · tapez l\'angle en degrés puis Entrée'; },
+  hint() { return !this.s ? 'Clic : centre de rotation (rapporteur horizontal ; sur une face, dans son plan ; flèches : rouge, vert, bleu) · tourne la sélection, à défaut ce qui est sous le clic · Ctrl : copie tournée (réseau polaire)' : !this.s.r0 ? 'Clic : direction de départ' : 'Clic : angle (crans de 15°) · tapez l\'angle en degrés puis Entrée · Ctrl : copie, puis x6 ou /6 pour un réseau polaire'; },
   busy() { return !!this.s; }, reset() { if (this.s) { this.s = null; show(M); } rubber(); guide(); },
   ang(q) { const S = this.s, v = vsub(q, S.c), w = vsub(v, vmul(S.u, vdot(v, S.u))); if (vlen(w) < 1e-9) return 0; const a = Math.atan2(vdot(vcross(S.r0, w), S.u), vdot(S.r0, w)); let deg = a * 180 / Math.PI; const k = Math.round(deg / 15) * 15; if (Math.abs(deg - k) < 2) deg = k; return Math.round(deg * 10) / 10; },
   circle(rad) { const S = this.s, b = basis(S.u), P = []; for (let i = 0; i < 48; i++) { const t = i / 48 * 2 * Math.PI; P.push(vadd(S.c, vadd(vmul(b.u, rad * Math.cos(t)), vmul(b.v, rad * Math.sin(t))))); } return P; },
-  move(sx, sy) {
+  move(sx, sy, ev) {
     if (!this.s) { marker(snap(sx, sy)); return; } const S = this.s, r = setRay(sx, sy), q = rayPlane(r.o, r.d, S.c, S.u) || rayPlane(r.o, r.d, S.c, vmul(S.u, -1)); const s = snap(sx, sy, { plane: { o: S.c, n: S.u }, noAxis: true }); const p = s ? s.p : q; if (!p) return;
     const rad = Math.max(worldPx(S.c) * 50, S.r0 ? S.rad : vdist(S.c, p)); rubber(this.circle(rad), true);
     if (!S.r0) { guide(S.c, p); marker(s, 'Direction de départ'); return; }
     const a = this.ang(p); S.a = a; guide(S.c, vadd(S.c, vmul(vnorm(vsub(p, S.c)), S.rad)));
-    const m = JSON.parse(S.base); const ok = rotateSel(m, S.t, S.c, S.u, a * Math.PI / 180); show(ok ? m : M); marker({ p, type: 'plane' }, ok ? a.toLocaleString('fr-FR') + '°' : 'Impossible : une face ne resterait pas plane'); vcbShow('Angle (°)', String(a).replace('.', ','));
+    const cp = S.copy || !!(ev && (ev.ctrlKey || ev.metaKey)); S.cp = cp; const m = JSON.parse(S.base); const ok = cp ? copyXformSel(m, S.t, S.c, rotMat(S.u, a * Math.PI / 180)) : rotateSel(m, S.t, S.c, S.u, a * Math.PI / 180); show(ok ? m : M); marker({ p, type: 'plane' }, ok ? (cp ? 'Copie · ' : '') + a.toLocaleString('fr-FR') + '°' : 'Impossible : une face ne resterait pas plane'); vcbShow('Angle (°)', String(a).replace('.', ','));
   },
-  down(sx, sy) {
-    const s0 = snap(sx, sy, this.s ? { plane: { o: this.s.c, n: this.s.u }, noAxis: true } : {}); if (!s0) return;
+  down(sx, sy, ev) {
+    const s0 = snap(sx, sy, this.s ? { plane: { o: this.s.c, n: this.s.u }, noAxis: true } : {}); if (!s0) return; const ctl = !!(ev && (ev.ctrlKey || ev.metaKey));
     if (!this.s) { const t = ST.sel.f.size || ST.sel.e.size || ST.sel.g.size ? { f: [...ST.sel.f], e: [...ST.sel.e], g: [...ST.sel.g] } : (h => !h ? null : isG(h.fid) ? { f: [], e: [], g: [h.fid.slice(2)] } : h.fid ? { f: [...connected(M, h.fid)], e: [] } : null)(pickEdgeOrFace(sx, sy));
-      if (!t) { setStatus('Sélectionnez d\'abord ce qu\'il faut tourner (ou cliquez sur l\'objet)'); return; } const u = ST.lock ? ST.lock.dir : s0.type === 'face' ? planeAt(s0).n : [0, 0, 1]; ST.lock = null; this.s = { t, c: s0.p, u, base: JSON.stringify(M) }; hint(this.hint()); return; }
+      if (!t) { setStatus('Sélectionnez d\'abord ce qu\'il faut tourner (ou cliquez sur l\'objet)'); return; } const u = ST.lock ? ST.lock.dir : s0.type === 'face' ? planeAt(s0).n : [0, 0, 1]; ST.lock = null; this.s = { t, c: s0.p, u, base: JSON.stringify(M), copy: ctl }; hint(this.hint()); return; }
     const S = this.s; if (!S.r0) { const v = vsub(s0.p, S.c), w = vsub(v, vmul(S.u, vdot(v, S.u))); if (vlen(w) < 1e-6) return; S.r0 = vnorm(w); S.rad = Math.max(vlen(w), worldPx(S.c) * 50); hint(this.hint()); return; }
-    this.make(S.a || 0);
+    this.make(S.a || 0, S.copy || ctl);
   },
-  make(a) { const S = this.s; this.s = null; rubber(); guide(); marker(null); if (!a) { show(M); hint(this.hint()); return; } const t = S.t, c = S.c, u = S.u;
-    if (!rotateSel(JSON.parse(S.base), t, c, u, a * Math.PI / 180)) { show(M); setStatus('Rotation impossible : une face voisine ne resterait pas plane', 'err'); return; }
-    commitFrom(S.base, txt => { const v = parseFloat(String(txt).replace(',', '.')); return isFinite(v) ? v : null; }, (m, v) => rotateSel(m, t, c, u, v * Math.PI / 180), a); hint(this.hint()); },
-  vcb(t) { const v = parseFloat(String(t).replace(',', '.')); if (!isFinite(v) || !this.s || !this.s.r0) return false; this.make(v); return true; }
+  make(a, copy) { const S = this.s; this.s = null; rubber(); guide(); marker(null); if (!a) { show(M); hint(this.hint()); return; } const t = S.t, c = S.c, u = S.u;
+    const fn = copy ? (m, v) => copyXformSel(m, t, c, rotMat(u, v * Math.PI / 180)) : (m, v) => rotateSel(m, t, c, u, v * Math.PI / 180);
+    if (!fn(JSON.parse(S.base), a)) { show(M); setStatus('Rotation impossible : une face voisine ne resterait pas plane', 'err'); return; }
+    commitFrom(S.base, txt => { const v = parseFloat(String(txt).replace(',', '.')); return isFinite(v) ? v : null; }, fn, a);
+    if (copy && ST.last) { ST.last.arr = { rot: true, t, c, u, len: a }; setStatus('Copie tournée : tapez x6 pour 6 copies au même angle, /6 pour 6 copies réparties sur l\'angle', 'ok'); } hint(this.hint()); },
+  vcb(t) { const v = parseFloat(String(t).replace(',', '.')); if (!isFinite(v) || !this.s || !this.s.r0) return false; this.make(v, this.s.copy || this.s.cp); return true; }
 };
 /* ---- Arc : début, fin, flèche ; segments réglables en bas ---- */
 TOOLS.arc = {
@@ -2085,29 +2163,42 @@ TOOLS.arc = {
     if (!S.B) { if (!this.cur) return false; const d = vsub(this.cur.p, S.A); if (vlen(d) < 1e-9) return false; S.B = vadd(S.A, vmul(vnorm(d), v)); hint(this.hint()); return true; }
     this.make((Math.sign(S.h) || 1) * Math.abs(v)); return true; }
 };
-/* ---- Cotation : deux points puis la position de la ligne de cote (dans le plan face à la vue) ---- */
+/* ---- Cotation : deux points puis la position de la ligne de cote (dans le plan face à la vue) ; clic sur un arc ou un cercle : cote de rayon (Ctrl : diamètre) ---- */
 TOOLS.dim = {
   s: null, label: 'Mesures',
-  hint() { return !this.s ? 'Clic : premier point à coter' : !this.s.B ? 'Clic : second point' : 'Clic : position de la ligne de cote'; },
+  hint() { return !this.s ? 'Clic : premier point à coter · clic sur un arc ou un cercle : cote de rayon' : this.s.rad ? 'Clic : position de la cote · Ctrl : diamètre' : !this.s.B ? 'Clic : second point' : 'Clic : position de la ligne de cote'; },
   busy() { return !!this.s; }, reset() { this.s = null; rubber(); guide(); },
   off(sx, sy) { const S = this.s, u = vnorm(vsub(S.B, S.A)), f = fwd(), np = vsub(f, vmul(u, vdot(f, u))); if (vlen(np) < 1e-6) return [0, 0, 0]; const r = setRay(sx, sy), q = rayPlane(r.o, r.d, S.A, vnorm(np)) || rayPlane(r.o, r.d, S.A, vmul(vnorm(np), -1)); if (!q) return [0, 0, 0]; const w = vsub(q, S.A); return vsub(w, vmul(u, vdot(w, u))); },
-  move(sx, sy) { const S = this.s; if (!S) { marker(snap(sx, sy)); return; }
+  /* arc ou cercle sous le curseur : l'arête visée et ses deux bouts sur un même cercle détecté */
+  arcAt(s) { if (!s || !(s.type === 'edge' || s.type === 'mid') || !s.e) return null; for (const c of G.AC || []) { const tol = 1e-4 * Math.max(1, c.r), on = p => Math.abs(vdist(p, c.p) - c.r) < tol && Math.abs(vdot(vsub(p, c.p), c.n)) < 1e-4; if (on(s.e.pa) && on(s.e.pb)) return c; } return null; },
+  lblAt(sx, sy) { const r = setRay(sx, sy), f = fwd(); return rayPlane(r.o, r.d, this.s.A, vmul(f, -1)) || rayPlane(r.o, r.d, this.s.A, f); },
+  move(sx, sy, ev) { const S = this.s; if (!S) { const s = snap(sx, sy); marker(s, this.arcAt(s) ? 'Arc : cote de rayon' : ''); return; }
+    if (S.rad) { const q = this.lblAt(sx, sy); if (!q) return; S.q = q; const dia = !!(ev && (ev.ctrlKey || ev.metaKey)); S.dia = dia; const A0 = dia ? vsub(vmul(S.rad.p, 2), S.A) : S.rad.p; rubber([A0, S.A, q]); marker({ p: q, type: 'plane' }, dia ? 'Ø ' + fmtL(2 * S.rad.r) : 'R ' + fmtL(S.rad.r)); return; }
     if (!S.B) { const s = snap(sx, sy, { from: S.A }); if (!s) return; rubber([S.A, s.p]); marker(s, fmtL(vdist(S.A, s.p))); return; }
     const o = this.off(sx, sy); S.o = o; rubber([S.A, vadd(S.A, o), vadd(S.B, o), S.B]); marker({ p: vadd(S.B, o), type: 'plane' }, fmtL(vdist(S.A, S.B))); },
-  down(sx, sy) { const S = this.s; if (!S) { const s = snap(sx, sy); if (s) { this.s = { A: s.p }; hint(this.hint()); } return; }
+  down(sx, sy, ev) { const S = this.s;
+    if (!S) { const s = snap(sx, sy); if (!s) return; const c = this.arcAt(s); this.s = c ? { A: s.p, rad: c } : { A: s.p }; hint(this.hint()); return; }
+    if (S.rad) { const q = this.lblAt(sx, sy) || S.q; if (!q) return; const a = { k: 'rad', c: S.rad.p, r: S.rad.r, a: S.A, q, dia: !!(ev && (ev.ctrlKey || ev.metaKey)) }; this.reset(); doOp(m => { m.an = m.an || {}; m.an['a' + (m.n++)] = a; }); hint(this.hint()); return; }
     if (!S.B) { const s = snap(sx, sy, { from: S.A }); if (!s || vdist(s.p, S.A) < TOL) return; S.B = s.p; hint(this.hint()); return; }
     const a = { k: 'dim', a: S.A, b: S.B, o: S.o || [0, 0, 0] }; this.reset(); doOp(m => { m.an = m.an || {}; m.an['a' + (m.n++)] = a; }); hint(this.hint()); }
 };
-/* ---- Texte : sur une face, son aire (mise à jour avec la maquette) ; ailleurs, texte libre ; clic sur un texte : le modifier ---- */
+/* ---- Texte : clic sur un point, une arête ou une face, puis la position du texte (ligne de repère) ; au même endroit : sans repère.
+   Texte proposé : coordonnées d'un sommet, longueur d'une arête ; sur une face, son aire (tenue à jour) ; clic sur une étiquette : la modifier ---- */
 TOOLS.text = {
   s: null, label: 'Mesures',
-  hint() { return this.s ? 'Clic : position de l\'étiquette' : 'Clic sur une face : étiquette de son aire · ailleurs : texte libre · clic sur une étiquette : modifier son texte'; },
+  hint() { return this.s ? 'Clic : position du texte (au même endroit : sans ligne de repère)' : 'Clic sur un sommet, une arête ou une face : texte avec ligne de repère (coordonnées, longueur ou aire proposées) · clic sur une étiquette : la modifier'; },
   busy() { return !!this.s; }, reset() { this.s = null; rubber(); },
-  move(sx, sy) { if (!this.s) { const h = pickFace(sx, sy); hover(h && !isG(h.fid) ? { fid: h.fid } : null); return; } const r = setRay(sx, sy), f = fwd(), q = rayPlane(r.o, r.d, this.s.a, vmul(f, -1)) || rayPlane(r.o, r.d, this.s.a, f); if (q) { this.s.q = q; rubber([this.s.a, q]); } },
+  move(sx, sy) { if (!this.s) { const s = snap(sx, sy); marker(s); hover(s && s.type === 'face' && s.fid && !isG(s.fid) ? { fid: s.fid } : null); return; } const r = setRay(sx, sy), f = fwd(), q = rayPlane(r.o, r.d, this.s.a, vmul(f, -1)) || rayPlane(r.o, r.d, this.s.a, f); if (q) { this.s.q = q; rubber([this.s.a, q]); } },
   down(sx, sy) {
-    if (!this.s) { const h = pickFace(sx, sy); if (h && !isG(h.fid)) { this.s = { a: h.p, fid: h.fid, q: h.p }; hover(null); hint(this.hint()); return; }
-      const s = snap(sx, sy); if (!s) return; const t = prompt('Texte'); if (!t || !t.trim()) return; doOp(m => { m.an = m.an || {}; m.an['a' + (m.n++)] = { k: 'txt', a: s.p, q: s.p, t: t.trim() }; }); return; }
-    const S = this.s; this.reset(); const a = { k: 'txt', a: S.a, q: S.q || S.a, fid: S.fid, last: fmtA(faceArea(M, M.f[S.fid])) }; doOp(m => { m.an = m.an || {}; m.an['a' + (m.n++)] = a; }); hint(this.hint());
+    if (!this.s) { const s = snap(sx, sy); if (!s) return; let fid = null, def = '';
+      if (s.type === 'face' && s.fid && !isG(s.fid) && M.f[s.fid]) fid = s.fid;
+      else if (s.type === 'end') { const d = vsub(s.p, AXO); def = [0, 1, 2].map(i => numL(vdot(d, AXES[i]))).join(' ; ') + ' ' + UNIT; }
+      else if ((s.type === 'edge' || s.type === 'mid') && s.e) def = fmtL(vdist(s.e.pa, s.e.pb));
+      this.s = { a: s.p, q: s.p, fid, def, sx, sy }; hover(null); marker(null); hint(this.hint()); return; }
+    const S = this.s; this.reset(); const q = Math.hypot(sx - S.sx, sy - S.sy) < 6 ? S.a : (S.q || S.a);
+    if (S.fid && M.f[S.fid]) { const a = { k: 'txt', a: S.a, q, fid: S.fid, last: fmtA(faceArea(M, M.f[S.fid])) }; doOp(m => { m.an = m.an || {}; m.an['a' + (m.n++)] = a; }); hint(this.hint()); return; }
+    const t = prompt('Texte', S.def || ''); if (t == null || !t.trim()) { hint(this.hint()); return; }
+    doOp(m => { m.an = m.an || {}; m.an['a' + (m.n++)] = { k: 'txt', a: S.a, q, t: t.trim() }; }); hint(this.hint());
   }
 };
 /* ---- Plan de coupe : clic sur une face, la coupe se pose dans son plan ; une distance tapée l'enfonce dans le volume ---- */
@@ -2115,7 +2206,7 @@ TOOLS.section = {
   label: 'Distance',
   hint: () => 'Clic sur une face : coupe dans son plan, ce qui est devant est caché · tapez une distance pour l\'enfoncer dans le volume · bouton « Coupe » en haut : l\'activer ou la désactiver',
   move(sx, sy) { const h = pickFace(sx, sy); hover(h ? { fid: h.fid } : null); },
-  down(sx, sy) { const h = pickFace(sx, sy); if (!h || !h.n) return; const p = h.p, n = h.n; commitFrom(JSON.stringify(M), t => { const v = parseLen(t); return isFinite(v) ? v : null; }, (m, v) => { m.cut = { p: vsub(p, vmul(n, v)), n, on: true }; }, 0.01); setStatus('Coupe posée : tapez une distance pour l\'enfoncer', 'ok'); }
+  down(sx, sy) { const h = pickFace(sx, sy); if (!h || !h.n) return; const p = h.p, n = h.n, nom = cutName(M); let id = null; commitFrom(JSON.stringify(M), t => { const v = parseLen(t); return isFinite(v) ? v : null; }, (m, v) => { cutsNorm(m); if (!id) id = 'k' + (m.n++); else m.n = Math.max(m.n, +id.slice(1) + 1); const q = vsub(p, vmul(n, v)); m.cuts[id] = { nom, p: q, n }; m.cut = { p: q, n, on: true, id }; }, 0.01); setStatus('« ' + nom + ' » posée : tapez une distance pour l\'enfoncer · Affichage : coupes nommées, remplissage', 'ok'); }
 };
 /* ---- verrouillage d'inférence : Maj sur un axe ou un parallèle ; flèches : droite rouge, gauche vert, haut bleu ---- */
 function lockFrom(s) { if (s && s.type === 'axis' && s.dir) { ST.lock = { dir: s.dir, axis: s.axis }; return true; } return false; }
@@ -2131,14 +2222,16 @@ function dispPanel() {
     <div class="r"><button class="btn sm" data-a="newtag">+ Balise</button></div>
     <div><b>Objets masqués</b> : ${hid.length} ${hid.length ? '<button class="btn sm" data-a="showall">Tout afficher</button>' : ''}</div>
     <div><b>Guides</b> : ${nGd} ${nGd ? '<button class="btn sm" data-a="clrgd">Effacer les guides</button>' : ''}</div>
-    <div><b>Coupe</b> : ${M.cut ? `<button class="btn sm${M.cut.on ? ' on' : ''}" data-a="cut">${M.cut.on ? 'Active' : 'Inactive'}</button> <button class="btn sm" data-a="cutx">Retirer</button>` : '<span class="hint0">aucune (outil Coupe, ou « Plan » d\'un niveau)</span>'}</div>`);
+    ${dispPanel2()}
+    ${cutsHtml()}${dispPanel3()}`);
   el.onclick = e => { const b = e.target.closest('button'); if (!b) return; const a = b.dataset.a;
     if (a === 'x') el.hidden = true; else if (a === 'newtag') { const n = prompt('Nom de la balise (ex. Existant, Projet, Tracé)'); if (n && n.trim()) doOp(m => { m.tags = m.tags || {}; m.tags[n.trim()] = { vis: true }; }); }
     else if (a === 'showall') doOp(m => { for (const g in m.G) delete m.G[g].hid; }); else if (a === 'clrgd') doOp(m => { m.gd = {}; });
     else if (a === 'cut') doOp(m => { m.cut.on = !m.cut.on; }); else if (a === 'cutx') doOp(m => { delete m.cut; });
+    else if (dispAct2(a) || dispAct3(b)) {}
     else if (b.dataset.del) { const t = b.dataset.del; doOp(m => { delete m.tags[t]; for (const g in m.G) if (m.G[g].tag === t) delete m.G[g].tag; }); }
     dispPanel(); cv.focus(); };
-  el.onchange = e => { if (e.target.dataset.st) { setStyle(e.target.value); return; } const t = e.target.dataset.tag; if (t == null) return; doOp(m => { m.tags[t].vis = e.target.checked; }); clearSel(); dispPanel(); };
+  el.onchange = e => { if (e.target.dataset.st) { setStyle(e.target.value); return; } if (dispChange2(e.target) || dispChange3(e.target)) return; const t = e.target.dataset.tag; if (t == null) return; doOp(m => { m.tags[t].vis = e.target.checked; }); clearSel(); dispPanel(); };
 }
 /* surface de chaque niveau : brute (section juste au-dessus du plancher) ; surface de plancher approchée : section à 1,80 m (hauteur sous plafond),
    moins l'épaisseur des murs extérieurs (nu intérieur des façades) le long du contour */
@@ -2385,10 +2478,10 @@ function closedVolume(m) {
 /* ================= Fichiers ================= */
 const stamp = () => new Date().toISOString().slice(0, 10);
 function dl(name, text, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
-function saveFile() { dl(`TerraModel ${stamp()}.json`, JSON.stringify({ app: 'TerraModel', version: APP_VERSION, units: UNIT, scenes: ST.scenes, model: rootModel(), cam: camJSON(), segs: ST.segs }), 'application/json'); setStatus('Maquette enregistrée', 'ok'); }
+function saveFile() { dl(`TerraModel ${stamp()}.json`, JSON.stringify({ app: 'TerraModel', version: APP_VERSION, units: UNIT, scenes: ST.scenes, model: rootModel(), imgs: imgsOf(rootModel()), style: ST.style, aff: affOf(), cam: camJSON(), segs: ST.segs }), 'application/json'); setStatus('Maquette enregistrée', 'ok'); }
 function loadData(d) {
   if (!d || !d.model || !d.model.v || !d.model.f) throw new Error('fichier TerraModel attendu');
-  ST.ctx = null; ST.root = null; M = d.model; M.l = M.l || {}; ST.style = d.style || 'mat'; clearMatCache(); ST.undo.length = 0; ST.redo.length = 0; ST.last = null; if (d.segs) Object.assign(ST.segs, d.segs); setUnit(d.units || 'm', true); ST.scenes = Array.isArray(d.scenes) ? d.scenes : []; ST.scene = null; renderScenes();
+  ST.ctx = null; ST.root = null; M = d.model; M.l = M.l || {}; if (d.imgs) Object.assign(IMGD, d.imgs); ST.style = d.style || 'mat'; affSet(d.aff); clearMatCache(); ST.undo.length = 0; ST.redo.length = 0; ST.last = null; if (d.segs) Object.assign(ST.segs, d.segs); setUnit(d.units || 'm', true); ST.scenes = Array.isArray(d.scenes) ? d.scenes : []; ST.scene = null; renderScenes();
   clearSel(); changed();
   if (d.cam && d.cam.p) applyCam(d.cam); else setView('iso');
 }
@@ -2423,13 +2516,22 @@ const HELP = `<h3>Unités</h3><table>
 <tr><td>Maj · flèches</td><td>Maj maintenue sur une direction proposée (axe, parallèle ou perpendiculaire à l'arête survolée) : elle est bloquée. Flèche droite : axe rouge, gauche : vert, haut : bleu, bas : débloquer.</td></tr>
 <tr><td>Rapporteur</td><td>Plus › Rapporteur : centre (sur une face, dans son plan ; flèches : plan perpendiculaire à un axe), direction de référence, puis l'angle (crans de 15°) ou tapé : 30, une pente 1:2 ou 35 %. Pose une ligne de construction inclinée (pente de toit, biais).</td></tr>
 <tr><td>Arc 3 points</td><td>Plus › Arc 3 points : début, point de passage, fin.</td></tr>
+<tr><td>Secteur</td><td>Plus › Secteur : centre, début de l'arc (rayon tapé possible), puis l'angle (crans de 15°, ou tapé en degrés). Donne une face en forme de part de tarte.</td></tr>
+<tr><td>Main levée</td><td>Plus › Main levée : appuyer et glisser sur le sol ou sur une face, relâcher pour finir. Revenir près du départ ferme la forme (une face).</td></tr>
+<tr><td>Coordonnées</td><td>Tapez [x;y;z] pour un point absolu, &lt;x;y;z&gt; pour un décalage depuis le dernier point, dans le repère des axes : début ou point suivant d'une ligne, coin d'un rectangle, centre d'un cercle, déplacement (&lt;0;0;3&gt; : monter de 3 m). Deux valeurs suffisent au sol : [4;2].</td></tr>
+<tr><td>Axes</td><td>Plus › Axes : origine, direction de l'axe rouge, puis le côté de l'axe vert. Les axes, les inférences rouge, vert, bleu, les rectangles et la grille suivent ce repère (façade biaise). Barre de sélection, une face : « Axes sur la face ». Affichage : « Axes d'origine ».</td></tr>
+<tr><td>Image de fond</td><td>Fichier › Image de fond : plan scanné ou vue aérienne (JPEG, PNG) posée à plat, sous le tracé. Mettez-la à l'échelle par deux points d'une cote connue, puis tracez par-dessus ; opacité, déplacement, rotation, verrouillage dans le panneau Images de fond.</td></tr>
 <tr><td>Intersections</td><td>Le croisement de deux arêtes s'accroche (« Intersection »), comme celui des guides. Le centre d'un arc, d'un cercle ou d'un polygone s'accroche aussi (« Centre de l'arc ») ; un trait qui part du bout d'un arc propose sa tangente (orange).</td></tr>
-<tr><td>D · X</td><td>Cotation : deux points puis la ligne de cote. Texte : clic sur une face, étiquette de son aire (tenue à jour) ; ailleurs, texte libre ; clic sur une étiquette avec l'outil Texte : la modifier, avec la gomme : l'effacer.</td></tr></table>
+<tr><td>D · X</td><td>Cotation : deux points puis la ligne de cote ; clic sur un arc ou un cercle : cote de rayon (Ctrl : diamètre). Texte : clic sur un sommet, une arête ou une face, puis la position du texte, relié par une ligne de repère (au même endroit : sans repère) ; coordonnées, longueur ou aire proposées. Clic sur une étiquette avec l'outil Texte : la modifier (une cote de rayon passe en diamètre), avec la gomme : l'effacer. Style des cotes (extrémités, taille, alignement) dans Affichage.</td></tr></table>
 <h3>Volumes et surfaces</h3><table>
 <tr><td>F</td><td>Décalage : clic sur une face, son contour se décale vers l'intérieur (il s'imprime dans la face) ou vers l'extérieur (une couronne s'ajoute).</td></tr>
 <tr><td>Q</td><td>Rotation : centre, direction de départ, angle (crans de 15°, ou angle tapé). Tourne la sélection, à défaut l'objet cliqué.</td></tr>
 <tr><td>A</td><td>Arc : début, fin, flèche (demi-cercle proposé). Segments réglables en bas.</td></tr>
 <tr><td>Réseau</td><td>Juste après une copie (M avec Ctrl), tapez x5 : 5 copies au même pas ; /5 : 5 copies réparties sur la distance.</td></tr>
+<tr><td>Réseau polaire</td><td>Rotation (Q) avec Ctrl : la sélection est copiée, tournée. Juste après, x6 : 6 copies au même angle ; /6 : 6 copies réparties sur l'angle (poteaux en cercle, gradins, marches d'escalier hélicoïdal).</td></tr>
+<tr><td>Faces</td><td>Barre de sélection : « Inverser » retourne les faces choisies (dessous bleuté vers l'extérieur) ; « Orienter » retourne les faces voisines dans le sens de la face choisie.</td></tr>
+<tr><td>Arêtes</td><td>Barre de sélection, « Arêtes… » : adoucir (les faces de part et d'autre forment une surface lisse, l'arête disparaît), durcir (toujours visible), selon l'angle. Angle de lissage général dans Affichage (25° par défaut).</td></tr>
+<tr><td>Masquer</td><td>Barre de sélection : « Masquer » cache les faces ou arêtes choisies. Options › Géométrie cachée : les affiche en tireté pour les sélectionner et les réafficher ; Affichage : « Tout réafficher ».</td></tr>
 <tr><td>P sur une face</td><td>Pousser/tirer : clic sur une face, déplacez, recliquez (ou tapez la distance). Viser un sommet aligne sur son niveau.</td></tr>
 <tr><td>P sur un trait</td><td>Un trait, une polyligne ou le bord d'une face seule, tiré, donne une surface (un mur à partir d'un tracé au sol). Trait droit : dans toutes les directions perpendiculaires, axes proposés ; polyligne plane : perpendiculairement à son plan.</td></tr>
 <tr><td>Dans un volume</td><td>Une forme tracée sur une face s'y imprime : tirée vers l'extérieur elle fait une excroissance, poussée vers l'intérieur un creux. Poussée jusqu'à la face opposée ou au-delà, elle troue le volume (baie dans un mur, trémie dans une dalle).</td></tr>
@@ -2449,7 +2551,9 @@ const HELP = `<h3>Unités</h3><table>
 <tr><td>Vue</td><td>Perspective, axonométrie, et géométraux sans perspective : plan (dessus), élévations sud, est, nord, ouest, dessous. Tourner autour de la maquette quitte le géométral (vue libre).</td></tr>
 <tr><td>Onglets</td><td>« + Vue » enregistre le point de vue (position, projection, zoom) dans un onglet au-dessus de la maquette, comme les scènes de SketchUp. Clic : y revenir ; ⟳ : remplacer par la vue actuelle ; × : supprimer ; double-clic : renommer ; Page suivante, Page précédente : onglet suivant, précédent. Les vues sont gardées avec la maquette.</td></tr>
 <tr><td>Caméras</td><td>Après avoir bougé la vue depuis un onglet, « ⟳ Mettre à jour » à côté de l'onglet l'enregistre d'un geste. « Vues et caméras… » ouvre la liste des vues avec vignettes : renommer, voir, mettre à jour, monter, descendre, supprimer. Caméras au format de TerraGeo (position, point visé, focale 24×36, hauteur d'œil), inclinaison 0° par défaut (visée horizontale, verticales droites) : sur le petit plan, toucher une caméra (son point ou son champ) la sélectionne, avec « Supprimer » sous le plan (ou la touche Suppr) ; glisser une caméra la déplace, la poignée blanche la tourne ; glisser depuis un endroit vide en pose une nouvelle, un simple toucher dans le vide désélectionne. « + Caméra » la pose à l'endroit de la vue actuelle.</td></tr>
-<tr><td>Coupe</td><td>Outil Coupe : clic sur une face, ce qui est devant est caché et le trait de coupe s'affiche en rouge ; tapez une distance pour l'enfoncer. Bouton « Coupe » : l'activer ou la désactiver.</td></tr>
+<tr><td>Coupe</td><td>Outil Coupe : clic sur une face, ce qui est devant est caché et le trait de coupe s'affiche en rouge, les parties coupées remplies ; tapez une distance pour l'enfoncer. Chaque coupe est nommée (Coupe 1, Coupe 2…) : Affichage › Coupes pour choisir la coupe active, renommer, supprimer, régler le remplissage. Bouton « Coupe » : l'activer ou la désactiver.</td></tr>
+<tr><td>Affichage</td><td>Arêtes : profils (contours épais), arêtes arrière en tireté, arêtes prolongées. Arrière-plan : ciel, sol, brouillard. Une vue enregistrée garde le style, les arêtes, l'arrière-plan, les ombres, les balises visibles, les objets masqués et la coupe active (case « Affichage mémorisé » dans Vues et caméras).</td></tr>
+<tr><td>Texture</td><td>Barre de sélection, faces texturées : « Texture… » décale, tourne, met à l'échelle et étire (hauteur / largeur) l'image sur les faces choisies ; « Régler à la souris » : glisser sur la face déplace l'image, Maj : la tourne, Ctrl : l'agrandit ou la réduit, autour du point saisi.</td></tr>
 <tr><td>Niveaux</td><td>Niveaux du projet (RDC, R+1…, ou « Répartir » par hauteur d'étage) et surface de plancher brute de chacun, reprise par l'estimation. « Plan » : coupe à 1,20 m au-dessus du niveau, vue de dessus.</td></tr>
 <tr><td>Affichage</td><td>Balises posées sur les groupes (Existant, Projet, Tracé…) à afficher ou masquer ; objets masqués ; guides ; coupe.</td></tr>
 <tr><td>B</td><td>Peindre : choisissez un matériau (bibliothèque : enduits, béton, brique, bois, zinc, verre, végétal ; existant, projet, à démolir) ou créez une couleur, puis cliquez les faces ou les groupes. Ctrl : tout le volume ; Maj : toutes les faces du même matériau ; Alt : pipette. Le matériau suit les faces divisées et tirées. « + Texture (image) » : une photo de matériau ou un motif, plaqué à sa taille réelle (largeur de l'image demandée, modifiable par « Taille… »).</td></tr>
@@ -2507,7 +2611,7 @@ function byMat(m, keys, dflt) { const b = new Map(); for (const k of keys) { con
 function addMeshes(grp, m, dflt, soft) {
   const st = ST.style, sh = sunOn();
   if (st !== 'wire') for (const [id, keys] of byMat(m, Object.keys(m.f), dflt)) { const g = faceGeo(m, keys, null, null, true).g, a = new THREE.Mesh(g, faceMat(id)), b = new THREE.Mesh(g, faceMat(id, true)); a.castShadow = b.castShadow = a.receiveShadow = b.receiveShadow = sh; grp.add(a, b); }
-  if (st !== 'noedge') grp.add(new THREE.LineSegments(linesGeo(m, visibleEdges(m, soft)), mat.edge));
+  if (st !== 'noedge') edgeObjs(grp, m, visibleEdges(m, soft));
 }
 function matEnsure(m, id) { if (!id) return; m.mat = m.mat || {}; if (!m.mat[id]) { const p = presetOf(id); if (p) m.mat[id] = p; } }
 const matCount = id => { let n = 0; const R = rootM(); for (const k in R.f) if (R.f[k].m === id) n++; for (const g in R.G || {}) { const G0 = R.G[g]; if (G0.mat === id) n++; for (const k in G0.m.f) if (G0.m.f[k].m === id) n++; } return n; };
@@ -2530,7 +2634,7 @@ function matPanel() {
   panel('matP', `<div class="vhead"><b>Matériaux</b><button class="btn sm" data-a="x">Fermer ×</button></div>
     <div class="hint0">Choisissez un matériau puis cliquez les faces (outil Peindre, B). Ctrl : tout le volume ; Maj : toutes les faces du même matériau ; Alt : pipette.</div>
     <div><b>Dans la maquette</b></div><div class="sws">${sw('', null)}${used.map(id => sw(id, R.mat[id], `<small>${matCount(id)}</small>`)).join('')}</div>
-    ${cur && R.mat && R.mat[cur] ? `<div class="r"><input type="color" data-a="col" value="${escH(R.mat[cur].c)}" title="Couleur"><input type="text" data-a="nom" value="${escH(R.mat[cur].nom)}" style="flex:1;min-width:0"><label class="hint0"><input type="checkbox" data-a="tr"${(R.mat[cur].a || 1) < 1 ? ' checked' : ''}> transparent</label><button class="btn sm danger" data-a="del" title="Retirer ce matériau des faces et de la maquette">×</button></div>` : ''}
+    ${cur && R.mat && R.mat[cur] ? `<div class="r"><input type="color" data-a="col" value="${escH(R.mat[cur].c)}" title="Couleur"><input type="text" data-a="nom" value="${escH(R.mat[cur].nom)}" style="flex:1;min-width:0"><label class="hint0" title="Opacité : 100 % opaque, moins : transparent (verre, eau)">Opacité <input type="range" data-a="op" min="5" max="100" step="5" value="${Math.round((R.mat[cur].a || 1) * 100)}" style="width:80px;vertical-align:middle"> <span class="mono" data-op>${Math.round((R.mat[cur].a || 1) * 100)} %</span></label><button class="btn sm danger" data-a="del" title="Retirer ce matériau des faces et de la maquette">×</button></div>` : ''}
     <div><b>Bibliothèque</b></div><div class="sws">${PRESETS.filter(p => !used.includes(p[0])).map(p => sw(p[0], presetOf(p[0]))).join('')}</div>
     ${cur && R.mat && R.mat[cur] && R.mat[cur].tex ? `<div class="r"><span class="hint0">Texture : largeur ${numL(R.mat[cur].tw)} × hauteur ${numL(R.mat[cur].th)} ${UNIT}</span><button class="btn sm" data-a="tsz">Taille…</button></div>` : ''}
     <div class="r"><button class="btn sm" data-a="new">+ Couleur…</button><button class="btn sm" data-a="tex" title="Image (photo de matériau, motif) plaquée sur les faces, à sa taille réelle">+ Texture (image)…</button></div>`);
@@ -2539,8 +2643,9 @@ function matPanel() {
     if (a === 'tex') { texNew(); return; } if (a === 'tsz') { texSize(cur); return; }
     if (a === 'new') { const nom = (prompt('Nom du matériau (ex. Bardage bois, Enduit gris)') || '').trim(); if (!nom) return; const id = 'c' + Date.now().toString(36); doOp(m => { m.mat = m.mat || {}; m.mat[id] = { nom, c: '#C8A878', a: 1 }; }); ST.paint = id; matPanel(); return; }
     if (a === 'del') { const id = cur; doOp(m => { delete m.mat[id]; for (const k in m.f) if (m.f[k].m === id) delete m.f[k].m; for (const g in m.G || {}) { if (m.G[g].mat === id) delete m.G[g].mat; for (const k in m.G[g].m.f) if (m.G[g].m.f[k].m === id) delete m.G[g].m.f[k].m; } }); ST.paint = ''; matPanel(); } };
-  el.onchange = e => { const a = e.target.dataset.a, id = cur; if (!id || !rootM().mat || !rootM().mat[id]) return; const v = a === 'col' ? e.target.value : a === 'nom' ? e.target.value.trim() : e.target.checked;
-    const set = m => { if (a === 'col') m.mat[id].c = v; else if (a === 'nom' && v) m.mat[id].nom = v; else if (a === 'tr') m.mat[id].a = v ? 0.4 : 1; };
+  el.oninput = e => { if (e.target.dataset.a === 'op') { const o = el.querySelector('[data-op]'); if (o) o.textContent = e.target.value + ' %'; } };
+  el.onchange = e => { const a = e.target.dataset.a, id = cur; if (!id || !rootM().mat || !rootM().mat[id]) return; const v = a === 'col' ? e.target.value : a === 'nom' ? e.target.value.trim() : a === 'op' ? Math.max(5, Math.min(100, +e.target.value)) / 100 : e.target.checked;
+    const set = m => { if (a === 'col') m.mat[id].c = v; else if (a === 'nom' && v) m.mat[id].nom = v; else if (a === 'tr') m.mat[id].a = v ? 0.4 : 1; else if (a === 'op') m.mat[id].a = v; };
     if (ST.ctx) { set(ST.root); show(M); save(); } else doOp(set); clearMatCache(); show(M); matPanel(); };
 }
 
@@ -2817,7 +2922,7 @@ async function showHome(on) {
       if (b) { if (b.dataset.a === 'go') { PL.sel = id; sceneGo(id); } else sceneAct(id, b.dataset.a); return; }
       if (!e.target.closest('input,select')) { PL.sel = id; sceneGo(id); } });
     vl.addEventListener('change', e => { const card = e.target.closest('.vcard'), k = e.target.dataset.k; if (!card || !k) return; const sc = ST.scenes.find(s => s.id === card.dataset.id); if (!sc) return;
-      if (k === 'nom') sc.nom = e.target.value.trim().slice(0, 60) || sc.nom; else if (k === 'f') sc.f = +e.target.value; else if (k === 'h') sc.h = Math.max(0, parseFloat(String(e.target.value).replace(',', '.')) || 1.6); else if (k === 't') sc.t = Math.max(-80, Math.min(80, parseFloat(String(e.target.value).replace(',', '.')) || 0));
+      if (k === 'st') { if (e.target.checked) delete sc.noSt; else sc.noSt = true; save(); return; } if (k === 'nom') sc.nom = e.target.value.trim().slice(0, 60) || sc.nom; else if (k === 'f') sc.f = +e.target.value; else if (k === 'h') sc.h = Math.max(0, parseFloat(String(e.target.value).replace(',', '.')) || 1.6); else if (k === 't') sc.t = Math.max(-80, Math.min(80, parseFloat(String(e.target.value).replace(',', '.')) || 0));
       save(); renderScenes(); if (k !== 'nom') sceneGo(sc.id, true, true); });
     $('#vsel').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.a === 'del') camDelSel(); else if (PL.sel) sceneGo(PL.sel); });
     pc.tabIndex = 0; pc.addEventListener('keydown', e => { if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); e.stopPropagation(); camDelSel(); } });
@@ -2826,21 +2931,21 @@ async function showHome(on) {
   { const el = $('#scenes'); renderScenes();
     el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'sAdd') sceneAdd(); else if (b.id === 'sMgr') openPanel(); else if (b.classList.contains('supd')) sceneAct(b.dataset.id, 'upd'); else { const id = b.closest('.stab').dataset.id; if (b.dataset.a) sceneAct(id, b.dataset.a); else if (e.detail === 2) sceneAct(id, 'ren'); else if (e.detail < 2) sceneGo(id); } cv.focus(); }); }
   $('#bCenter').onclick = centerView;
-  const panes = ['dispP', 'nivP', 'sunP', 'compP', 'imgP', 'matP', 'structP', 'solP', 'envP'], toggle = (id, fn) => { const p = $('#' + id); const was = p.hidden; panes.forEach(x => $('#' + x).hidden = true); p.hidden = !was; fn(); };
+  const panes = ['dispP', 'nivP', 'sunP', 'compP', 'imgP', 'matP', 'structP', 'solP', 'envP', 'bgP', 'texP'], toggle = (id, fn) => { const p = $('#' + id); const was = p.hidden; panes.forEach(x => $('#' + x).hidden = true); p.hidden = !was; fn(); };
   $('#bImg').onclick = () => toggle('imgP', imgPanel); $('#bSun').onclick = () => toggle('sunP', sunPanel); $('#bComp').onclick = () => toggle('compP', compPanel);
   $('#bDxf').onclick = () => { exportDXF2D(); cv.focus(); }; $('#bPaste').onclick = () => { startPaste(getClip()); cv.focus(); }; $('#bPasteH').onclick = () => { pasteInPlace(); cv.focus(); }; pasteBtns();
   window.addEventListener('storage', e => { if (e.key === CLIP_KEY) { CLIP = null; pasteBtns(); } });
   $('#bUndo').onclick = undo; $('#bRedo').onclick = redo;
   $('#bNew').onclick = () => { if (Object.keys(M.f).length + Object.keys(M.l).length && !confirm('Effacer la maquette en cours ? (Ctrl+Z permet de revenir en arrière)')) return; doOp(m => { m.v = {}; m.f = {}; m.l = {}; }); clearSel(); };
-  $('#bDisp').onclick = () => toggle('dispP', dispPanel); $('#bStruct').onclick = () => toggle('structP', structPanel); $('#bZPrev').onclick = zoomPrev; $('#bNiv').onclick = () => toggle('nivP', nivPanel);
+  $('#bDisp').onclick = () => toggle('dispP', dispPanel); $('#bBg').onclick = () => { if (!Object.keys(rootM().img || {}).length) { bgImport(); return; } toggle('bgP', bgPanel); }; $('#bBgM').onclick = () => $('#bBg').click(); $('#bStruct').onclick = () => toggle('structP', structPanel); $('#bZPrev').onclick = zoomPrev; $('#bNiv').onclick = () => toggle('nivP', nivPanel);
   $('#bCut').onclick = () => { if (M.cut) doOp(m => { m.cut.on = !m.cut.on; }); };
-  $('#annot').addEventListener('click', e => { const l = e.target.closest('[data-an]'); if (!l) return; const id = l.dataset.an; if (ST.tool === 'erase') doOp(m => { delete m.an[id]; }); else if (ST.tool === 'text') { const a = M.an[id]; const t = prompt('Texte (vide : aire de la face)', a.t || ''); if (t !== null) doOp(m => { m.an[id].t = t.trim(); }); } });
+  $('#annot').addEventListener('click', e => { const l = e.target.closest('[data-an]'); if (!l) return; const id = l.dataset.an; if (ST.tool === 'erase') doOp(m => { delete m.an[id]; }); else if (ST.tool === 'text') { const a = M.an[id]; if (a.k === 'rad') { doOp(m => { m.an[id].dia = !m.an[id].dia; }); return; } const t = prompt(a.k === 'dim' ? 'Texte de la cote (vide : longueur mesurée)' : 'Texte (vide : aire de la face)', a.t || ''); if (t !== null) doOp(m => { m.an[id].t = t.trim(); }); } });
   renderer.localClippingEnabled = true;
   $('#bImp').onclick = () => $('#impIn').click(); $('#impIn').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if (f) impFile(f); });
   $('#bSave').onclick = saveFile; $('#bObj').onclick = () => exportOBJMTL();
   $('#bOpen').onclick = () => $('#fileIn').click();
   $('#fileIn').addEventListener('change', async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { const before = JSON.stringify(M); loadData(JSON.parse(await f.text())); ST.undo.push(before); changed(); setStatus('Maquette ouverte : ' + f.name, 'ok'); } catch (err) { setStatus('Fichier illisible : ' + err.message, 'err'); } });
-  $('#segs').addEventListener('change', e => { const t = ST.tool === 'arc3' ? 'arc' : ST.tool; if (t !== 'circle' && t !== 'poly' && t !== 'arc') return; ST.segs[t] = Math.max(3, Math.min(128, Math.round(+e.target.value) || ST.segs[t])); e.target.value = ST.segs[t]; save(); cv.focus(); });
+  $('#segs').addEventListener('change', e => { const t = ST.tool === 'arc3' || ST.tool === 'pie' ? 'arc' : ST.tool; if (t !== 'circle' && t !== 'poly' && t !== 'arc') return; ST.segs[t] = Math.max(3, Math.min(128, Math.round(+e.target.value) || ST.segs[t])); e.target.value = ST.segs[t]; save(); cv.focus(); });
   $('#help').innerHTML = HELP; $('#bHelp').onclick = () => { const h = $('#help'); h.hidden = !h.hidden; $('#bHelp').setAttribute('aria-expanded', String(!h.hidden)); $('#bHelp').classList.toggle('on', !h.hidden); };
   /* dans TerraSuite : la suite masque ses menus pendant l'édition (téléphone, tablette) ; ☰ les fait revenir */
   if (HAS_LINK && TSLink.embedded) {
@@ -2884,12 +2989,13 @@ function selBar2(nf, ne, ng) {
   if (ng && !ST.ctx) h += `<button class="btn sm" data-x="iso" title="N'afficher que ${ng > 1 ? 'ces groupes' : 'ce groupe'} (Échap : tout réafficher)">Isoler</button>`;
   if (ng) h += `<button class="btn sm${anyL ? ' on' : ''}" data-x="lock" title="${allL ? 'Déverrouiller' : 'Verrouiller : ni déplacé, ni modifié, ni effacé'}">${allL ? 'Déverrouiller' : 'Verrouiller'}</button>`;
   if ((ne >= 2 || (ng && gs.every(g => !Object.keys(M.G[g].m.f).length))) && !nf && !ST.ctx && terrainSegs().length >= 2) h += '<button class="btn sm" data-x="terrain" title="Terrain triangulé passant par les courbes de niveau sélectionnées">Terrain</button>';
+  h += selBar6(nf, ne, ng); // 0.16 : inverser, orienter, axes sur la face, arêtes, masquer
   return h;
 }
 function selBar2Wire(el) {
   el.querySelectorAll('[data-x]').forEach(b => { const a = b.dataset.x;
-    if (b.tagName === 'SELECT') b.onchange = () => { const v = b.value; b.value = ''; if (v) solidSel(v); cv.focus(); };
-    else b.onclick = () => { if (a === 'inter') intersectSel(); else if (a === 'iso') isoSet([...ST.sel.g]); else if (a === 'lock') lockSel(![...ST.sel.g].every(g => M.G[g] && M.G[g].lock)); else if (a === 'terrain') terrainSel(); cv.focus(); }; });
+    if (b.tagName === 'SELECT') b.onchange = () => { const v = b.value; b.value = ''; if (v) { if (a === 'solid') solidSel(v); else selAct6(a, v); } cv.focus(); };
+    else b.onclick = () => { if (a === 'inter') intersectSel(); else if (a === 'iso') isoSet([...ST.sel.g]); else if (a === 'lock') lockSel(![...ST.sel.g].every(g => M.G[g] && M.G[g].lock)); else if (a === 'terrain') terrainSel(); else selAct6(a); cv.focus(); }; });
 }
 
 /* ---- Intersecter avec la maquette : faces et groupes sélectionnés avec tout ce qui est visible ---- */
@@ -3464,6 +3570,508 @@ async function exportIFC() {
   return txt;
 }
 (function init5() { const b = $('#bIfc'); if (b) b.onclick = () => { exportIFC(); cv.focus(); }; window.TM5 = { exportIFC, ifcGuid }; })();
+
+/* ================= TerraModel 0.16 : lot 1 des fonctions de SketchUp =================
+   Inverser et orienter les faces ; coordonnées absolues [x;y;z] et relatives <x;y;z> ; axes repositionnables ;
+   image de fond (plan scanné, vue aérienne) mise à l'échelle par deux points ; réseau polaire (rotation avec Ctrl, x6, /6) ;
+   secteur, main levée ; arêtes adoucies, durcies, masquées, faces masquées, géométrie cachée ; angle de lissage réglable ; opacité réglable.
+   Ce fichier est chargé après le démarrage (init de app.js) : pas de « const » ni de « let » de premier niveau lus au démarrage. */
+
+/* ---- coordonnées tapées : [x;y;z] point absolu, <x;y;z> décalage depuis le dernier point, dans le repère des axes ---- */
+function parseCoord(t) {
+  const m = /^\s*([\[<])\s*(.*?)\s*([\]>])\s*$/.exec(t || ''); if (!m || (m[1] === '[') !== (m[3] === ']')) return null;
+  const p = m[2].split(';'); if (p.length < 2 || p.length > 3) return null;
+  const v = p.map(x => parseLen(x)); if (v.length === 2) v.push(0); if (!v.every(isFinite)) return null;
+  return { abs: m[1] === '[', v };
+}
+function axD(v) { return vadd(vadd(vmul(AXES[0], v[0]), vmul(AXES[1], v[1])), vmul(AXES[2], v[2])); }
+function axW(v) { return vadd(AXO, axD(v)); }
+function startAt(T, p, lab) { T.s = { pl: planeAt({ p, type: 'ground' }) }; marker({ p, type: 'end', lab }); hint(T.hint()); return true; }
+TOOLS.line.coord = function (C) {
+  if (!this.s) { if (!C.abs) return false; const p = axW(C.v), pl = planeAt({ p, type: 'ground' }); this.s = { p0: p, first: p, chain: [p], face0: null, n: pl.n }; marker({ p, type: 'end', lab: 'Point de départ' }); hint(this.hint()); return true; }
+  const q = C.abs ? axW(C.v) : vadd(this.s.p0, axD(C.v)); if (vdist(q, this.s.p0) < TOL) return false; this.segment(q); rubber(); return true;
+};
+TOOLS.move.coord = function (C) { if (!this.s) return false; const d = C.abs ? vsub(axW(C.v), this.s.p0) : axD(C.v); if (vlen(d) < TOL) return false; this.make(d, this.s.copy); return true; };
+TOOLS.rect.coord = function (C) {
+  if (!this.s) return C.abs ? startAt(this, axW(C.v), 'Premier coin') : false;
+  const q = C.abs ? axW(C.v) : vadd(this.s.pl.o, axD(C.v)), d = vsub(q, this.s.pl.o), a = vdot(d, this.s.pl.u), b = vdot(d, this.s.pl.v); if (Math.abs(a) < TOL || Math.abs(b) < TOL) return false; this.make(a, b); return true;
+};
+TOOLS.circle.coord = TOOLS.poly.coord = function (C) { return !this.s && C.abs ? startAt(this, axW(C.v), 'Centre') : false; };
+
+/* ---- axes de la maquette : M.ax = { o, u, v, w } (rouge, vert, bleu) ; absents : axes d'origine ---- */
+var AXK;
+function applyAxes() {
+  const ax = rootM().ax, k = ax ? JSON.stringify(ax) : ''; if (k === AXK) return; AXK = k;
+  const A = ax ? [ax.u, ax.v, ax.w] : [[1, 0, 0], [0, 1, 0], [0, 0, 1]], o = ax ? ax.o : [0, 0, 0];
+  for (let i = 0; i < 3; i++) { AXES[i] = A[i].slice(); AXO[i] = o[i]; } ST.lock = null; buildGrid(); req();
+}
+function setAxes(ax) {
+  if (ax) { const u = vnorm(ax.u), w = vnorm(ax.w); ax = { o: ax.o.map(x => Math.round(x * 1e6) / 1e6), u, v: vcross(w, u), w }; }
+  if (ST.ctx) { if (ax) ST.root.ax = ax; else delete ST.root.ax; applyAxes(); save(); dispPanel(); }
+  else doOp(m => { if (ax) m.ax = ax; else if (m.ax) delete m.ax; else return false; });
+  setStatus(ax ? 'Axes repositionnés : inférences, rectangles, grille et coordonnées suivent ce repère' : 'Axes d\'origine rétablis', 'ok');
+}
+TOOLS.axes = {
+  s: null, label: 'Mesures',
+  hint() { return !this.s ? 'Clic : origine des nouveaux axes (un coin de façade, un sommet)' : !this.s.u ? 'Clic : direction de l\'axe rouge (le long d\'une arête)' : 'Clic : côté de l\'axe vert (le plan rouge-vert passe par ce point)'; },
+  busy() { return !!this.s; }, reset() { this.s = null; rubber(); guide(); marker(null); },
+  move(sx, sy) {
+    const S = this.s; if (!S) { marker(snap(sx, sy)); return; } const s = snap(sx, sy, { from: S.o }); if (!s) return;
+    if (!S.u) { marker(s, 'Axe rouge'); guide(S.o, s.p, '#D02020'); return; }
+    marker(s, 'Axe vert'); const w = vcross(S.u, vsub(s.p, S.o)); if (vlen(w) < 1e-9) return; const v = vnorm(vcross(vnorm(w), S.u));
+    rubber([vadd(S.o, vmul(S.u, S.L)), S.o, vadd(S.o, vmul(v, S.L))], false); guide(S.o, vadd(S.o, vmul(vnorm(w), S.L * .6)), '#2040D0');
+  },
+  down(sx, sy) {
+    const S = this.s, s = snap(sx, sy, S ? { from: S.o } : {}); if (!s) return;
+    if (!S) { this.s = { o: s.p }; hint(this.hint()); return; }
+    if (!S.u) { const d = vsub(s.p, S.o); if (vlen(d) < TOL) return; S.u = vnorm(d); S.L = Math.max(vlen(d), worldPx(S.o) * 80); hint(this.hint()); return; }
+    const w = vcross(S.u, vsub(s.p, S.o)); if (vlen(w) < 1e-9) return; this.reset(); setAxes({ o: S.o, u: S.u, w: vnorm(w) }); hint(this.hint());
+  }
+};
+function axesOnFace(fid) { const f = M.f[fid]; if (!f) return; const o = M.v[f.o[0]], u = vsub(M.v[f.o[1]], o); if (vlen(u) < 1e-9) return; setAxes({ o, u, w: faceN(M, f) }); }
+
+/* ---- faces : inverser, orienter d'après une face ---- */
+function reverseSel() { const fs = [...ST.sel.f]; if (!fs.length) return; doOp(m => { for (const k of fs) if (m.f[k]) m.f[k] = revF(m.f[k]); }); drawSel(); selBar(); setStatus(fs.length + ' face' + (fs.length > 1 ? 's inversées' : ' inversée'), 'ok'); }
+function orientSel() { const k = [...ST.sel.f][0]; if (!k) return; let n = 0; doOp(m => { n = orientFrom(m, k); if (!n) return false; }); selBar(); setStatus(n ? n + ' face(s) voisine(s) retournée(s) dans le sens de la face choisie' : 'Les faces voisines sont déjà dans le sens de la face choisie', 'ok'); }
+
+/* ---- géométrie cachée : faces masquées (f.hid), arêtes masquées (M.es[clé] = 'x') ou adoucies ('s') ---- */
+function pruneEs(m) { if (!m.es) return; for (const k in m.es) { const [a, b] = k.split('|'); if (!m.v[a] || !m.v[b]) delete m.es[k]; } if (!Object.keys(m.es).length) delete m.es; }
+function hideSel() {
+  const fs = [...ST.sel.f], es = [...ST.sel.e]; if (!fs.length && !es.length) return;
+  doOp(m => { for (const k of fs) if (m.f[k]) m.f[k].hid = 1; if (es.length) { m.es = m.es || {}; for (const e of es) m.es[e] = 'x'; } pruneEs(m); }); clearSel();
+  setStatus('Masqué : Options › Géométrie cachée pour le revoir, Affichage › Tout réafficher', 'ok');
+}
+function unhideSel() { const fs = [...ST.sel.f], es = [...ST.sel.e]; doOp(m => { let n = 0; for (const k of fs) if (m.f[k] && m.f[k].hid) { delete m.f[k].hid; n++; } for (const e of es) if (m.es && (m.es[e] === 'x' || m.es[e] === 's')) { delete m.es[e]; n++; } pruneEs(m); if (!n) return false; }); selBar(); }
+function hidCount(m) { let f = 0, e = 0; for (const k in m.f) if (m.f[k].hid) f++; for (const k in m.es || {}) if (m.es[k] === 'x') e++; return { f, e }; }
+function unhideAll() { const c = hidCount(M); if (!c.f && !c.e) return; doOp(m => { for (const k in m.f) delete m.f[k].hid; for (const k in m.es || {}) if (m.es[k] === 'x') delete m.es[k]; pruneEs(m); }); setStatus(`Réaffiché : ${c.f} face(s), ${c.e} arête(s)`, 'ok'); }
+function setShowHid(on) { ST.showHid = !!on; const o = $('#oHid'); if (o) o.checked = ST.showHid; if (!on) { for (const k of [...ST.sel.f]) if (M.f[k] && M.f[k].hid) ST.sel.f.delete(k); for (const e of [...ST.sel.e]) if (M.es && M.es[e]) ST.sel.e.delete(e); } rebuild(); selBar(); info(); }
+var MAT6;
+function mat6() { if (!MAT6) MAT6 = { f: new THREE.MeshBasicMaterial({ color: 0x8a8f94, transparent: true, opacity: 0.35, side: THREE.DoubleSide, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }), e: new THREE.LineDashedMaterial({ color: 0x6b7075, dashSize: 0.12, gapSize: 0.09 }) }; return MAT6; }
+/* géométrie cachée affichée : faces masquées grisées, arêtes masquées ou adoucies en tireté */
+function hidOverlay(grp, m) {
+  const ks = Object.keys(m.f).filter(k => m.f[k].hid); if (ks.length) { const o = new THREE.Mesh(faceGeo(m, ks).g, mat6().f); o.renderOrder = 1; grp.add(o); }
+  const E = hiddenEdges(m); if (E.length) { const l = new THREE.LineSegments(linesGeo(m, E), mat6().e); l.computeLineDistances(); grp.add(l); }
+}
+/* ---- arêtes : adoucir (moins d'un angle), durcir, selon l'angle général ---- */
+function selEdgeKeys(m) { const s = new Set(ST.sel.e); for (const k of ST.sel.f) { const f = m.f[k]; if (!f) continue; for (const L of loopsOf(f)) for (let i = 0; i < L.length; i++) s.add(ekey(L[i], L[(i + 1) % L.length])); } return [...s]; }
+function edgeFlag(kind, lim) {
+  const ks = selEdgeKeys(M); if (!ks.length) return; let n = 0;
+  doOp(m => { const ef = edgeFaces(m); m.es = m.es || {};
+    for (const k of ks) { const fs = ef.get(k) || [];
+      if (kind === 'soft') { if (fs.length !== 2) continue; const c = vdot(faceN(m, m.f[fs[0]]), faceN(m, m.f[fs[1]])), a = Math.acos(Math.max(-1, Math.min(1, c))) * 180 / Math.PI; if (a <= lim + 1e-9 && m.es[k] !== 's') { m.es[k] = 's'; n++; } }
+      else if (kind === 'hard') { if (m.es[k] !== 'h') { m.es[k] = 'h'; n++; } }
+      else if (m.es[k] && m.es[k] !== 'x') { delete m.es[k]; n++; } }
+    pruneEs(m); if (!n) return false; });
+  setStatus(n ? (kind === 'soft' ? `${n} arête(s) adoucie(s) : les faces de part et d'autre forment une surface` : kind === 'hard' ? `${n} arête(s) durcie(s) : toujours visibles` : `${n} arête(s) rendue(s) à l'angle de lissage général`) : 'Aucune arête concernée', n ? 'ok' : '');
+}
+function setSmA(v) { v = Math.max(0, Math.min(90, Math.round(v))); if (ST.ctx) { ST.root.smA = v; changed(); save(); } else doOp(m => { if (v === 25) delete m.smA; else m.smA = v; }); }
+
+/* ---- barre de sélection (ajouts) ---- */
+function selBar6(nf, ne, ng) {
+  if (ST.tool === 'paste') return ''; let h = '';
+  const hidSel = [...ST.sel.f].some(k => M.f[k] && M.f[k].hid) || [...ST.sel.e].some(e => M.es && M.es[e]);
+  if (nf) h += `<button class="btn sm" data-x="rev" title="Retourner ${nf > 1 ? 'les faces choisies' : 'la face choisie'} (dessous bleuté vers l'extérieur)">Inverser</button>`;
+  if (nf === 1 && !ne && !ng) h += '<button class="btn sm" data-x="orient" title="Retourner les faces voisines dans le sens de cette face">Orienter</button><button class="btn sm" data-x="axface" title="Axes sur cette face : origine au premier sommet, axe rouge le long d\'une arête, axe bleu perpendiculaire">Axes sur la face</button>';
+  if (nf || ne) h += '<select class="btn sm" data-x="edges" title="Arêtes de la sélection : adoucies, dures, ou selon l\'angle de lissage"><option value="">Arêtes…</option><option value="soft">Adoucir…</option><option value="hard">Durcir</option><option value="auto">Selon l\'angle</option></select><button class="btn sm" data-x="hidegeo" title="Masquer les faces et arêtes choisies (Options › Géométrie cachée pour les revoir)">' + (ng ? 'Masquer les faces' : 'Masquer') + '</button>';
+  if (hidSel && ST.showHid) h += '<button class="btn sm" data-x="unhide">Réafficher</button>';
+  if (nf && [...ST.sel.f].some(k => M.f[k] && texOfFace(M.f[k]))) h += '<button class="btn sm" data-x="texpos" title="Décaler, tourner, mettre à l\'échelle la texture sur les faces choisies">Texture…</button>';
+  return h;
+}
+function selAct6(a, v) {
+  if (a === 'rev') reverseSel(); else if (a === 'orient') orientSel(); else if (a === 'axface') axesOnFace([...ST.sel.f][0]);
+  else if (a === 'hidegeo') hideSel(); else if (a === 'unhide') unhideSel(); else if (a === 'texpos') texOpen();
+  else if (a === 'edges') { if (v === 'soft') { const d = parseFloat(String(prompt('Adoucir les arêtes dont les faces voisines font un angle inférieur à (degrés)', '45') || '').replace(',', '.')); if (isFinite(d) && d >= 0) edgeFlag('soft', Math.min(180, d)); } else if (v === 'hard' || v === 'auto') edgeFlag(v); }
+}
+
+/* ---- panneau Affichage (ajouts) : lissage, géométrie cachée, axes ---- */
+function dispPanel2() {
+  const R = rootM(), c = hidCount(M), sm = R.smA != null ? R.smA : 25;
+  return `<div class="r"><b>Lissage</b> <input type="number" data-sma="1" min="0" max="90" step="1" value="${sm}" style="width:58px" title="Facettes voisines à moins de cet angle : une seule surface courbe, lisse (25° par défaut)"> ° <span class="hint0">entre facettes d'une surface courbe</span></div>
+    <div class="r"><b>Géométrie cachée</b> : ${c.f} face(s), ${c.e} arête(s) <label class="hint0"><input type="checkbox" data-hid="1"${ST.showHid ? ' checked' : ''}> afficher</label>${c.f || c.e ? ' <button class="btn sm" data-a="unhideall">Tout réafficher</button>' : ''}</div>
+    <div class="r"><b>Axes</b> : ${R.ax ? 'déplacés <button class="btn sm" data-a="axreset">Axes d\'origine</button>' : 'd\'origine'} <button class="btn sm" data-a="axtool" title="Outil Axes : origine, axe rouge, plan rouge-vert">Placer…</button></div>`;
+}
+function dispAct2(a) {
+  if (a === 'unhideall') unhideAll(); else if (a === 'axreset') setAxes(null); else if (a === 'axtool') setTool('axes'); else return false;
+  return true;
+}
+function dispChange2(t) {
+  if (t.dataset.sma) { const v = parseFloat(String(t.value).replace(',', '.')); if (isFinite(v)) setSmA(v); dispPanel(); return true; }
+  if (t.dataset.hid) { setShowHid(t.checked); dispPanel(); return true; }
+  return false;
+}
+
+/* ---- Secteur (camembert) : centre, début de l'arc, angle ---- */
+TOOLS.pie = {
+  s: null, cur: null, label: 'Rayon',
+  hint() { return !this.s ? 'Clic : centre du secteur, sur le sol ou sur une face' : !this.s.A ? 'Clic : début de l\'arc · tapez le rayon puis Entrée' : 'Clic : fin de l\'arc (crans de 15°) · tapez l\'angle en degrés puis Entrée · segments réglables en bas'; },
+  busy() { return !!this.s; }, reset() { this.s = null; rubber(); guide(); },
+  ang(q) {
+    const S = this.s, w = vsub(q, S.pl.o), x = vdot(w, S.u0), y = vdot(w, vcross(S.pl.n, S.u0)); if (Math.hypot(x, y) < 1e-9) return S.a || 0;
+    let a = Math.atan2(y, x) * 180 / Math.PI; const prev = S.a || 0; while (a - prev > 180) a -= 360; while (a - prev < -180) a += 360; a = Math.max(-359, Math.min(359, a));
+    const k = Math.round(a / 15) * 15; if (Math.abs(a - k) < 2) a = k; return Math.round(a * 10) / 10;
+  },
+  pts(a) { const S = this.s; return piePts(S.pl.o, S.A, S.pl.n, a * Math.PI / 180, ST.segs.arc); },
+  move(sx, sy) {
+    const S = this.s; if (!S) { marker(snap(sx, sy)); return; }
+    if (!S.A) { const s = roundFrom(snap(sx, sy, { from: S.pl.o, plane: S.pl }), S.pl.o); if (!s) return; this.cur = s; const r = vdist(S.pl.o, s.p); rubber([S.pl.o, s.p], false, s.type === 'axis' ? AXC[s.axis] : null); marker(s, 'R ' + fmtL(r)); vcbShow('Rayon', numL(r)); return; }
+    const r = setRay(sx, sy), q = rayPlane(r.o, r.d, S.pl.o, S.pl.n) || rayPlane(r.o, r.d, S.pl.o, vmul(S.pl.n, -1)); if (!q) return;
+    const a = this.ang(q); S.a = a; rubber(this.pts(a), true); marker({ p: q, type: 'plane' }, a.toLocaleString('fr-FR') + '°'); vcbShow('Angle', String(a).replace('.', ','));
+  },
+  down(sx, sy) {
+    const S = this.s;
+    if (!S) { const s = snap(sx, sy); if (!s) return; this.s = { pl: planeAt(s) }; hint(this.hint()); return; }
+    if (!S.A) { const s = roundFrom(snap(sx, sy, { from: S.pl.o, plane: S.pl }), S.pl.o); if (!s || vdist(s.p, S.pl.o) < TOL) return; this.setA(s.p); return; }
+    this.make(S.a || 0);
+  },
+  setA(p) { const S = this.s; S.A = p; S.u0 = vnorm(vsub(p, S.pl.o)); S.a = 0; hint(this.hint()); vcbShow('Angle', ''); },
+  make(a) {
+    const S = this.s; if (!S || !S.A || Math.abs(a) < 0.1) return; const pl = S.pl, A = S.A, nseg = ST.segs.arc, sg = Math.sign(a) || 1; this.reset(); hint(this.hint());
+    commitFrom(JSON.stringify(M), t => { const v = Math.abs(parseFloat(String(t).replace(',', '.'))); return isFinite(v) && v < 360 && v > 0.1 ? sg * v : null; }, (m, v) => addShape(m, piePts(pl.o, A, pl.n, v * Math.PI / 180, nseg), pl.n, pl.fid && m.f[pl.fid] ? pl.fid : null), a);
+  },
+  vcb(t) {
+    const S = this.s; if (!S) return false;
+    if (!S.A) { const v = parseLen(t); if (!(v > 0) || !this.cur) return false; const d = vsub(this.cur.p, S.pl.o), u = vlen(d) < 1e-9 ? S.pl.u : vnorm(d); this.setA(vadd(S.pl.o, vmul(u, v))); return true; }
+    const v = Math.abs(parseFloat(String(t).replace(',', '.'))); if (!isFinite(v) || v >= 360 || v < 0.1) return false; this.make((Math.sign(S.a) || 1) * v); return true;
+  },
+  coord(C) { return !this.s && C.abs ? startAt(this, axW(C.v), 'Centre') : false; }
+};
+
+/* ---- Main levée : appuyer, glisser, relâcher ; revenir près du départ ferme la forme ---- */
+TOOLS.free = {
+  s: null, label: 'Mesures',
+  hint() { return this.s ? 'Glissez puis relâchez · revenir près du départ ferme la forme' : 'Appuyer et glisser : tracé à main levée, sur le sol ou sur une face · revenir près du départ ferme la forme (une face)'; },
+  busy() { return !!this.s; }, reset() { this.s = null; rubber(); },
+  at(sx, sy) { const S = this.s, r = setRay(sx, sy); return rayPlane(r.o, r.d, S.pl.o, S.pl.n) || rayPlane(r.o, r.d, S.pl.o, vmul(S.pl.n, -1)); },
+  move(sx, sy) {
+    const S = this.s; if (!S) { marker(snap(sx, sy)); return; } const q = this.at(sx, sy); if (!q) return; const P = S.P, px = worldPx(q);
+    if (vdist(q, P[P.length - 1]) > px * 4) P.push(q); const close = P.length > 3 && vdist(q, P[0]) < px * 12; rubber(P.concat([q]), false); marker({ p: q, type: 'plane' }, close ? 'Fermer la forme' : '');
+  },
+  down(sx, sy) { if (this.s) { this.up(sx, sy); return; } const s = snap(sx, sy); if (!s) return; this.s = { pl: planeAt(s), P: [s.p] }; marker(null); hint(this.hint()); },
+  up(sx, sy) { const S = this.s; if (!S) return; const q = this.at(sx, sy); if (q && vdist(q, S.P[S.P.length - 1]) > 1e-6) S.P.push(q); this.finish(); },
+  finish() {
+    const S = this.s; this.reset(); hint(this.hint()); let P = S.P; if (P.length < 2) return; const px = worldPx(P[0]);
+    let closed = P.length > 3 && vdist(P[P.length - 1], P[0]) < px * 12; if (closed) P = P.slice(0, -1);
+    P = simplifyPath(closed ? P.concat([P[0]]) : P, px * 1.5); if (closed) P = P.slice(0, -1);
+    if (closed) { const b = axBasis(S.pl.n), P2 = P.map(p => [vdot(p, b.u), vdot(p, b.v)]); if (P.length < 3 || selfCross2(P2)) { closed = false; P = P.concat([P[0]]); } }
+    if (P.length < 2 || (!closed && vdist(P[0], P[P.length - 1]) < TOL && P.length < 3)) return; const pl = S.pl;
+    doOp(m => {
+      if (closed) { addShape(m, P, pl.n, pl.fid && m.f[pl.fid] ? pl.fid : null); return; }
+      const ids = P.map(p => addV(m, p)), segs = []; for (let i = 0; i + 1 < ids.length; i++) { if (ids[i] === ids[i + 1]) continue; m.l[m.n++] = [ids[i], ids[i + 1]]; segs.push([ids[i], ids[i + 1]]); }
+      fixT(m); intersectLines(m, segs); splitFacesByLines(m); cleanup(m);
+    });
+    setStatus(closed ? `Forme à main levée fermée : une face de ${P.length} côtés` : `Tracé à main levée : ${P.length - 1} segment(s)`, 'ok');
+  }
+};
+
+/* ---- Images de fond : M.img[id] = { nom, p (coin bas gauche), u (largeur), v (hauteur), op, lock, hid } ; pixels dans IMGD[id] ---- */
+function imgsOf(m) { const o = {}; for (const id in (m && m.img) || {}) if (IMGD[id]) o[id] = IMGD[id]; return o; }
+var BGO, BGT, BGM;
+function bgShow() {
+  if (BGO) { scene.remove(BGO); BGO.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material && o.material !== mat.selEdge) o.material.dispose(); }); BGO = null; }
+  BGT = BGT || new Map(); BGM = {}; G.GX = (G.GX || []).filter(x => x.lab !== 'Coin de l\'image'); const I = rootM().img || {}; if (!Object.keys(I).length) return; const grp = new THREE.Group();
+  for (const id in I) { const g = I[id]; if (g.hid) continue; const P = [g.p, vadd(g.p, g.u), vadd(vadd(g.p, g.u), g.v), vadd(g.p, g.v)];
+    const ge = new THREE.BufferGeometry(); ge.setAttribute('position', new THREE.Float32BufferAttribute([...P[0], ...P[1], ...P[2], ...P[0], ...P[2], ...P[3]], 3)); ge.setAttribute('uv', new THREE.Float32BufferAttribute([0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1], 2));
+    const mt = new THREE.MeshBasicMaterial({ color: IMGD[id] ? 0xffffff : 0xd9d4ca, transparent: true, opacity: Math.max(0.05, Math.min(1, g.op == null ? 0.7 : g.op)), side: THREE.DoubleSide, depthWrite: false, polygonOffset: true, polygonOffsetFactor: 4, polygonOffsetUnits: 4 });
+    if (IMGD[id]) { const k = id + '|' + IMGD[id].length; let t = BGT.get(k); if (!t) { t = new THREE.TextureLoader().load(IMGD[id], () => req()); t.anisotropy = 8; if ('colorSpace' in t) t.colorSpace = 'srgb'; else t.encoding = THREE.sRGBEncoding; BGT.set(k, t); } mt.map = t; }
+    const me = new THREE.Mesh(ge, mt); me.renderOrder = -1; grp.add(me); BGM[id] = me;
+    if (ST.bgSel === id && !$('#bgP').hidden) { const lo = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(P.map(p => new THREE.Vector3(...p))), mat.selEdge); grp.add(lo); }
+    for (const p of P) (G.GX = G.GX || []).push({ p, lab: 'Coin de l\'image' }); }
+  BGO = grp; scene.add(grp); req();
+}
+function bgImport() {
+  if (ST.ctx) { setStatus('Fermez d\'abord le groupe ouvert', 'err'); return; }
+  const inp = $('#bgIn'); inp.value = ''; inp.onchange = async () => { const f = inp.files[0]; if (!f) return;
+    let img; try { img = await new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = URL.createObjectURL(f); }); } catch (e) { setStatus('Image illisible (JPEG, PNG)', 'err'); return; }
+    const K = Math.min(1, 2560 / Math.max(img.naturalWidth, img.naturalHeight)), W = Math.max(8, Math.round(img.naturalWidth * K)), H = Math.max(8, Math.round(img.naturalHeight * K)), c = document.createElement('canvas'); c.width = W; c.height = H;
+    const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.drawImage(img, 0, 0, W, H); const data = c.toDataURL('image/jpeg', 0.85);
+    bgAdd(f.name.replace(/\.[^.]+$/, '').slice(0, 60), data, W, H); };
+  inp.click();
+}
+/* image posée à plat dans le plan des axes, au centre de la vue, sur 60 % de sa largeur ; puis mise à l'échelle par deux points */
+function bgAdd(nom, data, W, H) {
+  const r = setRay(view.clientWidth / 2, view.clientHeight / 2), c = rayPlane(r.o, r.d, AXO, AXES[2]) || rayPlane(r.o, r.d, AXO, vmul(AXES[2], -1)) || AXO.slice();
+  const w = Math.max(1, Math.round(worldPx(c) * view.clientWidth * 0.6)), h = w * H / W, p = vsub(vsub(c, vmul(AXES[0], w / 2)), vmul(AXES[1], h / 2));
+  const id = 'i' + Date.now().toString(36); IMGD[id] = data;
+  doOp(m => { m.img = m.img || {}; m.img[id] = { nom: nom || 'Image', p, u: vmul(AXES[0], w), v: vmul(AXES[1], h), op: 0.7, px: [W, H] }; });
+  ST.bgSel = id; const el = $('#bgP'); ['dispP', 'nivP', 'sunP', 'compP', 'imgP', 'matP', 'structP', 'solP', 'envP', 'texP'].forEach(x => $('#' + x).hidden = true); el.hidden = false; bgPanel(); bgShow();
+  setTimeout(() => setTool('bgscale'), 0); setStatus(`Image posée (${numL(w)} × ${numL(h)} ${UNIT}, échelle provisoire) : cliquez les deux extrémités d'une cote connue, puis tapez sa longueur réelle`, 'ok');
+}
+function bgOp(fn) { if (ST.ctx) { setStatus('Fermez d\'abord le groupe ouvert', 'err'); return false; } return doOp(fn); }
+function bgPanel() {
+  const el = $('#bgP'); if (!el || el.hidden) return; const I = rootM().img || {}, ids = Object.keys(I); if (ST.bgSel && !I[ST.bgSel]) ST.bgSel = null; if (!ST.bgSel && ids.length) ST.bgSel = ids[0];
+  panel('bgP', `<div class="vhead"><b>Images de fond</b><button class="btn sm" data-a="x">Fermer ×</button></div>
+    <div class="hint0">Plan scanné ou vue aérienne posé à plat sous le tracé. Mettez-le à l'échelle par deux points d'une cote connue, puis tracez par-dessus (rectangle, ligne, main levée).</div>
+    ${ids.map(id => { const g = I[id], L = g.lock; return `<div class="bgi" data-id="${id}" style="border:1px solid var(--line, #ccc);border-radius:8px;padding:6px 8px;margin:6px 0${ST.bgSel === id ? ';outline:2px solid #2F6FD0' : ''}">
+      <div class="r"><b>${escH(g.nom || 'Image')}</b><span class="grow"></span><small class="mono">${numL(vlen(g.u))} × ${numL(vlen(g.v))} ${UNIT}</small>${IMGD[id] ? '' : ' <small class="hint0">(image absente)</small>'}</div>
+      <div class="r"><span class="hint0">Opacité</span> <input type="range" data-op="1" min="10" max="100" step="5" value="${Math.round((g.op == null ? .7 : g.op) * 100)}" style="width:90px"> <label class="hint0"><input type="checkbox" data-lock="1"${L ? ' checked' : ''}> verrouillée</label> <label class="hint0"><input type="checkbox" data-vis="1"${g.hid ? '' : ' checked'}> visible</label></div>
+      <div class="r"><button class="btn sm" data-a="scale"${L ? ' disabled' : ''} title="Deux points d'une cote connue, puis sa longueur réelle">Échelle (2 points)</button><button class="btn sm" data-a="move"${L ? ' disabled' : ''}>Déplacer</button><button class="btn sm" data-a="rot"${L ? ' disabled' : ''} title="Rotation autour du centre de l'image">Tourner…</button><button class="btn sm" data-a="z"${L ? ' disabled' : ''} title="Altitude du plan de l'image">Altitude…</button><button class="btn sm danger" data-a="del" title="Retirer l'image">×</button></div></div>`; }).join('') || '<div class="hint0">Aucune image.</div>'}
+    <div class="r"><button class="btn sm" data-a="add">+ Image (JPEG, PNG)…</button></div>`);
+  el.onclick = e => { const b = e.target.closest('button'); const box = e.target.closest('[data-id]'); if (box && box.dataset.id !== ST.bgSel) { ST.bgSel = box.dataset.id; bgShow(); if (!b) { bgPanel(); return; } } if (!b) return; const a = b.dataset.a, id = box && box.dataset.id;
+    if (a === 'x') { el.hidden = true; bgShow(); return; } if (a === 'add') { bgImport(); return; }
+    const g = id && rootM().img[id]; if (!g) return; ST.bgSel = id;
+    if (a === 'scale') setTool('bgscale'); else if (a === 'move') setTool('bgmove');
+    else if (a === 'rot') { const d = parseFloat(String(prompt('Rotation de l\'image autour de son centre (degrés, sens trigonométrique)', '0') || '').replace(',', '.')); if (isFinite(d) && d) { const n = vnorm(vcross(g.u, g.v)), c = vadd(g.p, vmul(vadd(g.u, g.v), .5)), A = rotMat(n, d * Math.PI / 180); bgOp(m => { const h = m.img[id]; h.p = vadd(c, matV(A, vsub(h.p, c))); h.u = matV(A, h.u); h.v = matV(A, h.v); }); } }
+    else if (a === 'z') { const z = parseLen(prompt(`Altitude de l'image (${UNIT})`, numL(g.p[2])) || ''); if (isFinite(z)) bgOp(m => { m.img[id].p = [g.p[0], g.p[1], z]; }); }
+    else if (a === 'del') { if (confirm('Retirer l\'image « ' + (g.nom || 'Image') + ' » ?')) bgOp(m => { delete m.img[id]; if (!Object.keys(m.img).length) delete m.img; }); }
+    bgPanel(); cv.focus(); };
+  el.oninput = e => { const box = e.target.closest('[data-id]'); if (e.target.dataset.op && box && BGM && BGM[box.dataset.id]) { BGM[box.dataset.id].material.opacity = Math.max(.05, +e.target.value / 100); req(); } };
+  el.onchange = e => { const box = e.target.closest('[data-id]'); if (!box) return; const id = box.dataset.id, t = e.target;
+    if (t.dataset.op) bgOp(m => { m.img[id].op = Math.max(.1, Math.min(1, +t.value / 100)); }); else if (t.dataset.lock) bgOp(m => { if (t.checked) m.img[id].lock = true; else delete m.img[id].lock; }); else if (t.dataset.vis) bgOp(m => { if (t.checked) delete m.img[id].hid; else m.img[id].hid = true; });
+    bgPanel(); };
+}
+function bgTarget() { const I = rootM().img || {}; if (ST.bgSel && I[ST.bgSel] && !I[ST.bgSel].lock) return ST.bgSel; return Object.keys(I).find(k => !I[k].lock && !I[k].hid) || null; }
+function bgPlane(id) { const g = rootM().img[id]; return { o: g.p, n: vnorm(vcross(g.u, g.v)) }; }
+/* mise à l'échelle par deux points : premier point (fixe), second point, longueur réelle */
+TOOLS.bgscale = {
+  s: null, id: null, label: 'Longueur réelle',
+  hint() { return !this.s ? 'Image de fond : clic sur la première extrémité d\'une cote connue (mur coté, échelle graphique)' : !this.s.B ? 'Clic sur la seconde extrémité de la cote' : 'Tapez la longueur réelle entre les deux points puis Entrée'; },
+  busy() { return !!this.s; }, reset() { this.s = null; rubber(); guide(); },
+  start() { this.id = bgTarget(); if (!this.id) { setStatus('Aucune image de fond à mettre à l\'échelle (ou elle est verrouillée)', 'err'); setTimeout(() => setTool('select'), 0); } },
+  at(sx, sy) { const S = this.s; return snap(sx, sy, S ? { from: S.A, plane: bgPlane(this.id), noAxis: true } : { plane: bgPlane(this.id) }); },
+  move(sx, sy) { if (!this.id || (this.s && this.s.B)) return; const s = this.at(sx, sy); if (!s) return; if (this.s) { rubber([this.s.A, s.p]); marker(s, 'Sur l\'image : ' + fmtL(vdist(this.s.A, s.p))); } else marker(s); },
+  down(sx, sy) {
+    if (!this.id) return; const S = this.s, s = this.at(sx, sy); if (!s) return;
+    if (!S) { this.s = { A: s.p }; hint(this.hint()); return; }
+    if (S.B) return; if (vdist(s.p, S.A) < TOL) return; S.B = s.p; rubber([S.A, S.B]); marker(null); hint(this.hint()); vcbShow('Longueur réelle', '');
+    setTimeout(() => { if (this.s !== S) return; const t = prompt(`Longueur réelle entre les deux points (${UNIT})`, ''); if (t && this.s === S && !this.vcb(t)) setStatus('Longueur non comprise : tapez-la puis Entrée', 'err'); }, 30);
+  },
+  vcb(t) {
+    const S = this.s; if (!S || !S.B) return false; const L = parseLen(t); if (!(L > 0)) return false; const k = L / vdist(S.A, S.B), A = S.A, id = this.id; this.reset();
+    bgOp(m => { const g = m.img[id]; g.p = vadd(A, vmul(vsub(g.p, A), k)); g.u = vmul(g.u, k); g.v = vmul(g.v, k); });
+    const g = rootM().img[id]; setStatus(`Image à l'échelle : ${numL(vlen(g.u))} × ${numL(vlen(g.v))} ${UNIT} · tracez par-dessus, ou verrouillez-la (panneau Images de fond)`, 'ok'); bgPanel(); hint(this.hint()); return true;
+  }
+};
+/* déplacer l'image : point de départ, point d'arrivée (ou distance tapée) */
+TOOLS.bgmove = {
+  s: null, id: null, cur: null, label: 'Distance',
+  hint() { return !this.s ? 'Image de fond : clic sur un point de départ (un coin, un repère du plan)' : 'Clic : point d\'arrivée (un sommet de la maquette, un croisement de guides) · tapez la distance puis Entrée'; },
+  busy() { return !!this.s; }, reset() { if (this.s && BGM && BGM[this.id]) { BGM[this.id].position.set(0, 0, 0); req(); } this.s = null; guide(); },
+  start() { TOOLS.bgscale.start.call(this); },
+  move(sx, sy) { if (!this.id) return; if (!this.s) { marker(snap(sx, sy)); return; } const s = roundFrom(snap(sx, sy, { from: this.s.A }), this.s.A); if (!s) return; this.cur = s; const d = vsub(s.p, this.s.A); if (BGM && BGM[this.id]) { BGM[this.id].position.set(...d); req(); } guide(this.s.A, s.p, s.type === 'axis' ? AXC[s.axis] : null); marker(s, fmtL(vlen(d))); vcbShow('Distance', numL(vlen(d))); },
+  down(sx, sy) { if (!this.id) return; const s = this.s ? roundFrom(snap(sx, sy, { from: this.s.A }), this.s.A) : snap(sx, sy); if (!s) return; if (!this.s) { this.s = { A: s.p }; hint(this.hint()); return; } this.make(vsub(s.p, this.s.A)); },
+  make(d) { const id = this.id; this.reset(); marker(null); if (vlen(d) < TOL) return; bgOp(m => { m.img[id].p = vadd(m.img[id].p, d); }); setStatus('Image déplacée de ' + fmtL(vlen(d)), 'ok'); hint(this.hint()); },
+  vcb(t) { const v = parseLen(t); if (!isFinite(v) || !this.s || !this.cur) return false; const d = vsub(this.cur.p, this.s.A); if (vlen(d) < 1e-9) return false; this.make(vmul(vnorm(d), v)); return true; },
+  coord(C) { if (!this.s) return false; this.make(C.abs ? vsub(axW(C.v), this.s.A) : axD(C.v)); return true; }
+};
+
+(function init6() {
+  const o = $('#oHid'); if (o) o.onchange = () => { setShowHid(o.checked); dispPanel(); };
+  /* barre de sélection : ajouts branchés sur celle de la 0.11 */
+  window.TM6 = { parseCoord, axW, axD, setAxes, applyAxes, reverseSel, orientSel, hideSel, unhideAll, setShowHid, edgeFlag, setSmA, bgAdd, bgShow, imgsOf, IMGD };
+  applyAxes(); rebuild();
+})();
+
+/* ================= TerraModel 0.17 : lot 2 des fonctions de SketchUp (présentation) =================
+   Vues qui mémorisent l'affichage (style, arêtes, arrière-plan, ombres, balises, objets masqués, coupe) ; coupes nommées, parties coupées remplies ;
+   styles d'arêtes (profils, arêtes arrière en tireté, arêtes prolongées) ; arrière-plan (ciel, sol, brouillard) ;
+   texte avec ligne de repère, cotes de rayon et de diamètre, style des cotes ; position de la texture.
+   Chargé après le démarrage : variables de premier niveau déclarées sans valeur (« var X; »), pour ne pas effacer ce que le démarrage a déjà créé. */
+
+/* ---- affichage enregistré avec la maquette : ST.edges = { prof, back, ext }, ST.bg = { sky, ground, fog, skyC, groundC } ---- */
+function affOf() { return { edges: { ...(ST.edges || {}) }, bg: { ...(ST.bg || {}) } }; }
+function affSet(a) { ST.edges = { prof: false, back: false, ext: false, ...((a && a.edges) || {}) }; ST.bg = { sky: false, ground: false, fog: false, ...((a && a.bg) || {}) }; envApply(); }
+function rootSet(fn) { if (ST.ctx) { fn(ST.root); changed(); save(); } else doOp(fn); }
+
+/* ---- arêtes : prolongées, arrière en tireté ---- */
+var EXT_L, BR, BACKM;
+function edgeObjs(grp, m, E) {
+  const ed = ST.edges || {}; let g;
+  if (ed.ext && ST.style !== 'wire') { const L = EXT_L || 0.3, P = []; for (const [a, b] of E) { const A = m.v[a], B = m.v[b], u = vnorm(vsub(B, A)); P.push(...vsub(A, vmul(u, L)), ...vadd(B, vmul(u, L))); } g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); }
+  else g = linesGeo(m, E);
+  grp.add(new THREE.LineSegments(g, mat.edge));
+  if (ed.back && ST.style !== 'wire' && ST.style !== 'xray') {
+    const ds = Math.max(0.04, (BR || 10) * 0.006);
+    if (!BACKM || Math.abs(BACKM.dashSize - ds) > 1e-9) { if (BACKM) BACKM.dispose(); BACKM = new THREE.LineDashedMaterial({ color: css('--edge') || '#2A2723', dashSize: ds, gapSize: ds * .8, transparent: true, opacity: .55, depthWrite: false, depthFunc: THREE.GreaterDepth }); }
+    const l = new THREE.LineSegments(linesGeo(m, E), BACKM); l.computeLineDistances(); l.renderOrder = 10; grp.add(l);
+  }
+}
+/* ---- profils : arêtes de silhouette (entre une face vue et une face cachée, ou bord libre) dessinées épaisses, recalculées à chaque image ---- */
+var PE, PROF, PROFM;
+function profPrep() {
+  try { const b = bounds(); BR = b ? b.r : 10; EXT_L = Math.max(0.05, Math.min(2, BR * 0.03)); } catch (e) {}
+  PE = null; if (!(ST.edges && ST.edges.prof)) { profClear(); return; } PE = [];
+  const add = w => { const ef = edgeFaces(w), N = {}; for (const k in w.f) if (!w.f[k].hid || ST.showHid) N[k] = faceN(w, w.f[k]);
+    for (const [k, fs0] of ef) { const fs = fs0.filter(x => N[x]); if (!fs.length || fs.length > 2 || (w.es && w.es[k] === 'x')) continue; const [a, b] = k.split('|'); PE.push({ pa: w.v[a], pb: w.v[b], n1: N[fs[0]], n2: fs[1] ? N[fs[1]] : null }); } };
+  if (!isoOn()) add(M); for (const gid in M.G || {}) if (gVis3(M, gid)) add(gWorld(M.G[gid]));
+  req();
+}
+function profClear() { if (PROF) { scene.remove(PROF); PROF.geometry.dispose(); PROF = null; } }
+function updateProfiles() {
+  profClear(); if (!PE || !PE.length || ST.style === 'wire') return; const o = isO(), f = fwd(), cam = camPos(), P = [];
+  for (const e of PE) { const mid = vmul(vadd(e.pa, e.pb), .5), front = n => o ? vdot(n, f) < 0 : vdot(n, vsub(cam, mid)) > 0;
+    if (e.n2 && front(e.n1) === front(e.n2)) continue; const vd = o ? f : vnorm(vsub(mid, cam)), sd = vcross(vsub(e.pb, e.pa), vd); if (vlen(sd) < 1e-12) continue;
+    const w = vmul(vnorm(sd), worldPx(mid) * 1.4), A1 = vadd(e.pa, w), A2 = vsub(e.pa, w), B1 = vadd(e.pb, w), B2 = vsub(e.pb, w); P.push(...A1, ...A2, ...B1, ...A2, ...B2, ...B1); }
+  if (!P.length) return; if (!PROFM) PROFM = new THREE.MeshBasicMaterial({ color: css('--edge') || '#2A2723', side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); PROF = new THREE.Mesh(g, PROFM); PROF.renderOrder = 4; scene.add(PROF);
+}
+/* avant chaque image : profils, brouillard réglé sur la distance de la maquette */
+function preRender() {
+  if (ST.edges && ST.edges.prof) updateProfiles();
+  if (scene.fog && ST.bg && ST.bg.fog) { const D = vdist(camPos(), ST.focus || [0, 0, 0]), r = BR || 10; scene.fog.near = Math.max(0.1, D - r * .3); scene.fog.far = D + r * 2.5; }
+}
+/* ---- arrière-plan : ciel (dégradé), sol, brouillard ---- */
+var SKYT, GROUND;
+function envApply() {
+  const B = ST.bg || {}, vc = css('--view') || '#E6E9EB', hz = '#eef2f5';
+  if (SKYT) { SKYT.dispose(); SKYT = null; }
+  if (B.sky) { const c = document.createElement('canvas'); c.width = 2; c.height = 256; const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, B.skyC || '#7fa9d6'); gr.addColorStop(.6, '#c9dced'); gr.addColorStop(1, hz); g.fillStyle = gr; g.fillRect(0, 0, 2, 256);
+    SKYT = new THREE.CanvasTexture(c); if ('colorSpace' in SKYT) SKYT.colorSpace = 'srgb'; else SKYT.encoding = THREE.sRGBEncoding; scene.background = SKYT; }
+  else scene.background = new THREE.Color(vc);
+  if (B.ground) { if (!GROUND) { GROUND = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000), new THREE.MeshLambertMaterial({ color: '#c9c2ae', polygonOffset: true, polygonOffsetFactor: 6, polygonOffsetUnits: 6 })); GROUND.position.z = -0.004; GROUND.renderOrder = -2; GROUND.receiveShadow = true; scene.add(GROUND); }
+    GROUND.material.color.set(B.groundC || '#c9c2ae'); GROUND.visible = true; }
+  else if (GROUND) GROUND.visible = false;
+  scene.fog = B.fog ? new THREE.Fog(B.sky ? hz : vc, 10, 100) : null;
+  req();
+}
+
+/* ---- coupes nommées : M.cuts[id] = { nom, p, n } ; M.cut = { p, n, on, id } coupe active ; parties coupées remplies (M.cutFill, M.cutFC) ---- */
+function cutName(m) { const ns = new Set(Object.values(m.cuts || {}).map(c => c.nom)); let i = Object.keys(m.cuts || {}).length + 1; while (ns.has('Coupe ' + i)) i++; return 'Coupe ' + i; }
+function cutsNorm(m) { m.cuts = m.cuts || {}; if (m.cut && !m.cut.id) { const id = 'k' + (m.n++); m.cuts[id] = { nom: cutName(m), p: m.cut.p, n: m.cut.n }; m.cut.id = id; } }
+function cutFill(grp, fm, c) {
+  const R = rootM(); if (R.cutFill === false) return; let regs = [];
+  try { const b = basis(c.n); regs = sectionRegions(chainLoops(sliceModel(fm, c.n, vdot(c.n, c.p))), b.u, b.v);
+    const d = vdot(c.n, c.p) - 3e-3, to3 = q => vadd(vadd(vmul(b.u, q[0]), vmul(b.v, q[1])), vmul(c.n, d)), P = [];
+    for (const r of regs) { const V = r.o.map(q => new THREE.Vector2(q[0], q[1])), H = r.h.map(h => h.map(q => new THREE.Vector2(q[0], q[1]))), all = [r.o, ...r.h].flat();
+      for (const t of THREE.ShapeUtils.triangulateShape(V, H)) for (const i of t) P.push(...to3(all[i])); }
+    if (!P.length) return; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3));
+    const me = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: R.cutFC || '#3d3a36', side: THREE.DoubleSide })); me.renderOrder = 5; grp.add(me);
+  } catch (e) { console.warn('remplissage de coupe', e); }
+}
+function cutsHtml() {
+  const L = Object.entries(M.cuts || {}), legacy = M.cut && !M.cut.id, on = M.cut && M.cut.on, R = rootM();
+  if (!L.length && !M.cut) return '<div><b>Coupes</b> : <span class="hint0">aucune (outil Coupe, ou « Plan » d\'un niveau)</span></div>';
+  return `<div><b>Coupes</b> <span class="hint0">(la coupe active cache ce qui est devant elle)</span></div>
+    ${legacy ? `<div class="r"><label><input type="radio" name="cutsel" data-cut="_"${on ? ' checked' : ''}> Coupe sans nom</label><span class="grow"></span><button class="btn sm" data-a="cutx" title="Retirer">×</button></div>` : ''}
+    ${L.map(([id, c]) => `<div class="r"><label><input type="radio" name="cutsel" data-cut="${id}"${on && M.cut.id === id ? ' checked' : ''}> ${escH(c.nom)}</label><span class="grow"></span><button class="btn sm" data-cutren="${id}">Renommer</button><button class="btn sm" data-cutdel="${id}" title="Supprimer la coupe">×</button></div>`).join('')}
+    <div class="r"><label><input type="radio" name="cutsel" data-cut=""${on ? '' : ' checked'}> aucune</label><span class="grow"></span><label class="hint0"><input type="checkbox" data-cutfill="1"${R.cutFill === false ? '' : ' checked'}> parties coupées remplies</label> <input type="color" data-cutfc="1" value="${escH(R.cutFC || '#3d3a36')}" title="Couleur du remplissage"></div>`;
+}
+/* ---- panneau Affichage : arêtes, arrière-plan, cotes ---- */
+function dispPanel3() {
+  const ed = ST.edges || {}, B = ST.bg || {}, D = rootM().dimSt || {}, ck = (k, o, a) => `<label class="hint0"><input type="checkbox" ${a}="${k}"${o[k] ? ' checked' : ''}> `;
+  return `<div class="r"><b>Arêtes</b> ${ck('prof', ed, 'data-ed')}profils</label> ${ck('back', ed, 'data-ed')}arrière en tireté</label> ${ck('ext', ed, 'data-ed')}prolongées</label></div>
+    <div class="r"><b>Arrière-plan</b> ${ck('sky', B, 'data-bg')}ciel</label><input type="color" data-bgc="skyC" value="${escH(B.skyC || '#7fa9d6')}" title="Couleur du ciel"> ${ck('ground', B, 'data-bg')}sol</label><input type="color" data-bgc="groundC" value="${escH(B.groundC || '#c9c2ae')}" title="Couleur du sol"> ${ck('fog', B, 'data-bg')}brouillard</label></div>
+    <div class="r"><b>Cotes</b> <select class="btn sm" data-dim="end" title="Extrémités des lignes de cote">${[['tick', 'Barre oblique'], ['arrow', 'Flèche'], ['dot', 'Point'], ['none', 'Aucune']].map(([k, n]) => `<option value="${k}"${(D.end || 'tick') === k ? ' selected' : ''}>${n}</option>`).join('')}</select>
+      <select class="btn sm" data-dim="al" title="Texte des cotes">${[['screen', 'Texte horizontal'], ['line', 'Texte aligné sur la cote']].map(([k, n]) => `<option value="${k}"${(D.al || 'screen') === k ? ' selected' : ''}>${n}</option>`).join('')}</select>
+      <input type="number" data-dim="fs" min="8" max="32" step="1" value="${D.fs || 12}" style="width:52px" title="Taille du texte des cotes et étiquettes (px)"> px
+      <select class="btn sm" data-dim="ff" title="Police des cotes et étiquettes">${Object.entries(fontsOf()).map(([k, f]) => `<option value="${k}"${(D.ff || 'sans') === k ? ' selected' : ''}>${f[0]}</option>`).join('')}</select> <label class="hint0"><input type="checkbox" data-dimb="1"${D.b ? ' checked' : ''}> gras</label></div>`;
+}
+function dispAct3(b) {
+  const d = b.dataset;
+  if (d.cutren) { const c = M.cuts[d.cutren]; const n = prompt('Nom de la coupe', c.nom); if (n && n.trim()) doOp(m => { m.cuts[d.cutren].nom = n.trim().slice(0, 60); }); return true; }
+  if (d.cutdel) { doOp(m => { delete m.cuts[d.cutdel]; if (m.cut && m.cut.id === d.cutdel) delete m.cut; if (!Object.keys(m.cuts).length) delete m.cuts; }); return true; }
+  return false;
+}
+function dispChange3(t) {
+  const d = t.dataset;
+  if (d.cut != null) { const id = d.cut; doOp(m => { if (!id) { if (m.cut) m.cut.on = false; return; } if (id === '_') { m.cut.on = true; return; } cutsNorm(m); const c = m.cuts[id]; m.cut = { p: c.p, n: c.n, on: true, id }; }); dispPanel(); return true; }
+  if (d.cutfill) { rootSet(m => { if (t.checked) delete m.cutFill; else m.cutFill = false; }); dispPanel(); return true; }
+  if (d.cutfc) { rootSet(m => { m.cutFC = t.value; }); return true; }
+  if (d.ed) { ST.edges = { ...(ST.edges || {}), [d.ed]: t.checked }; rebuild(); save(); return true; }
+  if (d.bg) { ST.bg = { ...(ST.bg || {}), [d.bg]: t.checked }; envApply(); save(); return true; }
+  if (d.bgc) { ST.bg = { ...(ST.bg || {}), [d.bgc]: t.value }; envApply(); save(); return true; }
+  if (d.dimb) { rootSet(m => { m.dimSt = { ...(m.dimSt || {}) }; if (t.checked) m.dimSt.b = true; else delete m.dimSt.b; }); dispPanel(); return true; }
+  if (d.dim) { let v = t.value; if (d.dim === 'fs') { v = Math.max(8, Math.min(32, Math.round(+v) || 12)); } rootSet(m => { m.dimSt = { ...(m.dimSt || {}), [d.dim]: v }; }); dispPanel(); return true; }
+  return false;
+}
+
+/* ---- cotes : extrémités, points d'ancrage des lignes de repère, texte ---- */
+var ADOTS;
+/* polices proposées pour les cotes et étiquettes (polices du système) */
+function fontsOf() { return { sans: ['Sans empattement', 'system-ui, sans-serif'], serif: ['Avec empattement', 'Georgia, "Times New Roman", serif'], narrow: ['Étroite', '"Arial Narrow", "Roboto Condensed", "Helvetica Neue", sans-serif'], mono: ['Chasse fixe', 'ui-monospace, Consolas, monospace'], hand: ['Manuscrite', '"Segoe Print", "Comic Sans MS", "Bradley Hand", cursive'] }; }
+function dimEnds(dl, A2, B2, u, o, t) {
+  const e = (rootM().dimSt || {}).end || 'tick';
+  if (e === 'tick') dl.push(...vsub(A2, t), ...vadd(A2, t), ...vsub(B2, t), ...vadd(B2, t));
+  else if (e === 'arrow') { const L = 0.16, pz = vlen(o) > 1e-9 ? vnorm(o) : vnorm(Math.abs(u[2]) > .9 ? vcross(u, [1, 0, 0]) : vcross(u, [0, 0, 1])), w = vmul(pz, L * .32);
+    for (const [P, s] of [[A2, 1], [B2, -1]]) { const b = vadd(P, vmul(u, s * L)); dl.push(...P, ...vadd(b, w), ...P, ...vsub(b, w)); } }
+  else if (e === 'dot') (ADOTS = ADOTS || []).push(A2, B2);
+}
+function annoMore(grp) {
+  const P = (ADOTS || []).slice(); ADOTS = [];
+  for (const k in M.an || {}) { const a = M.an[k]; if ((a.k === 'txt' && vdist(a.a, a.q) > 1e-6) || a.k === 'rad') P.push(a.a); }
+  if (!P.length) return; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P.flat(), 3));
+  grp.add(new THREE.Points(g, new THREE.PointsMaterial({ color: 0x1f3a5f, size: 6, sizeAttenuation: false })));
+}
+function lblStyle(el, a) {
+  const D = rootM().dimSt || {}, fs = (D.fs || 12) + 'px', ff = (fontsOf()[D.ff] || fontsOf().sans)[1], fw = D.b ? '600' : ''; if (el.style.fontSize !== fs) el.style.fontSize = fs; if (el.style.fontFamily !== ff) el.style.fontFamily = ff; if (el.style.fontWeight !== fw) el.style.fontWeight = fw;
+  let tr = '';
+  if (a.k === 'dim' && D.al === 'line') { const s1 = toScreen(vadd(a.a, a.o)), s2 = toScreen(vadd(a.b, a.o)); if (s1 && s2) { let g = Math.atan2(s2[1] - s1[1], s2[0] - s1[0]) * 180 / Math.PI; if (g > 90) g -= 180; if (g <= -90) g += 180; tr = `translate(-50%,-50%) rotate(${g.toFixed(1)}deg)`; } }
+  if (el.style.transform !== tr) el.style.transform = tr;
+}
+
+/* ---- vues : affichage mémorisé ---- */
+function sceneState() {
+  const R = rootM(), J = x => JSON.parse(JSON.stringify(x));
+  return { style: ST.style, aff: affOf(), sun: R.sun ? J(R.sun) : null, tags: Object.fromEntries(Object.entries(R.tags || {}).map(([k, t]) => [k, t.vis !== false])), hid: Object.keys(R.G || {}).filter(g => R.G[g].hid), cut: R.cut ? J(R.cut) : null };
+}
+/* l'affichage de la vue est appliqué sans entrer dans l'annulation (comme un changement de point de vue) */
+function sceneApply(st) {
+  const R = rootM(), J = x => JSON.parse(JSON.stringify(x));
+  if (st.style) ST.style = st.style; if (st.aff) affSet(st.aff);
+  if ('sun' in st) { if (st.sun) R.sun = J(st.sun); else delete R.sun; }
+  if (st.tags) for (const k in R.tags || {}) if (k in st.tags) R.tags[k].vis = st.tags[k];
+  if (st.hid) { const H = new Set(st.hid); for (const g in R.G || {}) { if (H.has(g)) R.G[g].hid = true; else delete R.G[g].hid; } }
+  if ('cut' in st && !ST.ctx) { if (st.cut) R.cut = J(st.cut); else delete R.cut; }
+  clearMatCache(); changed(); dispPanel();
+}
+function sceneStHtml(sc) {
+  const st = sc.st, SN = Object.fromEntries(STYLES); let sum = '';
+  if (st) { const p = [SN[st.style] || 'Matériaux']; if (st.sun && st.sun.on) p.push('ombres'); if (st.cut && st.cut.on) p.push(st.cut.id && M.cuts && M.cuts[st.cut.id] ? M.cuts[st.cut.id].nom : 'coupe'); const e = st.aff && st.aff.edges || {}; if (e.prof) p.push('profils'); const b = st.aff && st.aff.bg || {}; if (b.sky || b.ground) p.push('ciel et sol'); if (st.hid && st.hid.length) p.push(st.hid.length + ' masqué(s)'); sum = p.join(', '); }
+  return `<label class="r hint0" title="Style, arêtes, arrière-plan, ombres, balises visibles, objets masqués et coupe active"><input type="checkbox" data-k="st"${st ? '' : ' disabled'}${st && !sc.noSt ? ' checked' : ''}> Affichage mémorisé${st ? ' : ' + escH(sum) : ' : pas encore (« Mettre à jour »)'}</label>`;
+}
+
+/* ---- position de la texture : f.tx = { x, y (m), a (°), s (échelle) } sur les faces choisies ---- */
+function texOfFace(f) { const d = f && f.m ? matOf(rootM(), f.m) : null; return d && d.tex ? d : null; }
+function texOpen() { ['dispP', 'nivP', 'sunP', 'compP', 'imgP', 'matP', 'structP', 'solP', 'envP', 'bgP'].forEach(x => $('#' + x).hidden = true); $('#texP').hidden = false; texPanel(); }
+var TXSTEP;
+function texPanel() {
+  const el = $('#texP'); if (!el || el.hidden) return; const fs = [...ST.sel.f].filter(k => M.f[k] && texOfFace(M.f[k])), f0 = fs.length ? M.f[fs[0]] : null, t = (f0 && f0.tx) || {}, st = TXSTEP || 0.1;
+  panel('texP', `<div class="vhead"><b>Position de la texture</b><button class="btn sm" data-a="x">Fermer ×</button></div>
+    ${!fs.length ? '<div class="hint0">Sélectionnez une ou plusieurs faces couvertes d\'une texture (image), puis réglez ici sa position.</div>' : `
+    <div class="hint0">${fs.length} face${fs.length > 1 ? 's' : ''} texturée${fs.length > 1 ? 's' : ''} : « ${escH(texOfFace(f0).nom)} ». Les boutons agissent sur chaque face ; les cases donnent la même valeur à toutes.</div>
+    <div class="r"><b>Décaler</b> <button class="btn sm" data-tx="l" title="Vers la gauche">←</button><button class="btn sm" data-tx="r" title="Vers la droite">→</button><button class="btn sm" data-tx="d" title="Vers le bas">↓</button><button class="btn sm" data-tx="u" title="Vers le haut">↑</button> <span class="hint0">pas</span> <input type="text" inputmode="decimal" data-txstep="1" value="${numL(st)}" style="width:56px"> ${UNIT}</div>
+    <div class="r"><span class="hint0">X</span> <input type="text" inputmode="decimal" data-txk="x" value="${numL(+t.x || 0)}" style="width:64px"> <span class="hint0">Y</span> <input type="text" inputmode="decimal" data-txk="y" value="${numL(+t.y || 0)}" style="width:64px"> ${UNIT}</div>
+    <div class="r"><b>Tourner</b> <button class="btn sm" data-tx="ccw">⟲ 15°</button><button class="btn sm" data-tx="cw">⟳ 15°</button> <input type="text" inputmode="decimal" data-txk="a" value="${String(+t.a || 0).replace('.', ',')}" style="width:56px"> °</div>
+    <div class="r"><b>Échelle</b> <button class="btn sm" data-tx="sm">−</button><button class="btn sm" data-tx="lg">+</button> <input type="text" inputmode="decimal" data-txk="s" value="${Math.round((+t.s || 1) * 100)}" style="width:56px"> %</div>
+    <div class="r"><b>Étirer</b> <span class="hint0">hauteur / largeur</span> <button class="btn sm" data-tx="ksm" title="Moins haute">−</button><button class="btn sm" data-tx="klg" title="Plus haute">+</button> <input type="text" inputmode="decimal" data-txk="k" value="${Math.round((+t.k || 1) * 100)}" style="width:56px"> %</div>
+    <div class="r"><button class="btn sm" data-tx="mouse" title="Glisser sur la face : déplacer l'image ; Maj : tourner ; Ctrl : agrandir ou réduire">Régler à la souris</button><button class="btn sm" data-tx="reset">Réinitialiser</button></div>`}`);
+  const apply = fn => doOp(m => { for (const k of fs) if (m.f[k]) { const x = { x: 0, y: 0, a: 0, s: 1, k: 1, ...(m.f[k].tx || {}) }; fn(x); texSet(m.f[k], x); } });
+  el.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.a === 'x') { el.hidden = true; return; } const a = b.dataset.tx; if (!a) return; const s = TXSTEP || 0.1; if (a === 'mouse') { setTool('texdrag'); return; }
+    apply(x => { if (a === 'l') x.x += s; else if (a === 'r') x.x -= s; else if (a === 'd') x.y += s; else if (a === 'u') x.y -= s; else if (a === 'ccw') x.a += 15; else if (a === 'cw') x.a -= 15; else if (a === 'sm') x.s /= 1.25; else if (a === 'lg') x.s *= 1.25; else if (a === 'ksm') x.k /= 1.1; else if (a === 'klg') x.k *= 1.1; else if (a === 'reset') { x.x = x.y = x.a = 0; x.s = x.k = 1; } });
+    texPanel(); cv.focus(); };
+  el.onchange = e => { const t2 = e.target; if (t2.dataset.txstep) { const v = parseLen(t2.value); if (v > 0) TXSTEP = v; texPanel(); return; } const k = t2.dataset.txk; if (!k) return;
+    const v = k === 'x' || k === 'y' ? parseLen(t2.value) : parseFloat(String(t2.value).replace(',', '.')); if (!isFinite(v) || (k === 's' && v <= 0)) { texPanel(); return; } if (k === 'k' && v <= 0) { texPanel(); return; } apply(x => { x[k] = k === 's' || k === 'k' ? v / 100 : v; }); texPanel(); };
+}
+/* réglage arrondi et enregistré sur la face (rien si la texture est à sa place d'origine) */
+function texSet(f, x) { x.a = ((x.a % 360) + 360) % 360; const r = { x: mm(x.x || 0), y: mm(x.y || 0), a: Math.round((x.a || 0) * 100) / 100, s: Math.round((x.s || 1) * 1e4) / 1e4, k: Math.round((x.k || 1) * 1e4) / 1e4 }; if (r.k === 1) delete r.k; if (!r.x && !r.y && !r.a && r.s === 1 && !r.k) delete f.tx; else f.tx = r; }
+/* ---- texture à la souris : glisser sur une face texturée ; Maj : tourner, Ctrl : agrandir ou réduire, autour du point saisi ---- */
+TOOLS.texdrag = {
+  s: null, label: 'Mesures',
+  hint() { return this.s ? (this.s.mode === 'rot' ? 'Glissez de côté : rotation de l\'image autour du point saisi (crans de 15°)' : this.s.mode === 'scale' ? 'Glissez vers le haut ou le bas : agrandir ou réduire l\'image autour du point saisi' : 'Glissez : l\'image suit la souris · relâchez pour finir') : 'Glisser sur une face texturée : déplacer l\'image · Maj : tourner · Ctrl : agrandir ou réduire (sur les faces sélectionnées, si la face en fait partie)'; },
+  busy() { return !!this.s; }, reset() { if (this.s) { this.s = null; show(M); } },
+  move(sx, sy, ev) {
+    if (!this.s) { const h = pickFace(sx, sy); hover(h && !isG(h.fid) && texOfFace(M.f[h.fid]) ? { fid: h.fid } : null); return; }
+    const S = this.s, r = setRay(sx, sy), q = rayPlane(r.o, r.d, S.p0, S.n) || rayPlane(r.o, r.d, S.p0, vmul(S.n, -1)); if (!q) return;
+    let da = 0, k = 1; if (S.mode === 'rot') { da = (sx - S.sx) * 0.5; const g = Math.round(da / 15) * 15; if (Math.abs(da - g) < 2) da = g; da = Math.round(da); } else if (S.mode === 'scale') k = Math.exp(-(sy - S.sy) * 0.01);
+    const m = JSON.parse(S.base); S.out = {};
+    for (const key of S.keys) { const f = m.f[key]; if (!f) continue; const b = basis(faceN(m, f)), x0 = { x: 0, y: 0, a: 0, s: 1, ...(f.tx || {}) };
+      let x; if (S.mode === 'move') { const d = vsub(q, S.p0); x = { ...x0, x: x0.x + vdot(d, b.u), y: x0.y + vdot(d, b.v) }; } else x = texAbout(x0, vdot(S.p0, b.u), vdot(S.p0, b.v), da, k);
+      texSet(f, x); S.out[key] = f.tx || null; }
+    show(m); hover(null); marker({ p: q, type: 'plane' }, S.mode === 'rot' ? da + '°' : S.mode === 'scale' ? Math.round(k * 100) + ' %' : fmtL(vdist(q, S.p0)));
+  },
+  down(sx, sy, ev) {
+    if (this.s) { this.up(); return; } const h = pickFace(sx, sy); if (!h || isG(h.fid) || !M.f[h.fid] || !texOfFace(M.f[h.fid])) { setStatus('Cliquez une face couverte d\'une texture (image)'); return; }
+    const sel = [...ST.sel.f].filter(k => M.f[k] && texOfFace(M.f[k])), keys = sel.includes(String(h.fid)) ? sel : [String(h.fid)];
+    this.s = { keys, p0: h.p, n: faceN(M, M.f[h.fid]), sx, sy, base: JSON.stringify(M), mode: ev && ev.shiftKey ? 'rot' : ev && (ev.ctrlKey || ev.metaKey) ? 'scale' : 'move' }; hover(null); hint(this.hint());
+  },
+  up() { const S = this.s; if (!S) return; this.s = null; marker(null); if (!S.out) { show(M); hint(this.hint()); return; } const out = S.out;
+    doOp(m => { for (const k in out) if (m.f[k]) { if (out[k]) m.f[k].tx = out[k]; else delete m.f[k].tx; } }); texPanel(); hint(this.hint()); }
+};
+
+(function init7() {
+  if (!ST.edges) affSet(null);
+  window.TM7 = { affOf, affSet, sceneState, sceneApply, envApply, profPrep, updateProfiles, cutsNorm, texPanel, texOpen };
+  rebuild();
+})();
 
 </script>
 </body>
