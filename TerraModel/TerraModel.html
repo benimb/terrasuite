@@ -203,7 +203,10 @@ html.ts-embed .brand small{display:none}
         <button id="bBgM">Image de fond…<span class="k">plan scanné, vue aérienne</span></button>
         <button id="bSave">Enregistrer une copie<span class="k">Ctrl+S</span></button>
         <hr>
+        <button id="bMepM">Mise en page et PDF…<span class="k">à l'échelle, cartouche</span></button>
+        <button id="bPcM">Pièces du permis (PC2, PC3, PC5)…</button>
         <button id="bIfc">Exporter en IFC (BIM)<span class="k">Revit, ArchiCAD…</span></button>
+        <button id="bCsv">Rapport des entités (CSV)<span class="k">Excel</span></button>
         <button id="bObj">Exporter en OBJ<span class="k">Blender, SketchUp…</span></button>
         <button id="bDxf">Exporter en DXF 2D<span class="k">plan, coupe, élévation</span></button>
         <button id="bImgM">Image de la vue (PNG)…</button>
@@ -276,6 +279,7 @@ html.ts-embed .brand small{display:none}
             <button id="bComp">Composants de la maquette…</button>
             <button id="bNiv">Niveaux et surfaces de plancher…</button>
             <button id="bBg">Images de fond…</button>
+            <button id="bMep">Mise en page…</button>
             <hr>
             <button id="bZPrev">Zoom précédent</button>
             <button id="bProj">Perspective</button>
@@ -298,7 +302,7 @@ html.ts-embed .brand small{display:none}
         <div class="vsel r" id="vsel"></div>
         <div id="vlist"></div>
       </aside>
-      <aside class="vpanel" id="dispP" hidden aria-label="Affichage"></aside><aside class="vpanel" id="bgP" hidden aria-label="Images de fond"></aside><aside class="vpanel" id="texP" hidden aria-label="Position de la texture"></aside><aside class="vpanel" id="structP" hidden aria-label="Structure de la maquette"></aside><aside class="vpanel" id="solP" hidden aria-label="Solides"></aside><aside class="vpanel" id="envP" hidden aria-label="Enveloppe constructible"></aside><aside class="vpanel" id="matP" hidden aria-label="Matériaux"></aside><aside class="vpanel" id="sunP" hidden aria-label="Ombres"></aside><aside class="vpanel" id="compP" hidden aria-label="Composants"></aside><aside class="vpanel" id="imgP" hidden aria-label="Image"></aside><aside class="vpanel" id="nivP" hidden aria-label="Niveaux"></aside><div id="annot"></div>
+      <aside class="vpanel" id="dispP" hidden aria-label="Affichage"></aside><aside class="vpanel" id="bgP" hidden aria-label="Images de fond"></aside><aside class="vpanel" id="texP" hidden aria-label="Position de la texture"></aside><aside class="vpanel" id="mepP" hidden aria-label="Mise en page"></aside><aside class="vpanel" id="structP" hidden aria-label="Structure de la maquette"></aside><aside class="vpanel" id="solP" hidden aria-label="Solides"></aside><aside class="vpanel" id="envP" hidden aria-label="Enveloppe constructible"></aside><aside class="vpanel" id="matP" hidden aria-label="Matériaux"></aside><aside class="vpanel" id="sunP" hidden aria-label="Ombres"></aside><aside class="vpanel" id="compP" hidden aria-label="Composants"></aside><aside class="vpanel" id="imgP" hidden aria-label="Image"></aside><aside class="vpanel" id="nivP" hidden aria-label="Niveaux"></aside><div id="annot"></div>
       <div class="ctxbar" id="ctxBar" hidden></div><div class="ctxbar iso" id="isoBar" hidden></div><div class="selbar" id="selBar" hidden></div><div class="imp" id="imp" hidden></div>
       <div class="info" id="info"></div>
       <div class="help" id="help" hidden></div>
@@ -1114,9 +1118,31 @@ function texUV(tx, U, V) { if (!tx) return [U, V]; const a = -(+tx.a || 0) * Mat
 /* réglage de la texture autour d'un point fixe (U0, V0) : rotation da (degrés) et facteur k ; le point de l'image sous le point fixe ne bouge pas */
 function texAbout(tx, U0, V0, da, k) { const r = da * Math.PI / 180, wx = U0 - (+tx.x || 0), wy = V0 - (+tx.y || 0), c = Math.cos(r), s = Math.sin(r); return { ...tx, x: U0 - k * (wx * c - wy * s), y: V0 - k * (wx * s + wy * c), a: (+tx.a || 0) + da, s: (+tx.s || 1) * k }; }
 
+
+/* ================= 0.18 : lot 3 ================= */
+/* composant collé sur une face : P point de pose, n normale de la face, u et v son repère (u horizontal, v vers le haut sur un mur) ;
+   glue 'v' (mur) : la largeur du composant suit u, sa hauteur (Z) suit v, son épaisseur (son côté horizontal le plus mince) entre dans le mur ;
+   glue 'h' (sol, plafond, toiture) : X suit u, Y suit v, Z suit n. Rend { A (matrice), t (origine), w, h (ouverture dans le plan de la face) } */
+function gluePose(def, P, n, u, v, glue) {
+  const V = Object.values(def.m.v); if (!V.length) return null; const ext = [0, 1, 2].map(i => Math.max(...V.map(p => p[i])) - Math.min(...V.map(p => p[i]))), lo = [0, 1, 2].map(i => Math.min(...V.map(p => p[i])));
+  let iw, ih, it, s; if (glue === 'v') { it = ext[0] <= ext[1] ? 0 : 1; iw = 1 - it; ih = 2; s = -1; } else { iw = 0; ih = 1; it = 2; s = 1; }
+  const col = []; col[iw] = u.slice(); col[ih] = v.slice(); col[it] = vmul(n, s); let A = [0, 1, 2].map(i => [col[0][i], col[1][i], col[2][i]]), t = vsub(P, matV(A, lo));
+  if (matDet(A) < 0) { col[iw] = vmul(u, -1); A = [0, 1, 2].map(i => [col[0][i], col[1][i], col[2][i]]); t = vsub(vadd(P, vmul(u, ext[iw])), matV(A, lo)); }
+  return { A, t, w: ext[iw], h: ext[ih], e: ext[it] };
+}
+/* pose de l'instance ; si cut et que la face fid (de M) reçoit toute l'ouverture : la face est percée, à travers le mur s'il a une face opposée */
+function placeComp(M, did, P, n, u, v, glue, fid, cut) {
+  const def = M.D && M.D[did]; if (!def) return null; const g = gluePose(def, P, n, u, v, glue); if (!g) return null;
+  M.G = M.G || {}; const gid = 'g' + (M.n++); M.G[gid] = { nom: def.nom, t: g.t, m: instanceModel(def, g.A), def: did, R: g.A }; let res = { gid, cut: false };
+  if (cut && fid != null && M.f[fid]) { const pts = [P, vadd(P, vmul(u, g.w)), vadd(vadd(P, vmul(u, g.w)), vmul(v, g.h)), vadd(P, vmul(v, g.h))], f = M.f[fid];
+    const ok = Math.abs(vdot(faceN(M, f), vsub(P, M.v[f.o[0]]))) < 1e-4 && pts.every(p => classifyPoint(M, f, p, 1e-6) !== 'out') && classifyPoint(M, f, vadd(P, vmul(vadd(vmul(u, g.w), vmul(v, g.h)), .5)), 1e-6) === 'in';
+    if (!ok) res.why = 'l\'ouverture déborde de la face'; else { const nf = addShape(M, pts, faceN(M, f), fid); if (nf != null && M.f[nf]) { const d = throughDepth(M, nf, true); if (d) { pushPull(M, nf, -d); res.thru = d; } else { deleteFace(M, nf); cleanup(M); } res.cut = true; } } }
+  return res;
+}
+
 </script>
 <script>
-const APP_VERSION = '0.17';
+const APP_VERSION = '0.18';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const NF2 = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 /* unités : la maquette est en mètres ; les longueurs s'affichent et se saisissent dans l'unité choisie (m, cm, mm) ; surfaces en m², volumes en m³ */
@@ -1148,7 +1174,7 @@ let saveT = null;
 function save() {
   clearTimeout(saveT); saveT = setTimeout(() => {
     const old = PR.recs[PR.rid];
-    PR.recs[PR.rid] = { id: PR.rid, projetId: PR.rid === LIBRE ? null : PR.rid, nom: PR.projet ? projLabel(PR.projet) : (old && old.nom) || 'Maquette sans projet', version: APP_VERSION, maj: new Date().toISOString(), model: rootModel(), segs: ST.segs, units: UNIT, scenes: ST.scenes, imgs: imgsOf(rootModel()), surf: { ...surfaces(flatModel(sansTerrain(rootModel()))), niveaux: ST.ctx ? (old && old.surf && old.surf.niveaux) : nivAreas().map(n => ({ nom: n.nom, z: n.z, surface: Math.round(n.sdp * 100) / 100, brute: Math.round(n.brute * 100) / 100 })), emprise: ST.ctx ? (old && old.surf && old.surf.emprise) : Math.round(empriseM() * 100) / 100 }, style: ST.style, aff: affOf(), cam: camJSON() };
+    PR.recs[PR.rid] = { id: PR.rid, projetId: PR.rid === LIBRE ? null : PR.rid, nom: PR.projet ? projLabel(PR.projet) : (old && old.nom) || 'Maquette sans projet', version: APP_VERSION, maj: new Date().toISOString(), model: rootModel(), segs: ST.segs, units: UNIT, scenes: ST.scenes, imgs: imgsOf(rootModel()), mep: ST.mep || undefined, surf: { ...surfaces(flatModel(sansTerrain(rootModel()))), niveaux: ST.ctx ? (old && old.surf && old.surf.niveaux) : nivAreas().map(n => ({ nom: n.nom, z: n.z, surface: Math.round(n.sdp * 100) / 100, brute: Math.round(n.brute * 100) / 100 })), emprise: ST.ctx ? (old && old.surf && old.surf.emprise) : Math.round(empriseM() * 100) / 100 }, style: ST.style, aff: affOf(), cam: camJSON() };
     storeRecs(); if (HAS_LINK) { clearTimeout(PR.pushT); PR.pushT = setTimeout(() => TSLink.push('terramodel', 'maquettes', syncView(), { projet: r => r.projetId }), 1500); }
   }, 300);
 }
@@ -1161,6 +1187,7 @@ async function pullRemote() {
   for (const rid of res.removed || []) delete PR.recs[rid];
   storeRecs(); const cur = PR.recs[PR.rid];
   if (cur && JSON.stringify(cur.scenes || []) !== JSON.stringify(ST.scenes)) { ST.scenes = cur.scenes || []; renderScenes(); }
+  if (cur && cur.mep && JSON.stringify(cur.mep) !== JSON.stringify(ST.mep || null)) { ST.mep = cur.mep; if (!$('#mepP').hidden) mepPanel(); }
   if (ST.ctx) return; // groupe ouvert : la mise à jour attend sa fermeture
   if (cur && JSON.stringify(cur.model) !== before) { const T = TOOLS[ST.tool]; if (T && T.busy && T.busy()) cancelTool(); M = cur.model; M.l = M.l || {}; ST.undo.push(before); ST.redo.length = 0; ST.last = null; clearSel(); changed(); setStatus('Maquette mise à jour depuis un autre appareil', 'ok'); }
 }
@@ -1172,7 +1199,7 @@ async function openRid(rid) {
   PR.rid = rid; PR.opened = true; PR.projet = rid !== LIBRE && HAS_TSP ? await TSP.get(rid) : null;
   const rec = PR.recs[rid];
   if (rec && rec.model) { try { loadData(rec); } catch (e) { M = newModel(); changed(); setView('iso'); } }
-  else { M = newModel(); ST.scenes = []; ST.scene = null; renderScenes(); ST.undo.length = 0; ST.redo.length = 0; ST.last = null; clearSel(); changed(); frameView({ c: [0, 0, 1], r: 7 }, VIEWS.iso); }
+  else { M = newModel(); ST.mep = null; ST.scenes = []; ST.scene = null; renderScenes(); ST.undo.length = 0; ST.redo.length = 0; ST.last = null; clearSel(); changed(); frameView({ c: [0, 0, 1], r: 7 }, VIEWS.iso); }
   projUI();
 }
 async function projUI() {
@@ -1922,7 +1949,7 @@ function setTool(t, keep) {
   const sg = t === 'circle' || t === 'poly' || t === 'arc' || t === 'arc3' || t === 'pie'; $('#segsL').hidden = !sg; if (sg) { $('#segsT').textContent = t === 'poly' ? 'Côtés' : 'Segments'; $('#segs').value = ST.segs[t === 'arc3' || t === 'pie' ? 'arc' : t]; } ST.lock = null; if (!keep && ST.last && ST.last.arr) ST.last.arr = null; updateAnnot();
   cv.style.cursor = t === 'orbit' || t === 'pan' || t === 'look' || t === 'walk' ? 'grab' : t === 'select' ? 'default' : 'crosshair'; hover(null);
   if (T.start) T.start();
-  if (t === 'paint') { ['dispP', 'nivP', 'sunP', 'compP', 'imgP', 'structP', 'solP', 'bgP', 'texP'].forEach(id => $('#' + id).hidden = true); $('#matP').hidden = false; matPanel(); }
+  if (t === 'paint') { ['dispP', 'nivP', 'sunP', 'compP', 'imgP', 'structP', 'solP', 'bgP', 'texP', 'mepP'].forEach(id => $('#' + id).hidden = true); $('#matP').hidden = false; matPanel(); }
 }
 
 /* ================= Souris, toucher ================= */
@@ -2478,10 +2505,10 @@ function closedVolume(m) {
 /* ================= Fichiers ================= */
 const stamp = () => new Date().toISOString().slice(0, 10);
 function dl(name, text, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
-function saveFile() { dl(`TerraModel ${stamp()}.json`, JSON.stringify({ app: 'TerraModel', version: APP_VERSION, units: UNIT, scenes: ST.scenes, model: rootModel(), imgs: imgsOf(rootModel()), style: ST.style, aff: affOf(), cam: camJSON(), segs: ST.segs }), 'application/json'); setStatus('Maquette enregistrée', 'ok'); }
+function saveFile() { dl(`TerraModel ${stamp()}.json`, JSON.stringify({ app: 'TerraModel', version: APP_VERSION, units: UNIT, scenes: ST.scenes, model: rootModel(), imgs: imgsOf(rootModel()), mep: ST.mep || undefined, style: ST.style, aff: affOf(), cam: camJSON(), segs: ST.segs }), 'application/json'); setStatus('Maquette enregistrée', 'ok'); }
 function loadData(d) {
   if (!d || !d.model || !d.model.v || !d.model.f) throw new Error('fichier TerraModel attendu');
-  ST.ctx = null; ST.root = null; M = d.model; M.l = M.l || {}; if (d.imgs) Object.assign(IMGD, d.imgs); ST.style = d.style || 'mat'; affSet(d.aff); clearMatCache(); ST.undo.length = 0; ST.redo.length = 0; ST.last = null; if (d.segs) Object.assign(ST.segs, d.segs); setUnit(d.units || 'm', true); ST.scenes = Array.isArray(d.scenes) ? d.scenes : []; ST.scene = null; renderScenes();
+  ST.ctx = null; ST.root = null; M = d.model; M.l = M.l || {}; if (d.imgs) Object.assign(IMGD, d.imgs); ST.mep = d.mep || null; ST.style = d.style || 'mat'; affSet(d.aff); clearMatCache(); ST.undo.length = 0; ST.redo.length = 0; ST.last = null; if (d.segs) Object.assign(ST.segs, d.segs); setUnit(d.units || 'm', true); ST.scenes = Array.isArray(d.scenes) ? d.scenes : []; ST.scene = null; renderScenes();
   clearSel(); changed();
   if (d.cam && d.cam.p) applyCam(d.cam); else setView('iso');
 }
@@ -2553,6 +2580,10 @@ const HELP = `<h3>Unités</h3><table>
 <tr><td>Caméras</td><td>Après avoir bougé la vue depuis un onglet, « ⟳ Mettre à jour » à côté de l'onglet l'enregistre d'un geste. « Vues et caméras… » ouvre la liste des vues avec vignettes : renommer, voir, mettre à jour, monter, descendre, supprimer. Caméras au format de TerraGeo (position, point visé, focale 24×36, hauteur d'œil), inclinaison 0° par défaut (visée horizontale, verticales droites) : sur le petit plan, toucher une caméra (son point ou son champ) la sélectionne, avec « Supprimer » sous le plan (ou la touche Suppr) ; glisser une caméra la déplace, la poignée blanche la tourne ; glisser depuis un endroit vide en pose une nouvelle, un simple toucher dans le vide désélectionne. « + Caméra » la pose à l'endroit de la vue actuelle.</td></tr>
 <tr><td>Coupe</td><td>Outil Coupe : clic sur une face, ce qui est devant est caché et le trait de coupe s'affiche en rouge, les parties coupées remplies ; tapez une distance pour l'enfoncer. Chaque coupe est nommée (Coupe 1, Coupe 2…) : Affichage › Coupes pour choisir la coupe active, renommer, supprimer, régler le remplissage. Bouton « Coupe » : l'activer ou la désactiver.</td></tr>
 <tr><td>Affichage</td><td>Arêtes : profils (contours épais), arêtes arrière en tireté, arêtes prolongées. Arrière-plan : ciel, sol, brouillard. Une vue enregistrée garde le style, les arêtes, l'arrière-plan, les ombres, les balises visibles, les objets masqués et la coupe active (case « Affichage mémorisé » dans Vues et caméras).</td></tr>
+<tr><td>Composants collés</td><td>Outils de vue › Composants : « Collage » (murs, sols et plafonds, toutes les faces) et « découpe l'ouverture ». « Poser » : clic sur la face, le point visé est le coin bas gauche ; le composant s'oriente sur la face, son côté le plus mince entre dans le mur, et l'ouverture est percée à travers le mur (fenêtres, portes en pied de mur). Pour la déplacer ensuite, annulez et reposez : l'ouverture ne suit pas.</td></tr>
+<tr><td>Mise en page</td><td>Fichier › Mise en page et PDF : pages A4 à A0, fenêtres de vues à l'échelle (plan, façades, coupes, vues enregistrées ; une vue en perspective donne une image), glissées sur l'aperçu ; cartouche avec l'agence (fiche « Mon agence » de TerraContacts) et le projet ; échelle graphique, nord. PDF en traits vectoriels, lignes cachées retirées, parties coupées remplies : imprimez-le à 100 % (taille réelle). DXF de la page en millimètres.</td></tr>
+<tr><td>Permis</td><td>Fichier › Pièces du permis : PC2 plan de masse, PC3 coupe (coupe verticale existante, sinon une coupe créée au milieu), PC5 quatre façades à la même échelle, A3 paysage avec cartouche. À compléter (cotes, terrain naturel et fini, raccordements) avant le dépôt.</td></tr>
+<tr><td>Rapport, IFC</td><td>Fichier › Rapport des entités : CSV pour Excel (groupes et composants, matériaux et surfaces, niveaux, totaux). Barre de sélection, groupes : type IFC (mur, dalle, toiture, poteau, poutre, porte, fenêtre, escalier, garde-corps, mobilier…), sinon déduit du nom, repris à l'export IFC.</td></tr>
 <tr><td>Texture</td><td>Barre de sélection, faces texturées : « Texture… » décale, tourne, met à l'échelle et étire (hauteur / largeur) l'image sur les faces choisies ; « Régler à la souris » : glisser sur la face déplace l'image, Maj : la tourne, Ctrl : l'agrandit ou la réduit, autour du point saisi.</td></tr>
 <tr><td>Niveaux</td><td>Niveaux du projet (RDC, R+1…, ou « Répartir » par hauteur d'étage) et surface de plancher brute de chacun, reprise par l'estimation. « Plan » : coupe à 1,20 m au-dessus du niveau, vue de dessus.</td></tr>
 <tr><td>Affichage</td><td>Balises posées sur les groupes (Existant, Projet, Tracé…) à afficher ou masquer ; objets masqués ; guides ; coupe.</td></tr>
@@ -2761,14 +2792,18 @@ function compPanel() {
   const el = $('#compP'); if (!el || el.hidden) return; const R = rootM(), D = R.D || {}, ids = Object.keys(D);
   panel('compP', `<div class="vhead"><b>Composants</b><button class="btn sm" data-a="x">Fermer ×</button></div>
     <div class="hint0">Un composant est un groupe dont toutes les copies restent liées : en modifier une (double-clic) modifie les autres à la fermeture. Pour en créer un : sélectionnez un groupe, « Composant ». Copier une instance (M avec Ctrl, ou Ctrl+C) donne une nouvelle instance.</div>
-    ${ids.map(id => `<div class="r"><b style="flex:1">${escH(D[id].nom)}</b><small class="hint0">${instances(R, id).length} instance(s)</small><button class="btn sm" data-sel="${id}">Sélectionner</button><button class="btn sm" data-place="${id}">Placer</button><button class="btn sm" data-ren="${id}">Renommer</button></div>`).join('') || '<div class="hint0">Aucun composant dans la maquette.</div>'}`);
+    ${ids.map(id => `<div class="r"><b style="flex:1">${escH(D[id].nom)}</b><small class="hint0">${instances(R, id).length} instance(s)</small><button class="btn sm" data-sel="${id}">Sélectionner</button><button class="btn sm" data-place="${id}" title="${D[id].glue ? 'Poser sur une face (collé' + (D[id].cut ? ', ouverture percée' : '') + ')' : 'Placer au curseur'}">${D[id].glue ? 'Poser' : 'Placer'}</button><button class="btn sm" data-ren="${id}">Renommer</button></div>
+    <div class="r" style="margin:-2px 0 6px 8px"><span class="hint0">Collage</span> <select class="btn sm" data-glue="${id}" title="Plan de liaison : sur quelles faces le composant se pose">${[['', 'aucun'], ['v', 'murs (vertical)'], ['h', 'sols, plafonds (horizontal)'], ['a', 'toutes les faces']].map(([k, n]) => `<option value="${k}"${(D[id].glue || '') === k ? ' selected' : ''}>${n}</option>`).join('')}</select> <label class="hint0" title="À la pose, l'ouverture est percée dans la face, à travers le mur"><input type="checkbox" data-cut="${id}"${D[id].cut ? ' checked' : ''}${D[id].glue ? '' : ' disabled'}> découpe l'ouverture</label></div>`).join('') || '<div class="hint0">Aucun composant dans la maquette.</div>'}`);
   el.onclick = e => { const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.a === 'x') el.hidden = true;
     else if (b.dataset.sel) { if (ST.ctx) exitGroup(); clearSel(); for (const g of instances(M, b.dataset.sel)) ST.sel.g.add(g); drawSel(); info(); selBar(); }
+    else if (b.dataset.place && M.D[b.dataset.place] && M.D[b.dataset.place].glue) { if (ST.ctx) exitGroup(); ST.placeDid = b.dataset.place; setTool('place'); }
     else if (b.dataset.place) { if (ST.ctx) exitGroup(); const g0 = instances(M, b.dataset.place)[0]; const G0 = g0 ? JSON.parse(JSON.stringify(M.G[g0])) : { nom: M.D[b.dataset.place].nom, t: [0, 0, 0], m: instanceModel(M.D[b.dataset.place]), def: b.dataset.place, R: I3() };
       startPaste({ m: newModel(), G: { x: G0 }, D: {}, mat: {} }, 'Placer « ' + M.D[b.dataset.place].nom + ' »'); }
     else if (b.dataset.ren) { const id = b.dataset.ren, n = prompt('Nom du composant', M.D[id].nom); if (n && n.trim()) doOp(m => { m.D[id].nom = n.trim().slice(0, 60); for (const g of instances(m, id)) m.G[g].nom = n.trim().slice(0, 60); }); }
     compPanel(); cv.focus(); };
+  el.onchange = e => { const t = e.target, d = t.dataset.glue || t.dataset.cut; if (!d) return; const set = m => { const D0 = m.D[d]; if (t.dataset.glue != null) { if (t.value) D0.glue = t.value; else { delete D0.glue; delete D0.cut; } } else { if (t.checked) D0.cut = true; else delete D0.cut; } };
+    if (ST.ctx) { set(ST.root); save(); } else doOp(set); compPanel(); };
 }
 
 /* ================= Copier, couper, coller (aussi d'une maquette à l'autre) ================= */
@@ -2931,7 +2966,7 @@ async function showHome(on) {
   { const el = $('#scenes'); renderScenes();
     el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'sAdd') sceneAdd(); else if (b.id === 'sMgr') openPanel(); else if (b.classList.contains('supd')) sceneAct(b.dataset.id, 'upd'); else { const id = b.closest('.stab').dataset.id; if (b.dataset.a) sceneAct(id, b.dataset.a); else if (e.detail === 2) sceneAct(id, 'ren'); else if (e.detail < 2) sceneGo(id); } cv.focus(); }); }
   $('#bCenter').onclick = centerView;
-  const panes = ['dispP', 'nivP', 'sunP', 'compP', 'imgP', 'matP', 'structP', 'solP', 'envP', 'bgP', 'texP'], toggle = (id, fn) => { const p = $('#' + id); const was = p.hidden; panes.forEach(x => $('#' + x).hidden = true); p.hidden = !was; fn(); };
+  const panes = ['dispP', 'nivP', 'sunP', 'compP', 'imgP', 'matP', 'structP', 'solP', 'envP', 'bgP', 'texP', 'mepP'], toggle = (id, fn) => { const p = $('#' + id); const was = p.hidden; panes.forEach(x => $('#' + x).hidden = true); p.hidden = !was; fn(); };
   $('#bImg').onclick = () => toggle('imgP', imgPanel); $('#bSun').onclick = () => toggle('sunP', sunPanel); $('#bComp').onclick = () => toggle('compP', compPanel);
   $('#bDxf').onclick = () => { exportDXF2D(); cv.focus(); }; $('#bPaste').onclick = () => { startPaste(getClip()); cv.focus(); }; $('#bPasteH').onclick = () => { pasteInPlace(); cv.focus(); }; pasteBtns();
   window.addEventListener('storage', e => { if (e.key === CLIP_KEY) { CLIP = null; pasteBtns(); } });
@@ -2989,12 +3024,12 @@ function selBar2(nf, ne, ng) {
   if (ng && !ST.ctx) h += `<button class="btn sm" data-x="iso" title="N'afficher que ${ng > 1 ? 'ces groupes' : 'ce groupe'} (Échap : tout réafficher)">Isoler</button>`;
   if (ng) h += `<button class="btn sm${anyL ? ' on' : ''}" data-x="lock" title="${allL ? 'Déverrouiller' : 'Verrouiller : ni déplacé, ni modifié, ni effacé'}">${allL ? 'Déverrouiller' : 'Verrouiller'}</button>`;
   if ((ne >= 2 || (ng && gs.every(g => !Object.keys(M.G[g].m.f).length))) && !nf && !ST.ctx && terrainSegs().length >= 2) h += '<button class="btn sm" data-x="terrain" title="Terrain triangulé passant par les courbes de niveau sélectionnées">Terrain</button>';
-  h += selBar6(nf, ne, ng); // 0.16 : inverser, orienter, axes sur la face, arêtes, masquer
+  h += ifcSelHtml(ng) + selBar6(nf, ne, ng); // 0.16, 0.18 : inverser, orienter, axes sur la face, arêtes, masquer
   return h;
 }
 function selBar2Wire(el) {
   el.querySelectorAll('[data-x]').forEach(b => { const a = b.dataset.x;
-    if (b.tagName === 'SELECT') b.onchange = () => { const v = b.value; b.value = ''; if (v) { if (a === 'solid') solidSel(v); else selAct6(a, v); } cv.focus(); };
+    if (b.tagName === 'SELECT') b.onchange = () => { const v = b.value; if (a !== 'ifc') b.value = ''; if (v) { if (a === 'solid') solidSel(v); else if (a === 'ifc') { const gs = [...ST.sel.g]; doOp(m => { for (const g of gs) if (m.G[g]) m.G[g].ifc = v; }); setStatus('Type IFC : ' + (IFCT.find(x => x[0] === v) || [, v])[1], 'ok'); } else selAct6(a, v); } cv.focus(); };
     else b.onclick = () => { if (a === 'inter') intersectSel(); else if (a === 'iso') isoSet([...ST.sel.g]); else if (a === 'lock') lockSel(![...ST.sel.g].every(g => M.G[g] && M.G[g].lock)); else if (a === 'terrain') terrainSel(); else selAct6(a); cv.focus(); }; });
 }
 
@@ -3551,11 +3586,11 @@ async function exportIFC() {
   // éléments : groupes, puis géométrie libre ; le terrain va au site
   const proxies = [], props = [], terrains = [];
   const element = (m, nomE, extra) => { const shape = shapeOf(m, extra.mat); if (!shape) return; const zs = Object.values(m.v).map(p => p[2]), z0 = zs.length ? Math.min(...zs) : 0, st0 = storeyAt(z0);
-    const plE = add(`IFCLOCALPLACEMENT(${plB},${AX})`), id = add(`IFCBUILDINGELEMENTPROXY(${ifcS(ifcGuid())},${own},${ifcS(nomE)},${ifcS(extra.desc || '')},$,${plE},${shape},$,$)`); st0.els.push(id);
+    const plE = add(`IFCLOCALPLACEMENT(${plB},${AX})`), id = add(ifcEntity(extra.ifc || 'IfcBuildingElementProxy', `${ifcS(ifcGuid())},${own},${ifcS(nomE)},${ifcS(extra.desc || '')},$,${plE},${shape}`)); st0.els.push(id);
     const A = Object.values(m.f).reduce((s, f) => s + faceArea(m, f), 0), V = closedVolume(m), pv = [add(`IFCPROPERTYSINGLEVALUE('Balise',$,IFCLABEL(${ifcS(extra.tag || '')}),$)`), add(`IFCPROPERTYSINGLEVALUE(${ifcS('Matériau')},$,IFCLABEL(${ifcS(extra.mat ? ((matOf(R, extra.mat) || {}).nom || extra.mat) : '')}),$)`), add(`IFCPROPERTYSINGLEVALUE('Surface des faces',$,IFCAREAMEASURE(${ifcR(A)}),$)`)];
     if (V != null) pv.push(add(`IFCPROPERTYSINGLEVALUE('Volume',$,IFCVOLUMEMEASURE(${ifcR(V)}),$)`));
     const ps = add(`IFCPROPERTYSET(${ifcS(ifcGuid())},${own},'TerraModel',$,(${pv.join(',')}))`); add(`IFCRELDEFINESBYPROPERTIES(${ifcS(ifcGuid())},${own},$,$,(${id}),${ps})`); };
-  for (const g in R.G || {}) { const G0 = R.G[g]; if (G0.plu) continue; const w = shiftModel(G0.m, G0.t); if (isTerrain(G0)) { terrains.push(w); continue; } element(w, G0.nom || 'Groupe', { tag: G0.tag, mat: G0.mat, desc: G0.def ? 'Composant' : 'Groupe' }); }
+  for (const g in R.G || {}) { const G0 = R.G[g]; if (G0.plu) continue; const w = shiftModel(G0.m, G0.t); if (isTerrain(G0)) { terrains.push(w); continue; } element(w, G0.nom || 'Groupe', { tag: G0.tag, mat: G0.mat, desc: G0.def ? 'Composant' : 'Groupe', ifc: ifcTypeOf(G0) }); }
   if (Object.keys(R.f).length) element(R, 'Géométrie libre', { desc: 'Faces hors groupes' });
   // site (avec le terrain), bâtiment
   let siteShape = '$'; if (terrains.length) { const T = newModel(); for (const w of terrains) { const map = {}; for (const k in w.v) map[k] = T.n++, T.v[map[k]] = w.v[k]; for (const k in w.f) { const f = w.f[k]; T.f[T.n++] = { o: f.o.map(i => map[i]), h: (f.h || []).map(H => H.map(i => map[i])), m: f.m || 'gazon' }; } } siteShape = shapeOf(T, 'gazon') || '$'; }
@@ -4071,6 +4106,339 @@ TOOLS.texdrag = {
   if (!ST.edges) affSet(null);
   window.TM7 = { affOf, affSet, sceneState, sceneApply, envApply, profPrep, updateProfiles, cutsNorm, texPanel, texOpen };
   rebuild();
+})();
+
+/* ================= TerraModel 0.18 : lot 3 des fonctions de SketchUp =================
+   Composants collés aux faces avec ouverture percée ; mises en page (pages, fenêtres de vues à l'échelle, cartouche), PDF et DXF de page ;
+   pièces du permis de construire (PC2, PC3, PC5) ; rapport des entités en CSV ; type IFC des groupes.
+   Chargé après le démarrage : variables de premier niveau sans valeur initiale. */
+
+/* ---- Poser un composant collé : la face visée donne l'orientation ; Échap pour finir ---- */
+var PLGHOST;
+function placeGhost(w) { if (PLGHOST) { scene.remove(PLGHOST); PLGHOST.traverse(o => o.geometry && o.geometry.dispose()); PLGHOST = null; } if (!w) { req(); return; } const g = new THREE.Group(); g.add(new THREE.Mesh(faceGeo(w, Object.keys(w.f)).g, mat.ghost), new THREE.LineSegments(linesGeo(w, modelEdges(w)), mat.selEdge)); g.renderOrder = 6; PLGHOST = g; scene.add(g); req(); }
+function glueKind(glue, n) { const vert = Math.abs(n[2]) < 0.3, hor = Math.abs(n[2]) > 0.7; if (glue === 'v') return vert ? 'v' : null; if (glue === 'h') return hor ? 'h' : null; return vert ? 'v' : 'h'; }
+TOOLS.place = {
+  s: null, label: 'Mesures',
+  def() { const D = rootM().D || {}; return D[ST.placeDid] ? D[ST.placeDid] : null; },
+  hint() { const d = this.def(); return d ? `Clic sur ${d.glue === 'v' ? 'un mur' : d.glue === 'h' ? 'un sol ou un plafond' : 'une face'} : « ${d.nom} » s'y colle${d.cut ? ', l\'ouverture est percée' : ''} (point visé : coin bas gauche) · Échap : finir` : 'Choisissez un composant (Outils de vue › Composants, « Poser »)'; },
+  start() { if (ST.ctx) exitGroup(); if (!this.def()) setTimeout(() => setTool('select'), 0); },
+  reset() { placeGhost(null); },
+  at(sx, sy) {
+    const d = this.def(); if (!d) return null; const h = pickFace(sx, sy); if (!h || isG(h.fid) || !M.f[h.fid]) return null; const f = M.f[h.fid], n = faceN(M, f), k = glueKind(d.glue, n); if (!k) return { bad: true };
+    let s = snap(sx, sy, { plane: { o: h.p, n }, noAxis: true }); const p = s && Math.abs(vdot(n, vsub(s.p, h.p))) < 1e-4 ? s.p : h.p, b = axBasis(n);
+    const u = k === 'v' ? vnorm(vcross([0, 0, 1], n)) : b.u, v = k === 'v' ? [0, 0, 1] : vcross(n, b.u); return { p, n, u, v, k, fid: h.fid, s };
+  },
+  move(sx, sy) { const a = this.at(sx, sy); if (!a || a.bad) { placeGhost(null); marker(null, a && a.bad ? 'Face non prévue pour ce composant' : ''); return; } const d = this.def(), g = gluePose(d, a.p, a.n, a.u, a.v, a.k); if (!g) return;
+    const w = xformModel(JSON.parse(JSON.stringify(d.m)), g.A); for (const id in w.v) w.v[id] = vadd(w.v[id], g.t); placeGhost(w); marker(a.s && a.s.type !== 'face' ? a.s : { p: a.p, type: 'plane' }, d.nom + ' · ' + numL(g.w) + ' × ' + numL(g.h) + ' ' + UNIT); },
+  down(sx, sy) { const a = this.at(sx, sy); if (!a || a.bad) { setStatus(a && a.bad ? 'Ce composant ne se colle pas sur ce type de face (réglage « Collage » du composant)' : 'Visez une face de la maquette (hors groupe)', 'err'); return; }
+    const d = this.def(), did = ST.placeDid; let r = null; doOp(m => { r = placeComp(m, did, a.p, a.n, a.u, a.v, a.k, a.fid, !!d.cut); if (!r) return false; }); placeGhost(null);
+    if (r) setStatus(`« ${d.nom} » posé${r.cut ? ', ouverture percée' + (r.thru ? ' à travers le mur (' + fmtL(r.thru) + ')' : '') : d.cut ? ' sans découpe : ' + (r.why || 'face non percée') : ''}`, r.cut || !d.cut ? 'ok' : 'err'); }
+};
+
+/* ================= Traits d'une vue parallèle : arêtes vues (lignes cachées retirées), coupe et son remplissage, cotes et textes =================
+   cam : caméra orthographique ; W, H : taille du tampon de profondeur en pixels. Coordonnées rendues en mètres dans le plan de la caméra, autour de son centre. */
+function lineworkFor(cam, W, H, opt = {}) {
+  cam.updateMatrixWorld(); cam.updateProjectionMatrix();
+  const fm = flatModel(visModel(M)), dScene = new THREE.Scene(), geo = faceGeo(fm, Object.keys(fm.f)).g;
+  dScene.add(new THREE.Mesh(geo, new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, side: THREE.DoubleSide })));
+  const rt = new THREE.WebGLRenderTarget(W, H), px = new Uint8Array(W * H * 4), old = renderer.getClearColor(new THREE.Color()), oa = renderer.getClearAlpha();
+  renderer.setRenderTarget(rt); renderer.setClearColor(0xffffff, 1); renderer.clear(); renderer.render(dScene, cam); renderer.readRenderTargetPixels(rt, 0, 0, W, H, px); renderer.setRenderTarget(null); renderer.setClearColor(old, oa); rt.dispose(); geo.dispose();
+  const k = 255 / 256 / 255, dep = (x, y) => { const i = (y * W + x) * 4; return px[i] * k / 16777216 + px[i + 1] * k / 65536 + px[i + 2] * k / 256 + px[i + 3] * k; };
+  const eps = 0.03 / (cam.far - cam.near), v3 = new THREE.Vector3(), scr = p => { v3.set(p[0], p[1], p[2]).project(cam); return [(v3.x + 1) / 2 * W, (v3.y + 1) / 2 * H, (v3.z + 1) / 2]; };
+  const vis = p => { if (clipped(p)) return false; const [sx, sy, z] = scr(p), x = Math.round(sx - .5), y = Math.round(sy - .5); if (x < 0 || y < 0 || x >= W || y >= H) return false; let mx = 0; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= W || yy >= H) { mx = 1; continue; } mx = Math.max(mx, dep(xx, yy)); } return z <= mx + eps; };
+  const e = cam.matrixWorld.elements, U = [e[0], e[1], e[2]], V = [e[4], e[5], e[6]], C = opt.c || [0, 0, 0], to2 = p => { const d = vsub(p, C); return [vdot(d, U), vdot(d, V)]; };
+  const lines = [], texts = [], fills = [], line = (a, b, L) => { const A = to2(a), B = to2(b); lines.push([A[0], A[1], B[0], B[1], L]); };
+  const edgesOf = (m, soft, L) => { for (const [a, b] of visibleEdges(m, soft)) { const A = m.v[a], B = m.v[b], sa = scr(A), sb = scr(B), n = Math.max(2, Math.ceil(Math.hypot(sb[0] - sa[0], sb[1] - sa[1]) / 1.5));
+    let run = null; for (let i = 0; i <= n; i++) { const t = i / n, p = vadd(A, vmul(vsub(B, A), t)), ok = vis(p); if (ok && run === null) run = t; if ((!ok || i === n) && run !== null) { const t1 = ok ? t : (i - 1) / n; if (t1 > run) line(vadd(A, vmul(vsub(B, A), run)), vadd(A, vmul(vsub(B, A), t1)), L); run = null; } } } };
+  edgesOf(M, false, 'ARETES'); for (const g in M.G || {}) if (gVis(M, g)) edgesOf(gWorld(M.G[g]), M.G[g].soft, M.G[g].tag ? lay2(M.G[g].tag) : 'ARETES');
+  const c = cutPlane(); if (c) { for (const [p, q] of sliceModel(fm, c.n, vdot(c.n, c.p))) line(p, q, 'COUPE');
+    if (rootM().cutFill !== false) try { const b = basis(c.n), d = vdot(c.n, c.p), to3 = q => vadd(vadd(vmul(b.u, q[0]), vmul(b.v, q[1])), vmul(c.n, d));
+      for (const r of sectionRegions(chainLoops(sliceModel(fm, c.n, d)), b.u, b.v)) fills.push([r.o, ...r.h].map(L => L.map(q => to2(to3(q))))); } catch (err) { console.warn(err); } }
+  if (opt.annot !== false) for (const id in M.an || {}) { const a = M.an[id];
+    if (a.k === 'dim') { if (clipped(a.a) || clipped(a.b)) continue; { const d = vsub(a.b, a.a), fw = vcross(U, V), L = vlen(d); if (L < 1e-9 || vlen(vsub(d, vmul(fw, vdot(d, fw)))) < 0.5 * L) continue; } const A2 = vadd(a.a, a.o), B2 = vadd(a.b, a.o); line(a.a, A2, 'COTATIONS'); line(a.b, B2, 'COTATIONS'); line(A2, B2, 'COTATIONS'); const u = vnorm(vsub(a.b, a.a)), t = vmul(vnorm(vadd(u, vnorm(a.o.some(Boolean) ? a.o : [0, 0, 1]))), .12); line(vsub(A2, t), vadd(A2, t), 'COTATIONS'); line(vsub(B2, t), vadd(B2, t), 'COTATIONS'); const p = to2(vmul(vadd(A2, B2), .5)), q = to2(B2), r = to2(A2); texts.push([p[0], p[1], annText(a), 'COTATIONS', Math.atan2(q[1] - r[1], q[0] - r[0])]); }
+    else if (a.k === 'rad') { if (clipped(a.a)) continue; const A0 = a.dia ? vsub(vmul(a.c, 2), a.a) : a.c; line(A0, a.a, 'COTATIONS'); line(a.a, a.q, 'COTATIONS'); const p = to2(a.q); texts.push([p[0], p[1], annText(a), 'COTATIONS', 0]); }
+    else { if (clipped(a.q)) continue; if (vdist(a.a, a.q) > 1e-6) line(a.a, a.q, 'TEXTES'); const p = to2(a.q); texts.push([p[0], p[1], annText(a), 'TEXTES', 0]); } }
+  return { lines, texts, fills, U, V };
+}
+function lay2(n) { return String(n).toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Z0-9_-]+/g, '_').slice(0, 31) || 'ARETES'; }
+
+/* ================= PDF : rédacteur minimal (traits, polygones, textes Helvetica, images JPEG), sans bibliothèque externe ================= */
+var PDFW;
+function pdfTextW(s, pt, bold) { const c = PDFW || (PDFW = document.createElement('canvas').getContext('2d')); c.font = (bold ? 'bold ' : '') + '100px Helvetica, Arial, sans-serif'; return c.measureText(String(s)).width / 100 * pt * 25.4 / 72; }
+function pdfDoc() {
+  const pages = [], P = v => (v * 72 / 25.4).toFixed(2); let cur = null;
+  const W1252 = { 0x20AC: 0x80, 0x201A: 0x82, 0x201E: 0x84, 0x2026: 0x85, 0x2018: 0x91, 0x2019: 0x92, 0x201C: 0x93, 0x201D: 0x94, 0x2013: 0x96, 0x2014: 0x97, 0x0153: 0x9C, 0x0152: 0x8C, 0x0178: 0x9F, 0x202F: 0xA0, 0x2009: 0x20, 0x2212: 0x2D };
+  const enc = s => { let o = ''; for (const ch of String(s)) { let c = ch.codePointAt(0); if (W1252[c] != null) c = W1252[c]; else if (c > 255 || (c >= 0x80 && c < 0xA0)) c = 0x3F; const x = String.fromCharCode(c); o += x === '(' || x === ')' || x === '\\' ? '\\' + x : x; } return o; };
+  const col = (rgb, op) => rgb.map(v => (v / 255).toFixed(3)).join(' ') + ' ' + op;
+  const D = {
+    page(w, h) { cur = { w, h, ops: [], imgs: [] }; pages.push(cur); },
+    y: y => cur.h - y,
+    line(x1, y1, x2, y2, lw = .18, rgb = [0, 0, 0], dash) { cur.ops.push(`${P(lw)} w ${col(rgb, 'RG')} ${dash ? '[' + dash.map(P).join(' ') + '] 0 d' : '[] 0 d'} ${P(x1)} ${P(D.y(y1))} m ${P(x2)} ${P(D.y(y2))} l S`); },
+    rect(x, y, w, h, lw = .25, rgb = [0, 0, 0], fill) { cur.ops.push(`${fill ? col(fill, 'rg') + ' ' : ''}${lw ? P(lw) + ' w ' + col(rgb, 'RG') + ' [] 0 d ' : ''}${P(x)} ${P(D.y(y + h))} ${P(w)} ${P(h)} re ${fill && lw ? 'B' : fill ? 'f' : 'S'}`); },
+    poly(rings, fill) { if (!rings.length) return; cur.ops.push(col(fill, 'rg') + ' ' + rings.map(R => R.map((p, i) => `${P(p[0])} ${P(D.y(p[1]))} ${i ? 'l' : 'm'}`).join(' ') + ' h').join(' ') + ' f*'); },
+    text(x, y, pt, s, o = {}) { const w = o.align ? pdfTextW(s, pt, o.bold) : 0, dx = o.align === 'c' ? -w / 2 : o.align === 'r' ? -w : 0;
+      if (o.rot) { const c = Math.cos(o.rot), sn = Math.sin(o.rot), X = x + dx * c, Y = y - dx * sn; cur.ops.push(`BT /${o.bold ? 'F2' : 'F1'} ${pt} Tf ${col(o.rgb || [0, 0, 0], 'rg')} ${c.toFixed(4)} ${sn.toFixed(4)} ${(-sn).toFixed(4)} ${c.toFixed(4)} ${P(X)} ${P(D.y(Y))} Tm (${enc(s)}) Tj ET`); return; }
+      cur.ops.push(`BT /${o.bold ? 'F2' : 'F1'} ${pt} Tf ${col(o.rgb || [0, 0, 0], 'rg')} ${P(x + dx)} ${P(D.y(y))} Td (${enc(s)}) Tj ET`); },
+    clip(x, y, w, h) { cur.ops.push(`q ${P(x)} ${P(D.y(y + h))} ${P(w)} ${P(h)} re W n`); }, unclip() { cur.ops.push('Q'); },
+    image(jpeg, pw, ph, x, y, w, h) { const n = 'Im' + cur.imgs.length; cur.imgs.push({ n, data: atob(jpeg.split(',')[1]), pw, ph }); cur.ops.push(`q ${P(w)} 0 0 ${P(h)} ${P(x)} ${P(D.y(y + h))} cm /${n} Do Q`); },
+    out() {
+      const objs = [], add = s => { objs.push(s); return objs.length; }; add(''); add(''); const f1 = add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>'), f2 = add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'), kids = [];
+      for (const pg of pages) { const xo = pg.imgs.map(im => `/${im.n} ${add(`<< /Type /XObject /Subtype /Image /Width ${im.pw} /Height ${im.ph} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${im.data.length} >>\nstream\n${im.data}\nendstream`)} 0 R`).join(' ');
+        const cs = pg.ops.join('\n'), c = add(`<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`);
+        kids.push(add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${P(pg.w)} ${P(pg.h)}] /Resources << /Font << /F1 ${f1} 0 R /F2 ${f2} 0 R >> /XObject << ${xo} >> >> /Contents ${c} 0 R >>`)); }
+      objs[0] = '<< /Type /Catalog /Pages 2 0 R >>'; objs[1] = `<< /Type /Pages /Kids [${kids.map(k => k + ' 0 R').join(' ')}] /Count ${kids.length} >>`;
+      let s = '%PDF-1.4\n%\xE2\xE3\xCF\xD3\n'; const off = [];
+      objs.forEach((o, i) => { off.push(s.length); s += `${i + 1} 0 obj\n${o}\nendobj\n`; });
+      const x = s.length; s += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n` + off.map(o => String(o).padStart(10, '0') + ' 00000 n \n').join('') + `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R /Info << /Producer (TerraModel ${APP_VERSION}) >> >>\nstartxref\n${x}\n%%EOF\n`;
+      const b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i) & 255; return b;
+    }
+  };
+  return D;
+}
+
+/* ================= Mises en page : ST.mep = { pages: [ { id, nom, fmt, or, cart: { piece, titre, indice, date }, vps: [ { id, titre, src, ech, x, y, w, h, c, nord } ] } ], ag: {…}, pj: {…} } =================
+   src : { k: 'vue', vue: 'top' | 'front' | 'right' | 'back' | 'left' } vue parallèle de la maquette ; { k: 'cut', id } coupe ; { k: 'scene', id } vue enregistrée.
+   ech : échelle (100 pour 1:100) ; x, y, w, h : cadre de la fenêtre sur la page, en mm depuis le coin haut gauche ; c : centre visé (sinon le centre de la maquette). */
+const FMTS = { A4: [210, 297], A3: [297, 420], A2: [420, 594], A1: [594, 841], A0: [841, 1189] }, ECHS = [20, 50, 100, 200, 250, 500, 1000, 2000];
+const VUEN = { top: 'Plan (vue de dessus)', front: 'Façade sud', right: 'Façade est', back: 'Façade nord', left: 'Façade ouest' };
+function mepOf() { return ST.mep || (ST.mep = { pages: [], ag: {}, pj: {} }); }
+function pageSize(pg) { const f = FMTS[pg.fmt] || FMTS.A3; return pg.or === 'P' ? [f[0], f[1]] : [f[1], f[0]]; }
+function cartBox(pg) { const [W, H] = pageSize(pg), w = Math.min(130, W - 20), h = 50; return { x: W - 10 - w, y: H - 10 - h, w, h }; }
+/* agence (fiche « Mon agence » du carnet TerraContacts, dans la base de ce navigateur) et projet ; corrigeables dans le panneau */
+var AGENCE;
+async function agenceLoad() {
+  if (AGENCE !== undefined) return AGENCE; AGENCE = null;
+  try { const db = await new Promise((ok, ko) => { const r = indexedDB.open('terrachantier'); r.onsuccess = () => ok(r.result); r.onerror = () => ko(r.error); r.onupgradeneeded = () => { try { r.transaction.abort(); } catch (e) {} }; });
+    if (!db.objectStoreNames.contains('contacts')) { db.close(); return AGENCE; }
+    const all = await new Promise((ok, ko) => { const q = db.transaction('contacts').objectStore('contacts').getAll(); q.onsuccess = () => ok(q.result || []); q.onerror = () => ko(q.error); });
+    const a = all.find(c => c && c.agence && !c.deleted); if (a) { const p = (a.personnes || []).find(x => x.principal) || (a.personnes || [])[0] || {};
+      AGENCE = { nom: a.nom || '', adresse: [a.adresse, [a.cp, a.ville].filter(Boolean).join(' ')].filter(Boolean).join(', '), tel: a.tel || '', email: a.email || '', archi: [p.civ, p.prenom, p.nom].filter(Boolean).join(' '), ordre: a.ordre || '' };
+      if (a.logoId && db.objectStoreNames.contains('blobs')) { const r = await new Promise(ok => { const q = db.transaction('blobs').objectStore('blobs').get(a.logoId); q.onsuccess = () => ok(q.result); q.onerror = () => ok(null); }); if (r && r.blob) AGENCE.logo = await jpegOf(r.blob); } }
+    db.close(); } catch (e) { console.warn('agence', e); }
+  return AGENCE;
+}
+async function jpegOf(blob) { try { const img = await new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = URL.createObjectURL(blob); }); const K = Math.min(1, 600 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(img.naturalWidth * K)); c.height = Math.max(1, Math.round(img.naturalHeight * K)); const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height); return { d: c.toDataURL('image/jpeg', .9), w: c.width, h: c.height }; } catch (e) { return null; } }
+function agOf() { const a = AGENCE || {}, o = mepOf().ag || {}; const r = {}; for (const k of ['nom', 'adresse', 'tel', 'email', 'archi', 'ordre']) r[k] = o[k] != null && o[k] !== '' ? o[k] : (a[k] || ''); r.logo = a.logo; return r; }
+function pjOf() { const p = PR.projet || {}, o = mepOf().pj || {}; const d = { nom: PR.projet ? projLabel(PR.projet) : (PR.recs[PR.rid] && PR.recs[PR.rid].nom) || 'Maquette sans projet', adresse: [p.adresse, [p.cp, p.ville].filter(Boolean).join(' ')].filter(Boolean).join(', '), moa: p.moa || '' }; for (const k in o) if (o[k]) d[k] = o[k]; return d; }
+
+/* caméra d'une fenêtre (vue parallèle à l'échelle) ; null pour une vue en perspective (image) */
+function vpView(vp) {
+  const s = vp.src || {}; let f, up, c = vp.c;
+  if (s.k === 'vue') { f = vnorm(VIEWS[s.vue] || VIEWS.top); up = Math.abs(f[2]) > 0.999 ? [0, 1, 0] : [0, 0, 1]; }
+  else if (s.k === 'cut') { const k = (rootM().cuts || {})[s.id]; if (!k) return { err: 'coupe introuvable' }; f = vmul(vnorm(k.n), -1); up = Math.abs(f[2]) > 0.999 ? [0, 1, 0] : [0, 0, 1]; }
+  else if (s.k === 'scene') { const sc = ST.scenes.find(x => x.id === s.id); if (!sc) return { err: 'vue introuvable' }; if (isCam(sc) || !sc.cam || !sc.cam.o) return { persp: sc }; const q = new THREE.Quaternion().fromArray(sc.cam.q), d = new THREE.Vector3(0, 0, -1).applyQuaternion(q), u = new THREE.Vector3(0, 1, 0).applyQuaternion(q); f = d.toArray(); up = u.toArray(); c = c || sc.cam.f; }
+  else return { err: 'source inconnue' };
+  return { f, up, c: c || vpCenter(f, up) };
+}
+/* emprise de la maquette vue dans la direction f : centre et dimensions (m) */
+function vpExtent(f, up) {
+  const fm = flatModel(visModel(M)), r = vnorm(vcross(f, up)), u2 = vcross(r, f); let a = [Infinity, -Infinity], b = [Infinity, -Infinity], z = [Infinity, -Infinity];
+  for (const k in fm.v) { const p = fm.v[k], x = vdot(p, r), y = vdot(p, u2), d = vdot(p, f); if (x < a[0]) a[0] = x; if (x > a[1]) a[1] = x; if (y < b[0]) b[0] = y; if (y > b[1]) b[1] = y; if (d < z[0]) z[0] = d; if (d > z[1]) z[1] = d; }
+  if (!isFinite(a[0])) return { c: [0, 0, 0], w: 10, h: 10 }; return { c: vadd(vadd(vmul(r, (a[0] + a[1]) / 2), vmul(u2, (b[0] + b[1]) / 2)), vmul(f, (z[0] + z[1]) / 2)), w: a[1] - a[0], h: b[1] - b[0] };
+}
+function vpCenter(f, up) { return vpExtent(f, up).c; }
+function fitScale(w, h, mw, mh, min) { for (const e of ECHS) if (e >= (min || 0)) if (w * 1000 / e <= mw * 0.92 && h * 1000 / e <= mh * 0.92) return e; return ECHS[ECHS.length - 1]; }
+/* traits d'une fenêtre, en mm sur la page */
+function withCut(vp, fn) { const s = vp.src || {}, R = rootM(), old = R.cut; if (s.k === 'cut' && R.cuts && R.cuts[s.id]) R.cut = { ...R.cuts[s.id], on: true, id: s.id }; else if (s.k === 'vue' || s.k === 'scene') { if (old) R.cut = { ...old, on: s.k === 'scene' && ST.scenes.find(x => x.id === s.id) && (ST.scenes.find(x => x.id === s.id).st || {}).cut ? !!ST.scenes.find(x => x.id === s.id).st.cut.on : false }; }
+  applyCut(); try { return fn(); } finally { if (old) R.cut = old; else delete R.cut; applyCut(); } }
+function vpLines(vp) {
+  const v = vpView(vp); if (v.err || v.persp) return v; const ww = vp.w * vp.ech / 1000, hh = vp.h * vp.ech / 1000, cam = new THREE.OrthographicCamera(-ww / 2, ww / 2, hh / 2, -hh / 2, 0.1, 2 * ORTHO_D);
+  cam.up.set(...v.up); cam.position.set(...vsub(v.c, vmul(v.f, ORTHO_D))); cam.lookAt(...v.c);
+  const K = Math.min(4096 / Math.max(vp.w, vp.h), 6), W = Math.max(64, Math.round(vp.w * K)), H = Math.max(64, Math.round(vp.h * K));
+  const L = withCut(vp, () => lineworkFor(cam, W, H, { c: v.c })), s = 1000 / vp.ech, X = x => vp.x + vp.w / 2 + x * s, Y = y => vp.y + vp.h / 2 - y * s;
+  return { lines: L.lines.map(l => [X(l[0]), Y(l[1]), X(l[2]), Y(l[3]), l[4]]), texts: L.texts.map(t => [X(t[0]), Y(t[1]), t[2], t[3], t[4]]), fills: L.fills.map(R => R.map(r => r.map(p => [X(p[0]), Y(p[1])]))), ground: v.f[2] > -0.9 && v.f[2] < 0.9 ? Y(-v.c[2]) : null, top: v.f[2] < -0.999 };
+}
+/* image d'une vue en perspective, au format de la fenêtre */
+function vpImage(sc, w, h) {
+  const K = Math.min(3000 / Math.max(w, h), 8), W = Math.round(w * K), H = Math.round(h * K), c = isCam(sc) ? camView(sc) : sc.cam, cam = new THREE.PerspectiveCamera(c.fov || 35, W / H, 0.02, 20000); cam.up.set(0, 0, 1); cam.position.set(...c.p); cam.quaternion.fromArray(c.q); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
+  if (hoverObj) hover(null); const keep = [rubberObj, guideObj, selObj, PLGHOST].filter(Boolean); keep.forEach(o => o.visible = false); const pr = renderer.getPixelRatio(), gv = gridObj && gridObj.visible; if (gridObj) gridObj.visible = false;
+  renderer.setPixelRatio(1); renderer.setSize(W, H, false); renderer.render(scene, cam); const d = renderer.domElement.toDataURL('image/jpeg', .88);
+  renderer.setPixelRatio(pr); resize(); if (gridObj) gridObj.visible = gv; keep.forEach(o => o.visible = true); req(); return { d, w: W, h: H };
+}
+function readAng(a) { a = +a || 0; if (a > Math.PI / 2 + 1e-6) a -= Math.PI; if (a <= -Math.PI / 2 + 1e-6) a += Math.PI; return a; }
+function niceLen(x) { const p = Math.pow(10, Math.floor(Math.log10(x))); for (const m of [1, 2, 5, 10]) if (m * p >= x) return m * p; return 10 * p; }
+
+/* ---- dessin d'une page : vers le PDF (D) ou en liste d'entités (DXF) ---- */
+function drawPage(pg, D, out, i, n) {
+  const [W, H] = pageSize(pg), black = [0, 0, 0], ag = agOf(), pj = pjOf(), cb = cartBox(pg), LW = { ARETES: .18, COUPE: .5, COTATIONS: .13, TEXTES: .13 };
+  const L = (x1, y1, x2, y2, lw, layer, dash) => { if (D) D.line(x1, y1, x2, y2, lw, black, dash); if (out) out.push(['LINE', layer || 'CADRE', x1, y1, x2, y2]); };
+  const R = (x, y, w, h, lw, layer) => { L(x, y, x + w, y, lw, layer); L(x + w, y, x + w, y + h, lw, layer); L(x + w, y + h, x, y + h, lw, layer); L(x, y + h, x, y, lw, layer); };
+  const Tx = (x, y, pt, s, o = {}, layer) => { if (!s) return; if (D) D.text(x, y, pt, s, o); if (out) { const w = o.align ? pdfTextW(s, pt, o.bold) : 0; out.push(['TEXT', layer || 'CARTOUCHE', x - (o.align === 'c' ? w / 2 : o.align === 'r' ? w : 0), y, pt * 25.4 / 72 * .72, s, o.rot || 0]); } };
+  R(10, 10, W - 20, H - 20, .35);
+  for (const vp of pg.vps) {
+    const v = vpView(vp);
+    if (v.persp) { if (D) { const im = vpImage(v.persp, vp.w, vp.h); D.image(im.d, im.w, im.h, vp.x, vp.y, vp.w, vp.h); } else R(vp.x, vp.y, vp.w, vp.h, .13, 'FENETRES'); if (pg.vps.length > 1) Tx(vp.x, vp.y + vp.h + 5, 9, (vp.titre || v.persp.nom) + ' · sans échelle', {}, 'TEXTES'); continue; }
+    if (v.err) { R(vp.x, vp.y, vp.w, vp.h, .13, 'FENETRES'); Tx(vp.x + 3, vp.y + 6, 8, 'Fenêtre vide : ' + v.err, {}, 'TEXTES'); continue; }
+    const r = vpLines(vp); if (D) D.clip(vp.x, vp.y, vp.w, vp.h);
+    if (D) for (const f of r.fills) D.poly(f, [60, 58, 54]);
+    for (const l of r.lines) L(l[0], l[1], l[2], l[3], LW[l[4]] || .18, l[4]);
+    for (const t of r.texts) Tx(t[0], t[1], 7, t[2], { align: 'c', rot: readAng(t[4]) }, t[3]);
+    if (r.ground != null && r.ground > vp.y && r.ground < vp.y + vp.h) L(vp.x, r.ground, vp.x + vp.w, r.ground, .5, 'SOL');
+    if (D) D.unclip();
+    // titre, échelle graphique, nord
+    if (pg.vps.length > 1) Tx(vp.x, vp.y + vp.h + 5, 9, (vp.titre || '') + ' · 1:' + vp.ech, { bold: true }, 'TEXTES'); // une seule fenêtre : titre et échelle dans le cartouche
+    const Lm = niceLen(40 * vp.ech / 1000 / 4) * 4, sx = vp.x + vp.w - Lm * 1000 / vp.ech, sy = vp.y + vp.h + 3, seg = Lm * 1000 / vp.ech / 4;
+    for (let k = 0; k < 4; k++) { if (D) D.rect(sx + k * seg, sy, seg, 1.6, .13, black, k % 2 ? [255, 255, 255] : [0, 0, 0]); if (out) R(sx + k * seg, sy, seg, 1.6, .13, 'ECHELLE'); }
+    Tx(sx, sy + 5, 6, '0', { align: 'c' }, 'ECHELLE'); Tx(sx + Lm * 1000 / vp.ech, sy + 5, 6, String(Lm).replace('.', ',') + ' m', { align: 'c' }, 'ECHELLE');
+    if (r.top && vp.nord !== false) { const nx = vp.x + vp.w - 10, ny = vp.y + 14; L(nx, ny + 7, nx, ny - 7, .35, 'NORD'); L(nx, ny - 7, nx - 3, ny, .35, 'NORD'); L(nx, ny - 7, nx + 3, ny, .35, 'NORD'); Tx(nx, ny - 9, 9, 'N', { bold: true, align: 'c' }, 'NORD'); }
+  }
+  // cartouche
+  const { x, y, w, h } = cb; if (D) D.rect(x, y, w, h, .35, black, [255, 255, 255]); else R(x, y, w, h, .35);
+  L(x, y + 24, x + w, y + 24, .2); L(x + w * .62, y + 24, x + w * .62, y + h, .2); L(x + w * .62, y + 37, x + w, y + 37, .2);
+  let tx = x + 3; if (D && ag.logo) { const lh = 14, lw = Math.min(30, lh * ag.logo.w / ag.logo.h); D.image(ag.logo.d, ag.logo.w, ag.logo.h, x + 3, y + 3, lw, lw * ag.logo.h / ag.logo.w); tx = x + 6 + lw; }
+  Tx(tx, y + 6, 9, ag.nom || 'Agence', { bold: true }); Tx(tx, y + 10.5, 6.5, ag.adresse); Tx(tx, y + 14.5, 6.5, [ag.tel, ag.email].filter(Boolean).join(' · ')); Tx(tx, y + 18.5, 6.5, [ag.archi && 'Architecte : ' + ag.archi, ag.ordre && 'n° Ordre ' + ag.ordre].filter(Boolean).join(' · '));
+  const c = pg.cart || {}, xs = x + w * .62 + 3, cw = w * .62 - 6, ti = c.titre || pg.nom || '', fit = (t, pt, bold) => { while (pt > 5.5 && pdfTextW(t, pt, bold) > cw) pt -= .5; return pt; };
+  Tx(x + 3, y + 27.8, 6, 'Projet', { rgb: [90, 90, 90] }); Tx(x + 3, y + 32, fit(pj.nom, 8.5, true), pj.nom, { bold: true }); Tx(x + 3, y + 36.5, fit(ti, 8, false), ti); Tx(x + 3, y + 41.5, 6.5, pj.adresse); Tx(x + 3, y + 45.5, 6.5, pj.moa ? 'Maître d\'ouvrage : ' + pj.moa : '');
+  Tx(xs, y + 33, 16, c.piece || '', { bold: true });
+  const echs = [...new Set(pg.vps.filter(vp => { const v = vpView(vp); return !v.persp && !v.err; }).map(vp => '1:' + vp.ech))].join(', ');
+  Tx(xs, y + 41, 6.5, 'Échelle ' + (echs || '—')); Tx(xs, y + 45, 6.5, 'Indice ' + (c.indice || 'A') + ' · ' + (c.date ? c.date.split('-').reverse().join('/') : new Date().toLocaleDateString('fr-FR')) + (n > 1 ? ' · ' + (i + 1) + '/' + n : ''));
+}
+function pageNomFichier(pg) { return (pg.cart && pg.cart.piece ? pg.cart.piece + ' ' : '') + (pg.nom || 'Page'); }
+async function mepPDF(pgs, print) {
+  if (!pgs.length) { setStatus('Aucune page', 'err'); return null; } await agenceLoad(); if (ST.ctx) exitGroup(true);
+  setStatus('PDF en cours…'); await new Promise(r => setTimeout(r, 30));
+  const D = pdfDoc(); pgs.forEach((pg, i) => { const [W, H] = pageSize(pg); D.page(W, H); drawPage(pg, D, null, i, pgs.length); });
+  const b = new Blob([D.out()], { type: 'application/pdf' }), nom = `TerraModel ${pgs.length === 1 ? pageNomFichier(pgs[0]) : pjOf().nom + ' ' + pgs.length + ' pages'} ${stamp()}.pdf`.replace(/[\\/:*?"<>|]/g, '-');
+  const url = URL.createObjectURL(b);
+  if (print) { const w = window.open(url, '_blank'); if (!w) setStatus('Fenêtre bloquée par le navigateur : le PDF est enregistré, imprimez-le à 100 % (taille réelle)', 'err'); else setStatus('PDF ouvert : imprimez à 100 % (taille réelle) pour garder l\'échelle', 'ok'); if (!w) { const a = document.createElement('a'); a.href = url; a.download = nom; document.body.appendChild(a); a.click(); a.remove(); } }
+  else { const a = document.createElement('a'); a.href = url; a.download = nom; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 2000); setStatus(`PDF enregistré : ${pgs.length} page(s) ; imprimez à 100 % pour garder l'échelle`, 'ok'); }
+  return b;
+}
+/* DXF de la page : en millimètres papier, calques par nature (traits vus, coupe, cotes, textes, cadre, cartouche) */
+async function mepDXF(pg) {
+  await agenceLoad(); if (ST.ctx) exitGroup(true); const out = []; drawPage(pg, null, out, 0, 1); const [, H] = pageSize(pg), f = v => (+v).toFixed(3), layers = [...new Set(out.map(o => o[1]))];
+  const col = { ARETES: 7, COUPE: 1, COTATIONS: 5, TEXTES: 3, CADRE: 7, CARTOUCHE: 7, SOL: 7, NORD: 7, ECHELLE: 7, FENETRES: 8 };
+  let s = '0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1009\n9\n$INSUNITS\n70\n4\n0\nENDSEC\n0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nLAYER\n70\n' + layers.length + '\n';
+  for (const L of layers) s += `0\nLAYER\n2\n${L}\n70\n0\n62\n${col[L] || 7}\n6\nCONTINUOUS\n`;
+  s += '0\nENDTAB\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n';
+  for (const o of out) { if (o[0] === 'LINE') s += `0\nLINE\n8\n${o[1]}\n10\n${f(o[2])}\n20\n${f(H - o[3])}\n30\n0\n11\n${f(o[4])}\n21\n${f(H - o[5])}\n31\n0\n`; else s += `0\nTEXT\n8\n${o[1]}\n10\n${f(o[2])}\n20\n${f(H - o[3])}\n30\n0\n40\n${f(o[4])}\n1\n${String(o[5]).replace(/\n/g, ' ')}\n${o[6] ? '50\n' + f(o[6] * 180 / Math.PI) + '\n' : ''}`; }
+  s += '0\nENDSEC\n0\nEOF\n'; dl(`TerraModel ${pageNomFichier(pg)} ${stamp()}.dxf`.replace(/[\\/:*?"<>|]/g, '-'), s, 'application/dxf'); setStatus(`DXF de la page enregistré (millimètres, ${out.length} entités) : à ouvrir dans AutoCAD, à l'échelle 1 unité = 1 mm`, 'ok'); return { n: out.length, layers };
+}
+
+/* ---- panneau Mise en page ---- */
+var MEPSEL;
+function mepNew(o) { const pg = { id: newId(), nom: 'Page ' + (mepOf().pages.length + 1), fmt: 'A3', or: 'L', cart: { piece: '', titre: '', indice: 'A', date: new Date().toISOString().slice(0, 10) }, vps: [], ...o }; mepOf().pages.push(pg); return pg; }
+function vpNew(pg, src, titre, box) {
+  const [W, H] = pageSize(pg), cb = cartBox(pg), b = box || { x: 15, y: 15, w: W - 30, h: cb.y - 30 }, vp = { id: newId(), titre: titre || '', src, ech: 100, ...b, c: null, nord: true };
+  const v = vpView(vp); if (!v.err && !v.persp) { const e = vpExtent(v.f, v.up); vp.ech = fitScale(e.w, e.h, vp.w, vp.h); vp.c = e.c; } pg.vps.push(vp); return vp;
+}
+function srcOpts(cur) {
+  const o = [], add = (v, t) => o.push(`<option value="${escH(v)}"${v === cur ? ' selected' : ''}>${escH(t)}</option>`);
+  for (const k in VUEN) add('vue:' + k, VUEN[k]); for (const [id, c] of Object.entries(rootM().cuts || {})) add('cut:' + id, 'Coupe : ' + c.nom);
+  for (const sc of ST.scenes) add('scene:' + sc.id, 'Vue : ' + sc.nom + (isCam(sc) || !sc.cam || !sc.cam.o ? ' (image)' : '')); return o.join('');
+}
+const srcKey = s => s ? s.k + ':' + (s.vue || s.id) : '', srcOf = k => { const [a, b] = String(k).split(':'); return a === 'vue' ? { k: 'vue', vue: b } : { k: a, id: b }; };
+function mepPanel() { MEPSEL = MEPSEL || { pg: null, vp: null };
+  const el = $('#mepP'); if (!el || el.hidden) return; const E = mepOf(), pg = E.pages.find(p => p.id === MEPSEL.pg) || E.pages[0]; if (pg) MEPSEL.pg = pg.id;
+  const vp = pg && (pg.vps.find(v => v.id === MEPSEL.vp) || null), ag = agOf(), pj = pjOf(), A = E.ag || {}, PJ = E.pj || {};
+  const inp = (k, v, w, t) => `<input type="text" data-k="${k}" value="${escH(v == null ? '' : v)}"${w ? ` style="width:${w}px"` : ''}${t ? ` title="${escH(t)}"` : ''}>`;
+  panel('mepP', `<div class="vhead"><b>Mise en page</b><button class="btn sm" data-a="x">Fermer ×</button></div>
+    <div class="hint0">Pages avec fenêtres de vues à l'échelle et cartouche, en PDF (traits vectoriels, lignes cachées retirées) ou en DXF. Imprimez le PDF à 100 % (taille réelle) pour garder l'échelle.</div>
+    <div class="r"><select class="btn sm" data-k="pg" style="flex:1">${E.pages.map(p => `<option value="${p.id}"${pg && p.id === pg.id ? ' selected' : ''}>${escH(pageNomFichier(p))}</option>`).join('') || '<option>Aucune page</option>'}</select><button class="btn sm" data-a="new">+ Page</button><button class="btn sm" data-a="pc" title="Plan de masse (PC2), coupe (PC3), façades (PC5), à l'échelle, avec cartouche">Pièces du PC…</button></div>
+    ${pg ? `<div class="r"><span class="hint0">Nom</span> ${inp('nom', pg.nom, 130)} <select class="btn sm" data-k="fmt">${Object.keys(FMTS).map(f => `<option${pg.fmt === f ? ' selected' : ''}>${f}</option>`).join('')}</select><select class="btn sm" data-k="or"><option value="L"${pg.or !== 'P' ? ' selected' : ''}>paysage</option><option value="P"${pg.or === 'P' ? ' selected' : ''}>portrait</option></select></div>
+    <div class="r"><span class="hint0">Pièce</span> ${inp('piece', pg.cart.piece, 44, 'PC2, PC3, PC5…')} <span class="hint0">Titre</span> ${inp('titre', pg.cart.titre, 150)}</div>
+    <div class="r"><span class="hint0">Indice</span> ${inp('indice', pg.cart.indice, 30)} <span class="hint0">Date</span> <input type="date" data-k="date" value="${escH(pg.cart.date || '')}"> <button class="btn sm danger" data-a="delpg" title="Supprimer la page">×</button></div>
+    <svg id="mepPrev" viewBox="0 0 ${pageSize(pg)[0]} ${pageSize(pg)[1]}" style="width:100%;background:#fff;border:1px solid var(--line);border-radius:4px;touch-action:none">${mepSvg(pg)}</svg>
+    <div class="r"><button class="btn sm" data-a="addvp" title="Nouvelle fenêtre : plan, façade, coupe ou vue enregistrée">+ Fenêtre</button>${vp ? '<button class="btn sm danger" data-a="delvp">Retirer la fenêtre</button>' : '<span class="hint0">Touchez une fenêtre pour la régler, glissez-la pour la déplacer.</span>'}</div>
+    ${vp ? `<div class="r"><select class="btn sm" data-k="src" style="flex:1">${srcOpts(srcKey(vp.src))}</select></div>
+    <div class="r"><span class="hint0">Titre</span> ${inp('vtitre', vp.titre, 150)} <span class="hint0">1:</span><select class="btn sm" data-k="ech">${ECHS.map(e => `<option value="${e}"${vp.ech === e ? ' selected' : ''}>${e}</option>`).join('')}</select></div>
+    <div class="r"><span class="hint0">X</span> ${inp('vx', Math.round(vp.x), 40)} <span class="hint0">Y</span> ${inp('vy', Math.round(vp.y), 40)} <span class="hint0">L</span> ${inp('vw', Math.round(vp.w), 40)} <span class="hint0">H</span> ${inp('vh', Math.round(vp.h), 40)} mm</div>
+    <div class="r"><button class="btn sm" data-a="fit" title="Centrer sur la maquette et choisir l'échelle qui tient dans la fenêtre">Ajuster</button><button class="btn sm" data-a="here" title="Centrer la fenêtre sur le point visé au centre de l'écran">Centrer sur l'écran</button><label class="hint0"><input type="checkbox" data-k="nord"${vp.nord !== false ? ' checked' : ''}> nord</label></div>` : ''}
+    <div class="r"><button class="btn sm pri" data-a="pdf">PDF de la page</button><button class="btn sm" data-a="pdfall">PDF de toutes</button><button class="btn sm" data-a="print">Imprimer</button><button class="btn sm" data-a="dxf" title="Page en DXF, en millimètres (AutoCAD)">DXF</button></div>` : '<div class="hint0">Créez une page, ou générez les pièces du permis de construire.</div>'}
+    <details><summary class="hint0">Cartouche : agence et projet</summary>
+    <div class="hint0">Repris de la fiche « Mon agence » (TerraContacts) et du projet ; une valeur tapée ici la remplace.</div>
+    ${[['nom', 'Agence'], ['adresse', 'Adresse'], ['tel', 'Téléphone'], ['email', 'E-mail'], ['archi', 'Architecte'], ['ordre', 'N° Ordre']].map(([k, t]) => `<div class="r"><span class="hint0" style="width:72px">${t}</span><input type="text" data-ag="${k}" value="${escH(A[k] || '')}" placeholder="${escH(ag[k] || '')}" style="flex:1"></div>`).join('')}
+    ${[['nom', 'Projet'], ['adresse', 'Adresse'], ['moa', 'Maître d\'ouvrage']].map(([k, t]) => `<div class="r"><span class="hint0" style="width:72px">${t}</span><input type="text" data-pj="${k}" value="${escH(PJ[k] || '')}" placeholder="${escH(pj[k] || '')}" style="flex:1"></div>`).join('')}</details>`);
+  const sv = $('#mepPrev'); if (sv) mepDrag(sv, pg);
+}
+function mepSvg(pg) {
+  const [W, H] = pageSize(pg), cb = cartBox(pg); let s = `<rect x="10" y="10" width="${W - 20}" height="${H - 20}" fill="none" stroke="#555" stroke-width="0.6"/><rect x="${cb.x}" y="${cb.y}" width="${cb.w}" height="${cb.h}" fill="#f3efe6" stroke="#555" stroke-width="0.6"/><text x="${cb.x + 3}" y="${cb.y + 9}" font-size="7" fill="#555">${escH(pg.cart.piece || 'Cartouche')}</text>`;
+  for (const vp of pg.vps) { const on = vp.id === MEPSEL.vp, v = vpView(vp); s += `<g data-vp="${vp.id}" style="cursor:move"><rect x="${vp.x}" y="${vp.y}" width="${vp.w}" height="${vp.h}" fill="${on ? 'rgba(47,111,208,.10)' : 'rgba(0,0,0,.03)'}" stroke="${on ? '#2F6FD0' : '#888'}" stroke-width="${on ? 1.2 : .6}" stroke-dasharray="${v.persp ? '' : '3 2'}"/><text x="${vp.x + 3}" y="${vp.y + 9}" font-size="${Math.max(6, Math.min(10, vp.w / 18))}" fill="#333">${escH((vp.titre || '') + (v.persp ? ' · image' : v.err ? ' · ' + v.err : ' · 1:' + vp.ech))}</text></g>`; }
+  return s;
+}
+function mepDrag(sv, pg) {
+  let d = null; const P = e => { const r = sv.getBoundingClientRect(), [W, H] = pageSize(pg); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H]; };
+  sv.onpointerdown = e => { const g = e.target.closest('[data-vp]'); if (!g) { MEPSEL.vp = null; mepPanel(); return; } const vp = pg.vps.find(v => v.id === g.dataset.vp); MEPSEL.vp = vp.id; const [x, y] = P(e); d = { vp, dx: x - vp.x, dy: y - vp.y, moved: false }; sv.setPointerCapture(e.pointerId); sv.querySelectorAll('[data-vp] rect').forEach(r => r.setAttribute('stroke', r.parentNode.dataset.vp === vp.id ? '#2F6FD0' : '#888')); };
+  sv.onpointermove = e => { if (!d) return; const [x, y] = P(e), [W, H] = pageSize(pg); d.vp.x = Math.max(10, Math.min(W - 10 - d.vp.w, Math.round(x - d.dx))); d.vp.y = Math.max(10, Math.min(H - 10 - d.vp.h, Math.round(y - d.dy))); d.moved = true; const g = sv.querySelector(`[data-vp="${d.vp.id}"]`); if (g) { const r = g.querySelector('rect'), t = g.querySelector('text'); r.setAttribute('x', d.vp.x); r.setAttribute('y', d.vp.y); t.setAttribute('x', d.vp.x + 3); t.setAttribute('y', d.vp.y + 9); } };
+  sv.onpointerup = () => { if (d) { if (d.moved) save(); d = null; mepPanel(); } };
+}
+function mepWire() {
+  const el = $('#mepP'), E = mepOf(), cur = () => E.pages.find(p => p.id === MEPSEL.pg), cvp = () => { const pg = cur(); return pg && pg.vps.find(v => v.id === MEPSEL.vp); };
+  el.onclick = async e => { const b = e.target.closest('button'); if (!b) return; const a = b.dataset.a, pg = cur(), vp = cvp();
+    if (a === 'x') { el.hidden = true; return; }
+    if (a === 'new') { const p = mepNew(); MEPSEL = { pg: p.id, vp: null }; }
+    else if (a === 'pc') { pcPages(); }
+    else if (a === 'delpg' && pg) { if (!confirm('Supprimer la page « ' + pg.nom + ' » ?')) return; E.pages = E.pages.filter(p => p !== pg); MEPSEL = { pg: null, vp: null }; }
+    else if (a === 'addvp' && pg) { const v = vpNew(pg, { k: 'vue', vue: 'top' }, 'Plan', { x: 20, y: 20, w: Math.min(160, pageSize(pg)[0] - 40), h: 100 }); MEPSEL.vp = v.id; }
+    else if (a === 'delvp' && pg && vp) { pg.vps = pg.vps.filter(v => v !== vp); MEPSEL.vp = null; }
+    else if (a === 'fit' && vp) { const v = vpView(vp); if (!v.err && !v.persp) { const ex = vpExtent(v.f, v.up); vp.c = ex.c; vp.ech = fitScale(ex.w, ex.h, vp.w, vp.h); } }
+    else if (a === 'here' && vp) vp.c = pointUnder(view.clientWidth / 2, view.clientHeight / 2);
+    else if (a === 'pdf' && pg) { await mepPDF([pg]); return; } else if (a === 'pdfall') { await mepPDF(E.pages); return; } else if (a === 'print' && pg) { await mepPDF([pg], true); return; } else if (a === 'dxf' && pg) { await mepDXF(pg); return; }
+    save(); mepPanel(); };
+  el.onchange = e => { const t = e.target, k = t.dataset.k, pg = cur(), vp = cvp();
+    if (t.dataset.ag) { E.ag = E.ag || {}; E.ag[t.dataset.ag] = t.value.trim(); save(); return; } if (t.dataset.pj) { E.pj = E.pj || {}; E.pj[t.dataset.pj] = t.value.trim(); save(); return; }
+    if (k === 'pg') { MEPSEL = { pg: t.value, vp: null }; mepPanel(); return; } if (!pg) return;
+    if (k === 'nom') pg.nom = t.value.trim() || pg.nom; else if (k === 'fmt') pg.fmt = t.value; else if (k === 'or') pg.or = t.value; else if (k === 'piece' || k === 'titre' || k === 'indice' || k === 'date') pg.cart[k] = t.value.trim();
+    else if (vp) { if (k === 'src') { vp.src = srcOf(t.value); vp.c = null; const v = vpView(vp); if (!v.err && !v.persp) { const ex = vpExtent(v.f, v.up); vp.c = ex.c; vp.ech = fitScale(ex.w, ex.h, vp.w, vp.h); } if (!vp.titre || /^(Plan|Façade|Coupe|Vue)/.test(vp.titre)) vp.titre = t.selectedOptions[0].textContent.replace(/^(Coupe|Vue) : /, '').replace(' (image)', '').replace(' (vue de dessus)', ''); }
+      else if (k === 'vtitre') vp.titre = t.value.trim(); else if (k === 'ech') vp.ech = +t.value; else if (k === 'nord') vp.nord = t.checked;
+      else if (/^v[xywh]$/.test(k)) { const v = parseFloat(String(t.value).replace(',', '.')); if (isFinite(v) && (k === 'vx' || k === 'vy' || v >= 10)) vp[k[1]] = v; } }
+    save(); mepPanel(); };
+}
+function mepOpen() { ['dispP', 'nivP', 'sunP', 'compP', 'imgP', 'matP', 'structP', 'solP', 'envP', 'bgP', 'texP'].forEach(x => $('#' + x).hidden = true); $('#mepP').hidden = false; MEPSEL = MEPSEL || { pg: null, vp: null }; agenceLoad().then(() => mepPanel()); mepPanel(); }
+
+/* ---- pièces du permis de construire : PC2 plan de masse, PC3 coupe, PC5 façades (A3 paysage) ---- */
+const PCT = { PC2: 'Plan de masse des constructions', PC3: 'Plan en coupe du terrain et de la construction', PC5: 'Plan des façades et des toitures' };
+function pcPages() {
+  if (ST.ctx) exitGroup(); const E = mepOf(), old = E.pages.filter(p => p.cart && PCT[p.cart.piece]); if (old.length && !confirm('Remplacer les pages ' + old.map(p => p.cart.piece).join(', ') + ' déjà générées ?')) return;
+  E.pages = E.pages.filter(p => !old.includes(p)); const date = new Date().toISOString().slice(0, 10);
+  // PC2 : plan de masse
+  const p2 = mepNew({ nom: 'Plan de masse', cart: { piece: 'PC2', titre: PCT.PC2, indice: 'A', date } }), [W, H] = pageSize(p2), cb = cartBox(p2);
+  { const v2 = vpNew(p2, { k: 'vue', vue: 'top' }, 'Plan de masse', { x: 15, y: 15, w: W - 30, h: cb.y - 25 }); const e = vpExtent([0, 0.0001, -1], [0, 1, 0]); v2.ech = fitScale(e.w, e.h, v2.w, v2.h, 100); }
+  // PC3 : coupe verticale (coupe active ou première coupe verticale, sinon une coupe créée au milieu de la maquette)
+  let cid = null; const R = rootM(), cuts = R.cuts || {}; if (R.cut && R.cut.id && cuts[R.cut.id] && Math.abs(cuts[R.cut.id].n[2]) < .1) cid = R.cut.id; else cid = Object.keys(cuts).find(k => Math.abs(cuts[k].n[2]) < .1) || null;
+  if (!cid) { const b = bounds() || { c: [0, 0, 0] }; let id = null; doOp(m => { cutsNorm(m); id = 'k' + (m.n++); m.cuts[id] = { nom: 'Coupe PC3', p: b.c.slice(), n: [0, 1, 0] }; }); cid = id; }
+  const p3 = mepNew({ nom: 'Coupe', cart: { piece: 'PC3', titre: PCT.PC3, indice: 'A', date } }); vpNew(p3, { k: 'cut', id: cid }, 'Coupe ' + ((rootM().cuts || {})[cid] || {}).nom.replace(/^Coupe ?/, ''), { x: 15, y: 15, w: W - 30, h: cb.y - 25 });
+  // PC5 : quatre façades, même échelle
+  const p5 = mepNew({ nom: 'Façades', cart: { piece: 'PC5', titre: PCT.PC5, indice: 'A', date } }), gw = (W - 40) / 2, gh = (cb.y - 45) / 2;
+  const V = [['front', 'Façade sud'], ['right', 'Façade est'], ['back', 'Façade nord'], ['left', 'Façade ouest']].map(([k, t], i) => vpNew(p5, { k: 'vue', vue: k }, t, { x: 15 + (i % 2) * (gw + 10), y: 15 + Math.floor(i / 2) * (gh + 12), w: gw, h: gh }));
+  const e5 = Math.max(...V.map(v => v.ech)); V.forEach(v => { v.ech = e5; });
+  MEPSEL = { pg: p2.id, vp: null }; save(); if ($('#mepP').hidden) mepOpen(); else mepPanel();
+  setStatus('Pièces PC2, PC3, PC5 créées (A3 paysage, cartouche) : vérifiez les échelles et complétez les cotes avant d\'exporter le PDF', 'ok');
+}
+
+/* ================= Rapport des entités (CSV) ================= */
+function csvReport() {
+  const R = rootModel(), nf = x => (Math.round(x * 100) / 100).toLocaleString('fr-FR', { useGrouping: false, minimumFractionDigits: 2, maximumFractionDigits: 2 }), q = s => '"' + String(s == null ? '' : s).replace(/"/g, '""') + '"', rows = [];
+  rows.push(['Rapport des entités', pjOf().nom, new Date().toLocaleDateString('fr-FR')].map(q).join(';'), '');
+  rows.push(['Groupes et composants'].map(q).join(';'), ['Nom', 'Nature', 'Composant', 'Balise', 'Type IFC', 'Matériau', 'Surface des faces (m²)', 'Volume (m³)', 'X (m)', 'Y (m)', 'Z (m)', 'Masqué'].map(q).join(';'));
+  for (const g in R.G || {}) { const G0 = R.G[g], m = G0.m, A = Object.values(m.f).reduce((s, f) => s + faceArea(m, f), 0), V = closedVolume(m), mt = G0.mat ? (matOf(R, G0.mat) || {}).nom || G0.mat : '';
+    rows.push([q(G0.nom), q(G0.def ? 'Composant' : isTerrain(G0) ? 'Terrain' : 'Groupe'), q(G0.def && R.D && R.D[G0.def] ? R.D[G0.def].nom : ''), q(G0.tag || ''), q(ifcTypeOf(G0)), q(mt), nf(A), V == null ? '' : nf(V), nf(G0.t[0]), nf(G0.t[1]), nf(G0.t[2]), G0.hid ? 'oui' : ''].join(';')); }
+  const fm = flatModel(R), byM = new Map(); for (const k in fm.f) { const f = fm.f[k], id = f.m || ''; const o = byM.get(id) || { n: 0, a: 0 }; o.n++; o.a += faceArea(fm, f); byM.set(id, o); }
+  rows.push('', q('Matériaux'), ['Matériau', 'Faces', 'Surface (m²)'].map(q).join(';')); for (const [id, o] of byM) rows.push([q(id ? (matOf(R, id) || {}).nom || id : 'Par défaut'), o.n, nf(o.a)].join(';'));
+  const N = R.niv && R.niv.length ? nivAreas() : []; if (N.length) { rows.push('', q('Niveaux'), ['Niveau', 'Altitude (m)', 'Surface brute (m²)', 'Surface de plancher approchée (m²)'].map(q).join(';')); for (const n of N) rows.push([q(n.nom), nf(n.z), nf(n.brute), nf(n.sdp)].join(';')); }
+  const s = surfaces(flatModel(sansTerrain(R))); rows.push('', q('Totaux (hors terrain)'), [q('Surfaces des faces (m²)'), nf(s.total)].join(';'), [q('Horizontales vers le haut (m²)'), nf(s.horizontales)].join(';'), [q('Verticales (m²)'), nf(s.verticales)].join(';'), [q('Volume fermé (m³)'), s.volume == null ? '' : nf(s.volume)].join(';'), [q('Emprise au sol (m²)'), nf(empriseM())].join(';'));
+  dl(`TerraModel rapport ${pjOf().nom} ${stamp()}.csv`.replace(/[\\/:*?"<>|]/g, '-'), '﻿' + rows.join('\r\n') + '\r\n', 'text/csv;charset=utf-8'); setStatus('Rapport CSV enregistré (séparateur point-virgule, pour Excel)', 'ok'); return rows.length;
+}
+
+/* ================= Types IFC des groupes : g.ifc, sinon déduit du nom ================= */
+const IFCT = [['IfcWall', 'Mur'], ['IfcSlab', 'Dalle, plancher'], ['IfcRoof', 'Toiture'], ['IfcColumn', 'Poteau'], ['IfcBeam', 'Poutre'], ['IfcDoor', 'Porte'], ['IfcWindow', 'Fenêtre'], ['IfcStair', 'Escalier'], ['IfcRailing', 'Garde-corps'], ['IfcCovering', 'Revêtement'], ['IfcFurnishingElement', 'Mobilier'], ['IfcBuildingElementProxy', 'Autre']];
+function ifcGuess(nom) { const n = String(nom || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  return /\b(mur|murs|cloison|voile|refend|acrotere)/.test(n) ? 'IfcWall' : /\b(dalle|plancher|radier|chape)/.test(n) ? 'IfcSlab' : /\b(toit|toiture|couverture|comble)/.test(n) ? 'IfcRoof' : /\b(poteau|pilier|colonne)/.test(n) ? 'IfcColumn' : /\b(poutre|linteau|lisse)/.test(n) ? 'IfcBeam'
+    : /\b(porte)/.test(n) ? 'IfcDoor' : /\b(fenetre|baie|chassis|vitrage|lucarne|velux)/.test(n) ? 'IfcWindow' : /\b(escalier|marche)/.test(n) ? 'IfcStair' : /\b(garde-corps|garde corps|rambarde|balustrade)/.test(n) ? 'IfcRailing' : /\b(table|chaise|meuble|mobilier|lit|canape|bureau|armoire)/.test(n) ? 'IfcFurnishingElement' : 'IfcBuildingElementProxy'; }
+function ifcTypeOf(G0) { return G0.ifc || ifcGuess(G0.nom); }
+/* entité IFC 2x3 de l'élément (attributs propres à chaque type) */
+function ifcEntity(type, head) {
+  switch (type) { case 'IfcWall': return `IFCWALL(${head},$)`; case 'IfcColumn': return `IFCCOLUMN(${head},$)`; case 'IfcBeam': return `IFCBEAM(${head},$)`; case 'IfcFurnishingElement': return `IFCFURNISHINGELEMENT(${head},$)`;
+    case 'IfcSlab': return `IFCSLAB(${head},$,.FLOOR.)`; case 'IfcRoof': return `IFCROOF(${head},$,.NOTDEFINED.)`; case 'IfcStair': return `IFCSTAIR(${head},$,.NOTDEFINED.)`; case 'IfcRailing': return `IFCRAILING(${head},$,.NOTDEFINED.)`; case 'IfcCovering': return `IFCCOVERING(${head},$,.NOTDEFINED.)`;
+    case 'IfcDoor': return `IFCDOOR(${head},$,$,$)`; case 'IfcWindow': return `IFCWINDOW(${head},$,$,$)`; default: return `IFCBUILDINGELEMENTPROXY(${head},$,$)`; }
+}
+function ifcSelHtml(ng) { if (!ng) return ''; const gs = [...ST.sel.g].filter(g => M.G && M.G[g]), t = gs.length ? ifcTypeOf(M.G[gs[0]]) : ''; return `<select class="btn sm" data-x="ifc" title="Type IFC (export BIM) : déduit du nom, ou choisi ici">${IFCT.map(([k, n]) => `<option value="${k}"${k === t ? ' selected' : ''}>IFC : ${n}</option>`).join('')}</select>`; }
+
+(function init8() {
+  mepWire();
+  const w = (id, fn) => { const b = $('#' + id); if (b) b.onclick = () => { fn(); cv.focus(); }; };
+  w('bMepM', mepOpen); w('bMep', mepOpen); w('bPcM', () => { pcPages(); }); w('bCsv', csvReport);
+  window.TM8 = { placeComp, gluePose, lineworkFor, pdfDoc, mepPDF, mepDXF, mepOpen, mepPanel, pcPages, csvReport, ifcGuess, ifcTypeOf, ifcEntity, vpLines, vpView, agenceLoad, drawPage };
 })();
 
 </script>
