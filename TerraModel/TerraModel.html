@@ -184,6 +184,7 @@ html.ts-embed .brand small{display:none}
 #home{position:absolute;inset:0;z-index:40;background:var(--bg);overflow:auto}
 #projName{font-weight:600;font-size:13px;max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media (max-width:760px){ .tools .tb{width:44px;height:44px} .tools .tb .lb{display:none} .menu.more{left:auto;right:0;bottom:calc(100% + 6px)} .tools{overflow-x:auto} .btn.ico .lg{display:none} #projName{display:none} }
+.vanim{border:1px solid rgba(127,127,127,.3);border-radius:8px;padding:6px 8px;margin:6px 0}.vanim .r{flex-wrap:wrap;gap:6px}
 </style>
 </head>
 <body>
@@ -207,7 +208,11 @@ html.ts-embed .brand small{display:none}
         <button id="bPcM">Pièces du permis (PC2, PC3, PC5)…</button>
         <button id="bIfc">Exporter en IFC (BIM)<span class="k">Revit, ArchiCAD…</span></button>
         <button id="bCsv">Rapport des entités (CSV)<span class="k">Excel</span></button>
-        <button id="bObj">Exporter en OBJ<span class="k">Blender, SketchUp…</span></button>
+        <button id="bObj">Exporter en OBJ<span class="k">Blender, SketchUp… (textures jointes)</span></button>
+        <button id="bDae">Exporter en COLLADA (DAE)<span class="k">SketchUp, Lumion, Twinmotion</span></button>
+        <button id="bKmz">Exporter en KMZ<span class="k">Google Earth</span></button>
+        <button id="bStl">Exporter en STL<span class="k">impression 3D, à l'échelle</span></button>
+        <button id="bDxf3">Exporter en DXF 3D<span class="k">AutoCAD : faces 3D par calque</span></button>
         <button id="bDxf">Exporter en DXF 2D<span class="k">plan, coupe, élévation</span></button>
         <button id="bImgM">Image de la vue (PNG)…</button>
       </div>
@@ -299,6 +304,7 @@ html.ts-embed .brand small{display:none}
       <aside class="vpanel" id="vpanel" hidden aria-label="Vues et caméras">
         <div class="vhead"><b>Vues et caméras</b><button class="btn sm" id="vClose">Fermer ×</button></div>
         <div class="r"><button class="btn sm" id="vAddView" title="Enregistrer le point de vue de l'écran">+ Vue actuelle</button><button class="btn sm" id="vAddCam" title="Poser une caméra à l'endroit de la vue actuelle, visée horizontale">+ Caméra</button><button class="btn sm" id="vGeo" hidden title="Ajoute les caméras posées dans l'étude de site (TerraGeo), ramenées dans le repère de la maquette par le point d'insertion et la rotation du projet">Caméras du site</button></div><div class="hint0" id="vGeoH" hidden></div>
+        <div id="vAnim"></div>
         <canvas id="vplan" aria-label="Plan des caméras"></canvas>
         <div class="vsel r" id="vsel"></div>
         <div id="vlist"></div>
@@ -1231,7 +1237,7 @@ function outerShell(L) { let R = L[0]; for (let i = 1; i < L.length; i++) R = so
 
 </script>
 <script>
-const APP_VERSION = '0.19';
+const APP_VERSION = '0.20';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const NF2 = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 /* unités : la maquette est en mètres ; les longueurs s'affichent et se saisissent dans l'unité choisie (m, cm, mm) ; surfaces en m², volumes en m³ */
@@ -1518,7 +1524,7 @@ function applyCam(c, anim, done) {
   const end = () => { if (ortho && c.z) { camO.zoom = c.z; camO.updateProjectionMatrix(); } if (c.fov && Math.abs(camP.fov - c.fov) > 1e-6) { camP.fov = c.fov; camP.updateProjectionMatrix(); }
     camera.position.set(...c.p); camera.quaternion.fromArray(c.q); camera.updateMatrixWorld(); ST.focus = (c.f || [0, 0, 0]).slice(); viewSel(c.vue || ''); hover(null); req(); camBusy = false; ST.dirty = false; camStable(); if (done) done(); };
   if (!anim || ortho !== isO()) { if (ortho !== isO()) { camera = ortho ? camO : camP; } setProjection(isO(), true); end(); return; }
-  const p0 = camera.position.clone(), q0 = camera.quaternion.clone(), z0 = camO.zoom, p1 = new THREE.Vector3(...c.p), q1 = new THREE.Quaternion().fromArray(c.q), t0 = performance.now(), D = 450;
+  const p0 = camera.position.clone(), q0 = camera.quaternion.clone(), z0 = camO.zoom, p1 = new THREE.Vector3(...c.p), q1 = new THREE.Quaternion().fromArray(c.q), t0 = performance.now(), D = typeof anim === 'number' ? Math.max(1, anim) : 450;
   const step = now => { const t = Math.min(1, (now - t0) / D), e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
     camera.position.lerpVectors(p0, p1, e); camera.quaternion.slerpQuaternions(q0, q1, e); if (ortho && c.z) { camO.zoom = z0 * Math.pow(c.z / z0, e); camO.updateProjectionMatrix(); } camera.updateMatrixWorld(); renderer.render(scene, camera);
     if (t < 1) camAnim = requestAnimationFrame(step); else end(); };
@@ -2687,7 +2693,9 @@ const HELP = `<h3>Unités</h3><table>
 <tr><td>Importer</td><td>DWG et DXF : tracé 2D à plat par calques, pour dessiner dessus (les accroches suivent le tracé), ou faces 3D. Modèles OBJ, DAE (SketchUp : Exporter &gt; Modèle 3D), glTF. Chaque import arrive dans un groupe. Le DWG est lu directement (premier import : quelques secondes de chargement) ; s'il échoue, passer par un export DXF. SKP : passer par l'export DAE, OBJ ou glTF de SketchUp.</td></tr>
 <tr><td>Image</td><td>Enregistre la vue actuelle en image PNG, à la taille de l'écran ou en haute définition (Full HD, 4K, 8K), fond transparent au choix.</td></tr>
 <tr><td>Export IFC</td><td>Fichier › Exporter en IFC (BIM, IFC 2x3) : projet, site, bâtiment et niveaux (panneau Niveaux) ; chaque groupe devient un élément à son nom, rangé à son niveau, avec ses couleurs et ses propriétés (balise, matériau, surfaces, volume) ; le terrain va au site ; géoréférencé (latitude, longitude, altitude NGF, nord) quand la maquette est placée dans l'étude de site TerraGeo. Pour Revit, ArchiCAD, Vectorworks, SketchUp, BIMcollab.</td></tr>
-<tr><td>Export OBJ</td><td>Fichier › Exporter en OBJ : la maquette et ses matériaux (fichier .mtl à garder à côté), pour Blender, SketchUp, Twinmotion, D5…</td></tr>
+<tr><td>Export OBJ</td><td>Fichier › Exporter en OBJ : la maquette et ses matériaux (fichier .mtl à garder à côté), pour Blender, SketchUp, Twinmotion, D5… Avec des textures : archive ZIP (OBJ, MTL, images), à décompresser.</td></tr>
+<tr><td>Exports 3D</td><td>Fichier › COLLADA (DAE) : maquette, couleurs et textures (archive ZIP s'il y a des textures), pour SketchUp, Lumion, Twinmotion. KMZ : maquette posée dans Google Earth au lieu du projet ou au lieu donné à la main (Ombres › Placer la maquette), origine de la maquette sur ce point. STL : impression 3D, à l'échelle demandée (1/200…), en millimètres. DXF 3D : faces 3D triangulées, un calque par groupe, en mètres.</td></tr>
+<tr><td>Animation</td><td>Vues et caméras… : « ▶ Lecture » enchaîne les vues cochées « Dans l'animation », avec la transition et la temporisation choisies (en boucle au choix) ; la description de chaque vue s'affiche pendant la lecture ; Échap arrête. « Vidéo… » enregistre la lecture en MP4 (ou WebM selon le navigateur), à la taille de l'écran, en HD, Full HD ou 4K.</td></tr>
 <tr><td>Export DXF</td><td>En vue parallèle (plan, élévation, coupe) : dessin 2D en DXF, à l'échelle, dans l'unité choisie. Arêtes vues seulement (lignes cachées retirées), traits de coupe sur un calque COUPE, cotations et textes ; les groupes balisés sur un calque à leur nom. Avec un « Plan » de niveau : plan à 1,20 m.</td></tr>
 <tr><td>Emprise</td><td>Panneau Niveaux : emprise au sol (projection verticale des volumes), surfaces brute et de plancher approchée par niveau (hauteur sous plafond de plus de 1,80 m, murs extérieurs déduits selon leur épaisseur).</td></tr>
 <tr><td>Bouton du milieu</td><td>Orbite autour du point visé (Maj : panoramique). Double-clic du milieu : centrer sur ce point.</td></tr>
@@ -4697,6 +4705,173 @@ function solidSel2(op) {
 (function init9() {
   const b = $('#bSbx'); if (b) b.onclick = () => { sbxOpen(); cv.focus(); };
   window.TM9 = { sbxGrid, sbxStamp, sbxDrape, sbxPanel, sbxOpen, solidSel2, soilIds, soilPick, footprints, stampSources, drapeSources, sbx };
+})();
+
+/* ================= TerraModel 0.20 : lot 5 des fonctions de SketchUp, animation et exports =================
+   Animation des vues (transition, temporisation, vues exclues, description), export vidéo (MP4 ou WebM selon le navigateur) ;
+   exports COLLADA (DAE), KMZ (Google Earth), STL (impression 3D à l'échelle), DXF 3D (faces 3D par calque), OBJ avec ses textures.
+   Chargé après le démarrage : variables de premier niveau sans valeur initiale. */
+
+/* ================= Animation des vues ================= */
+var ANIM;
+const animCfg = () => { const R = rootM(); R.anim = { tr: 2, pa: 1, boucle: false, res: 0, ...(R.anim || {}) }; return R.anim; };
+const animList = () => ST.scenes.filter(sc => !sc.noAnim);
+const camOf = sc => isCam(sc) ? camView(sc) : sc.cam;
+/* lecture : chaque vue retenue, transition de tr secondes puis pause de pa secondes ; fin(ok) à la dernière vue (sans boucle) ou à l'arrêt */
+function animPlay(o = {}) {
+  animStop(); const L = animList(), c = animCfg(); if (L.length < 1) { setStatus('Aucune vue dans l\'animation : enregistrez des vues (+ Vue) et cochez « Dans l\'animation »', 'err'); return false; }
+  const A = ANIM = { i: 0, L, loop: o.loop != null ? o.loop : !!c.boucle, fin: o.fin, t: null };
+  const go = first => { if (ANIM !== A) return; const sc = A.L[A.i]; if (sc.st && !sc.noSt) sceneApply(sc.st); ST.scene = sc.id; renderScenes();
+    setStatus(`Animation : ${A.i + 1}/${A.L.length} « ${sc.nom} »${sc.desc ? ' · ' + sc.desc : ''} · Échap : arrêter`);
+    applyCam(camOf(sc), first ? false : c.tr * 1000, () => { if (ANIM !== A) return; A.t = setTimeout(() => { if (ANIM !== A) return; A.i++; if (A.i >= A.L.length) { if (A.loop) A.i = 0; else { animStop(true); return; } } go(false); }, c.pa * 1000); }); };
+  go(true); animUI(); return true;
+}
+function animStop(done) {
+  const A = ANIM; if (!A) return; ANIM = null; clearTimeout(A.t); cancelAnimationFrame(camAnim); camBusy = false; ST.dirty = false; renderScenes();
+  if (!done) setStatus('Animation arrêtée'); else setStatus('Animation terminée', 'ok'); animUI(); if (A.fin) A.fin(!!done);
+}
+/* durée d'un passage : première vue posée, puis transition et pause pour chacune */
+function animDur() { const c = animCfg(), n = animList().length; return n ? c.pa + (n - 1) * (c.tr + c.pa) : 0; }
+
+/* ---- vidéo : la lecture de l'animation est enregistrée depuis la vue (MediaRecorder), à la largeur choisie ---- */
+var REC;
+function vidMime() { const L = ['video/mp4;codecs=avc1.640028', 'video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm']; return typeof MediaRecorder === 'undefined' ? null : L.find(t => MediaRecorder.isTypeSupported(t)) || null; }
+function videoExport() {
+  if (REC) { REC.stop(); return; } const mime = vidMime(); if (!mime || !cv.captureStream) { setStatus('Ce navigateur ne sait pas enregistrer de vidéo (essayez Chrome, Edge ou Firefox récents)', 'err'); return; }
+  if (!animList().length) { setStatus('Aucune vue dans l\'animation', 'err'); return; }
+  const c = animCfg(), W = +c.res || 0, pr = renderer.getPixelRatio(); if (W) { renderer.setPixelRatio(W / Math.max(1, view.clientWidth)); resize(); }
+  const stream = cv.captureStream(30), chunks = []; let rec; try { rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: W >= 1900 ? 12e6 : 8e6 }); } catch (e) { if (W) { renderer.setPixelRatio(pr); resize(); } setStatus('Enregistrement vidéo impossible : ' + e.message, 'err'); return; }
+  let raf = 0; const loop = () => { renderer.render(scene, camera); raf = requestAnimationFrame(loop); }; // une image à chaque instant, aussi pendant les pauses
+  rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+  rec.onstop = () => { cancelAnimationFrame(raf); stream.getTracks().forEach(t => t.stop()); if (W) { renderer.setPixelRatio(pr); resize(); } REC = null; if (ANIM) animStop();
+    const ext = mime.startsWith('video/mp4') ? 'mp4' : 'webm', b = new Blob(chunks, { type: mime.split(';')[0] }); animUI();
+    if (!b.size) { setStatus('Vidéo vide : enregistrement interrompu', 'err'); return; } dl(`TerraModel animation ${pjOf().nom} ${stamp()}.${ext}`.replace(/[\\/:*?"<>|]/g, '-'), b, b.type);
+    setStatus(`Vidéo enregistrée (${ext.toUpperCase()}, ${(b.size / 1048576).toFixed(1).replace('.', ',')} Mo)`, 'ok'); };
+  REC = rec; const L = animList(); applyCam(camOf(L[0]), false); rec.start(500); loop();
+  setTimeout(() => { if (REC !== rec) return; animPlay({ loop: false, fin: () => { setTimeout(() => { if (REC === rec) rec.stop(); }, 300); } }); setStatus(`Enregistrement de la vidéo : ${Math.round(animDur())} s environ · Échap : arrêter`); }, 300);
+  animUI();
+}
+
+/* ---- réglages de l'animation dans le panneau Vues et caméras ; champs propres à chaque vue ---- */
+function animUI() {
+  const el = $('#vAnim'); if (!el || $('#vpanel').hidden) return; const c = animCfg(), n = animList().length, run = !!ANIM, rec = !!REC, fr = x => String(x).replace('.', ',');
+  el.innerHTML = `<div class="vanim"><div class="r"><b>Animation</b><span class="hint0">${n} vue(s), ${fr(Math.round(animDur() * 10) / 10)} s</span><span class="grow"></span>
+    <button class="btn sm${run && !rec ? ' on' : ''}" data-an="play"${n && !rec ? '' : ' disabled'}>${run && !rec ? '■ Arrêter' : '▶ Lecture'}</button><button class="btn sm${rec ? ' on' : ''}" data-an="vid"${n ? '' : ' disabled'} title="Enregistre la lecture de l'animation en vidéo">${rec ? '■ Arrêter la vidéo' : 'Vidéo…'}</button></div>
+    <div class="r"><label>Transition <input class="btn sm num" data-an="tr" value="${fr(c.tr)}" size="3"> s</label><label>Temporisation <input class="btn sm num" data-an="pa" value="${fr(c.pa)}" size="3"> s</label><label><input type="checkbox" data-an="boucle"${c.boucle ? ' checked' : ''}> En boucle</label></div>
+    <div class="r"><label>Vidéo <select class="btn sm" data-an="res"><option value="0"${!c.res ? ' selected' : ''}>taille de l'écran</option><option value="1280"${+c.res === 1280 ? ' selected' : ''}>1280 px (HD)</option><option value="1920"${+c.res === 1920 ? ' selected' : ''}>1920 px (Full HD)</option><option value="3840"${+c.res === 3840 ? ' selected' : ''}>3840 px (4K)</option></select></label><span class="hint0">${(vidMime() || '').startsWith('video/mp4') ? 'MP4' : vidMime() ? 'WebM (lu par VLC, les navigateurs, PowerPoint récent)' : 'vidéo non disponible dans ce navigateur'}</span></div></div>`;
+}
+/* champs ajoutés à chaque carte de vue : dans l'animation, description */
+const sceneStHtml0 = sceneStHtml;
+sceneStHtml = sc => sceneStHtml0(sc) + `<label class="r hint0"><input type="checkbox" data-x="anim"${sc.noAnim ? '' : ' checked'}> Dans l'animation</label><input type="text" class="btn sm" data-x="desc" value="${escH(sc.desc || '')}" placeholder="Description (affichée pendant l'animation)" style="width:100%">`;
+
+/* ================= Exports 3D ================= */
+/* maillage par matériau de la maquette visible, groupes à leur place : { id, P (sommets), N, UV (en m, divisés par la taille de la texture), T (triangles) } */
+function meshByMat(R) {
+  const F = flatModel(visModel(R || rootModel())), by = new Map();
+  for (const k in F.f) { const f = F.f[k]; if (f.hid) continue; const id = f.m || ''; if (!by.has(id)) by.set(id, { id, P: [], N: [], UV: [], T: [] }); const o = by.get(id), d = id ? matOf(R || rootModel(), id) : null, tw = d && d.tex ? Math.max(0.01, +d.tw || 1) : 1, th = d && d.tex ? Math.max(0.01, +d.th || 1) : 1;
+    const { tris, ids, n } = triFace(F, f), bs = basis(n), b0 = o.P.length; for (const vid of ids) { const p = F.v[vid], uv = texUV(f.tx, vdot(p, bs.u), vdot(p, bs.v)); o.P.push(p.slice()); o.N.push(n); o.UV.push([uv[0] / tw, uv[1] / th]); }
+    for (const t of tris) { let [a, b, c] = t; const A = F.v[ids[a]], B = F.v[ids[b]], C = F.v[ids[c]]; if (vdot(vcross(vsub(B, A), vsub(C, A)), n) < 0) [b, c] = [c, b]; o.T.push([b0 + a, b0 + b, b0 + c]); } }
+  return [...by.values()].filter(o => o.T.length);
+}
+const safeId = id => String(id || 'defaut').replace(/[^\w-]/g, '_');
+const hexRGB = c => { const m = /^#?([0-9a-f]{6})$/i.exec(c || ''); const v = m ? parseInt(m[1], 16) : 0xF2EFE9; return [(v >> 16) & 255, (v >> 8) & 255, v & 255].map(x => x / 255); };
+const fx = x => (Math.abs(x) < 5e-7 ? 0 : x).toFixed(6).replace(/\.?0+$/, '') || '0';
+/* image d'une texture (data URL) en octets, avec son extension */
+function texBytes(d) { const m = /^data:image\/(\w+);base64,(.*)$/.exec(d.tex || ''); if (!m) return null; const s = atob(m[2]), b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); return { ext: m[1] === 'jpeg' ? 'jpg' : m[1], b }; }
+const fname = s => s.replace(/[\\/:*?"<>|]/g, '-');
+
+/* ---- archive ZIP sans compression (KMZ, OBJ avec textures) ---- */
+var CRCT;
+function crc32(b) { if (!CRCT) { CRCT = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; CRCT[n] = c >>> 0; } } let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CRCT[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function zipFiles(files) { // files : [{ name, data : chaîne ou Uint8Array }]
+  const enc = new TextEncoder(), parts = [], cen = []; let off = 0; const d = new Date(), dt = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate(), tm = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1);
+  for (const f of files) { const nm = enc.encode(f.name), data = typeof f.data === 'string' ? enc.encode(f.data) : f.data, crc = crc32(data), h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, 0, true); h.setUint16(10, tm, true); h.setUint16(12, dt, true); h.setUint32(14, crc, true); h.setUint32(18, data.length, true); h.setUint32(22, data.length, true); h.setUint16(26, nm.length, true); h.setUint16(28, 0, true);
+    parts.push(new Uint8Array(h.buffer), nm, data); const c = new DataView(new ArrayBuffer(46));
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint16(10, 0, true); c.setUint16(12, tm, true); c.setUint16(14, dt, true); c.setUint32(16, crc, true); c.setUint32(20, data.length, true); c.setUint32(24, data.length, true); c.setUint16(28, nm.length, true); c.setUint32(42, off, true);
+    cen.push(new Uint8Array(c.buffer), nm); off += 30 + nm.length + data.length; }
+  const csz = cen.reduce((s, x) => s + x.length, 0), e = new DataView(new ArrayBuffer(22)); e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, csz, true); e.setUint32(16, off, true);
+  return new Blob([...parts, ...cen, new Uint8Array(e.buffer)], { type: 'application/zip' });
+}
+
+/* ---- COLLADA 1.4.1 : une géométrie par matériau, couleurs et textures (fichiers à côté : prefix) ---- */
+function daeText(R, prefix = '') {
+  const L = meshByMat(R), x = s => escH(String(s)), mats = [], imgs = [], files = [];
+  for (const o of L) { const d = o.id ? matOf(R, o.id) : null, sid = safeId(o.id), t = d && d.tex ? texBytes(d) : null; if (t) { const fn = prefix + sid + '.' + t.ext; files.push({ name: fn, data: t.b }); imgs.push(`<image id="img_${sid}"><init_from>${x(fn)}</init_from></image>`); } mats.push({ o, d, sid, t }); }
+  const eff = mats.map(({ d, sid, t }) => { const [r, g, b] = hexRGB(d ? d.c : '#F2EFE9'), a = d && d.a ? +d.a : 1;
+    const diff = t ? `<texture texture="smp_${sid}" texcoord="UV"/>` : `<color>${fx(r)} ${fx(g)} ${fx(b)} 1</color>`;
+    return `<effect id="fx_${sid}"><profile_COMMON>${t ? `<newparam sid="srf_${sid}"><surface type="2D"><init_from>img_${sid}</init_from></surface></newparam><newparam sid="smp_${sid}"><sampler2D><source>srf_${sid}</source></sampler2D></newparam>` : ''}<technique sid="common"><lambert><diffuse>${diff}</diffuse>${a < 1 ? `<transparent opaque="A_ONE"><color>1 1 1 ${fx(a)}</color></transparent><transparency><float>1</float></transparency>` : ''}</lambert></technique></profile_COMMON></effect>`; }).join('');
+  const mat = mats.map(({ d, sid }) => `<material id="mat_${sid}" name="${x(d ? d.nom || sid : 'Par défaut')}"><instance_effect url="#fx_${sid}"/></material>`).join('');
+  const geo = mats.map(({ o, sid }) => { const n = o.P.length;
+    return `<geometry id="geo_${sid}" name="${sid}"><mesh><source id="geo_${sid}_p"><float_array id="geo_${sid}_pa" count="${n * 3}">${o.P.map(p => p.map(fx).join(' ')).join(' ')}</float_array><technique_common><accessor source="#geo_${sid}_pa" count="${n}" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common></source>`
+      + `<source id="geo_${sid}_n"><float_array id="geo_${sid}_na" count="${n * 3}">${o.N.map(p => p.map(fx).join(' ')).join(' ')}</float_array><technique_common><accessor source="#geo_${sid}_na" count="${n}" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common></source>`
+      + `<source id="geo_${sid}_t"><float_array id="geo_${sid}_ta" count="${n * 2}">${o.UV.map(p => p.map(fx).join(' ')).join(' ')}</float_array><technique_common><accessor source="#geo_${sid}_ta" count="${n}" stride="2"><param name="S" type="float"/><param name="T" type="float"/></accessor></technique_common></source>`
+      + `<vertices id="geo_${sid}_v"><input semantic="POSITION" source="#geo_${sid}_p"/></vertices><triangles material="m_${sid}" count="${o.T.length}"><input semantic="VERTEX" source="#geo_${sid}_v" offset="0"/><input semantic="NORMAL" source="#geo_${sid}_n" offset="0"/><input semantic="TEXCOORD" source="#geo_${sid}_t" offset="0" set="0"/><p>${o.T.map(t => t.join(' ')).join(' ')}</p></triangles></mesh></geometry>`; }).join('');
+  const node = mats.map(({ sid }) => `<instance_geometry url="#geo_${sid}"><bind_material><technique_common><instance_material symbol="m_${sid}" target="#mat_${sid}"><bind_vertex_input semantic="UV" input_semantic="TEXCOORD" input_set="0"/></instance_material></technique_common></bind_material></instance_geometry>`).join('');
+  const now = new Date().toISOString().slice(0, 19);
+  const s = `<?xml version="1.0" encoding="utf-8"?>\n<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1"><asset><contributor><authoring_tool>TerraModel ${APP_VERSION}</authoring_tool></contributor><created>${now}</created><modified>${now}</modified><unit name="meter" meter="1"/><up_axis>Z_UP</up_axis></asset>`
+    + `<library_images>${imgs.join('')}</library_images><library_effects>${eff}</library_effects><library_materials>${mat}</library_materials><library_geometries>${geo}</library_geometries>`
+    + `<library_visual_scenes><visual_scene id="scene" name="TerraModel"><node id="maquette" name="${x(pjOf().nom || 'TerraModel')}">${node}</node></visual_scene></library_visual_scenes><scene><instance_visual_scene url="#scene"/></scene></COLLADA>\n`;
+  return { s, files, nTri: L.reduce((a, o) => a + o.T.length, 0) };
+}
+function exportDAE() {
+  const R = rootModel(), { s, files, nTri } = daeText(R, 'textures/'); if (!nTri) { setStatus('Rien à exporter : maquette vide ou masquée', 'err'); return; } const nm = fname(`TerraModel ${pjOf().nom} ${stamp()}`);
+  if (files.length) dl(nm + '.zip', zipFiles([{ name: nm + '.dae', data: s }, ...files]), 'application/zip'); else dl(nm + '.dae', s, 'model/vnd.collada+xml');
+  setStatus(`Export COLLADA : ${nTri} triangles${files.length ? `, ${files.length} texture(s) ; archive ZIP à décompresser (le .dae et son dossier textures)` : ''}`, 'ok'); return { s, files };
+}
+/* ---- KMZ : maquette posée au lieu du projet (ou au lieu donné à la main), origine de la maquette sur ce point, nord sur l'axe vert ---- */
+function exportKMZ() {
+  const R = rootModel(), L = siteLL(); if (L.def && !confirm('La maquette n\'a pas de lieu : ni adresse localisée dans le projet, ni position manuelle (Ombres › Placer la maquette). Exporter quand même, posée à Paris ?')) return;
+  const { s, files, nTri } = daeText(R, 'textures/'); if (!nTri) { setStatus('Rien à exporter', 'err'); return; } const x = t => escH(String(t)), nom = pjOf().nom || 'TerraModel';
+  const kml = `<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>${x(nom)}</name><Placemark><name>${x(nom)}</name><description>${x('TerraModel ' + APP_VERSION + ', ' + stamp())}</description><Model id="maquette"><altitudeMode>relativeToGround</altitudeMode><Location><longitude>${L.lon}</longitude><latitude>${L.lat}</latitude><altitude>0</altitude></Location><Orientation><heading>0</heading><tilt>0</tilt><roll>0</roll></Orientation><Scale><x>1</x><y>1</y><z>1</z></Scale><Link><href>models/maquette.dae</href></Link></Model></Placemark></Document></kml>\n`;
+  const z = zipFiles([{ name: 'doc.kml', data: kml }, { name: 'models/maquette.dae', data: s }, ...files.map(f => ({ name: 'models/' + f.name, data: f.data }))]);
+  dl(fname(`TerraModel ${nom} ${stamp()}.kmz`), z, 'application/vnd.google-earth.kmz'); setStatus(`Export KMZ : maquette posée à ${L.nom} (${L.lat.toFixed(5)} ; ${L.lon.toFixed(5)}), à ouvrir dans Google Earth`, 'ok'); return { kml, z };
+}
+/* ---- STL binaire, à l'échelle d'impression (millimètres) ---- */
+function exportSTL(ech) {
+  const e = ech != null ? ech : parseFloat(String(prompt('Échelle de la maquette imprimée : 1/…  (le fichier est en millimètres, unité des logiciels d\'impression)', '200') || '').replace(',', '.')); if (!(e > 0)) return;
+  const L = meshByMat(rootModel()), n = L.reduce((a, o) => a + o.T.length, 0); if (!n) { setStatus('Rien à exporter', 'err'); return; } const k = 1000 / e, buf = new ArrayBuffer(84 + 50 * n), dv = new DataView(buf);
+  const hd = `TerraModel ${APP_VERSION} STL mm 1/${e}`; for (let i = 0; i < 80; i++) dv.setUint8(i, i < hd.length ? hd.charCodeAt(i) & 127 : 32); dv.setUint32(80, n, true); let o = 84;
+  for (const m of L) for (const [a, b, c] of m.T) { const A = m.P[a], B = m.P[b], C = m.P[c], N = vnorm(vcross(vsub(B, A), vsub(C, A))); for (const v of [N, vmul(A, k), vmul(B, k), vmul(C, k)]) { for (let j = 0; j < 3; j++) { dv.setFloat32(o, v[j], true); o += 4; } } dv.setUint16(o, 0, true); o += 2; }
+  const P = L.flatMap(m => m.P), ext = [0, 1, 2].map(i => (Math.max(...P.map(p => p[i])) - Math.min(...P.map(p => p[i]))) * k);
+  dl(fname(`TerraModel ${pjOf().nom} 1-${e} ${stamp()}.stl`), new Uint8Array(buf), 'model/stl'); setStatus(`Export STL au 1/${e} : ${n} triangles, ${ext.map(v => Math.round(v)).join(' × ')} mm`, 'ok'); return { n, ext, buf };
+}
+/* ---- DXF 3D (R12) : faces 3D triangulées, un calque par groupe (sinon balise), « MAQUETTE » pour le reste ---- */
+function exportDXF3D() {
+  const R = rootModel(), V = visModel(R), lay = s => String(s || '0').toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Z0-9_-]+/g, '_').slice(0, 31) || '0', out = [], used = new Map();
+  const add = (m, ly) => { const L = meshByMat(m); for (const o of L) for (const [a, b, c] of o.T) { const P = [o.P[a], o.P[b], o.P[c], o.P[c]]; out.push('0\n3DFACE\n8\n' + ly + '\n' + P.map((p, i) => `${10 + i}\n${fx(p[0])}\n${20 + i}\n${fx(p[1])}\n${30 + i}\n${fx(p[2])}`).join('\n')); } };
+  const root = { ...V, G: {} }; add(root, 'MAQUETTE'); used.set('MAQUETTE', 1);
+  for (const g in V.G || {}) { const G0 = V.G[g]; let ly = lay(G0.nom); if (used.has(ly) && used.get(ly) !== g) { let i = 2; while (used.has(ly.slice(0, 28) + '_' + i)) i++; ly = ly.slice(0, 28) + '_' + i; } used.set(ly, g); add({ v: {}, f: {}, l: {}, n: 1, mat: R.mat, G: { [g]: G0 } }, ly); }
+  if (!out.length) { setStatus('Rien à exporter', 'err'); return; }
+  const layers = [...used.keys()], s = `0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1009\n9\n$INSUNITS\n70\n6\n0\nENDSEC\n0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nLAYER\n70\n${layers.length}\n` + layers.map((l, i) => `0\nLAYER\n2\n${l}\n70\n0\n62\n${(i % 7) + 1}\n6\nCONTINUOUS`).join('\n') + `\n0\nENDTAB\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n${out.join('\n')}\n0\nENDSEC\n0\nEOF\n`;
+  dl(fname(`TerraModel 3D ${pjOf().nom} ${stamp()}.dxf`), s, 'application/dxf'); setStatus(`Export DXF 3D : ${out.length} faces 3D, ${layers.length} calque(s), en mètres`, 'ok'); return { s, n: out.length, layers };
+}
+/* ---- OBJ : coordonnées de texture et images jointes (archive ZIP s'il y a des textures, sinon OBJ et MTL comme avant) ---- */
+function exportOBJTex() {
+  const R = rootModel(), L = meshByMat(R); if (!L.length) { setStatus('Rien à exporter', 'err'); return; } const name = fname(`TerraModel ${stamp()}`), files = [];
+  let s = `# TerraModel ${APP_VERSION}\n# Unité : mètre. Repère : X est, Y nord, Z vers le haut.\nmtllib ${name}.mtl\no TerraModel\n`, mt = `# TerraModel ${APP_VERSION} : matériaux\n`, base = 1;
+  for (const o of L) { const sid = safeId(o.id), d = o.id ? matOf(R, o.id) : null, t = d && d.tex ? texBytes(d) : null; s += `usemtl ${sid}\n`;
+    for (const p of o.P) s += `v ${p.map(v => v.toFixed(4)).join(' ')}\n`; for (const u of o.UV) s += `vt ${u[0].toFixed(5)} ${u[1].toFixed(5)}\n`; for (const n of o.N) s += `vn ${n.map(v => v.toFixed(4)).join(' ')}\n`;
+    for (const tr of o.T) s += 'f ' + tr.map(i => `${base + i}/${base + i}/${base + i}`).join(' ') + '\n'; base += o.P.length;
+    const [r, g, b] = hexRGB(d ? d.c : '#F2EFE9'); mt += `\nnewmtl ${sid}\n# ${d ? d.nom || o.id : 'Couleur par défaut'}\nKa 0.2 0.2 0.2\nKd ${r.toFixed(4)} ${g.toFixed(4)} ${b.toFixed(4)}\nKs 0 0 0\nd ${(d && d.a) || 1}\nillum 1\n`;
+    if (t) { const fn = 'textures/' + sid + '.' + t.ext; files.push({ name: fn, data: t.b }); mt += `map_Kd ${fn}\n`; } }
+  if (files.length) { dl(name + '.zip', zipFiles([{ name: name + '.obj', data: s }, { name: name + '.mtl', data: mt }, ...files]), 'application/zip'); setStatus(`Export OBJ : archive ZIP (OBJ, MTL et ${files.length} texture(s)), à décompresser`, 'ok'); }
+  else { dl(name + '.obj', s, 'model/obj'); setTimeout(() => dl(name + '.mtl', mt, 'text/plain'), 600); setStatus('Export OBJ et MTL (matériaux) : deux fichiers, à garder dans le même dossier', 'ok'); }
+  return { s, mt, files };
+}
+
+(function init10() {
+  const w = (id, fn) => { const b = $('#' + id); if (b) b.onclick = () => { $('#mFile') && ($('#mFile').hidden = true); fn(); cv.focus(); }; };
+  w('bDae', exportDAE); w('bKmz', exportKMZ); w('bStl', () => exportSTL()); w('bDxf3', exportDXF3D); w('bObj', exportOBJTex);
+  const va = $('#vAnim');
+  if (va) { va.addEventListener('click', e => { const b = e.target.closest('[data-an]'); if (!b || b.tagName !== 'BUTTON') return; if (b.dataset.an === 'play') { if (ANIM && !REC) animStop(); else animPlay(); } else if (b.dataset.an === 'vid') videoExport(); animUI(); });
+    va.addEventListener('change', e => { const k = e.target.dataset.an, c = animCfg(); if (!k) return; if (k === 'boucle') c.boucle = e.target.checked; else if (k === 'res') c.res = +e.target.value; else { const v = parseFloat(String(e.target.value).replace(',', '.')); if (isFinite(v) && v >= 0 && v <= 60) c[k] = v; } save(); animUI(); }); }
+  const vl = $('#vlist'); if (vl) vl.addEventListener('change', e => { const k = e.target.dataset.x, card = e.target.closest('.vcard'); if (!k || !card) return; const sc = ST.scenes.find(s => s.id === card.dataset.id); if (!sc) return; e.stopPropagation();
+    if (k === 'anim') { if (e.target.checked) delete sc.noAnim; else sc.noAnim = true; } else if (k === 'desc') { const v = e.target.value.trim().slice(0, 200); if (v) sc.desc = v; else delete sc.desc; } save(); animUI(); }, true);
+  // Échap arrête la lecture ou la vidéo
+  addEventListener('keydown', e => { if (e.key === 'Escape' && (ANIM || REC)) { e.stopPropagation(); if (REC) REC.stop(); else animStop(); } }, true);
+  const rp = renderPanel; renderPanel = function () { rp.apply(this, arguments); animUI(); };
+  window.TM10 = { animPlay, animStop, animDur, animCfg, animList, videoExport, vidMime, meshByMat, daeText, exportDAE, exportKMZ, exportSTL, exportDXF3D, exportOBJTex, zipFiles, crc32, get ANIM() { return ANIM; }, get REC() { return REC; } };
 })();
 
 </script>
