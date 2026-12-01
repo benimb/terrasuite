@@ -382,7 +382,7 @@ function migrateLots(D) {
 }
 /* index par défaut de chaque lot (modifiable dans Indices et réglages) */
 const LOT_INDEX = Object.fromEntries(NOMENCLATURE.map(([c, , i]) => [c, i]));
-const APP_VERSION = '0.26';
+const APP_VERSION = '0.26.1';
 const LOTS_DEFAULT = NOMENCLATURE.map(([code, nom]) => ({ code, nom, indice: '' }));
 const SETTINGS_DEFAULT = { lots: LOTS_DEFAULT, stat: 'median', partFixe: 0, retenuesOnly: false, defIndex: 'BT01', tva: 20, aleas: 5, locNorm: true };
 
@@ -538,6 +538,7 @@ const Store = {
   /* écrit tout de suite en mémoire, puis dans la base après une courte pause */
   put(c, id, obj, delay = 400) {
     obj.updated = Date.now();
+    if (c === 'estimations' && obj) try { const C = computeEst(obj); obj.calc = { ht2: Math.round(C.ht2 * 100) / 100, ratio: C.ratio ? Math.round(C.ratio * 100) / 100 : null, missing: C.missing, at: Date.now() }; } catch (e) {} // total et coût au m², repris par la maquette 3D (variantes)
     undoRec(c, id, obj);
     st.data[c].set(id, obj);
     if (c === 'sources' || c === 'prestations') st.obsCache = null;
