@@ -71,6 +71,9 @@ html.ts-embed .brand small{display:none}
 .stab .sact{padding:3px 5px;color:var(--muted)} .stab .sact:hover{color:var(--ink)}
 .stab.sadd{padding:3px 9px;cursor:pointer;color:var(--muted);border-style:dashed} .stab.sadd:hover{color:var(--ink);border-color:var(--muted)}
 
+#ensP{width:min(420px,calc(100% - 16px))}#ensP .ens{font-size:11px}#ensP .ens td,#ensP .ens th{padding:2px 4px}.enslg{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11px}.enslg i{display:inline-block;width:14px;height:10px;margin-right:4px;vertical-align:-1px;border-radius:2px}
+.kpib{position:absolute;top:44px;left:8px;z-index:2;display:flex;gap:4px 10px;align-items:center;flex-wrap:wrap;max-width:calc(100% - 380px);white-space:nowrap;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:12px;box-shadow:0 4px 12px rgba(0,0,0,.12)}.kpib .err{color:#C0392B}.kpib .btn{padding:0 6px}
+@media (max-width:760px){.kpib{top:auto;bottom:118px;max-width:calc(100% - 16px);gap:8px;font-size:11px}}
 #varP{width:min(560px,calc(100% - 16px))}#varP details{overflow-x:auto}#varP .vrt{font-size:11px}#varP .vrt td,#varP .vrt th{padding:2px 4px}#varP tr.ret td{font-weight:600;background:rgba(226,182,107,.2)}#varP .nowrap,#varP .vrt td:first-child{white-space:nowrap}
 .vpanel{position:absolute;top:44px;right:8px;bottom:8px;width:min(340px,calc(100% - 16px));overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:8px 10px;z-index:3;display:flex;flex-direction:column;gap:6px}
 .vpanel .vhead{display:flex;align-items:center;justify-content:space-between}
@@ -236,6 +239,8 @@ html.ts-embed .brand small{display:none}
         <button id="bDispM">Affichage (calques, objets masqués, guides)…</button>
         <button id="bCalM">Calques…</button>
         <button id="bSunM">Ombres du soleil…</button>
+        <button id="bEnsM">Ensoleillement…</button>
+        <button id="bKpiM">Indicateurs (bandeau)</button>
         <hr>
         <label><input type="checkbox" id="oKeys"> Raccourcis clavier sur les outils</label>
         <label title="Faces et arêtes masquées, arêtes adoucies : affichées en tireté et sélectionnables"><input type="checkbox" id="oHid"> Géométrie cachée</label>
@@ -265,6 +270,7 @@ html.ts-embed .brand small{display:none}
 <button class="mt" id="bSolid" title="Intersection des faces, union, soustraction, intersection de volumes : sélectionnez d'abord"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="11" height="11"/><rect x="10" y="10" width="11" height="11" fill="currentColor" fill-opacity=".25"/></svg><span>Solides…</span></button><div class="mh">Faisabilité</div>
 <button class="mt" id="bEnv" title="Enveloppe constructible : parcelle, reculs, hauteur, emprise et pleine terre repris du PLU"><svg viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M6 20V9l6-4 6 4v11" stroke-dasharray="2.2 1.6"/><path d="M9 20v-6h6v6"/></svg><span>Enveloppe du PLU</span></button>
 <button class="mt" id="bVar" title="Variantes de volumes dans l'enveloppe du PLU : plots, barres, L, U, îlot, tours sur socle, socle courbe ; comparaison des surfaces"><svg viewBox="0 0 24 24"><path d="M3 20h18"/><rect x="4" y="11" width="5" height="9"/><rect x="11" y="6" width="4" height="14"/><path d="M17 20v-7h3v7"/></svg><span>Variantes de volumes</span></button>
+<button class="mt" id="bEns" title="Ensoleillement : heures de soleil sur les façades et au sol (carte de couleurs), voisins avec et sans le projet, planche des trois dates"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.5"/><path d="M12 2v2M12 14v2M5 9H3M21 9h-2M7 4l1.4 1.4M17 4l-1.4 1.4"/><path d="M3 21h18M6 21v-3h12v3"/></svg><span>Ensoleillement</span></button>
 <button class="mt" id="bTerrain" title="Terrain à partir des courbes de niveau sélectionnées (traits ou tracé importé)"><svg viewBox="0 0 24 24"><path d="M2 18l6-7 4 4 3-3 7 6z"/><path d="M5 13c3-2 5-2 8 0s5 2 8 0" stroke-dasharray="2 1.6"/></svg><span>Terrain</span></button>
 <button class="mt" id="bCal" title="Calques : visibilité, couleur, verrouillage, calque actif des nouveaux objets"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12l9 5 9-5M3 16l9 5 9-5"/></svg><span>Calques…</span></button>
 <button class="mt" id="bDyn" title="Composants paramétrables : lames, escalier, garde-corps, trame de poteaux, recalculés quand on change leurs cotes"><svg viewBox="0 0 24 24"><path d="M4 4v16M8 4v16M12 4v16M16 4v16M20 4v16"/></svg><span>Paramétrables…</span></button>
@@ -321,9 +327,9 @@ html.ts-embed .brand small{display:none}
         <div class="vsel r" id="vsel"></div>
         <div id="vlist"></div>
       </aside>
-      <aside class="vpanel" id="dispP" hidden aria-label="Affichage"></aside><aside class="vpanel" id="bgP" hidden aria-label="Images de fond"></aside><aside class="vpanel" id="texP" hidden aria-label="Position de la texture"></aside><aside class="vpanel" id="mepP" hidden aria-label="Mise en page"></aside><aside class="vpanel" id="structP" hidden aria-label="Structure de la maquette"></aside><aside class="vpanel" id="solP" hidden aria-label="Solides"></aside><aside class="vpanel" id="sbxP" hidden aria-label="Bac à sable"></aside><aside class="vpanel" id="calP" hidden aria-label="Calques"></aside><aside class="vpanel" id="dynP" hidden aria-label="Composants paramétrables"></aside><aside class="vpanel" id="libP" hidden aria-label="Bibliothèque"></aside><aside class="vpanel" id="scrP" hidden aria-label="Scripts"></aside><aside class="vpanel" id="envP" hidden aria-label="Enveloppe constructible"></aside><aside class="vpanel" id="varP" hidden aria-label="Variantes de volumes"></aside><aside class="vpanel" id="matP" hidden aria-label="Matériaux"></aside><aside class="vpanel" id="sunP" hidden aria-label="Ombres"></aside><aside class="vpanel" id="compP" hidden aria-label="Composants"></aside><aside class="vpanel" id="imgP" hidden aria-label="Image"></aside><aside class="vpanel" id="nivP" hidden aria-label="Niveaux"></aside><div id="annot"></div>
+      <aside class="vpanel" id="dispP" hidden aria-label="Affichage"></aside><aside class="vpanel" id="bgP" hidden aria-label="Images de fond"></aside><aside class="vpanel" id="texP" hidden aria-label="Position de la texture"></aside><aside class="vpanel" id="mepP" hidden aria-label="Mise en page"></aside><aside class="vpanel" id="structP" hidden aria-label="Structure de la maquette"></aside><aside class="vpanel" id="solP" hidden aria-label="Solides"></aside><aside class="vpanel" id="sbxP" hidden aria-label="Bac à sable"></aside><aside class="vpanel" id="calP" hidden aria-label="Calques"></aside><aside class="vpanel" id="dynP" hidden aria-label="Composants paramétrables"></aside><aside class="vpanel" id="libP" hidden aria-label="Bibliothèque"></aside><aside class="vpanel" id="scrP" hidden aria-label="Scripts"></aside><aside class="vpanel" id="envP" hidden aria-label="Enveloppe constructible"></aside><aside class="vpanel" id="varP" hidden aria-label="Variantes de volumes"></aside><aside class="vpanel" id="ensP" hidden aria-label="Ensoleillement"></aside><aside class="vpanel" id="matP" hidden aria-label="Matériaux"></aside><aside class="vpanel" id="sunP" hidden aria-label="Ombres"></aside><aside class="vpanel" id="compP" hidden aria-label="Composants"></aside><aside class="vpanel" id="imgP" hidden aria-label="Image"></aside><aside class="vpanel" id="nivP" hidden aria-label="Niveaux"></aside><div id="annot"></div>
       <div class="ctxbar" id="ctxBar" hidden></div><div class="ctxbar iso" id="isoBar" hidden></div><div class="selbar" id="selBar" hidden></div><div class="imp" id="imp" hidden></div>
-      <div class="info" id="info"></div>
+      <div class="info" id="info"></div><div class="kpib" id="kpiB" hidden></div>
       <div class="help" id="help" hidden></div>
     </div>
     <div id="home" hidden></div>
@@ -1391,9 +1397,40 @@ function varGen(type, Q, p) {
   return { parts, emp: r.emp, sdp, niv, k, perim: regPerim(r.foot), nb: type === 'tours' ? r.RB.length : r.RB.length };
 }
 
+/* ================= Ensoleillement (0.24) : heures de soleil direct en des points des faces et du sol ================= */
+/* faces préparées pour le lancer de rayons : plan, repère, contours en plan ; tag : donnée libre (groupe d'origine) */
+function sunFaces(m, tag) { const out = []; for (const k in m.f) { const f = m.f[k]; let n; try { n = faceN(m, f); } catch (e) { continue; } if (!isFinite(n[0]) || vlen(n) < 0.5) continue;
+  const fr = frame(m, f), L = loops2Of(m, f, fr), P = loopsOf(f)[0].map(i => m.v[i]); out.push({ n, d: vdot(n, fr.o), fr, L, P, tag, k }); } return out; }
+/* points d'échantillonnage d'une face, au pas s (centres des cases du quadrillage dans le repère de la face) */
+function faceSamples(F, s) { const L0 = F.L[0], x0 = Math.min(...L0.map(p => p[0])), x1 = Math.max(...L0.map(p => p[0])), y0 = Math.min(...L0.map(p => p[1])), y1 = Math.max(...L0.map(p => p[1])), out = [];
+  const nx = Math.max(1, Math.round((x1 - x0) / s)), ny = Math.max(1, Math.round((y1 - y0) / s)), sx = (x1 - x0) / nx, sy = (y1 - y0) / ny;
+  for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) { const q = [x0 + (i + .5) * sx, y0 + (j + .5) * sy]; if (classify2(q, F.L, 1e-9) !== 'in') continue;
+    out.push({ p: vadd(F.fr.o, vadd(vmul(F.fr.u, q[0]), vmul(F.fr.v, q[1]))), n: F.n, u: F.fr.u, v: F.fr.v, a: sx * sy, sx, sy, F }); } return out; }
+/* index des faces vues dans la direction dir : quadrillage du plan perpendiculaire à dir */
+function sunIndex(faces, dir) { const b = basis(dir), pr = p => [vdot(p, b.u), vdot(p, b.v)], box = faces.map(F => { const Q = F.P.map(pr); return [Math.min(...Q.map(q => q[0])), Math.min(...Q.map(q => q[1])), Math.max(...Q.map(q => q[0])), Math.max(...Q.map(q => q[1]))]; });
+  let X0 = Infinity, Y0 = Infinity, X1 = -Infinity, Y1 = -Infinity; for (const r of box) { X0 = Math.min(X0, r[0]); Y0 = Math.min(Y0, r[1]); X1 = Math.max(X1, r[2]); Y1 = Math.max(Y1, r[3]); }
+  const N = Math.max(1, Math.min(256, Math.ceil(Math.sqrt(faces.length) * 2))), cx = Math.max(1e-6, (X1 - X0) / N), cy = Math.max(1e-6, (Y1 - Y0) / N), G = Array.from({ length: N * N }, () => []);
+  box.forEach((r, i) => { const a = Math.max(0, Math.floor((r[0] - X0) / cx)), c = Math.min(N - 1, Math.floor((r[2] - X0) / cx)), e = Math.max(0, Math.floor((r[1] - Y0) / cy)), g = Math.min(N - 1, Math.floor((r[3] - Y0) / cy)); for (let x = a; x <= c; x++) for (let y = e; y <= g; y++) G[y * N + x].push(i); });
+  return { dir, pr, X0, Y0, cx, cy, N, G, faces }; }
+/* première face touchée par le rayon (origine o, direction de l'index) ; rend { F, t } ou null */
+function sunHit(I, o, skip) { const q = I.pr(o), x = Math.floor((q[0] - I.X0) / I.cx), y = Math.floor((q[1] - I.Y0) / I.cy); if (x < 0 || y < 0 || x >= I.N || y >= I.N) return null; let best = null;
+  for (const i of I.G[y * I.N + x]) { const F = I.faces[i]; if (F === skip) continue; const dn = vdot(F.n, I.dir); if (Math.abs(dn) < 1e-9) continue; const t = (F.d - vdot(F.n, o)) / dn; if (t <= 1e-4 || (best && t >= best.t)) continue;
+    const h = vadd(o, vmul(I.dir, t)); if (classify2(to2(F.fr, h), F.L, 0) === 'in') best = { F, t }; } return best; }
+/* heures de soleil : pour chaque point, nombre de directions du soleil (pas de temps dt en heures) qui l'atteignent sans obstacle */
+function sunHours(occ, samples, dirs, dt) { const H = new Float32Array(samples.length);
+  for (const d of dirs) { const I = sunIndex(occ, d); for (let i = 0; i < samples.length; i++) { const s = samples[i]; if (vdot(s.n, d) <= 1e-6) continue; if (!sunHit(I, vadd(s.p, vmul(s.n, 0.02)), s.F)) H[i] += dt; } } return H; }
+/* points du sol (altitude z) sur le rectangle donné, au pas s ; ceux qui sont à l'intérieur d'un volume (rayon vers le haut qui sort par l'envers d'une face) sont écartés */
+function groundSamples(occ, box, z, s) { const I = sunIndex(occ, [0, 0, 1]), out = [], F = { n: [0, 0, 1] }, b = basis([0, 0, 1]);
+  const nx = Math.max(1, Math.round((box[2] - box[0]) / s)), ny = Math.max(1, Math.round((box[3] - box[1]) / s)), sx = (box[2] - box[0]) / nx, sy = (box[3] - box[1]) / ny;
+  for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) { const p = [box[0] + (i + .5) * sx, box[1] + (j + .5) * sy, z], h = sunHit(I, vadd(p, [0, 0, 0.02])); if (h && vdot(h.F.n, [0, 0, 1]) > 1e-6) continue;
+    out.push({ p, n: [0, 0, 1], u: [1, 0, 0], v: [0, 1, 0], a: sx * sy, sx, sy, F, sol: 1 }); } return out; }
+/* orientation d'une normale (nord = +Y) : N, NE, E, SE, S, SO, O, NO */
+const ORI8 = ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'];
+function ori8(n) { const a = (Math.atan2(n[0], n[1]) * 180 / Math.PI + 360) % 360; return ORI8[Math.round(a / 45) % 8]; }
+
 </script>
 <script>
-const APP_VERSION = '0.23';
+const APP_VERSION = '0.24';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const NF2 = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 /* unités : la maquette est en mètres ; les longueurs s'affichent et se saisissent dans l'unité choisie (m, cm, mm) ; surfaces en m², volumes en m³ */
@@ -2824,6 +2861,8 @@ const HELP = `<h3>Unités</h3><table>
 <tr><td>Bac à sable</td><td>Plus › Bac à sable : grille de départ (largeur, profondeur, pas) ; Modeler : clic sur le terrain pour une bosse du rayon et de la hauteur choisis, Maj+clic pour un creux, hauteur tapée au clavier ; Tamponner : le volume sélectionné (avec le terrain) reçoit une plateforme horizontale à son altitude basse, raccordée au terrain par un talus de la largeur choisie ; Projeter : traits, faces ou tracé sélectionnés drapés sur le terrain, dans un nouveau groupe. Marche aussi sur le terrain des courbes de niveau et le relief du site.</td></tr>
 <tr><td>Enveloppe du PLU</td><td>Plus › Enveloppe du PLU : la parcelle de l'étude de site (ou la face sélectionnée), ses côtés sur voie repérés d'après les parcelles voisines du cadastre, et les règles reprises de l'analyse du PLU du projet (ESQ › Règles du PLU) : reculs sur voie et sur limites, hauteur, emprise, pleine terre. Chaque valeur indique sa provenance (PLU avec l'article, saisie, à vérifier) et reste modifiable, côté par côté si besoin. « Dessiner » pose le volume translucide, la parcelle et les reculs cotés ; tableau : enveloppe au sol, emprise retenue, niveaux, surface de plancher théorique, reste libre et pleine terre exigée. Ni l'enveloppe ni la parcelle ne comptent dans les surfaces de la maquette.</td></tr>
 <tr><td>Variantes de volumes</td><td>Plus › Variantes de volumes (ou bouton du panneau de l'enveloppe) : volumes posés dans l'enveloppe du PLU et coupés par elle, d'après quelques réponses : forme (plots, barres, en L, en U, îlot, tours sur socle, socle courbe en lobes, plateau arrondi ou arc), hauteur, épaisseur, côté des plots ou des tours, nombre de bâtiments, écart, orientation (plus long côté, côté sur voie, angle libre), niveaux du socle, coût au m² de plancher. L'emprise autorisée est tenue (épaisseurs réduites au besoin). Pour chaque variante : emprise, CES, niveaux, surface de plancher théorique, COS, rendement par rapport à l'enveloppe, reste libre et pleine terre, linéaire de façade, coût. « Autre variante » tourne la forme d'un quart de tour ; « Garder » l'ajoute au tableau de comparaison, « Toutes les formes » ajoute une variante de chaque forme ; « Retenir » fige la variante en groupes ordinaires sur le calque Projet (« Libérer » les retire) ; tableau en CSV. La proposition est dessinée sur le calque Variantes et compte dans les surfaces.</td></tr>
+<tr><td>Ensoleillement</td><td>Plus › Ensoleillement (ou Options, ou bouton du panneau des variantes) : heures de soleil direct pour le 20 mars, le 21 juin, le 21 décembre ou la date du panneau Ombres, au lieu et au fuseau de ce panneau, par quart d'heure. Carte de couleurs posée sur les faces et sur le sol autour (parcelle ou maquette, plus une marge, quand il n'y a pas de terrain modélisé) ; pas de 0,5 à 4 m. Tableau : façades par orientation, toitures et sol (surface, moyenne, minimum, part au-dessus du seuil, part sans soleil). Les groupes du calque Existant sont comptés comme voisins : heures avec et sans le projet, perte. « Planche des trois dates » : PNG de la vue actuelle aux trois dates, avec légende et chiffres. Le résultat s'efface dès que la maquette change.</td></tr>
+<tr><td>Indicateurs</td><td>Bandeau en haut de la vue, dès qu'une enveloppe du PLU est posée : emprise (en rouge au-delà de l'emprise autorisée), CES, surface de plancher brute (niveaux du panneau Niveaux, sinon sections tous les étages), COS, rendement par rapport à l'enveloppe, reste libre au sol (en rouge sous la pleine terre exigée). Recalculé à chaque modification ; × ou Options › Indicateurs pour le masquer ou le rétablir.</td></tr>
 <tr><td>Relief du site</td><td>Plus › Relief du site (maquette d'un projet placé dans l'étude de site TerraGeo) : terrain repris de l'altimétrie IGN autour du point d'insertion (rayon au choix), altitudes rapportées au niveau 0 du projet, limites des parcelles drapées dessus. Un nouvel appel remplace le terrain précédent.</td></tr>
 <tr><td>Texte 3D</td><td>Plus › Texte 3D : clic sur une face ou au sol, puis le texte, la hauteur des lettres et l'épaisseur (0 : à plat). Le texte devient un groupe.</td></tr>
 <tr><td>Correction</td><td>Juste après un rectangle, un cercle ou un pousser/tirer, une nouvelle saisie au clavier corrige la cote.</td></tr></table>
@@ -5410,6 +5449,139 @@ async function vrOpen() {
   const vp = $('#varP'); if (vp && window.MutationObserver) new MutationObserver(L => { if (vp.hidden) return; for (const r of L) if (r.target !== vp && r.target.classList && r.target.classList.contains('vpanel') && r.target.id !== 'vpanel' && !r.target.hidden) { vp.hidden = true; return; } })
     .observe(document.body, { subtree: true, attributes: true, attributeFilter: ['hidden'] });
   window.TM13 = { vrOpen, vrPanel, vrShow, vrKeep, vrRetain, vrFree, vrDel, vrParams, vrInd, vrRun };
+})();
+
+/* ================= TerraModel 0.24 : étude d'ensoleillement, indicateurs en direct =================
+   Lot S1 repris de Snaptrude. Heures de soleil direct sur les faces et au sol pour une date (pas d'un quart d'heure, lieu et fuseau du panneau Ombres),
+   carte de couleurs posée sur la maquette, tableau par orientation des façades, toitures, sol, voisins (calque Existant) avec et sans le projet ;
+   planche des trois dates (équinoxe, solstices) en PNG. Réglages : rootM().ens. Bandeau d'indicateurs (emprise, plancher, CES, COS, rendement, pleine terre) recalculé à chaque modification. */
+
+const ENS_CL = [[0, '#1F2D6B', '0 h'], [1, '#3B5BA9', 'moins de 1 h'], [2, '#5FA3C8', '1 à 2 h'], [3, '#8CCB9B', '2 à 3 h'], [4, '#D7E37A', '3 à 4 h'], [6, '#F2C14E', '4 à 6 h'], [8, '#EE8A3C', '6 à 8 h'], [Infinity, '#D2452F', '8 h et plus']];
+const ensCol = h => h <= 1e-9 ? ENS_CL[0][1] : ENS_CL.find((c, i) => i && h < c[0])[1];
+const ENS_DATES = [['-03-20', '20 mars'], ['-06-21', '21 juin'], ['-12-21', '21 déc.']];
+var ENS = { res: null, mesh: null, busy: false, stale: false };
+const ensCfg = () => ({ d: '-12-21', pas: 1, sol: true, marge: 10, seuil: 2, ...(rootM().ens || {}) });
+const ensYear = () => (sunCfg().d || new Date().toISOString().slice(0, 10)).slice(0, 4);
+const ensDate = c => c.d && c.d.length > 6 ? c.d : ensYear() + c.d;
+const ensFmtD = ds => { const [y, m, d] = ds.split('-'); return `${+d} ${['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'][+m - 1]} ${y}`; };
+const ensH = h => { const m = Math.round(h * 60); return Math.floor(m / 60) + ' h ' + String(m % 60).padStart(2, '0'); };
+
+/* directions du soleil de la journée, au milieu de chaque quart d'heure où il est levé */
+function ensDirs(ds) { const L = siteLL(), tz = sunTZ(sunCfg(), L), out = [];
+  for (let h = 3; h < 22; h += 0.25) { const p = sunPos(sunUTC(ds, h + 0.125, tz), L.lat, L.lon); if (p.alt > 0) out.push([Math.cos(p.alt) * Math.sin(p.az), Math.cos(p.alt) * Math.cos(p.az), Math.sin(p.alt)]); } return out; }
+/* faces de la maquette par groupe : obstacles (tout sauf l'enveloppe et la parcelle) et récepteurs (sauf les dessous) */
+function ensGeom() { const occ = [], rec = []; let z0 = Infinity;
+  const put = (m, info) => { for (const F of sunFaces(m, info)) { occ.push(F); for (const p of F.P) z0 = Math.min(z0, p[2]); if (F.n[2] > -0.7) rec.push(F); } };
+  const base = { ...M, G: {} }; if (Object.keys(M.f).length) put(base, { nom: 'Géométrie libre' });
+  for (const gid in M.G || {}) { const g = M.G[gid]; if (g.plu || !gVis(M, gid) || !g.m || !Object.keys(g.m.f || {}).length) continue;
+    put(shiftModel(flatModel(g.m), g.t), { nom: g.nom || 'Groupe', gid, ex: g.tag === 'Existant' || g.mat === 'existant', ter: isTerrain(g) }); }
+  return { occ, rec, z0: isFinite(z0) ? z0 : 0 }; }
+async function ensRun(dsArg) {
+  if (ST.ctx) { setStatus('Fermez d\'abord le groupe ouvert', 'err'); return null; } if (ENS.busy) return null;
+  const c = ensCfg(), ds = dsArg || ensDate(c), dirs = ensDirs(ds), G = ensGeom(); if (!G.occ.length) { setStatus('Maquette vide : rien à étudier', 'err'); return null; } if (!dirs.length) { setStatus('Le soleil ne se lève pas ce jour-là en ce lieu', 'err'); return null; }
+  ENS.busy = true; ensProg('Préparation des points…');
+  // pas : celui demandé, élargi pour rester sous 40 000 points
+  const recA = G.rec.reduce((s, F) => s + Math.abs(area2(F.L[0])) - F.L.slice(1).reduce((t, H) => t + Math.abs(area2(H)), 0), 0), hasTer = G.rec.some(F => F.tag.ter);
+  let box = null; if (c.sol && !hasTer) { const P = ENVS.P && ENVS.P.length ? ENVS.P : G.occ.flatMap(F => F.P), mg = +c.marge || 0; box = [Math.min(...P.map(p => p[0])) - mg, Math.min(...P.map(p => p[1])) - mg, Math.max(...P.map(p => p[0])) + mg, Math.max(...P.map(p => p[1])) + mg]; }
+  const solA = box ? (box[2] - box[0]) * (box[3] - box[1]) : 0, pas = Math.max(+c.pas || 1, Math.sqrt((recA + solA) / 40000));
+  const S = G.rec.flatMap(F => faceSamples(F, pas)); if (box) S.push(...groundSamples(G.occ, box, G.z0, pas).map(s => ({ ...s, F: { n: [0, 0, 1], tag: { nom: 'Sol', sol: 1 } } })));
+  const H = new Float32Array(S.length), dt = 0.25;
+  for (let k = 0; k < dirs.length; k++) { const d = dirs[k], I = sunIndex(G.occ, d); for (let i = 0; i < S.length; i++) { const s = S[i]; if (vdot(s.n, d) <= 1e-6) continue; if (!sunHit(I, vadd(s.p, vmul(s.n, 0.02)), s.F)) H[i] += dt; }
+    if (k % 3 === 2) { ensProg(`Calcul : ${Math.round(100 * (k + 1) / dirs.length)} % (${S.length} points)`); await new Promise(r => setTimeout(r, 0)); } }
+  // voisins (calque Existant) : mêmes points sans les volumes du projet
+  const ix = S.map((s, i) => i).filter(i => S[i].F.tag && S[i].F.tag.ex); let H0 = null;
+  if (ix.length && G.occ.some(F => !F.tag.ex && !F.tag.ter)) { ensProg('Voisins sans le projet…'); await new Promise(r => setTimeout(r, 0)); const occ0 = G.occ.filter(F => F.tag.ex || F.tag.ter); H0 = new Float32Array(S.length);
+    for (const d of dirs) { const I = sunIndex(occ0, d); for (const i of ix) { const s = S[i]; if (vdot(s.n, d) <= 1e-6) continue; if (!sunHit(I, vadd(s.p, vmul(s.n, 0.02)), s.F)) H0[i] += dt; } } }
+  ENS.busy = false; ENS.stale = false; ENS.res = { ds, S, H, H0, pas, dirs: dirs.length, day: dirs.length * dt, st: ensStats(S, H, H0, +c.seuil || 2), L: siteLL() }; ensMesh(); ensProg('');
+  setStatus(`Ensoleillement du ${ensFmtD(ds)} : ${S.length} points, jour de ${ensH(ENS.res.day)}`, 'ok'); return ENS.res; }
+/* statistiques pondérées par la surface des points */
+function ensStats(S, H, H0, seuil) {
+  const acc = () => ({ a: 0, h: 0, ok: 0, z: 0, min: Infinity }), add = (o, s, h) => { o.a += s.a; o.h += h * s.a; if (h >= seuil - 1e-9) o.ok += s.a; if (h <= 1e-9) o.z += s.a; o.min = Math.min(o.min, h); };
+  const fac = {}, toit = acc(), sol = acc(), vois = { a: 0, h: 0, h0: 0, perte1: 0 }; for (const o of ORI8) fac[o] = acc();
+  S.forEach((s, i) => { const t = s.F.tag || {}, h = H[i]; if (t.ex) { if (H0) { vois.a += s.a; vois.h += h * s.a; vois.h0 += H0[i] * s.a; if (H0[i] - h >= 1 - 1e-9) vois.perte1 += s.a; } return; }
+    if (s.sol || t.ter) { if (s.n[2] > 0.5) add(sol, s, h); return; } if (Math.abs(s.n[2]) < 0.25) add(fac[ori8(s.n)], s, h); else if (s.n[2] > 0.7) add(toit, s, h); });
+  return { fac, toit, sol, vois, seuil }; }
+/* carte de couleurs : une case par point, posée 3 cm devant la face */
+function ensMesh() { ensClear(true); const R = ENS.res; if (!R) return; const pos = new Float32Array(R.S.length * 18), col = new Float32Array(R.S.length * 18), cc = new THREE.Color();
+  R.S.forEach((s, i) => { const e = vmul(s.n, 0.03), hu = vmul(s.u, s.sx * 0.48), hv = vmul(s.v, s.sy * 0.48), c0 = vadd(s.p, e), P = [vsub(vsub(c0, hu), hv), vsub(vadd(c0, hu), hv), vadd(vadd(c0, hu), hv), vadd(vsub(c0, hu), hv)];
+    cc.set(ensCol(R.H[i])); [0, 1, 2, 0, 2, 3].forEach((k, j) => { pos.set(P[k], i * 18 + j * 3); col.set([cc.r, cc.g, cc.b], i * 18 + j * 3); }); });
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  ENS.mesh = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })); ENS.mesh.renderOrder = 2; scene.add(ENS.mesh); req(); }
+function ensClear(keep) { if (ENS.mesh) { scene.remove(ENS.mesh); ENS.mesh.geometry.dispose(); ENS.mesh.material.dispose(); ENS.mesh = null; } if (!keep) ENS.res = null; req(); }
+function ensProg(t) { const p = $('#ensProg'); if (p) p.textContent = t; }
+
+/* ---- planche des trois dates ---- */
+async function ensPlanche() {
+  const cfg = ensCfg(), keepCam = { p: camera.position.clone(), q: camera.quaternion.clone(), z: camO.zoom };
+  if (cfg.cad !== 'vue') { frameView(bounds(), [0.3, 0.75, -0.75]); renderer.render(scene, camera); } // vue d'ensemble, depuis le sud, nord vers le haut de l'image
+  const shots = []; for (const [md, lab] of ENS_DATES) { const R = await ensRun(ensYear() + md); if (!R) return; await new Promise(r => setTimeout(r, 30));
+    [hoverObj, rubberObj, guideObj, selObj].forEach(o => o && (o.visible = false)); const gv = gridObj && gridObj.visible; if (gridObj) gridObj.visible = false; renderer.render(scene, camera);
+    shots.push({ img: renderer.domElement.toDataURL('image/png'), lab, R }); if (gridObj) gridObj.visible = gv; [hoverObj, rubberObj, guideObj, selObj].forEach(o => o && (o.visible = true)); }
+  if (cfg.cad !== 'vue') { camera.position.copy(keepCam.p); camera.quaternion.copy(keepCam.q); camO.zoom = keepCam.z; camO.updateProjectionMatrix(); camera.updateMatrixWorld(); req(); }
+  const im0 = await new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.src = shots[0].img; }), w = 900, h = Math.round(w * im0.height / im0.width), W = w * 3 + 80, Hh = h + 330;
+  const cnv = document.createElement('canvas'); cnv.width = W; cnv.height = Hh; const g = cnv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, W, Hh); g.fillStyle = '#222';
+  g.font = 'bold 30px sans-serif'; g.fillText('Ensoleillement · ' + (PR.projet ? projLabel(PR.projet) : 'maquette'), 20, 44); g.font = '18px sans-serif'; g.fillStyle = '#555';
+  const L = siteLL(); g.fillText(`${L.nom} (${L.lat.toFixed(4).replace('.', ',')}° ; ${L.lon.toFixed(4).replace('.', ',')}°) · heures de soleil direct, pas d'un quart d'heure, ciel clair · nord : axe vert`, 20, 74);
+  for (let k = 0; k < 3; k++) { const s = shots[k], x = 20 + k * (w + 20), im = await new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.src = s.img; }); g.drawImage(im, x, 100, w, h); g.strokeStyle = '#ccc'; g.strokeRect(x, 100, w, h);
+    g.fillStyle = '#222'; g.font = 'bold 22px sans-serif'; g.fillText(`${s.lab} · jour de ${ensH(s.R.day)}`, x, 100 + h + 34); g.font = '17px sans-serif'; const st = s.R.st, ln = [];
+    if (st.sol.a) ln.push(`Sol : ${ensH(st.sol.h / st.sol.a)} en moyenne, ${Math.round(100 * st.sol.ok / st.sol.a)} % au moins ${st.seuil} h`);
+    const fo = ['S', 'E', 'O', 'N'].filter(o => st.fac[o].a).map(o => `${o} ${ensH(st.fac[o].h / st.fac[o].a)}`); if (fo.length) ln.push('Façades : ' + fo.join(' · '));
+    if (st.vois.a) ln.push(`Voisins : ${ensH(st.vois.h0 / st.vois.a)} sans le projet, ${ensH(st.vois.h / st.vois.a)} avec`); ln.forEach((t, i) => g.fillText(t, x, 100 + h + 62 + i * 24)); }
+  const ly = Hh - 70; g.font = '16px sans-serif'; ENS_CL.forEach(([, c, t], i) => { const x = 20 + i * 150; g.fillStyle = c; g.fillRect(x, ly, 30, 20); g.fillStyle = '#333'; g.fillText(t, x + 38, ly + 16); });
+  g.fillStyle = '#777'; g.font = '14px sans-serif'; g.fillText('TerraModel ' + APP_VERSION + ' · étude indicative : relief lointain, végétation et bâtiments non modélisés non pris en compte', 20, Hh - 20);
+  cnv.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = (PR.projet ? projLabel(PR.projet) : 'maquette') + ' - ensoleillement.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 3000); }, 'image/png');
+  ensPanel(); setStatus('Planche des trois dates enregistrée (PNG)', 'ok'); }
+
+/* ---- panneau ---- */
+function ensPanel() {
+  const el = $('#ensP'); if (!el || el.hidden) return; const c = ensCfg(), R = ENS.res, sd = sunCfg().d, L = siteLL();
+  const dBtn = ENS_DATES.map(([v, t]) => `<button class="btn sm${c.d === v ? ' pri' : ''}" data-d="${v}">${t}</button>`).join('') + (sd ? `<button class="btn sm${c.d === sd ? ' pri' : ''}" data-d="${sd}" title="Date du panneau Ombres">${escH(ensFmtD(sd))}</button>` : '');
+  const row = (lab, o) => !o.a ? '' : `<tr><th>${lab}</th><td class="num mono">${VNF0.format(Math.round(o.a))}</td><td class="num mono">${ensH(o.h / o.a)}</td><td class="num mono">${ensH(o.min)}</td><td class="num mono">${Math.round(100 * o.ok / o.a)} %</td><td class="num mono">${Math.round(100 * o.z / o.a)} %</td></tr>`;
+  const st = R && R.st, res = !R ? '' : `<div class="hint0">${escH(ensFmtD(R.ds))} · jour de ${ensH(R.day)} · ${VNF0.format(R.S.length)} points au pas de ${String(Math.round(R.pas * 100) / 100).replace('.', ',')} ${UNIT}${ENS.stale ? ' · <b class="err">maquette modifiée depuis : recalculez</b>' : ''}</div>
+    <table class="nivt ens"><thead><tr><th></th><th class="num">m²</th><th class="num">Moyenne</th><th class="num">Mini</th><th class="num">≥ ${st.seuil} h</th><th class="num">0 h</th></tr></thead><tbody>
+    ${ORI8.map(o => row('Façades ' + o, st.fac[o])).join('')}${row('Toitures', st.toit)}${row('Sol', st.sol)}</tbody></table>
+    ${st.vois.a ? `<div class="hint0"><b>Voisins (calque Existant)</b> : ${ensH(st.vois.h0 / st.vois.a)} sans le projet, ${ensH(st.vois.h / st.vois.a)} avec, perte moyenne ${ensH((st.vois.h0 - st.vois.h) / st.vois.a)} ; ${Math.round(100 * st.vois.perte1 / st.vois.a)} % de leurs façades perdent 1 h ou plus.</div>` : ''}
+    <div class="enslg">${ENS_CL.map(([, col, t]) => `<span><i style="background:${col}"></i>${t}</span>`).join('')}</div>`;
+  panel('ensP', `<div class="vhead"><b>Ensoleillement</b><button class="btn sm" data-a="x">Fermer ×</button></div>
+    <div class="r">${dBtn}</div>
+    <div class="r"><span class="hint0">Pas</span><select class="btn sm" data-k="pas">${[0.5, 1, 2, 4].map(v => `<option value="${v}"${+c.pas === v ? ' selected' : ''}>${String(v).replace('.', ',')} ${UNIT}</option>`).join('')}</select>
+      <span class="hint0">Seuil</span><input type="text" inputmode="decimal" data-k="seuil" value="${String(c.seuil).replace('.', ',')}" style="width:36px"> h</div>
+    <div class="r"><label><input type="checkbox" data-k="sol"${c.sol ? ' checked' : ''}> Sol autour</label> <input type="text" inputmode="decimal" data-k="marge" value="${String(c.marge).replace('.', ',')}" style="width:40px"> ${UNIT} <span class="hint0">(sans terrain modélisé : parcelle ou maquette, plus cette marge)</span></div>
+    <div class="r"><button class="btn sm pri" data-a="go"${ENS.busy ? ' disabled' : ''}>${R ? 'Recalculer' : 'Calculer'}</button><button class="btn sm" data-a="pl" title="Équinoxe de printemps, solstices d'été et d'hiver, en PNG">Planche des trois dates</button><select class="btn sm" data-k="cad" title="Cadrage de la planche"><option value="ens"${c.cad !== 'vue' ? ' selected' : ''}>vue d'ensemble</option><option value="vue"${c.cad === 'vue' ? ' selected' : ''}>vue actuelle</option></select>${R ? '<button class="btn sm" data-a="clr">Effacer</button>' : ''}</div>
+    <div class="hint0" id="ensProg"></div>${res}
+    <div class="hint0">Soleil direct, ciel clair. Lieu : ${escH(L.nom)}${L.def ? ' (placez la maquette dans le panneau Ombres)' : ''}. Les bâtiments voisins comptent s'ils sont modélisés ; sur le calque Existant, leur perte d'ensoleillement est chiffrée.</div>`);
+  el.onclick = async ev => { const b = ev.target.closest('button'); if (!b) return; const R0 = rootM();
+    if (b.dataset.d) { R0.ens = { ...ensCfg(), d: b.dataset.d }; save(); ensPanel(); await ensRun(); ensPanel(); return; }
+    const a = b.dataset.a; if (a === 'x') { el.hidden = true; ensClear(); } else if (a === 'go') { await ensRun(); ensPanel(); } else if (a === 'pl') await ensPlanche(); else if (a === 'clr') { ensClear(); ensPanel(); } };
+  el.onchange = ev => { const k = ev.target.dataset.k; if (!k) return; const R0 = rootM(), v = k === 'sol' ? ev.target.checked : k === 'cad' ? ev.target.value : parseFloat(String(ev.target.value).replace(',', '.')); if (k !== 'sol' && k !== 'cad' && !(v >= 0)) return; R0.ens = { ...ensCfg(), [k]: v }; save();
+    if (ENS.res && k === 'seuil') ENS.res.st = ensStats(ENS.res.S, ENS.res.H, ENS.res.H0, v); ensPanel(); };
+}
+function ensOpen() { if (ST.ctx) { setStatus('Fermez d\'abord le groupe ouvert'); return; } document.querySelectorAll('aside.vpanel').forEach(x => { if (x.id !== 'vpanel') x.hidden = true; }); $('#ensP').hidden = false; ensPanel(); cv.focus(); }
+
+/* ================= Indicateurs en direct : bandeau sur la vue quand une enveloppe du PLU existe ================= */
+function kpiUpdate() {
+  const el = $('#kpiB'); if (!el) return; const show = !!(M.env && ENVS.P) && !ST.ctx && rootM().kpi !== false; if (!show) { el.hidden = true; return; }
+  const R = envCalc(); if (!R) { el.hidden = true; return; } let emp = 0, sdp = 0, niv = 0;
+  try { const z = ENVS.z || 0, flat = k => { const f = M.f[k]; return f.o.every(i => Math.abs(M.v[i][2] - z) < 0.02); }, ex = g => g.tag === 'Existant' || g.mat === 'existant', hasEx = Object.values(M.G || {}).some(ex), M2 = Object.keys(M.f).some(flat) || hasEx ? { ...M, f: Object.fromEntries(Object.entries(M.f).filter(([k]) => !flat(k))), G: Object.fromEntries(Object.entries(M.G || {}).filter(([, g]) => !ex(g))) } : M; // la parcelle tracée à plat et les bâtiments existants (calque Existant) ne comptent pas
+    const fm = flatModel(sansTerrain(visModel(M2))); emp = M2 === M ? empriseM() : emprise(fm);
+    const Z = [...new Set(Object.values(fm.v).map(p => Math.round(p[2] * 100) / 100))].sort((a, b) => a - b), z0 = Z[0] || 0, zt = Z[Z.length - 1] || 0, het = +env().het || 3;
+    if (M.niv && M.niv.length) sdp = nivAreas().reduce((s, n) => s + n.brute, 0), niv = M.niv.length; else for (let z = z0; z < zt - 0.5; z += het) { sdp += Math.max(0, sectionArea(fm, z + 0.05)); niv++; } } catch (e) {}
+  const sP = R.sP, pt = sP - emp, f = x => VNF0.format(Math.round(x)), cls = ok => ok ? '' : ' class="err"';
+  el.innerHTML = `<b>Indicateurs</b> <span title="Emprise au sol des volumes (projection verticale)">Emprise <b${cls(!isFinite(R.empMax) || emp <= R.empMax + 0.5)}>${f(emp)} m²</b></span><span title="Coefficient d'emprise au sol">CES <b>${Math.round(100 * emp / sP)} %</b></span>
+    <span title="Surface de plancher brute (${M.niv && M.niv.length ? 'niveaux du panneau Niveaux' : 'sections tous les ' + numL(+env().het || 3) + ' ' + UNIT}), ${niv} niveau(x)">Plancher <b>${f(sdp)} m²</b></span><span>COS <b>${String(Math.round(100 * sdp / sP) / 100).replace('.', ',')}</b></span>
+    <span title="Par rapport à la surface de plancher théorique de l'enveloppe (${f(R.sdp)} m²)">Rendement <b>${R.sdp > 0 ? Math.round(100 * sdp / R.sdp) + ' %' : '—'}</b></span><span title="Reste libre au sol${R.ptMin != null ? ', pleine terre exigée ' + f(R.ptMin) + ' m²' : ''}">Libre <b${cls(R.ptMin == null || pt >= R.ptMin - 0.5)}>${f(pt)} m²</b></span><button class="btn sm" data-a="kx" title="Masquer le bandeau (Options › Indicateurs pour le rétablir)">×</button>`;
+  el.hidden = false; el.onclick = ev => { if (ev.target.closest('[data-a=kx]')) { rootM().kpi = false; save(); el.hidden = true; } }; }
+var KPIT = null; const kpiLater = () => { clearTimeout(KPIT); KPIT = setTimeout(kpiUpdate, 120); };
+
+(function init14() {
+  for (const id of ['bEns', 'bEnsM']) { const b = $('#' + id); if (b) b.onclick = ensOpen; }
+  const ch = changed; changed = function () { ch.apply(this, arguments); if (ENS.res && !ENS.busy) { ENS.stale = true; ensClear(true); ensPanel(); } kpiLater(); };
+  const ep = envPanel; envPanel = function () { ep.apply(this, arguments); kpiLater(); };
+  // bouton dans le panneau des variantes
+  const vp = vrPanel; vrPanel = function () { vp.apply(this, arguments); const el = $('#varP'); if (!el || el.hidden) return; const r = el.querySelector('.r button[data-a="all"]'); if (r && !el.querySelector('[data-a="ens"]')) { const x = document.createElement('button'); x.className = 'btn sm'; x.dataset.a = 'ens'; x.textContent = 'Ensoleillement…'; x.onclick = e => { e.stopPropagation(); ensOpen(); }; r.parentNode.appendChild(x); } };
+  const km = $('#bKpiM'); if (km) km.onclick = () => { const R0 = rootM(); R0.kpi = R0.kpi === false; save(); kpiUpdate(); setStatus(R0.kpi === false ? 'Bandeau des indicateurs masqué' : 'Bandeau des indicateurs affiché'); };
+  setTimeout(kpiUpdate, 500);
+  window.TM14 = { ensRun, ensOpen, ensPanel, ensPlanche, ensClear, ensStats, kpiUpdate, get res() { return ENS.res; } };
 })();
 
 </script>
