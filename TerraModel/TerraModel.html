@@ -1487,7 +1487,7 @@ function levelNum(t) { t = String(t || '').toLowerCase().replace(/\s/g, ''); if 
 
 </script>
 <script>
-const APP_VERSION = '0.30';
+const APP_VERSION = '0.31';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const NF2 = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 /* unités : la maquette est en mètres ; les longueurs s'affichent et se saisissent dans l'unité choisie (m, cm, mm) ; surfaces en m², volumes en m³ */
@@ -2937,7 +2937,7 @@ const HELP = `<h3>Unités</h3><table>
 <tr><td>Mise en page</td><td>Fichier › Mise en page et PDF : pages A4 à A0, fenêtres de vues à l'échelle (plan, façades, coupes, vues enregistrées ; une vue en perspective donne une image), glissées sur l'aperçu ; cartouche avec l'agence (fiche « Mon agence » de TerraContacts) et le projet ; échelle graphique, nord. PDF en traits vectoriels, lignes cachées retirées, parties coupées remplies : imprimez-le à 100 % (taille réelle). DXF de la page en millimètres.</td></tr>
 <tr><td>Planche de présentation</td><td>Mise en page › Planche de présentation : page A3 avec la perspective (première vue enregistrée en perspective, sinon la vue actuelle), l'ensoleillement au 21 décembre, le plan des reculs et les chiffres du projet. Chaque fenêtre peut aussi être posée seule (+ Fenêtre, puis la liste) : « Chiffres du projet » (parcelle, zone constructible, emprise et CES, hauteur, niveaux, plancher brut et par niveau, COS, rendement, reste libre, plancher net et coût de la variante retenue, écart au programme ; valeur en rouge si une règle n'est pas tenue), « Plan des reculs » (vue de dessus à l'échelle, parcelle, bande de recul grisée, limite constructible en tireté, recul coté et type de chaque côté), « Ensoleillement » (21 décembre, 20 mars, 21 juin ou les trois, calculé à l'export, avec légende et moyennes).</td></tr>
 <tr><td>Annoter (réunion)</td><td>Plus › Annoter (ou Fichier) : la vue se fige ; crayon, flèche, cadre, texte, gomme, cinq couleurs ; « tableau blanc » pour dessiner sur une page vierge. Ctrl+Z retire le dernier trait, Échap ferme. Enregistrer garde le dessin dans un onglet de vue (« Réunion du … ») : il revient avec l'onglet, disparaît quand on tourne autour, se modifie par le bouton Modifier ; il est enregistré avec la maquette et partagé avec le projet. PNG pour l'envoyer ; en mise en page, la vue annotée donne une fenêtre avec les traits en vectoriel.</td></tr>
-<tr><td>Volumes en bâtiment</td><td>Plus › Volumes en bâtiment : les volumes sélectionnés (sinon tous les volumes fermés visibles) deviennent des murs extérieurs (épaisseur prise à l'intérieur, aussi autour des patios), un plancher à chaque niveau, des toitures-terrasses sur les parties qui s'arrêtent (attiques) et des acrotères. Sans niveaux, ils sont créés d'après la hauteur d'étage. Chaque élément est un groupe du calque « Bâtiment », typé pour l'IFC (mur, dalle, toiture) et rangé à son niveau. Les volumes d'origine sont masqués : ils restent la référence des surfaces ; « Mettre à jour » refait le bâtiment après une retouche des volumes (affichez-les dans Structure), « Revenir aux volumes » le retire. Métrés par niveau : plancher, façades, béton.</td></tr>
+<tr><td>Volumes en bâtiment</td><td>Plus › Volumes en bâtiment : les volumes sélectionnés (sinon tous les volumes fermés visibles) deviennent des murs extérieurs (épaisseur prise à l'intérieur, aussi autour des patios), un plancher à chaque niveau, des toitures-terrasses sur les parties qui s'arrêtent (attiques) et des acrotères. Sans niveaux, ils sont créés d'après la hauteur d'étage. Chaque élément est un groupe du calque « Bâtiment », typé pour l'IFC (mur, dalle, toiture) et rangé à son niveau. Les volumes d'origine sont masqués : ils restent la référence des surfaces ; « Mettre à jour » refait le bâtiment après une retouche des volumes (affichez-les dans Structure), « Revenir aux volumes » le retire. Toits en pente (0.31) : chaque versant devient une toiture épaissie vers l\'intérieur (matériau des toitures en pente, tuile par défaut), les murs s\'arrêtent à l\'égout et les pignons montent jusqu\'au faîtage ; un plancher de combles est posé si un niveau tombe à l\'égout ; le dessus plat d\'un toit brisé devient une terrasse sans acrotère. Métrés par niveau : plancher, façades, béton.</td></tr>
 <tr><td>Permis</td><td>Fichier › Pièces du permis : PC2 plan de masse, PC3 coupe (coupe verticale existante, sinon une coupe créée au milieu), PC5 quatre façades à la même échelle, A3 paysage avec cartouche. À compléter (cotes, terrain naturel et fini, raccordements) avant le dépôt.</td></tr>
 <tr><td>Rapport, IFC</td><td>Fichier › Rapport des entités : CSV pour Excel (groupes et composants, matériaux et surfaces, niveaux, totaux). Barre de sélection, groupes : type IFC (mur, dalle, toiture, poteau, poutre, porte, fenêtre, escalier, garde-corps, mobilier…), sinon déduit du nom, repris à l'export IFC.</td></tr>
 <tr><td>Texture</td><td>Barre de sélection, faces texturées : « Texture… » décale, tourne, met à l'échelle et étire (hauteur / largeur) l'image sur les faces choisies ; « Régler à la souris » : glisser sur la face déplace l'image, Maj : la tourne, Ctrl : l'agrandit ou la réduit, autour du point saisi.</td></tr>
@@ -6234,7 +6234,7 @@ function annPNG() {
    pas effacés : ils restent la référence des surfaces (niveaux, indicateurs, estimation) et « Revenir aux volumes » les rétablit.
    Données : M.bat = { ep, epd, acro, het, mw, md, mt, src: [groupes d'origine], date, st (métrés) } ; groupes créés : g.bat = 1, g.nivZ ; volumes d'origine : g.batSrc = 1. */
 
-const BAT_DEF = { ep: 0.3, epd: 0.22, acro: 1, het: 3, mw: 'enduit', md: 'beton', mt: 'beton', niv: true };
+const BAT_DEF = { ep: 0.3, epd: 0.22, acro: 1, het: 3, mw: 'enduit', md: 'beton', mt: 'beton', mp: 'tuile', niv: true };
 const batCfg = () => ({ ...BAT_DEF, ...((rootM().batCfg) || {}), ...((rootM().bat) || {}) });
 const batOk = g => !!(g && g.m && !g.plu && !g.prog && !g.bat && !g.vr && !isTerrain(g) && g.tag !== 'Existant' && g.mat !== 'existant' && Object.keys(g.m.f || {}).length && closedVolume(g.m) != null);
 function batSources(m, list) {
@@ -6263,34 +6263,50 @@ function batBuild(m, cfg, list) {
   if (!N.length && cfg.niv) { N = []; for (let z = zmin, i = 0; z < zmax - 0.5; z += het, i++) N.push({ nom: i ? 'R+' + i : 'RDC', z: Math.round(z * 1000) / 1000 }); m.niv = [...(m.niv || []), ...N].sort((a, b) => a.z - b.z); made = true; }
   if (!N.length) N = [{ nom: 'RDC', z: zmin }];
   const nivOf = z => { let n = N[0]; for (const x of N) if (x.z <= z + 0.05) n = x; return n; };
-  // altitudes où quelque chose change : niveaux, faces horizontales des volumes
-  const Zs = [zmin, zmax, ...N.map(n => n.z)]; for (const k in fm.f) { const f = fm.f[k]; if (Math.abs(faceN(fm, f)[2]) > 0.999) Zs.push(fm.v[f.o[0]][2]); }
+  // par volume : modèle à sa place, bas de la toiture en pente (zr, Infinity pour un toit plat)
+  const gW = {}; for (const g of src) { const w = shiftModel(m.G[g].m, m.G[g].t); let zr = Infinity; for (const k in w.f) { const f = w.f[k], n = faceN(w, f); if (n[2] > 0.05 && n[2] < 0.999) for (const i of f.o) zr = Math.min(zr, w.v[i][2]); } gW[g] = { w, zr: isFinite(zr) ? Math.round(zr * 100) / 100 : Infinity }; }
+  const fmOf = L => flatModel({ v: {}, f: {}, l: {}, n: 1, G: Object.fromEntries(L.map(g => [g, m.G[g]])) });
+  // faces horizontales tournées vers le haut à l'altitude z (dessus des volumes), par volume
+  const upAt = z => { const out = []; for (const g of src) { const w = gW[g].w; for (const k in w.f) { const f = w.f[k]; if (faceN(w, f)[2] < 0.999 || Math.abs(w.v[f.o[0]][2] - z) > 0.03) continue; const o = cleanPoly2(f.o.map(i => w.v[i])); if (o.length >= 3) out.push({ g, o, h: (f.h || []).map(H => cleanPoly2(H.map(i => w.v[i]))) }); } } return out; };
+  // altitudes où quelque chose change : niveaux, faces horizontales, bas des toitures en pente
+  const Zs = [zmin, zmax, ...N.map(n => n.z), ...src.map(g => gW[g].zr).filter(isFinite)]; for (const k in fm.f) { const f = fm.f[k]; if (Math.abs(faceN(fm, f)[2]) > 0.999) Zs.push(fm.v[f.o[0]][2]); }
   const Z = [...new Set(Zs.map(z => Math.round(z * 100) / 100))].sort((a, b) => a - b).filter((z, i, A) => !i || z - A[i - 1] > 0.05);
-  const isNiv = z => N.some(n => Math.abs(n.z - z) < 0.06) || Math.abs(z - zmin) < 0.06;
-  const G = {}, put = (key, nom, ifc, mat, nivZ, part) => { if (!part || !Object.keys(part.f).length) return; if (!G[key]) G[key] = { nom, ifc, mat, nivZ, m: newModel() }; mergeInto(G[key].m, part); };
-  const st = { niv: {}, fac: 0, toit: 0, beton: 0, lin: 0, fails: 0 }, S = n => st.niv[n.nom] || (st.niv[n.nom] = { nom: n.nom, z: n.z, plancher: 0, facade: 0, murs: 0 });
-  // murs, tranche par tranche
-  for (let i = 0; i + 1 < Z.length; i++) { const za = Z[i], zb = Z[i + 1], h = zb - epd - za; if (h < 0.05) continue; const A = batSec(fm, (za + zb) / 2); if (!A.length) continue; const n = nivOf(za), regs = [];
-    for (const R of A) { const r = batRing(R, ep); regs.push(...r.out); st.fails += r.fail.length; const per = regPerim([R]); S(n).facade += per * (zb - za); st.fac += per * (zb - za); if (isNiv(za)) st.lin += 0; }
+  const isNiv = z => N.some(n => Math.abs(n.z - z) < 0.06) || Math.abs(z - zmin) < 0.06, slabAt = z => isNiv(z) || upAt(z).length > 0;
+  const G = {}, put = (key, nom, ifc, mat, nivZ, part) => { if (!part || !Object.keys(part.f).length) return; if (!G[key]) G[key] = { nom, ifc, mat, nivZ, m: newModel() }; const T = G[key].m, map = {}; for (const k in part.v) { const id = T.n++; T.v[id] = part.v[k].slice(); map[k] = id; } for (const k in part.f) { const f = part.f[k]; addF(T, { o: f.o.map(i => map[i]), h: (f.h || []).map(L => L.map(i => map[i])), m: f.m }); } }; // pièces gardées distinctes (pas de soudure entre elles)
+  const st = { niv: {}, fac: 0, toit: 0, pente: 0, beton: 0, fails: 0 }, S = n => st.niv[n.nom] || (st.niv[n.nom] = { nom: n.nom, z: n.z, plancher: 0, facade: 0, murs: 0 });
+  // murs, tranche par tranche, des volumes encore sous leur toiture en pente
+  for (let i = 0; i + 1 < Z.length; i++) { const za = Z[i], zb = Z[i + 1], L = src.filter(g => gW[g].zr >= zb - 0.01); if (!L.length) continue; const h = zb - za - (slabAt(zb) ? epd : 0); if (h < 0.05) continue;
+    const A = batSec(fmOf(L), (za + zb) / 2); if (!A.length) continue; const n = nivOf(za), regs = [];
+    for (const R of A) { const r = batRing(R, ep); regs.push(...r.out); st.fails += r.fail.length; const per = regPerim([R]); S(n).facade += per * (zb - za); st.fac += per * (zb - za); }
     if (regs.length) { put('w' + n.z, 'Murs extérieurs ' + n.nom, 'IfcWall', cfg.mw, n.z, regionPrism(regs, za, h)); const a = regArea(regs); S(n).murs += a * h; st.beton += a * h; } }
-  // planchers, toitures-terrasses, acrotères
-  for (const z of Z) { const A = z < zmax - 0.05 ? batSec(fm, z + 0.05) : [], B = z > zmin + 0.05 ? batSec(fm, z - 0.05) : [], n = nivOf(z);
+  // planchers, toitures-terrasses (dessus des volumes non couverts), acrotères
+  for (const z of Z) { const A = z < zmax - 0.05 ? batSec(fm, z + 0.05) : [], n = nivOf(z);
     if (A.length && isNiv(z)) { put('d' + n.z, (Math.abs(z - zmin) < 0.06 ? 'Plancher bas ' : 'Plancher ') + n.nom, 'IfcSlab', cfg.md, n.z, regionPrism(A, z - epd, epd)); const a = regArea(A); S(n).plancher += a; st.beton += a * epd; }
-    if (B.length) { const T = bool2(B.map(R => R.o), null, [...A.map(R => R.o), ...B.flatMap(R => R.h.map(H => cleanPoly2(H)))]).filter(R => regArea([R]) > 0.05);
-      if (T.length) { const nb = nivOf(z - 0.1); put('t' + z, z >= zmax - 0.05 ? 'Toiture-terrasse' : 'Toiture-terrasse sur ' + nb.nom, 'IfcRoof', cfg.mt, nb.z, regionPrism(T, z - epd, epd)); const a = regArea(T); st.toit += a; st.beton += a * epd;
-        if (acro > 0) { const ring = []; for (const R of T) { const inner = insetPoly2(R.o, R.o.map(() => Math.min(ep, 0.2))); if (inner) ring.push(...bool2([R.o], null, [inner, ...A.map(Q => Q.o)])); }
-          if (ring.length) put('a' + z, 'Acrotères ' + (z >= zmax - 0.05 ? 'toiture' : nb.nom), 'IfcWall', cfg.mw, nb.z, regionPrism(ring, z, acro)); } } } }
+    const U = z > zmin + 0.05 ? upAt(z) : []; if (!U.length) continue; const nb = nivOf(z - 0.1), top = z >= zmax - 0.05;
+    for (const flat of [true, false]) { const Uf = U.filter(u => (gW[u.g].zr > z + 0.05) === flat); if (!Uf.length) continue; // dessus plat d'un toit en pente (brisis) : terrasse sans acrotère
+      const T = bool2(Uf.map(u => u.o), null, [...A.map(R => R.o), ...Uf.flatMap(u => u.h)]).filter(R => regArea([R]) > 0.05); if (!T.length) continue;
+      put('t' + z, top ? 'Toiture-terrasse' : 'Toiture-terrasse sur ' + nb.nom, 'IfcRoof', cfg.mt, nb.z, regionPrism(T, z - epd, epd)); const a = regArea(T); st.toit += a; st.beton += a * epd;
+      if (flat && acro > 0) { const ring = []; for (const R of T) { const inner = insetPoly2(R.o, R.o.map(() => Math.min(ep, 0.2))); if (inner) ring.push(...bool2([R.o], null, [inner, ...A.map(Q => Q.o)])); }
+        if (ring.length) put('a' + z, 'Acrotères ' + (top ? 'toiture' : nb.nom), 'IfcWall', cfg.mw, nb.z, regionPrism(ring, z, acro)); } } }
+  // toitures en pente : versants épaissis vers l'intérieur ; pignons et murs au-dessus de l'égout
+  const clipZ = (P, z0) => { const out = []; for (let i = 0; i < P.length; i++) { const a = P[i], b = P[(i + 1) % P.length], ia = a[2] >= z0 - 1e-6, ib = b[2] >= z0 - 1e-6; if (ia) out.push(a); if (ia !== ib) { const t = (z0 - a[2]) / (b[2] - a[2]); out.push(vadd(a, vmul(vsub(b, a), t))); } } return out; };
+  const slabOf = (P, n, d, H) => { const mm = newModel(), o = P.map(p => addV(mm, p)), hs = (H || []).map(L => L.map(p => addV(mm, p))); let f = { o, h: hs }; if (vdot(newell(mm, o), n) < 0) f = revF(f); const fid = addF(mm, f); fixT(mm); pushPull(mm, fid, -d); return mm; };
+  for (const g of src) { const { w, zr } = gW[g]; if (!isFinite(zr)) continue; const nr = nivOf(zr), nom = m.G[g].nom || 'volume';
+    for (const k in w.f) { const f = w.f[k], n = faceN(w, f), P = f.o.map(i => w.v[i]);
+      if (n[2] > 0.05 && n[2] < 0.999) { put('p' + g, 'Toiture en pente' + (src.filter(x => isFinite(gW[x].zr)).length > 1 ? ' ' + nom : ''), 'IfcRoof', cfg.mp, nr.z, slabOf(P, n, epd, (f.h || []).map(H => H.map(i => w.v[i])))); const a = faceArea(w, f); st.pente += a; st.beton += a * epd; }
+      else if (Math.abs(n[2]) < 1e-3 && Math.max(...P.map(p => p[2])) > zr + 0.05) { const Q = clipZ(P, zr); if (Q.length < 3) continue; const mm = slabOf(Q, n, ep); const a = vlen(newell(mm, Object.values(mm.f)[0].o)) / 2;
+        put('g' + g, 'Pignons et murs des combles' + (src.filter(x => isFinite(gW[x].zr)).length > 1 ? ' ' + nom : ''), 'IfcWall', cfg.mw, nr.z, mm); S(nr).facade += a; st.fac += a; S(nr).murs += a * ep; st.beton += a * ep; } } }
   // groupes : origine au coin bas, calque Bâtiment ; volumes d'origine masqués
-  m.G = m.G || {}; m.tags = m.tags || {}; if (!m.tags['Bâtiment']) m.tags['Bâtiment'] = { vis: true }; for (const id of [cfg.mw, cfg.md, cfg.mt]) matEnsure(m, id);
+  m.G = m.G || {}; m.tags = m.tags || {}; if (!m.tags['Bâtiment']) m.tags['Bâtiment'] = { vis: true }; for (const id of [cfg.mw, cfg.md, cfg.mt, cfg.mp]) matEnsure(m, id);
   let ng = 0; for (const k of Object.keys(G).sort((a, b) => G[a].nivZ - G[b].nivZ || a.localeCompare(b))) { const g = G[k], P = Object.values(g.m.v); if (!P.length) continue; const t = [0, 1, 2].map(i => Math.min(...P.map(p => p[i]))), sub = shiftModel(g.m, vmul(t, -1)); sub.l = sub.l || {};
     m.G['g' + (m.n++)] = { nom: g.nom, t, m: sub, tag: 'Bâtiment', mat: g.mat, ifc: g.ifc, bat: 1, nivZ: g.nivZ }; ng++; }
   for (const g of src) { m.G[g].hid = true; m.G[g].batSrc = 1; }
-  const r2 = x => Math.round(x * 100) / 100; st.fac = r2(st.fac); st.toit = r2(st.toit); st.beton = r2(st.beton); for (const k in st.niv) { const s = st.niv[k]; s.plancher = r2(s.plancher); s.facade = r2(s.facade); s.murs = r2(s.murs); }
-  m.bat = { ep, epd, acro, het, mw: cfg.mw, md: cfg.md, mt: cfg.mt, niv: cfg.niv, src, date: new Date().toISOString().slice(0, 10), st, nivMade: made ? N.map(n => ({ nom: n.nom, z: n.z })) : undefined };
+  const r2 = x => Math.round(x * 100) / 100; st.fac = r2(st.fac); st.toit = r2(st.toit); st.pente = r2(st.pente); st.beton = r2(st.beton); for (const k in st.niv) { const s = st.niv[k]; s.plancher = r2(s.plancher); s.facade = r2(s.facade); s.murs = r2(s.murs); }
+  m.bat = { ep, epd, acro, het, mw: cfg.mw, md: cfg.md, mt: cfg.mt, mp: cfg.mp, niv: cfg.niv, src, date: new Date().toISOString().slice(0, 10), st, nivMade: made ? N.map(n => ({ nom: n.nom, z: n.z })) : undefined };
   return { ng, src: src.length, niv: N.length, made, st };
 }
 function batRemove(m) { const nm = m.bat && m.bat.nivMade; if (nm && m.niv) m.niv = m.niv.filter(n => !nm.some(x => x.nom === n.nom && Math.abs(x.z - n.z) < 1e-6)); // niveaux créés par la transformation : recréés d'après la hauteur des volumes
-  for (const g in m.G || {}) { if (m.G[g].bat) delete m.G[g]; else if (m.G[g].batSrc) { delete m.G[g].hid; delete m.G[g].batSrc; } } const keep = m.bat ? { ep: m.bat.ep, epd: m.bat.epd, acro: m.bat.acro, het: m.bat.het, mw: m.bat.mw, md: m.bat.md, mt: m.bat.mt } : null; delete m.bat; return keep; }
+  for (const g in m.G || {}) { if (m.G[g].bat) delete m.G[g]; else if (m.G[g].batSrc) { delete m.G[g].hid; delete m.G[g].batSrc; } } const keep = m.bat ? { ep: m.bat.ep, epd: m.bat.epd, acro: m.bat.acro, het: m.bat.het, mw: m.bat.mw, md: m.bat.md, mt: m.bat.mt, mp: m.bat.mp } : null; delete m.bat; return keep; }
 function batRun(cfg) {
   if (ST.ctx) exitGroup(true); let res = null; setStatus('Transformation des volumes en cours…');
   const ok = doOp(m => { const prev = m.bat ? { ...m.bat } : null; if (prev) batRemove(m);
@@ -6308,19 +6324,19 @@ function batPanel() {
   const tab = !st ? '' : `<table class="nivt"><thead><tr><th>Niveau</th><th class="num">Plancher m²</th><th class="num">Façades m²</th><th class="num">Murs m³</th></tr></thead><tbody>
     ${Object.values(st.niv).sort((a, b) => a.z - b.z).map(s => `<tr><td>${escH(s.nom)}</td><td class="num mono">${f0(s.plancher)}</td><td class="num mono">${f0(s.facade)}</td><td class="num mono">${NF2.format(s.murs)}</td></tr>`).join('')}</tbody>
     <tfoot><tr><td><b>Total</b></td><td class="num mono"><b>${f0(Object.values(st.niv).reduce((t, s) => t + s.plancher, 0))}</b></td><td class="num mono"><b>${f0(st.fac)}</b></td><td class="num mono">${NF2.format(Object.values(st.niv).reduce((t, s) => t + s.murs, 0))}</td></tr></tfoot></table>
-    <div class="hint0">Toitures-terrasses ${f0(st.toit)} m² · béton (murs et dalles) ${NF2.format(st.beton)} m³ · fait le ${escH(B.date.split('-').reverse().join('/'))}${st.fails ? ` · <b class="err">${st.fails} contour(s) sans mur (décalage impossible)</b>` : ''}</div>`;
+    <div class="hint0">Toitures-terrasses ${f0(st.toit)} m²${st.pente ? ` · toitures en pente ${f0(st.pente)} m²` : ''} · béton (murs et dalles) ${NF2.format(st.beton)} m³ · fait le ${escH(B.date.split('-').reverse().join('/'))}${st.fails ? ` · <b class="err">${st.fails} contour(s) sans mur (décalage impossible)</b>` : ''}</div>`;
   panel('batP', `<div class="vhead"><b>Du volume au bâtiment</b><button class="btn sm" data-a="x">Fermer ×</button></div>
     <div class="hint0">Les volumes d'esquisse deviennent des murs extérieurs, des planchers à chaque niveau, des toitures-terrasses et des acrotères, typés pour l'export IFC (Revit, ArchiCAD). Les volumes d'origine sont masqués et restent la référence des surfaces.</div>
     <div class="hint0"><b>Volumes</b> : ${B ? `${(B.src || []).length} volume(s) d'origine` : selN ? `${selN} volume(s) sélectionné(s)` : `${src.length} volume(s) fermé(s) visibles${src.length ? '' : ' : groupez d\'abord la géométrie (un groupe par volume)'}`}. Niveaux : ${(M.niv || []).length ? (M.niv || []).map(n => escH(n.nom)).join(', ') : 'aucun (créés d\'après la hauteur d\'étage)'}.</div>
     <table class="nivt env"><tbody>${num('ep', 'Murs extérieurs', UNIT === 'm' ? 'm' : UNIT)}${num('epd', 'Planchers et toitures', 'm')}${num('acro', 'Acrotères (hauteur)', 'm', '0 : sans acrotère')}${num('het', 'Hauteur d\'étage', 'm', 'Si la maquette n\'a pas de niveaux')}
-      <tr><th>Matériau des murs</th><td>${matSel('mw')}</td></tr><tr><th>des planchers</th><td>${matSel('md')}</td></tr><tr><th>des toitures</th><td>${matSel('mt')}</td></tr></tbody></table>
+      <tr><th>Matériau des murs</th><td>${matSel('mw')}</td></tr><tr><th>des planchers</th><td>${matSel('md')}</td></tr><tr><th>des toitures-terrasses</th><td>${matSel('mt')}</td></tr><tr><th>des toitures en pente</th><td>${matSel('mp')}</td></tr></tbody></table>
     <div class="r"><button class="btn sm pri" data-a="go"${!B && !src.length ? ' disabled' : ''}>${B ? 'Mettre à jour le bâtiment' : 'Transformer en bâtiment'}</button>${B ? '<button class="btn sm" data-a="rm" title="Retirer murs, planchers et toitures ; les volumes d\'origine reviennent">Revenir aux volumes</button><button class="btn sm" data-a="ifc">Exporter en IFC</button>' : ''}</div>
     ${tab}
-    <div class="hint0">Épaisseurs prises à l'intérieur des volumes (nu extérieur conservé) ; planchers sous le niveau fini ; murs arrêtés sous le plancher du dessus. Toitures en pente, refends, baies et escaliers non créés.</div>`);
+    <div class="hint0">Épaisseurs prises à l'intérieur des volumes (nu extérieur conservé) ; planchers sous le niveau fini ; murs arrêtés sous le plancher du dessus. Toitures en pente : versants épaissis vers l'intérieur, pignons au-dessus de l'égout. Refends, baies et escaliers non créés.</div>`);
   el.onclick = ev => { const b = ev.target.closest('button'); if (!b) return; const a = b.dataset.a;
     if (a === 'x') el.hidden = true; else if (a === 'go') batRun(batCfg()); else if (a === 'ifc') exportIFC();
     else if (a === 'rm') { doOp(m => { const k = batRemove(m); if (k) m.batCfg = k; }); batPanel(); setStatus('Volumes d\'origine rétablis, éléments du bâtiment retirés', 'ok'); } cv.focus(); };
-  el.onchange = ev => { const k = ev.target.dataset.k; if (!k) return; const v = ['mw', 'md', 'mt'].includes(k) ? ev.target.value : parseFloat(String(ev.target.value).replace(',', '.')); if (typeof v === 'number' && !(v >= 0)) return;
+  el.onchange = ev => { const k = ev.target.dataset.k; if (!k) return; const v = ['mw', 'md', 'mt', 'mp'].includes(k) ? ev.target.value : parseFloat(String(ev.target.value).replace(',', '.')); if (typeof v === 'number' && !(v >= 0)) return;
     const R0 = rootM(); if (R0.bat) R0.bat[k] = v; else R0.batCfg = { ...(R0.batCfg || {}), [k]: v }; save(); };
 }
 function batOpen() { if (ST.ctx) exitGroup(true); document.querySelectorAll('aside.vpanel').forEach(x => { x.hidden = true; }); $('#batP').hidden = false; batPanel(); cv.focus(); }
