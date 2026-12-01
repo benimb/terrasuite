@@ -71,6 +71,7 @@ html.ts-embed .brand small{display:none}
 .stab .sact{padding:3px 5px;color:var(--muted)} .stab .sact:hover{color:var(--ink)}
 .stab.sadd{padding:3px 9px;cursor:pointer;color:var(--muted);border-style:dashed} .stab.sadd:hover{color:var(--ink);border-color:var(--muted)}
 
+#renC{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#1b1b1b;z-index:1;cursor:pointer}
 #ensP{width:min(420px,calc(100% - 16px))}#ensP .ens{font-size:11px}#ensP .ens td,#ensP .ens th{padding:2px 4px}.enslg{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11px}.enslg i{display:inline-block;width:14px;height:10px;margin-right:4px;vertical-align:-1px;border-radius:2px}
 .kpib{position:absolute;top:44px;left:8px;z-index:2;display:flex;gap:4px 10px;align-items:center;flex-wrap:wrap;max-width:calc(100% - 380px);white-space:nowrap;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:12px;box-shadow:0 4px 12px rgba(0,0,0,.12)}.kpib .err{color:#C0392B}.kpib .btn{padding:0 6px}
 @media (max-width:760px){.kpib{top:auto;bottom:118px;max-width:calc(100% - 16px);gap:8px;font-size:11px}}
@@ -214,6 +215,7 @@ html.ts-embed .brand small{display:none}
         <button id="bSave">Enregistrer une copie<span class="k">Ctrl+S</span></button>
         <hr>
         <button id="bMepM">Mise en page et PDF…<span class="k">à l'échelle, cartouche</span></button>
+        <button id="bRenM">Rendu réaliste…<span class="k">lancer de rayons, PNG, glTF</span></button>
         <button id="bPcM">Pièces du permis (PC2, PC3, PC5)…</button>
         <button id="bIfc">Exporter en IFC (BIM)<span class="k">Revit, ArchiCAD…</span></button>
         <button id="bCsv">Rapport des entités (CSV)<span class="k">Excel</span></button>
@@ -271,6 +273,7 @@ html.ts-embed .brand small{display:none}
 <button class="mt" id="bEnv" title="Enveloppe constructible : parcelle, reculs, hauteur, emprise et pleine terre repris du PLU"><svg viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M6 20V9l6-4 6 4v11" stroke-dasharray="2.2 1.6"/><path d="M9 20v-6h6v6"/></svg><span>Enveloppe du PLU</span></button>
 <button class="mt" id="bVar" title="Variantes de volumes dans l'enveloppe du PLU : plots, barres, L, U, îlot, tours sur socle, socle courbe ; comparaison des surfaces"><svg viewBox="0 0 24 24"><path d="M3 20h18"/><rect x="4" y="11" width="5" height="9"/><rect x="11" y="6" width="4" height="14"/><path d="M17 20v-7h3v7"/></svg><span>Variantes de volumes</span></button>
 <button class="mt" id="bEns" title="Ensoleillement : heures de soleil sur les façades et au sol (carte de couleurs), voisins avec et sans le projet, planche des trois dates"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.5"/><path d="M12 2v2M12 14v2M5 9H3M21 9h-2M7 4l1.4 1.4M17 4l-1.4 1.4"/><path d="M3 21h18M6 21v-3h12v3"/></svg><span>Ensoleillement</span></button>
+<button class="mt" id="bRen" title="Rendu réaliste : lancer de rayons (soleil, ciel, ombres douces, reflets, verre), image PNG, export glTF pour Blender"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="16" cy="9.5" r="1.8"/><path d="M3 17l5-5 4 4 3-3 6 6"/></svg><span>Rendu réaliste</span></button>
 <button class="mt" id="bTerrain" title="Terrain à partir des courbes de niveau sélectionnées (traits ou tracé importé)"><svg viewBox="0 0 24 24"><path d="M2 18l6-7 4 4 3-3 7 6z"/><path d="M5 13c3-2 5-2 8 0s5 2 8 0" stroke-dasharray="2 1.6"/></svg><span>Terrain</span></button>
 <button class="mt" id="bCal" title="Calques : visibilité, couleur, verrouillage, calque actif des nouveaux objets"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12l9 5 9-5M3 16l9 5 9-5"/></svg><span>Calques…</span></button>
 <button class="mt" id="bDyn" title="Composants paramétrables : lames, escalier, garde-corps, trame de poteaux, recalculés quand on change leurs cotes"><svg viewBox="0 0 24 24"><path d="M4 4v16M8 4v16M12 4v16M16 4v16M20 4v16"/></svg><span>Paramétrables…</span></button>
@@ -327,7 +330,7 @@ html.ts-embed .brand small{display:none}
         <div class="vsel r" id="vsel"></div>
         <div id="vlist"></div>
       </aside>
-      <aside class="vpanel" id="dispP" hidden aria-label="Affichage"></aside><aside class="vpanel" id="bgP" hidden aria-label="Images de fond"></aside><aside class="vpanel" id="texP" hidden aria-label="Position de la texture"></aside><aside class="vpanel" id="mepP" hidden aria-label="Mise en page"></aside><aside class="vpanel" id="structP" hidden aria-label="Structure de la maquette"></aside><aside class="vpanel" id="solP" hidden aria-label="Solides"></aside><aside class="vpanel" id="sbxP" hidden aria-label="Bac à sable"></aside><aside class="vpanel" id="calP" hidden aria-label="Calques"></aside><aside class="vpanel" id="dynP" hidden aria-label="Composants paramétrables"></aside><aside class="vpanel" id="libP" hidden aria-label="Bibliothèque"></aside><aside class="vpanel" id="scrP" hidden aria-label="Scripts"></aside><aside class="vpanel" id="envP" hidden aria-label="Enveloppe constructible"></aside><aside class="vpanel" id="varP" hidden aria-label="Variantes de volumes"></aside><aside class="vpanel" id="ensP" hidden aria-label="Ensoleillement"></aside><aside class="vpanel" id="matP" hidden aria-label="Matériaux"></aside><aside class="vpanel" id="sunP" hidden aria-label="Ombres"></aside><aside class="vpanel" id="compP" hidden aria-label="Composants"></aside><aside class="vpanel" id="imgP" hidden aria-label="Image"></aside><aside class="vpanel" id="nivP" hidden aria-label="Niveaux"></aside><div id="annot"></div>
+      <aside class="vpanel" id="dispP" hidden aria-label="Affichage"></aside><aside class="vpanel" id="bgP" hidden aria-label="Images de fond"></aside><aside class="vpanel" id="texP" hidden aria-label="Position de la texture"></aside><aside class="vpanel" id="mepP" hidden aria-label="Mise en page"></aside><aside class="vpanel" id="structP" hidden aria-label="Structure de la maquette"></aside><aside class="vpanel" id="solP" hidden aria-label="Solides"></aside><aside class="vpanel" id="sbxP" hidden aria-label="Bac à sable"></aside><aside class="vpanel" id="calP" hidden aria-label="Calques"></aside><aside class="vpanel" id="dynP" hidden aria-label="Composants paramétrables"></aside><aside class="vpanel" id="libP" hidden aria-label="Bibliothèque"></aside><aside class="vpanel" id="scrP" hidden aria-label="Scripts"></aside><aside class="vpanel" id="envP" hidden aria-label="Enveloppe constructible"></aside><aside class="vpanel" id="varP" hidden aria-label="Variantes de volumes"></aside><aside class="vpanel" id="ensP" hidden aria-label="Ensoleillement"></aside><aside class="vpanel" id="renP" hidden aria-label="Rendu réaliste"></aside><aside class="vpanel" id="matP" hidden aria-label="Matériaux"></aside><aside class="vpanel" id="sunP" hidden aria-label="Ombres"></aside><aside class="vpanel" id="compP" hidden aria-label="Composants"></aside><aside class="vpanel" id="imgP" hidden aria-label="Image"></aside><aside class="vpanel" id="nivP" hidden aria-label="Niveaux"></aside><div id="annot"></div>
       <div class="ctxbar" id="ctxBar" hidden></div><div class="ctxbar iso" id="isoBar" hidden></div><div class="selbar" id="selBar" hidden></div><div class="imp" id="imp" hidden></div>
       <div class="info" id="info"></div><div class="kpib" id="kpiB" hidden></div>
       <div class="help" id="help" hidden></div>
@@ -1430,7 +1433,7 @@ function ori8(n) { const a = (Math.atan2(n[0], n[1]) * 180 / Math.PI + 360) % 36
 
 </script>
 <script>
-const APP_VERSION = '0.24';
+const APP_VERSION = '0.25';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const NF2 = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 /* unités : la maquette est en mètres ; les longueurs s'affichent et se saisissent dans l'unité choisie (m, cm, mm) ; surfaces en m², volumes en m³ */
@@ -2863,6 +2866,7 @@ const HELP = `<h3>Unités</h3><table>
 <tr><td>Variantes de volumes</td><td>Plus › Variantes de volumes (ou bouton du panneau de l'enveloppe) : volumes posés dans l'enveloppe du PLU et coupés par elle, d'après quelques réponses : forme (plots, barres, en L, en U, îlot, tours sur socle, socle courbe en lobes, plateau arrondi ou arc), hauteur, épaisseur, côté des plots ou des tours, nombre de bâtiments, écart, orientation (plus long côté, côté sur voie, angle libre), niveaux du socle, coût au m² de plancher. L'emprise autorisée est tenue (épaisseurs réduites au besoin). Pour chaque variante : emprise, CES, niveaux, surface de plancher théorique, COS, rendement par rapport à l'enveloppe, reste libre et pleine terre, linéaire de façade, coût. « Autre variante » tourne la forme d'un quart de tour ; « Garder » l'ajoute au tableau de comparaison, « Toutes les formes » ajoute une variante de chaque forme ; « Retenir » fige la variante en groupes ordinaires sur le calque Projet (« Libérer » les retire) ; tableau en CSV. La proposition est dessinée sur le calque Variantes et compte dans les surfaces.</td></tr>
 <tr><td>Ensoleillement</td><td>Plus › Ensoleillement (ou Options, ou bouton du panneau des variantes) : heures de soleil direct pour le 20 mars, le 21 juin, le 21 décembre ou la date du panneau Ombres, au lieu et au fuseau de ce panneau, par quart d'heure. Carte de couleurs posée sur les faces et sur le sol autour (parcelle ou maquette, plus une marge, quand il n'y a pas de terrain modélisé) ; pas de 0,5 à 4 m. Tableau : façades par orientation, toitures et sol (surface, moyenne, minimum, part au-dessus du seuil, part sans soleil). Les groupes du calque Existant sont comptés comme voisins : heures avec et sans le projet, perte. « Planche des trois dates » : PNG de la vue actuelle aux trois dates, avec légende et chiffres. Le résultat s'efface dès que la maquette change.</td></tr>
 <tr><td>Indicateurs</td><td>Bandeau en haut de la vue, dès qu'une enveloppe du PLU est posée : emprise (en rouge au-delà de l'emprise autorisée), CES, surface de plancher brute (niveaux du panneau Niveaux, sinon sections tous les étages), COS, rendement par rapport à l'enveloppe, reste libre au sol (en rouge sous la pleine terre exigée). Recalculé à chaque modification ; × ou Options › Indicateurs pour le masquer ou le rétablir.</td></tr>
+<tr><td>Rendu réaliste</td><td>Plus › Rendu réaliste ou Fichier › Rendu réaliste : image par lancer de rayons (three-gpu-pathtracer, licence MIT), avec la lumière du soleil (date, heure et lieu du panneau Ombres) et du ciel, ombres douces, reflets et verre transparent. Matériaux reconnus par leur nom (verre, métal, zinc, eau, béton, bois…), textures reprises. Qualité : aperçu (32 passes), bonne (256), haute (1 024) ; taille : fenêtre, 1 920 ou 3 840 px de large ; fond ciel ou blanc ; sol. L'image s'affine à l'écran ; « Enregistrer l'image » en PNG ; « Toutes les vues » : une image par vue enregistrée. Clic sur l'image ou Échap pour revenir à la maquette. « Exporter en glTF » : fichier GLB (maquette, matériaux, soleil, caméra) pour Blender (Cycles) ou LuxCoreRender. Le moteur (1 Mo) est chargé au premier rendu ; il demande WebGL 2.</td></tr>
 <tr><td>Relief du site</td><td>Plus › Relief du site (maquette d'un projet placé dans l'étude de site TerraGeo) : terrain repris de l'altimétrie IGN autour du point d'insertion (rayon au choix), altitudes rapportées au niveau 0 du projet, limites des parcelles drapées dessus. Un nouvel appel remplace le terrain précédent.</td></tr>
 <tr><td>Texte 3D</td><td>Plus › Texte 3D : clic sur une face ou au sol, puis le texte, la hauteur des lettres et l'épaisseur (0 : à plat). Le texte devient un groupe.</td></tr>
 <tr><td>Correction</td><td>Juste après un rectangle, un cercle ou un pousser/tirer, une nouvelle saisie au clavier corrige la cote.</td></tr></table>
@@ -5582,6 +5586,114 @@ var KPIT = null; const kpiLater = () => { clearTimeout(KPIT); KPIT = setTimeout(
   const km = $('#bKpiM'); if (km) km.onclick = () => { const R0 = rootM(); R0.kpi = R0.kpi === false; save(); kpiUpdate(); setStatus(R0.kpi === false ? 'Bandeau des indicateurs masqué' : 'Bandeau des indicateurs affiché'); };
   setTimeout(kpiUpdate, 500);
   window.TM14 = { ensRun, ensOpen, ensPanel, ensPlanche, ensClear, ensStats, kpiUpdate, get res() { return ENS.res; } };
+})();
+
+/* ================= TerraModel 0.25 : rendu réaliste =================
+   Moteur de lancer de rayons (path tracing) three-gpu-pathtracer (MIT, sur three.js et three-mesh-bvh, WebGL 2), chargé à la demande depuis lib/terra-rendu.js
+   (copie dans le dépôt, sinon jsDelivr). Scène reconstruite à part (three.js récent, axe Y vers le haut) : faces visibles par matériau, verre, métal, textures,
+   soleil du panneau Ombres, ciel en dégradé, sol ; image affinée passe après passe sur un calque posé sur la vue, enregistrée en PNG ; toutes les vues enregistrées ;
+   export glTF (GLB) de la même scène pour Blender (Cycles) ou LuxCoreRender. Réglages : rootM().ren. */
+
+var REN = { lib: null, on: false, r: null, pt: null, cnv: null, t0: 0, raf: 0, done: false, sc: null };
+const REN_SRC = ['lib/terra-rendu.js', 'https://cdn.jsdelivr.net/gh/benimb/terrasuite@main/TerraModel/lib/terra-rendu.js'];
+const REN_Q = { 32: 'aperçu', 256: 'bonne', 1024: 'haute' };
+const renCfg = () => ({ q: 256, taille: 'ecran', fond: 'ciel', sol: true, soleil: true, ...(rootM().ren || {}) });
+async function renLib() { if (REN.lib) return REN.lib; let err; for (const u of REN_SRC) { try { REN.lib = await import(new URL(u, location.href).href); return REN.lib; } catch (e) { err = e; } } throw err || new Error('moteur introuvable'); }
+
+/* matériau physique d'après le matériau TerraModel */
+async function renMat(T, id) {
+  const d = id ? matOf(rootM(), id) : null, nom = (String(id || '') + ' ' + (d && d.nom || '')).toLowerCase(), m = new T.MeshPhysicalMaterial({ color: d ? d.c : '#EEEAE2', roughness: 0.85, metalness: 0, side: T.DoubleSide });
+  if (/verre|vitr|glass|miroir/.test(nom)) { Object.assign(m, { transmission: 1, roughness: 0.03, ior: 1.5, thickness: 0.012 }); m.color.set(d ? d.c : '#DCEBF0'); m.color.lerp(new T.Color('#ffffff'), 0.6); }
+  else if (/eau|bassin/.test(nom)) Object.assign(m, { roughness: 0.04, transmission: 0.5, ior: 1.33 });
+  else if (/m[ée]tal|zinc|acier|alu|inox|cuivre/.test(nom)) Object.assign(m, { metalness: 0.75, roughness: 0.35 });
+  else if (/b[ée]ton|enduit|pierre|brique|tuile|ardoise|gazon|v[ée]g[ée]tal|bois/.test(nom)) m.roughness = 0.9;
+  else if (d && d.a < 1) Object.assign(m, { transparent: true, opacity: d.a });
+  if (d && d.tex) { try { const t = await new T.TextureLoader().loadAsync(d.tex); t.wrapS = t.wrapT = T.RepeatWrapping; t.colorSpace = T.SRGBColorSpace; m.map = t; m.color.set('#ffffff'); } catch (e) {} }
+  return { m, rep: d && d.tex ? [1 / Math.max(0.01, +d.tw || 1), 1 / Math.max(0.01, +d.th || 1)] : null };
+}
+/* direction du soleil : date et heure du panneau Ombres (même s'il est éteint) */
+function renSun() { const c = sunCfg(), L = siteLL(), p = sunPos(sunUTC(c.d || new Date().toISOString().slice(0, 10), c.h ?? 14, sunTZ(c, L)), L.lat, L.lon); return p.alt > 0.005 ? { dir: [Math.cos(p.alt) * Math.sin(p.az), Math.cos(p.alt) * Math.cos(p.az), Math.sin(p.alt)], alt: p.alt } : null; }
+/* scène à rendre : groupe racine tourné (Z vers le haut de TerraModel → Y vers le haut de three.js et du glTF) */
+async function renScene(T, opt) {
+  const c = renCfg(), sc = new T.Scene(), root = new T.Group(); root.name = 'TerraModel'; root.rotation.x = -Math.PI / 2; sc.add(root);
+  const src = { ...M, G: Object.fromEntries(Object.entries(M.G || {}).filter(([, g]) => !g.plu)) }, m = flatModel(visModel(src)), by = new Map();
+  for (const k in m.f) { const f = m.f[k]; if (f.hid) continue; const id = f.m || ''; if (!by.has(id)) by.set(id, []); by.get(id).push(k); }
+  let lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity], hasTer = Object.values(src.G).some(g => isTerrain(g) && gVis(src, Object.keys(src.G).find(k => src.G[k] === g)));
+  for (const [id, keys] of by) { const r = faceGeo(m, keys, null, null, true); if (!r || !r.g) continue; const A = r.g.attributes, geo = new T.BufferGeometry(), P = A.position.array.slice(), U = A.uv.array.slice(); r.g.dispose();
+    for (let i = 0; i < P.length; i += 3) for (let j = 0; j < 3; j++) { lo[j] = Math.min(lo[j], P[i + j]); hi[j] = Math.max(hi[j], P[i + j]); }
+    const { m: mt, rep } = await renMat(T, id); if (rep) for (let i = 0; i < U.length; i += 2) { U[i] *= rep[0]; U[i + 1] *= rep[1]; }
+    geo.setAttribute('position', new T.BufferAttribute(P, 3)); geo.setAttribute('normal', new T.BufferAttribute(A.normal.array.slice(), 3)); geo.setAttribute('uv', new T.BufferAttribute(U, 2));
+    const me = new T.Mesh(geo, mt); me.name = id ? ((matOf(rootM(), id) || {}).nom || id) : 'Faces'; root.add(me); }
+  if (!isFinite(lo[0])) return null; const ctr = [0, 1, 2].map(i => (lo[i] + hi[i]) / 2), rad = Math.max(5, Math.hypot(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]) / 2);
+  if (c.sol && !hasTer && !(opt && opt.gltf)) { const g = new T.Mesh(new T.PlaneGeometry(rad * 40, rad * 40), new T.MeshPhysicalMaterial({ color: '#CFCBC2', roughness: 1 })); g.position.set(ctr[0], ctr[1], lo[2] - 0.003); g.name = 'Sol'; root.add(g); }
+  const sun = c.soleil ? renSun() : null; if (sun) { const L = new T.DirectionalLight('#FFF3E0', 2.6 * Math.min(1, 0.4 + Math.sin(sun.alt) * 1.3)); L.name = 'Soleil'; L.position.set(...ctr.map((v, i) => v + sun.dir[i] * rad * 4)); L.target.position.set(...ctr); root.add(L, L.target); }
+  const sky = new REN.lib.GradientEquirectTexture(); sky.topColor.set('#6FA3DA'); sky.bottomColor.set('#E9E6DF'); sky.exponent = 2; sky.update(); sc.environment = sky; sc.environmentIntensity = sun ? 0.55 : 1.1;
+  sc.background = c.fond === 'blanc' ? new T.Color('#ffffff') : sky; sc.backgroundIntensity = 1;
+  return { sc, root, ctr, rad };
+}
+/* caméra : celle de la vue (vue parallèle : perspective très fermée, de loin, même cadrage) */
+function renCam(T, root, W, H, cj) {
+  cj = cj || camJSON(); const cam = new T.PerspectiveCamera(cj.fov || camP.fov, W / H, 0.05, 100000), q = new THREE.Quaternion().fromArray(cj.q), f = new THREE.Vector3(0, 0, -1).applyQuaternion(q);
+  let p = cj.p.slice(); if (cj.o) { const h = (camO.top - camO.bottom) / Math.max(1e-6, cj.z || camO.zoom), fov = 3, d = (h / 2) / Math.tan(fov * Math.PI / 360); cam.fov = fov; p = [p[0] - f.x * d, p[1] - f.y * d, p[2] - f.z * d]; cam.far = d * 4 + 100000; }
+  cam.position.set(...p); cam.quaternion.fromArray(cj.q); cam.updateProjectionMatrix(); root.add(cam); return cam; }
+function renSize() { const c = renCfg(), w = view.clientWidth, h = view.clientHeight, asp = w / Math.max(1, h); if (c.taille === 'hd') return [1920, Math.round(1920 / asp)]; if (c.taille === '4k') return [3840, Math.round(3840 / asp)]; const k = Math.min(2, window.devicePixelRatio || 1); return [Math.round(w * k), Math.round(h * k)]; }
+
+/* ---- rendu ---- */
+async function renStart(cj) {
+  if (ST.ctx) { setStatus('Fermez d\'abord le groupe ouvert', 'err'); return false; } renStop(true); setStatus('Chargement du moteur de rendu…');
+  let L; try { L = await renLib(); } catch (e) { setStatus('Moteur de rendu introuvable (connexion ?) : ' + e.message, 'err'); return false; }
+  const T = L.THREE, [W, H] = renSize(); let cnv = REN.cnv;
+  if (!cnv) { cnv = REN.cnv = document.createElement('canvas'); cnv.id = 'renC'; cnv.title = 'Rendu réaliste : clic pour revenir à la maquette'; view.appendChild(cnv); cnv.onpointerdown = () => renClose(); }
+  if (!REN.r || REN.r.domElement !== cnv) { try { REN.r = new T.WebGLRenderer({ canvas: cnv, antialias: false, preserveDrawingBuffer: true }); } catch (e) { setStatus('WebGL 2 indisponible : rendu impossible sur cet appareil', 'err'); return false; } REN.r.toneMapping = T.ACESFilmicToneMapping; REN.r.toneMappingExposure = 0.85; }
+  REN.r.setPixelRatio(1); REN.r.setSize(W, H, false); cnv.hidden = false;
+  setStatus('Préparation de la scène…'); const S = await renScene(T); if (!S) { setStatus('Rien à rendre : maquette vide', 'err'); cnv.hidden = true; return false; }
+  const cam = renCam(T, S.root, W, H, cj); S.sc.updateMatrixWorld(true);
+  if (!REN.pt) { REN.pt = new L.WebGLPathTracer(REN.r); } const pt = REN.pt; Object.assign(pt, { renderDelay: 0, minSamples: 1, fadeDuration: 0, dynamicLowRes: false, renderScale: 1, synchronizeRenderSize: true, bounces: 6, transmissiveBounces: 8, filterGlossyFactor: 0.5 });
+  try { pt.setScene(S.sc, cam); } catch (e) { setStatus('Scène refusée par le moteur : ' + e.message, 'err'); return false; }
+  REN.sc = S; REN.on = true; REN.done = false; REN.t0 = performance.now(); const target = +renCfg().q || 256;
+  return new Promise(ok => { const loop = () => { if (!REN.on) { ok(false); return; } pt.renderSample(); const n = Math.floor(pt.samples);
+      if (n % 4 === 0) renProg(n, target); if (n >= target) { REN.on = false; REN.done = true; renProg(n, target); setStatus(`Rendu terminé : ${n} passes, ${renT()}`, 'ok'); renPanel(); ok(true); return; } REN.raf = requestAnimationFrame(loop); };
+    REN.raf = requestAnimationFrame(loop); renPanel(); }); }
+const renT = () => { const s = Math.round((performance.now() - REN.t0) / 1000); return (s >= 60 ? Math.floor(s / 60) + ' min ' : '') + (s % 60) + ' s'; };
+function renProg(n, t) { const p = $('#renProg'); if (p) p.textContent = `${Math.min(n, t)} / ${t} passes · ${renT()}`; }
+function renStop(quiet) { if (REN.raf) cancelAnimationFrame(REN.raf); REN.raf = 0; const was = REN.on; REN.on = false; if (was && !quiet) { setStatus('Rendu arrêté'); renPanel(); } }
+function renClose() { renStop(true); if (REN.cnv) REN.cnv.hidden = true; REN.done = false; renPanel(); }
+function renName(sfx) { return (PR.projet ? projLabel(PR.projet) : 'maquette') + (sfx ? ' - ' + sfx : '') + ' - rendu.png'; }
+function renSave(nom) { return new Promise(ok => { if (!REN.cnv || REN.cnv.hidden) { ok(false); return; } REN.cnv.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = renName(nom); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 3000); ok(true); }, 'image/png'); }); }
+/* toutes les vues enregistrées, l'une après l'autre */
+async function renAll() { const L = ST.scenes.slice(); if (!L.length) { setStatus('Aucune vue enregistrée', 'err'); return; } let k = 0;
+  for (const sc of L) { sceneGo(sc.id, true); await new Promise(r => setTimeout(r, 60)); setStatus(`Vue ${++k} sur ${L.length} : ${sc.nom}`); const ok = await renStart(); if (!ok) return; await renSave(sc.nom); }
+  setStatus(`${L.length} images enregistrées`, 'ok'); }
+/* export glTF binaire de la scène (pour Blender, LuxCoreRender…) */
+async function renGLTF() { let L; try { L = await renLib(); } catch (e) { setStatus('Moteur introuvable : ' + e.message, 'err'); return; } const T = L.THREE, S = await renScene(T, { gltf: 1 }); if (!S) { setStatus('Maquette vide', 'err'); return; }
+  const [W, H] = renSize(), cam = renCam(T, S.root, W, H); cam.name = 'Vue'; S.sc.background = null; S.sc.environment = null;
+  const out = await new L.GLTFExporter().parseAsync(S.sc, { binary: true, onlyVisible: true }), b = new Blob([out], { type: 'model/gltf-binary' }), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = (PR.projet ? projLabel(PR.projet) : 'maquette') + '.glb'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+  setStatus('Export glTF (GLB) : maquette, matériaux, soleil et caméra, en mètres, Y vers le haut', 'ok'); }
+
+/* ---- panneau ---- */
+function renPanel() {
+  const el = $('#renP'); if (!el || el.hidden) return; const c = renCfg(), sc = sunCfg(), s = renSun(), [W, H] = renSize(), opt = (o, v) => Object.entries(o).map(([k, t]) => `<option value="${k}"${String(k) === String(v) ? ' selected' : ''}>${t}</option>`).join('');
+  panel('renP', `<div class="vhead"><b>Rendu réaliste</b><button class="btn sm" data-a="x">Fermer ×</button></div>
+    <table class="nivt env"><tbody>
+      <tr><th>Qualité</th><td><select class="btn sm" data-k="q">${opt({ 32: 'Aperçu (32 passes)', 256: 'Bonne (256 passes)', 1024: 'Haute (1 024 passes)' }, c.q)}</select></td></tr>
+      <tr><th>Taille</th><td><select class="btn sm" data-k="taille">${opt({ ecran: 'Fenêtre', hd: '1 920 px de large', '4k': '3 840 px de large' }, c.taille)}</select> <small class="hint0">${W} × ${H}</small></td></tr>
+      <tr><th>Fond</th><td><select class="btn sm" data-k="fond">${opt({ ciel: 'Ciel', blanc: 'Blanc' }, c.fond)}</select> <label><input type="checkbox" data-k="sol"${c.sol ? ' checked' : ''}> Sol</label></td></tr>
+      <tr><th>Soleil</th><td><label><input type="checkbox" data-k="soleil"${c.soleil ? ' checked' : ''}> ${escH((sc.d ? ensFmtD(sc.d) : 'aujourd\'hui') + ', ' + String(Math.floor(sc.h ?? 14)).padStart(2, '0') + ':' + String(Math.round(((sc.h ?? 14) % 1) * 60)).padStart(2, '0'))}</label>${s ? '' : ' <small class="err">couché</small>'} <button class="btn sm" data-a="sun" title="Date, heure et lieu : panneau Ombres">Régler…</button></td></tr></tbody></table>
+    <div class="r">${REN.on ? '<button class="btn sm pri" data-a="stop">■ Arrêter</button>' : '<button class="btn sm pri" data-a="go">▶ Lancer le rendu</button>'}<button class="btn sm" data-a="save"${REN.cnv && !REN.cnv.hidden ? '' : ' disabled'}>Enregistrer l'image</button>${REN.cnv && !REN.cnv.hidden ? '<button class="btn sm" data-a="close">Revenir à la maquette</button>' : ''}</div>
+    <div class="hint0" id="renProg">${REN.done ? 'Rendu terminé.' : ''}</div>
+    <div class="r"><button class="btn sm" data-a="all" title="Une image par vue enregistrée, avec son affichage">Toutes les vues (${ST.scenes.length})</button><button class="btn sm" data-a="gltf" title="Pour Blender (Cycles) ou LuxCoreRender">Exporter en glTF</button></div>
+    <div class="hint0">Lancer de rayons (three-gpu-pathtracer, licence MIT) : lumière du soleil et du ciel, ombres douces, reflets, verre. Le premier lancement charge le moteur (1 Mo). Plus la carte graphique est puissante, plus l'image s'affine vite ; « Aperçu » pour cadrer, « Haute » pour la planche. Matériaux reconnus par leur nom : verre, métal, zinc, eau, béton, bois… Clic sur l'image pour revenir à la maquette.</div>`);
+  el.onclick = async ev => { const b = ev.target.closest('button'); if (!b) return; const a = b.dataset.a;
+    if (a === 'x') { el.hidden = true; renClose(); } else if (a === 'go') renStart(); else if (a === 'stop') renStop(); else if (a === 'save') { if (await renSave()) setStatus('Image enregistrée (PNG)', 'ok'); } else if (a === 'close') renClose();
+    else if (a === 'all') renAll(); else if (a === 'gltf') renGLTF(); else if (a === 'sun') { el.hidden = true; renClose(); $('#sunP').hidden = false; sunPanel(); } };
+  el.onchange = ev => { const k = ev.target.dataset.k; if (!k) return; const R0 = rootM(); R0.ren = { ...renCfg(), [k]: ev.target.type === 'checkbox' ? ev.target.checked : ev.target.value }; save(); renPanel(); };
+}
+function renOpen() { if (ST.ctx) { setStatus('Fermez d\'abord le groupe ouvert'); return; } document.querySelectorAll('aside.vpanel').forEach(x => { if (x.id !== 'vpanel') x.hidden = true; }); $('#renP').hidden = false; renPanel(); cv.focus(); }
+(function init15() {
+  for (const id of ['bRen', 'bRenM']) { const b = $('#' + id); if (b) b.onclick = renOpen; }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && REN.cnv && !REN.cnv.hidden) renClose(); }, true);
+  const ch = changed; changed = function () { ch.apply(this, arguments); if (REN.cnv && !REN.cnv.hidden && !REN.batch) renClose(); };
+  window.TM15 = { renStart, renStop, renClose, renSave, renAll, renGLTF, renOpen, renScene, renLib, get st() { return REN; } };
 })();
 
 </script>
