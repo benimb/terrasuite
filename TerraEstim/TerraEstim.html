@@ -382,7 +382,7 @@ function migrateLots(D) {
 }
 /* index par défaut de chaque lot (modifiable dans Indices et réglages) */
 const LOT_INDEX = Object.fromEntries(NOMENCLATURE.map(([c, , i]) => [c, i]));
-const APP_VERSION = '0.26.1';
+const APP_VERSION = '0.27';
 const LOTS_DEFAULT = NOMENCLATURE.map(([code, nom]) => ({ code, nom, indice: '' }));
 const SETTINGS_DEFAULT = { lots: LOTS_DEFAULT, stat: 'median', partFixe: 0, retenuesOnly: false, defIndex: 'BT01', tva: 20, aleas: 5, locNorm: true };
 
@@ -1806,6 +1806,43 @@ const modOfP = pid => (pid && st.mods.get(String(pid))) || null;
 const modOf = e => { const p = projOf(e); return p ? modOfP(p.id) : null; };
 const modNiv = m => m && m.surf && Array.isArray(m.surf.niveaux) ? m.surf.niveaux.filter(n => n && +n.surface > 0) : [];
 const modSdp = m => { const N = modNiv(m); return N.length ? Math.round(N.reduce((s, n) => s + +n.surface, 0) * 100) / 100 : null; };
+/* métrés du bâtiment tiré des volumes (TerraModel 0.33, « Volumes en bâtiment ») : lignes d'estimation par lot, quantités tenues à jour (l.mq) */
+const MQ = [
+  { k: 'murs', lot: '02', unit: 'm³', des: 'Murs extérieurs en béton armé (maquette 3D)', re: /\b(voiles?|murs?)\b/, re2: /beton/ },
+  { k: 'planchers', lot: '02', unit: 'm²', des: 'Planchers en béton armé, dalles pleines (maquette 3D)', re: /\b(dalles?|planchers?)\b/, re2: /(beton|pleine|\bba\b)/, no: /(hourdis|poutrelle)/ },
+  { k: 'toit', lot: '05', unit: 'm²', des: 'Étanchéité des toitures-terrasses (maquette 3D)', re: /etancheite/, re2: /(courante|toiture|terrasse)/ },
+  { k: 'pente', lot: '04', unit: 'm²', des: 'Couverture des toitures en pente (maquette 3D)', re: /(couverture|tuiles?|ardoises?)/ },
+  { k: 'opaque', lot: '06', unit: 'm²', des: 'Façades : isolation et revêtement des parties pleines (maquette 3D)', re: /(isolation thermique par l.?exterieur|\bite\b|enduit monocouche|bardage)/ },
+  { k: 'vitrage', lot: '07', unit: 'm²', des: 'Menuiseries extérieures (maquette 3D)', re: /(chassis|fenetres?|menuiseries? exterieures?)/, re2: /(alu|pvc|bois|acier|vitrage)/ }
+];
+/* libellés écartés : travaux sur l'existant, provisoires, accessoires */
+const MQ_NO = /(depose|curage|demoli|echafaud|reprise|ouverture|bouchement|provisoire|existant|nettoyage|revision|adaptation|remplissage|tremie|store|protection|primaire|pare.?vapeur)/;
+const modBat = m => (m && m.surf && m.surf.bat) || null;
+function mqQty(b, k) { if (!b) return 0; const v = k === 'opaque' ? (+b.facades || 0) - (+b.vitrage || 0) : +b[k] || 0; return Math.round(Math.max(0, v) * 100) / 100; }
+/* prestation de la base la mieux fournie en prix pour un métré (même lot, même unité, libellé reconnu) */
+function mqMatch(d) {
+  let best = null, bn = -1;
+  for (const [id, p] of st.data.prestations) { if (!String(p.lot || '').startsWith(d.lot) || normUnit(p.unite) !== d.unit) continue; const t = norm(p.designation || ''); if (!d.re.test(t) || (d.re2 && !d.re2.test(t)) || MQ_NO.test(t) || (d.no && d.no.test(t))) continue;
+    const r = refPrice(id); if (!r || !(r.pu > 0)) continue; const n = r.stats ? r.stats.n : 0.5; if (n > bn) { bn = n; best = { id, p, pu: r && r.pu } } }
+  return best;
+}
+function estMqHtml(e, m) {
+  const b = modBat(m); if (!b) return '';
+  const L = e.lignes || [], q = x => NFq.format(Math.round(x * 100) / 100), rows = MQ.map(d => ({ d, v: mqQty(b, d.k), l: L.find(l => l.mq === d.k), mt: mqMatch(d) })).filter(r => r.v > 0);
+  if (!rows.length) return ''; const stale = rows.filter(r => r.l && Math.abs((+r.l.qte || 0) - r.v) > 0.005).length, miss = rows.filter(r => !r.l).length;
+  return `<h4 style="margin:6px 0 0">Bâtiment tiré des volumes</h4>
+    <table class="t"><thead><tr><th style="text-align:left">Métré</th><th style="text-align:right">Quantité</th><th style="text-align:left">Prix de la base</th><th style="text-align:left">Dans l'estimation</th></tr></thead><tbody>
+    ${rows.map(r => `<tr><td>${esc(r.d.lot)} · ${esc(r.d.des.replace(' (maquette 3D)', ''))}</td><td style="text-align:right">${q(r.v)} ${r.d.unit}</td><td>${r.mt ? esc(r.mt.p.designation) + (r.mt.pu ? ' · ' + NFq.format(Math.round(r.mt.pu)) + ' €' : '') : '<span class="hint">aucune prestation chiffrée reconnue : ligne libre, à relier à une prestation ou à chiffrer</span>'}</td><td>${r.l ? (Math.abs((+r.l.qte || 0) - r.v) > 0.005 ? `<span class="flag">${q(+r.l.qte || 0)} ${r.d.unit} (à mettre à jour)</span>` : 'oui') : '<span class="hint">non</span>'}</td></tr>`).join('')}</tbody></table>
+    <p class="hint">${b.baies ? b.baies + ' baies, ' : ''}épaisseurs ${String(b.ep || '').replace('.', ',')} m (murs) et ${String(b.epd || '').replace('.', ',')} m (planchers), calculé le ${esc(String(b.date || '').split('-').reverse().join('/'))}.</p>
+    ${miss || stale ? `<button class="btn" id="eModMq" style="white-space:normal;text-align:left">${miss ? `Ajouter ${miss} ligne${miss > 1 ? 's' : ''} de métré${stale ? ` et mettre à jour ${stale} quantité${stale > 1 ? 's' : ''}` : ''}` : `Mettre à jour ${stale} quantité${stale > 1 ? 's' : ''}`}</button>` : '<p class="hint">Les quantités de l\'estimation sont celles de la maquette.</p>'}`;
+}
+function estMqApply(e) {
+  const b = modBat(modOf(e)); if (!b) return 0; e.lignes = e.lignes || []; let n = 0;
+  for (const d of MQ) { const v = mqQty(b, d.k); if (!(v > 0)) continue; const l = e.lignes.find(x => x.mq === d.k);
+    if (l) { if (Math.abs((+l.qte || 0) - v) > 0.005) { l.qte = v; n++; } continue; }
+    const mt = mqMatch(d); e.lignes.push({ id: uid(), lot: mt ? mt.p.lot : d.lot, pid: mt ? mt.id : '', des: mt ? '' : d.des, unit: d.unit, qte: v, pu: null, mq: d.k }); n++; }
+  return n;
+}
 function estModCard(e) {
   const p = projOf(e); if (!p) return '';
   const m = modOf(e), s = m && m.surf, N = modNiv(m), sdp = modSdp(m), q = x => NFq.format(Math.round(x * 100) / 100);
@@ -1819,9 +1856,11 @@ function estModCard(e) {
       : '<p class="hint flag">Aucun niveau dans la maquette : placez les niveaux dans TerraModel (outil Niveaux) pour obtenir les surfaces de plancher.</p>'}
     <dl class="kv">${s.emprise ? `<dt>Emprise au sol</dt><dd>${q(s.emprise)} m²</dd>` : ''}${s.horizontales ? `<dt>Surfaces horizontales</dt><dd>${q(s.horizontales)} m²</dd>` : ''}${s.verticales ? `<dt>Façades</dt><dd>${q(s.verticales)} m²</dd>` : ''}${s.volume ? `<dt>Volume</dt><dd>${q(s.volume)} m³</dd>` : ''}</dl>
     ${sdp !== null ? (same ? '<p class="hint">La surface de l\'estimation est celle des niveaux de la maquette.</p>' : `<button class="btn" id="eModSurf" style="white-space:normal;text-align:left">Reprendre ${q(sdp)} m² comme surface de l'estimation</button>`) : ''}
+    ${estMqHtml(e, m)}
     <p class="hint">${hasB ? 'Brute : section des volumes juste au-dessus du plancher. Plancher : surface de plancher approchée par TerraModel (hauteur sous plafond de plus de 1,80 m, murs extérieurs déduits).' : 'Surface de chaque niveau : section des volumes juste au-dessus du plancher, murs compris, trémies déduites. Valeur approchée de la surface de plancher : dans TerraModel (panneau Niveaux), l\'épaisseur des murs extérieurs l\'affine.'}</p></section>`;
 }
 function bindEstMod(id, e) {
+  const bq = $('#eModMq'); if (bq) bq.onclick = () => { const n = estMqApply(e); Store.put('estimations', id, e); setStatus(n + ' ligne(s) de métré reprise(s) de la maquette 3D', 'ok'); renderAll(); };
   const b = $('#eModSurf'); if (b) b.onclick = () => { const v = modSdp(modOf(e)); if (v === null) return; e.surface = v; e.surfLabel = 'SDP'; Store.put('estimations', id, e); setStatus('Surface reprise de la maquette 3D : ' + NFq.format(v) + ' m²', 'ok'); renderAll(); };
 }
 function estAllotCard(e, C) {
