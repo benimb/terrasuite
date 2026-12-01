@@ -282,6 +282,7 @@ html.ts-embed .brand small{display:none}
 <button class="mt" id="bEns" title="Ensoleillement : heures de soleil sur les façades et au sol (carte de couleurs), voisins avec et sans le projet, planche des trois dates"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.5"/><path d="M12 2v2M12 14v2M5 9H3M21 9h-2M7 4l1.4 1.4M17 4l-1.4 1.4"/><path d="M3 21h18M6 21v-3h12v3"/></svg><span>Ensoleillement</span></button>
 <button class="mt" id="bRen" title="Rendu réaliste : lancer de rayons (soleil, ciel, ombres douces, reflets, verre), image PNG, export glTF pour Blender"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="16" cy="9.5" r="1.8"/><path d="M3 17l5-5 4 4 3-3 6 6"/></svg><span>Rendu réaliste</span></button>
 <button class="mt" id="bBat" title="Du volume au bâtiment : murs extérieurs, planchers par niveau, toitures-terrasses et acrotères tirés des volumes, typés pour l'IFC"><svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7h14v14"/><path d="M8 21V10h8v11" stroke-dasharray="2 1.4"/><path d="M5 14h14"/></svg><span>Volumes en bâtiment…</span></button>
+<button class="mt" id="bChain" title="Mise à jour en chaîne : programme, volumes, locaux, bâtiment, métrés de l'estimation, sans refaire ce qui est validé"><svg viewBox="0 0 24 24"><path d="M9 7h-2a4 4 0 0 0 0 8h2"/><path d="M15 7h2a4 4 0 0 1 0 8h-2"/><path d="M8 11h8"/></svg><span>Mise à jour en chaîne…</span></button>
 <button class="mt" id="bAnn" title="Annoter la vue pour une réunion : crayon, flèche, cadre, texte, sur la vue figée ou sur un tableau blanc ; gardé dans un onglet de vue, partagé avec le projet"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 7l3 3"/><path d="M3 22h18" stroke-dasharray="2 1.6"/></svg><span>Annoter (réunion)…</span></button>
 <button class="mt" id="bTerrain" title="Terrain à partir des courbes de niveau sélectionnées (traits ou tracé importé)"><svg viewBox="0 0 24 24"><path d="M2 18l6-7 4 4 3-3 7 6z"/><path d="M5 13c3-2 5-2 8 0s5 2 8 0" stroke-dasharray="2 1.6"/></svg><span>Terrain</span></button>
 <button class="mt" id="bCal" title="Calques : visibilité, couleur, verrouillage, calque actif des nouveaux objets"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12l9 5 9-5M3 16l9 5 9-5"/></svg><span>Calques…</span></button>
@@ -1487,7 +1488,7 @@ function levelNum(t) { t = String(t || '').toLowerCase().replace(/\s/g, ''); if 
 
 </script>
 <script>
-const APP_VERSION = '0.33';
+const APP_VERSION = '0.34';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const NF2 = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 /* unités : la maquette est en mètres ; les longueurs s'affichent et se saisissent dans l'unité choisie (m, cm, mm) ; surfaces en m², volumes en m³ */
@@ -2941,6 +2942,7 @@ const HELP = `<h3>Unités</h3><table>
 <tr><td>Planche de présentation</td><td>Mise en page › Planche de présentation : page A3 avec la perspective (première vue enregistrée en perspective, sinon la vue actuelle), l'ensoleillement au 21 décembre, le plan des reculs et les chiffres du projet. Chaque fenêtre peut aussi être posée seule (+ Fenêtre, puis la liste) : « Chiffres du projet » (parcelle, zone constructible, emprise et CES, hauteur, niveaux, plancher brut et par niveau, COS, rendement, reste libre, plancher net et coût de la variante retenue, écart au programme ; valeur en rouge si une règle n'est pas tenue), « Plan des reculs » (vue de dessus à l'échelle, parcelle, bande de recul grisée, limite constructible en tireté, recul coté et type de chaque côté), « Ensoleillement » (21 décembre, 20 mars, 21 juin ou les trois, calculé à l'export, avec légende et moyennes).</td></tr>
 <tr><td>Annoter (réunion)</td><td>Plus › Annoter (ou Fichier) : la vue se fige ; crayon, flèche, cadre, texte, gomme, cinq couleurs ; « tableau blanc » pour dessiner sur une page vierge. Ctrl+Z retire le dernier trait, Échap ferme. Enregistrer garde le dessin dans un onglet de vue (« Réunion du … ») : il revient avec l'onglet, disparaît quand on tourne autour, se modifie par le bouton Modifier ; il est enregistré avec la maquette et partagé avec le projet. PNG pour l'envoyer ; en mise en page, la vue annotée donne une fenêtre avec les traits en vectoriel.</td></tr>
 <tr><td>Volumes en bâtiment</td><td>Plus › Volumes en bâtiment : les volumes sélectionnés (sinon tous les volumes fermés visibles) deviennent des murs extérieurs (épaisseur prise à l'intérieur, aussi autour des patios), un plancher à chaque niveau, des toitures-terrasses sur les parties qui s'arrêtent (attiques) et des acrotères. Sans niveaux, ils sont créés d'après la hauteur d'étage. Chaque élément est un groupe du calque « Bâtiment », typé pour l'IFC (mur, dalle, toiture) et rangé à son niveau. Les volumes d'origine sont masqués : ils restent la référence des surfaces ; « Mettre à jour » refait le bâtiment après une retouche des volumes (affichez-les dans Structure), « Revenir aux volumes » le retire. Baies (0.32) : part vitrée des façades (25 % par défaut, 0 pour aucune), largeur, hauteur et allège ; sur chaque pan de façade, un nombre de baies réparties régulièrement (au moins 50 cm entre elles et aux angles), percées à travers le mur, avec leur menuiserie (groupe « Menuiseries extérieures », typé fenêtre pour l\'IFC, en verre) ; les volumes accolés sont réunis (pas de mur ni de baie sur la limite commune). Nombre de baies et surface vitrée par niveau dans le panneau, reprises dans les chiffres du projet. Les métrés (murs, planchers, toitures, façades pleines, menuiseries) partent avec la maquette : dans TerraEstim, la carte Maquette 3D de l\'estimation du projet propose de les ajouter en lignes et de tenir leurs quantités à jour. Toits en pente (0.31) : chaque versant devient une toiture épaissie vers l\'intérieur (matériau des toitures en pente, tuile par défaut), les murs s\'arrêtent à l\'égout et les pignons montent jusqu\'au faîtage ; un plancher de combles est posé si un niveau tombe à l\'égout ; le dessus plat d\'un toit brisé devient une terrasse sans acrotère. Métrés par niveau : plancher, façades, béton.</td></tr>
+<tr><td>Mise à jour en chaîne</td><td>Plus › Mise à jour en chaîne : quand le programme change, « Mettre à jour la chaîne » refait dans l\'ordre les volumes (variante retenue : nombre de niveaux ajusté pour couvrir le plancher à prévoir, sans dépasser la hauteur du PLU), les locaux répartis, le bâtiment (murs, planchers, toitures, baies) ; TerraEstim met ensuite à jour les lignes de métré. Cochez « validé » sur une étape pour qu\'elle ne soit plus refaite ; des volumes retouchés à la main depuis le dernier calcul sont gardés (sauf « Recalculer même les volumes retouchés »). Dans TerraEstim, une quantité de métré saisie à la main n\'est plus modifiée. Un programme modifié est signalé à l\'ouverture de la maquette.</td></tr>
 <tr><td>Permis</td><td>Fichier › Pièces du permis : PC2 plan de masse, PC3 coupe (coupe verticale existante, sinon une coupe créée au milieu), PC5 quatre façades à la même échelle, A3 paysage avec cartouche. À compléter (cotes, terrain naturel et fini, raccordements) avant le dépôt.</td></tr>
 <tr><td>Rapport, IFC</td><td>Fichier › Rapport des entités : CSV pour Excel (groupes et composants, matériaux et surfaces, niveaux, totaux). Barre de sélection, groupes : type IFC (mur, dalle, toiture, poteau, poutre, porte, fenêtre, escalier, garde-corps, mobilier…), sinon déduit du nom, repris à l'export IFC.</td></tr>
 <tr><td>Texture</td><td>Barre de sélection, faces texturées : « Texture… » décale, tourne, met à l'échelle et étire (hauteur / largeur) l'image sur les faces choisies ; « Régler à la souris » : glisser sur la face déplace l'image, Maj : la tourne, Ctrl : l'agrandit ou la réduit, autour du point saisi.</td></tr>
@@ -6376,6 +6378,89 @@ function batOpen() { if (ST.ctx) exitGroup(true); document.querySelectorAll('asi
     const R0 = rootM(); for (const k in R0.G || {}) if (R0.G[k].batSrc && !G2[k]) G2[k] = R0.G[k]; return { ...r, G: G2 }; };
   const ch = changed; changed = function () { ch.apply(this, arguments); const el = $('#batP'); if (el && !el.hidden) batPanel(); };
   window.TM19 = { batBuild, batRun, batRemove, batSources, batSec, batRing, batPanel, batOpen, batOk };
+})();
+
+/* ================= TerraModel 0.34 : mise à jour en chaîne (fin du lot S4) =================
+   Programme → volumes (variante retenue : nombre de niveaux ajusté au plancher à prévoir, dans la hauteur du PLU) → locaux répartis → bâtiment
+   (murs, planchers, toitures, baies) → métrés repris par TerraEstim (lignes suivies). Chaque étape peut être validée : elle n'est plus refaite.
+   Des volumes retouchés à la main depuis le dernier calcul sont gardés (validés d'office). Données : M.chain = { pg (empreinte du programme), vol (empreinte des volumes figés), ok: { vol, loc, bat }, date, log }. */
+
+const chSig = x => { const s = JSON.stringify(x); let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); };
+const chPg = () => chSig((PG.L || []).map(x => [x.nom, pgNum(x.nombre), pgNum(x.surface), x.niveau || '', x.batiment || '']));
+const chVol = m => chSig(Object.keys(m.G || {}).filter(g => m.G[g].vrFig).sort().map(g => [m.G[g].t, Object.values(m.G[g].m.v).map(p => p.map(x => Math.round(x * 100)))]));
+const chSrc = m => chSig(Object.keys(m.G || {}).filter(g => m.G[g].batSrc).sort().map(g => [g, m.G[g].t, Object.values(m.G[g].m.v).map(p => p.map(x => Math.round(x * 100)))]));
+const chOf = () => ({ ok: {}, ...(rootM().chain || {}) });
+function chState() {
+  const R = rootM(), c = chOf(), V = R.vars || {}, E = (V.L || []).find(x => x.id === V.ret), su = (PG.L || []).reduce((s, x) => s + pgSU(x), 0), need = su / pgCfg().su;
+  const retouche = !!(E && c.vol && c.vol !== chVol(R)), hasLoc = Object.values(R.G || {}).some(g => g.prog), hasBat = !!R.bat;
+  return { c, E, su, need, maq: pgMaq(), pgChanged: !!(c.pg && c.pg !== chPg()), retouche, hasLoc, hasBat };
+}
+/* niveaux de la variante retenue pour couvrir le plancher à prévoir, sans dépasser la hauteur du PLU */
+function chFitVariant(E, need) {
+  const e = env(), het = +e.het || 3, Hmax = Math.max(het, +e.H || het), base = { ...E.p }; let best = null, last = null;
+  for (let h = het; h <= Hmax + 1e-6; h += het) { const p = { ...base, H: Math.round(h * 100) / 100 }, G = vrRun(E.type, p); if (G.err) continue; last = { p, G }; if (G.sdp >= need - 0.5) { best = last; break; } }
+  return best || last;
+}
+async function chRun() {
+  if (ST.ctx) exitGroup(true); await pgLoad(); const S = chState(), c = S.c, log = []; let volCh = false;
+  // 1. volumes
+  const volDo = (E, F) => { const keepBat = !!rootM().bat;
+    doOp(m => { if (m.bat) { const k = batRemove(m); if (k) m.batCfg = k; } for (const g in m.G || {}) if (m.G[g].vrFig) delete m.G[g]; vrDraw(m, E.nom, F.G, E.id); m.tags.Projet = m.tags.Projet || { vis: true };
+      for (const g in m.G) if (m.G[g].vr === E.id) { m.G[g].vrFig = E.id; delete m.G[g].vr; m.G[g].tag = 'Projet'; m.G[g].nom = m.G[g].nom.replace(E.nom + ' · ', ''); }
+      m.vars = { ...m.vars, L: m.vars.L.map(x => x.id === E.id ? { ...x, p: F.p, q: { ...x.q, H: F.p.H }, r: vrInd(F.G, x.q) } : x) }; if (keepBat) m.chainBat = 1; }); };
+  const niv = F => Math.round(F.p.H / (+env().het || 3)), volMsg = (E, F, need) => `Volumes : ${E.nom} recalculée sur ${niv(F)} niveaux (${VNF0.format(Math.round(F.G.sdp))} m² de plancher pour ${VNF0.format(Math.round(need))} m² à prévoir)${F.G.sdp < need - 0.5 ? ' : hauteur du PLU atteinte, programme non couvert' : ''}`;
+  let canVol = false;
+  if (!S.E) log.push('Volumes : pas de variante retenue, volumes gardés tels quels');
+  else if (c.ok.vol) log.push('Volumes : validés, gardés');
+  else if (S.retouche && !c.force) log.push('Volumes : retouchés à la main depuis le dernier calcul, gardés (cochez « Recalculer » pour les refaire)');
+  else if (!S.su) log.push('Volumes : programme vide, gardés');
+  else { canVol = true; const F = chFitVariant(S.E, S.need); if (!F) log.push('Volumes : variante impossible à recalculer');
+    else if (Math.abs((+S.E.p.H || 0) - F.p.H) < 0.01 && !c.force) log.push(`Volumes : ${niv(F)} niveaux, déjà ajustés au programme`);
+    else { volDo(S.E, F); volCh = true; log.push(volMsg(S.E, F, S.need)); } }
+  // 2. locaux répartis
+  if (S.hasLoc) { if (c.ok.loc) log.push('Locaux répartis : validés, gardés'); else if (volCh || S.pgChanged || c.force) { pgPlace();
+      // des locaux restent sans place (noyaux, découpe en bandes) : un niveau de plus, tant que le PLU le permet
+      for (let k = 0; k < 3 && canVol && PG.res && PG.res.over; k++) { const E = (rootM().vars.L || []).find(x => x.id === rootM().vars.ret), G0 = vrRun(E.type, E.p), need = (G0.err ? 0 : G0.sdp) + 1, F = chFitVariant(E, need);
+        if (!F || F.p.H <= (+E.p.H || 0) + 0.01) break; volDo(E, F); volCh = true; log.push(volMsg(E, F, S.need) + ' : niveau ajouté pour les locaux sans place'); pgPlace(); }
+      log.push('Locaux répartis : refaits' + (PG.res && PG.res.over ? ` (${PG.res.over} sans place)` : '')); } else log.push('Locaux répartis : à jour'); }
+  // 3. bâtiment
+  const R = rootM(), wantBat = S.hasBat || R.chainBat;
+  if (wantBat) { if (c.ok.bat) log.push('Bâtiment : validé, gardé' + (volCh ? ' (les volumes ont changé : à refaire à la main au besoin)' : ''));
+    else if (R.bat && !volCh && !c.force && c.src && c.src === chSrc(R)) log.push('Bâtiment : à jour');
+    else { const r = batRun(rootM().batCfg || {}); log.push(r && !r.err ? `Bâtiment : refait (${r.ng} éléments${r.st.baies ? ', ' + r.st.baies + ' baies' : ''})` : 'Bâtiment : ' + ((r && r.err) || 'impossible')); } }
+  doOp(m => { delete m.chainBat; m.chain = { ...(m.chain || {}), ok: { ...((m.chain || {}).ok || {}) }, pg: chPg(), vol: chVol(m), src: chSrc(m), force: false, date: new Date().toISOString(), log }; });
+  log.push(wantBat ? 'Estimation : les lignes de métré de TerraEstim suivent la maquette (quantités saisies à la main gardées)' : 'Estimation : pas de bâtiment tiré des volumes, rien à reprendre');
+  chPanel(); setStatus('Mise à jour en chaîne faite : ' + log.length + ' étapes (détail dans le panneau)', 'ok'); return log;
+}
+function chPanel() {
+  const el = $('#chainP'); if (!el || el.hidden) return; const S = chState(), c = S.c, f = x => VNF0.format(Math.round(x));
+  const step = (k, t, d, can) => `<div style="border-top:1px solid var(--line);padding:5px 0"><div style="display:flex;gap:8px;align-items:center;justify-content:space-between"><b>${t}</b>${can ? `<label class="chk" style="white-space:nowrap" title="Une étape validée n'est plus refaite"><input type="checkbox" data-ok="${k}"${c.ok[k] ? ' checked' : ''}> validé</label>` : ''}</div><div class="hint0" style="white-space:normal">${d}</div></div>`;
+  panel('chainP', `<div class="vhead"><b>Mise à jour en chaîne</b><button class="btn sm" data-a="x">Fermer ×</button></div>
+    <div class="hint0">Un programme modifié met à jour, dans l'ordre, les volumes, les locaux répartis, le bâtiment et les métrés de l'estimation. Une étape validée n'est plus refaite ; des volumes retouchés à la main sont gardés.</div>
+    <div>
+    ${step('', 'Programme', S.su ? `${f(S.su)} m² de surface utile, ${f(S.need)} m² de plancher à prévoir (${PG.src === 'projet' ? 'programme du projet' : 'programme de la maquette'})${S.pgChanged ? ' · <b class="err">modifié depuis la dernière mise à jour</b>' : c.pg ? ' · pris en compte' : ''}` : 'vide : ESQ › Programme dans TerraSuite, ou panneau Programme', false)}
+    ${step('vol', 'Volumes', S.E ? `${escH(S.E.nom)} retenue, ${f(S.maq)} m² de plancher${S.retouche ? ' · <b>retouchés à la main</b>' : ''}` : `${f(S.maq)} m² de plancher ; sans variante retenue, les volumes ne sont pas recalculés`, !!S.E)}
+    ${step('loc', 'Locaux répartis', S.hasLoc ? 'blocs du programme posés par niveau' : 'non répartis (panneau Programme, Répartir)', S.hasLoc)}
+    ${step('bat', 'Bâtiment', S.hasBat ? `murs, planchers, toitures${(rootM().bat.st || {}).baies ? ', ' + rootM().bat.st.baies + ' baies' : ''}` : 'non tiré des volumes (Plus › Volumes en bâtiment)', S.hasBat)}
+    ${step('', 'Estimation', S.hasBat ? 'lignes de métré de TerraEstim suivies (sauf quantités saisies à la main)' : '—', false)}
+    </div>
+    <label class="chk"><input type="checkbox" data-k="force"${c.force ? ' checked' : ''}> Recalculer même les volumes retouchés à la main</label>
+    <div class="r"><button class="btn sm pri" data-a="go">Mettre à jour la chaîne</button></div>
+    ${c.log ? `<div class="hint0"><b>Dernière mise à jour</b> (${escH(new Date(c.date).toLocaleString('fr-FR'))}) :<br>${c.log.map(escH).join('<br>')}</div>` : ''}`);
+  el.onclick = ev => { const b = ev.target.closest('button'); if (!b) return; if (b.dataset.a === 'x') el.hidden = true; else if (b.dataset.a === 'go') chRun(); };
+  el.onchange = ev => { const t = ev.target; if (t.dataset.ok) { doOp(m => { m.chain = { ...(m.chain || {}), ok: { ...((m.chain || {}).ok || {}), [t.dataset.ok]: t.checked } }; }); chPanel(); }
+    else if (t.dataset.k === 'force') { doOp(m => { m.chain = { ok: {}, ...(m.chain || {}), force: t.checked }; }); chPanel(); } };
+}
+async function chOpen() { if (ST.ctx) exitGroup(true); document.querySelectorAll('aside.vpanel').forEach(x => { x.hidden = true; }); $('#chainP').hidden = false; await pgLoad(); chPanel(); cv.focus(); }
+
+(function init20() {
+  if (!$('#chainP')) $('#kpiB').insertAdjacentHTML('beforebegin', '<aside class="vpanel" id="chainP" hidden aria-label="Mise à jour en chaîne"></aside>');
+  const b = $('#bChain'); if (b) b.onclick = chOpen;
+  // volumes du programme : ni les éléments du bâtiment, mais les volumes d'origine masqués
+  const pt = pgTargets; pgTargets = function () { const R = rootM(); if (!R.bat) return pt(); const sel = [...ST.sel.g].filter(k => M.G[k] && !M.G[k].bat && !M.G[k].prog && !M.G[k].plu); if (sel.length) return sel; return Object.keys(M.G || {}).filter(k => M.G[k].batSrc); };
+  // programme modifié depuis la dernière mise à jour : signalé à l'ouverture
+  setTimeout(async () => { try { const c = rootM().chain; if (!c || !c.pg) return; await pgLoad(); if (c.pg !== chPg()) setStatus('Le programme a changé depuis la dernière mise à jour : Plus › Mise à jour en chaîne'); } catch (e) {} }, 2500);
+  window.TM20 = { chRun, chState, chFitVariant, chOpen, chPanel, chPg, chVol };
 })();
 
 </script>

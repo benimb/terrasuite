@@ -382,7 +382,7 @@ function migrateLots(D) {
 }
 /* index par défaut de chaque lot (modifiable dans Indices et réglages) */
 const LOT_INDEX = Object.fromEntries(NOMENCLATURE.map(([c, , i]) => [c, i]));
-const APP_VERSION = '0.27';
+const APP_VERSION = '0.28';
 const LOTS_DEFAULT = NOMENCLATURE.map(([code, nom]) => ({ code, nom, indice: '' }));
 const SETTINGS_DEFAULT = { lots: LOTS_DEFAULT, stat: 'median', partFixe: 0, retenuesOnly: false, defIndex: 'BT01', tva: 20, aleas: 5, locNorm: true };
 
@@ -1800,7 +1800,7 @@ async function loadMods() {
   const m = new Map(), keep = v => ({ nom: v.nom || '', surf: v.surf || null });
   if (typeof TSLink !== 'undefined' && TSLink.read) for (const [k, v] of await TSLink.read('terramodel', 'maquettes')) if (v && v.projetId) m.set(String(v.projetId), keep(v));
   try { const L = JSON.parse(localStorage.getItem('terramodel-maquettes') || '{}'); for (const v of Object.values(L)) if (v && v.projetId) m.set(String(v.projetId), keep(v)); } catch (e) {}
-  const changed = JSON.stringify([...m]) !== JSON.stringify([...st.mods]); st.mods = m; return changed;
+  const changed = JSON.stringify([...m]) !== JSON.stringify([...st.mods]); st.mods = m; if (changed) try { mqFollow(); } catch (e) {} return changed;
 }
 const modOfP = pid => (pid && st.mods.get(String(pid))) || null;
 const modOf = e => { const p = projOf(e); return p ? modOfP(p.id) : null; };
@@ -1829,17 +1829,25 @@ function mqMatch(d) {
 function estMqHtml(e, m) {
   const b = modBat(m); if (!b) return '';
   const L = e.lignes || [], q = x => NFq.format(Math.round(x * 100) / 100), rows = MQ.map(d => ({ d, v: mqQty(b, d.k), l: L.find(l => l.mq === d.k), mt: mqMatch(d) })).filter(r => r.v > 0);
-  if (!rows.length) return ''; const stale = rows.filter(r => r.l && Math.abs((+r.l.qte || 0) - r.v) > 0.005).length, miss = rows.filter(r => !r.l).length;
+  if (!rows.length) return ''; const stale = rows.filter(r => r.l && !r.l.mqMan && Math.abs((+r.l.qte || 0) - r.v) > 0.005).length, miss = rows.filter(r => !r.l).length;
   return `<h4 style="margin:6px 0 0">Bâtiment tiré des volumes</h4>
     <table class="t"><thead><tr><th style="text-align:left">Métré</th><th style="text-align:right">Quantité</th><th style="text-align:left">Prix de la base</th><th style="text-align:left">Dans l'estimation</th></tr></thead><tbody>
-    ${rows.map(r => `<tr><td>${esc(r.d.lot)} · ${esc(r.d.des.replace(' (maquette 3D)', ''))}</td><td style="text-align:right">${q(r.v)} ${r.d.unit}</td><td>${r.mt ? esc(r.mt.p.designation) + (r.mt.pu ? ' · ' + NFq.format(Math.round(r.mt.pu)) + ' €' : '') : '<span class="hint">aucune prestation chiffrée reconnue : ligne libre, à relier à une prestation ou à chiffrer</span>'}</td><td>${r.l ? (Math.abs((+r.l.qte || 0) - r.v) > 0.005 ? `<span class="flag">${q(+r.l.qte || 0)} ${r.d.unit} (à mettre à jour)</span>` : 'oui') : '<span class="hint">non</span>'}</td></tr>`).join('')}</tbody></table>
-    <p class="hint">${b.baies ? b.baies + ' baies, ' : ''}épaisseurs ${String(b.ep || '').replace('.', ',')} m (murs) et ${String(b.epd || '').replace('.', ',')} m (planchers), calculé le ${esc(String(b.date || '').split('-').reverse().join('/'))}.</p>
+    ${rows.map(r => `<tr><td>${esc(r.d.lot)} · ${esc(r.d.des.replace(' (maquette 3D)', ''))}</td><td style="text-align:right">${q(r.v)} ${r.d.unit}</td><td>${r.mt ? esc(r.mt.p.designation) + (r.mt.pu ? ' · ' + NFq.format(Math.round(r.mt.pu)) + ' €' : '') : '<span class="hint">aucune prestation chiffrée reconnue : ligne libre, à relier à une prestation ou à chiffrer</span>'}</td><td>${r.l ? r.l.mqMan ? `<span class="hint">${q(+r.l.qte || 0)} ${r.d.unit}, saisie à la main (gardée)</span>` : (Math.abs((+r.l.qte || 0) - r.v) > 0.005 ? `<span class="flag">${q(+r.l.qte || 0)} ${r.d.unit} (à mettre à jour)</span>` : 'oui') : '<span class="hint">non</span>'}</td></tr>`).join('')}</tbody></table>
+    <p class="hint">Les lignes de métré suivent la maquette (mise à jour en chaîne) ; une quantité saisie à la main n'est plus modifiée. ${b.baies ? b.baies + ' baies, ' : ''}épaisseurs ${String(b.ep || '').replace('.', ',')} m (murs) et ${String(b.epd || '').replace('.', ',')} m (planchers), calculé le ${esc(String(b.date || '').split('-').reverse().join('/'))}.</p>
     ${miss || stale ? `<button class="btn" id="eModMq" style="white-space:normal;text-align:left">${miss ? `Ajouter ${miss} ligne${miss > 1 ? 's' : ''} de métré${stale ? ` et mettre à jour ${stale} quantité${stale > 1 ? 's' : ''}` : ''}` : `Mettre à jour ${stale} quantité${stale > 1 ? 's' : ''}`}</button>` : '<p class="hint">Les quantités de l\'estimation sont celles de la maquette.</p>'}`;
+}
+/* mise à jour en chaîne : les lignes de métré suivent la maquette, sauf celles dont la quantité a été saisie à la main (l.mqMan) */
+function mqFollow() {
+  if (!st.data || !st.data.estimations) return 0; let n = 0;
+  for (const [id, e] of st.data.estimations) { const b = modBat(modOf(e)); if (!b || !(e.lignes || []).some(l => l.mq && !l.mqMan)) continue; let ch = 0;
+    for (const l of e.lignes) { if (!l.mq || l.mqMan) continue; const v = mqQty(b, l.mq); if (v > 0 && Math.abs((+l.qte || 0) - v) > 0.005) { l.qte = v; l.qteTxt = null; ch++; } }
+    if (ch) { Store.put('estimations', id, e); n += ch; } }
+  if (n) setStatus(n + ' quantité(s) de métré mise(s) à jour d\'après la maquette 3D', 'ok'); return n;
 }
 function estMqApply(e) {
   const b = modBat(modOf(e)); if (!b) return 0; e.lignes = e.lignes || []; let n = 0;
   for (const d of MQ) { const v = mqQty(b, d.k); if (!(v > 0)) continue; const l = e.lignes.find(x => x.mq === d.k);
-    if (l) { if (Math.abs((+l.qte || 0) - v) > 0.005) { l.qte = v; n++; } continue; }
+    if (l) { if (!l.mqMan && Math.abs((+l.qte || 0) - v) > 0.005) { l.qte = v; l.qteTxt = null; n++; } continue; }
     const mt = mqMatch(d); e.lignes.push({ id: uid(), lot: mt ? mt.p.lot : d.lot, pid: mt ? mt.id : '', des: mt ? '' : d.des, unit: d.unit, qte: v, pu: null, mq: d.k }); n++; }
   return n;
 }
@@ -2165,7 +2173,7 @@ function bindEst(id, e) {
       const p = l.pid ? P(l.pid) : null;
       if (k === 'des') l.des = p && el.value === p.designation ? '' : el.value;
       if (k === 'unit') l.unit = p && el.value === p.unite ? '' : el.value;
-      if (k === 'qte') { const q = parseQty(el.value); if (q === null && el.value.trim()) return; l.qte = q; l.qteTxt = /[*+\-/()]/.test(el.value) ? el.value : null; }
+      if (k === 'qte') { const q = parseQty(el.value); if (q === null && el.value.trim()) return; l.qte = q; l.qteTxt = /[*+\-/()]/.test(el.value) ? el.value : null; if (l.mq) l.mqMan = true; }
       if (k === 'pu') { const v = parseNum(el.value); if (v === null && el.value.trim()) return; l.pu = v; el.classList.toggle('ovr', v !== null); }
       save();
       if (k === 'qte' || k === 'pu') liveTotals(id, e, l);
