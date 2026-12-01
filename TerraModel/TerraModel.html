@@ -72,6 +72,7 @@ html.ts-embed .brand small{display:none}
 .stab.sadd{padding:3px 9px;cursor:pointer;color:var(--muted);border-style:dashed} .stab.sadd:hover{color:var(--ink);border-color:var(--muted)}
 
 #renC{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#1b1b1b;z-index:1;cursor:pointer}
+#progP{width:min(520px,calc(100% - 16px))}#progP input{font:inherit}
 #ensP{width:min(420px,calc(100% - 16px))}#ensP .ens{font-size:11px}#ensP .ens td,#ensP .ens th{padding:2px 4px}.enslg{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11px}.enslg i{display:inline-block;width:14px;height:10px;margin-right:4px;vertical-align:-1px;border-radius:2px}
 .kpib{position:absolute;top:44px;left:8px;z-index:2;display:flex;gap:4px 10px;align-items:center;flex-wrap:wrap;max-width:calc(100% - 380px);white-space:nowrap;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:12px;box-shadow:0 4px 12px rgba(0,0,0,.12)}.kpib .err{color:#C0392B}.kpib .btn{padding:0 6px}
 @media (max-width:760px){.kpib{top:auto;bottom:118px;max-width:calc(100% - 16px);gap:8px;font-size:11px}}
@@ -272,6 +273,7 @@ html.ts-embed .brand small{display:none}
 <button class="mt" id="bSolid" title="Intersection des faces, union, soustraction, intersection de volumes : sélectionnez d'abord"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="11" height="11"/><rect x="10" y="10" width="11" height="11" fill="currentColor" fill-opacity=".25"/></svg><span>Solides…</span></button><div class="mh">Faisabilité</div>
 <button class="mt" id="bEnv" title="Enveloppe constructible : parcelle, reculs, hauteur, emprise et pleine terre repris du PLU"><svg viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M6 20V9l6-4 6 4v11" stroke-dasharray="2.2 1.6"/><path d="M9 20v-6h6v6"/></svg><span>Enveloppe du PLU</span></button>
 <button class="mt" id="bVar" title="Variantes de volumes dans l'enveloppe du PLU : plots, barres, L, U, îlot, tours sur socle, socle courbe ; comparaison des surfaces"><svg viewBox="0 0 24 24"><path d="M3 20h18"/><rect x="4" y="11" width="5" height="9"/><rect x="11" y="6" width="4" height="14"/><path d="M17 20v-7h3v7"/></svg><span>Variantes de volumes</span></button>
+<button class="mt" id="bProg" title="Programme : locaux et surfaces comparés à la maquette, noyaux, locaux répartis étage par étage en blocs colorés"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 10h18M3 15h18M10 4v16M15 10v10"/></svg><span>Programme</span></button>
 <button class="mt" id="bEns" title="Ensoleillement : heures de soleil sur les façades et au sol (carte de couleurs), voisins avec et sans le projet, planche des trois dates"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.5"/><path d="M12 2v2M12 14v2M5 9H3M21 9h-2M7 4l1.4 1.4M17 4l-1.4 1.4"/><path d="M3 21h18M6 21v-3h12v3"/></svg><span>Ensoleillement</span></button>
 <button class="mt" id="bRen" title="Rendu réaliste : lancer de rayons (soleil, ciel, ombres douces, reflets, verre), image PNG, export glTF pour Blender"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="16" cy="9.5" r="1.8"/><path d="M3 17l5-5 4 4 3-3 6 6"/></svg><span>Rendu réaliste</span></button>
 <button class="mt" id="bTerrain" title="Terrain à partir des courbes de niveau sélectionnées (traits ou tracé importé)"><svg viewBox="0 0 24 24"><path d="M2 18l6-7 4 4 3-3 7 6z"/><path d="M5 13c3-2 5-2 8 0s5 2 8 0" stroke-dasharray="2 1.6"/></svg><span>Terrain</span></button>
@@ -330,7 +332,7 @@ html.ts-embed .brand small{display:none}
         <div class="vsel r" id="vsel"></div>
         <div id="vlist"></div>
       </aside>
-      <aside class="vpanel" id="dispP" hidden aria-label="Affichage"></aside><aside class="vpanel" id="bgP" hidden aria-label="Images de fond"></aside><aside class="vpanel" id="texP" hidden aria-label="Position de la texture"></aside><aside class="vpanel" id="mepP" hidden aria-label="Mise en page"></aside><aside class="vpanel" id="structP" hidden aria-label="Structure de la maquette"></aside><aside class="vpanel" id="solP" hidden aria-label="Solides"></aside><aside class="vpanel" id="sbxP" hidden aria-label="Bac à sable"></aside><aside class="vpanel" id="calP" hidden aria-label="Calques"></aside><aside class="vpanel" id="dynP" hidden aria-label="Composants paramétrables"></aside><aside class="vpanel" id="libP" hidden aria-label="Bibliothèque"></aside><aside class="vpanel" id="scrP" hidden aria-label="Scripts"></aside><aside class="vpanel" id="envP" hidden aria-label="Enveloppe constructible"></aside><aside class="vpanel" id="varP" hidden aria-label="Variantes de volumes"></aside><aside class="vpanel" id="ensP" hidden aria-label="Ensoleillement"></aside><aside class="vpanel" id="renP" hidden aria-label="Rendu réaliste"></aside><aside class="vpanel" id="matP" hidden aria-label="Matériaux"></aside><aside class="vpanel" id="sunP" hidden aria-label="Ombres"></aside><aside class="vpanel" id="compP" hidden aria-label="Composants"></aside><aside class="vpanel" id="imgP" hidden aria-label="Image"></aside><aside class="vpanel" id="nivP" hidden aria-label="Niveaux"></aside><div id="annot"></div>
+      <aside class="vpanel" id="dispP" hidden aria-label="Affichage"></aside><aside class="vpanel" id="bgP" hidden aria-label="Images de fond"></aside><aside class="vpanel" id="texP" hidden aria-label="Position de la texture"></aside><aside class="vpanel" id="mepP" hidden aria-label="Mise en page"></aside><aside class="vpanel" id="structP" hidden aria-label="Structure de la maquette"></aside><aside class="vpanel" id="solP" hidden aria-label="Solides"></aside><aside class="vpanel" id="sbxP" hidden aria-label="Bac à sable"></aside><aside class="vpanel" id="calP" hidden aria-label="Calques"></aside><aside class="vpanel" id="dynP" hidden aria-label="Composants paramétrables"></aside><aside class="vpanel" id="libP" hidden aria-label="Bibliothèque"></aside><aside class="vpanel" id="scrP" hidden aria-label="Scripts"></aside><aside class="vpanel" id="envP" hidden aria-label="Enveloppe constructible"></aside><aside class="vpanel" id="varP" hidden aria-label="Variantes de volumes"></aside><aside class="vpanel" id="progP" hidden aria-label="Programme"></aside><aside class="vpanel" id="ensP" hidden aria-label="Ensoleillement"></aside><aside class="vpanel" id="renP" hidden aria-label="Rendu réaliste"></aside><aside class="vpanel" id="matP" hidden aria-label="Matériaux"></aside><aside class="vpanel" id="sunP" hidden aria-label="Ombres"></aside><aside class="vpanel" id="compP" hidden aria-label="Composants"></aside><aside class="vpanel" id="imgP" hidden aria-label="Image"></aside><aside class="vpanel" id="nivP" hidden aria-label="Niveaux"></aside><div id="annot"></div>
       <div class="ctxbar" id="ctxBar" hidden></div><div class="ctxbar iso" id="isoBar" hidden></div><div class="selbar" id="selBar" hidden></div><div class="imp" id="imp" hidden></div>
       <div class="info" id="info"></div><div class="kpib" id="kpiB" hidden></div>
       <div class="help" id="help" hidden></div>
@@ -1309,10 +1311,10 @@ function dynBuild(type, p0) {
 }
 
 /* ================= Variantes de volumes (0.23) : opérations booléennes en plan, formes types posées dans l'enveloppe ================= */
-/* réunion des polygones subj (sens quelconque), coupée par le polygone clip s'il est donné ; rend des zones { o (sens direct), h (trous, sens indirect) } */
-function bool2(subj, clip) {
-  const polys = subj.map(cleanPoly2).filter(P => P.length >= 3 && Math.abs(area2(P)) > 1e-8), C0 = clip ? cleanPoly2(clip) : null; if (!polys.length) return [];
-  const S = []; for (const P of (C0 ? [...polys, C0] : polys)) for (let i = 0; i < P.length; i++) S.push([P[i], P[(i + 1) % P.length]]);
+/* réunion des polygones subj (sens quelconque), coupée par le polygone clip s'il est donné, moins les polygones minus (trous, noyaux) ; rend des zones { o (sens direct), h (trous, sens indirect) } */
+function bool2(subj, clip, minus) {
+  const polys = subj.map(cleanPoly2).filter(P => P.length >= 3 && Math.abs(area2(P)) > 1e-8), C0 = clip ? cleanPoly2(clip) : null, MI = (minus || []).map(cleanPoly2).filter(P => P.length >= 3); if (!polys.length) return [];
+  const S = []; for (const P of [...polys, ...(C0 ? [C0] : []), ...MI]) for (let i = 0; i < P.length; i++) S.push([P[i], P[(i + 1) % P.length]]);
   const cuts = S.map(() => [0, 1]);
   for (let i = 0; i < S.length; i++) for (let j = i + 1; j < S.length; j++) { const x = segCross2(S[i][0], S[i][1], S[j][0], S[j][1]); if (x) { cuts[i].push(Math.min(1, Math.max(0, x.t))); cuts[j].push(Math.min(1, Math.max(0, x.u))); continue; }
     for (const [A, B] of [[i, j], [j, i]]) { const [a, b] = S[A], d = [b[0] - a[0], b[1] - a[1]], l2 = d[0] * d[0] + d[1] * d[1]; if (l2 < 1e-14) continue;
@@ -1328,7 +1330,7 @@ function bool2(subj, clip) {
   for (const H of loops.filter(L => A2(L) < -1e-10)) { const q = P.get(H[0]); let best = null; for (const R of regs) { if (R.o.includes(H[0])) continue; if (pip2(q, R.o.map(k => P.get(k))) && (!best || A2(R.o) < A2(best.o))) best = R; } if (best) best.h.push(H); }
   const inner = R => { const O = R.o.map(k => P.get(k)), Hs = R.h.map(H => H.map(k => P.get(k))), sz = Math.sqrt(Math.abs(area2(O))) * 1e-3 + 1e-6;
     for (let i = 0; i < O.length; i++) { const a = O[i], b = O[(i + 1) % O.length], d = [b[0] - a[0], b[1] - a[1]], l = Math.hypot(d[0], d[1]) || 1, q = [(a[0] + b[0]) / 2 - d[1] / l * sz, (a[1] + b[1]) / 2 + d[0] / l * sz]; if (pip2(q, O) && !Hs.some(H => pip2(q, H))) return q; } return null; };
-  const keep = regs.filter(R => { const q = inner(R); return q && polys.some(Pp => pip2(q, Pp)) && (!C0 || pip2(q, C0)); });
+  const keep = regs.filter(R => { const q = inner(R); return q && polys.some(Pp => pip2(q, Pp)) && (!C0 || pip2(q, C0)) && !MI.some(H => pip2(q, H)); });
   // contour des zones gardées : arêtes qui ne sont pas partagées par deux zones gardées
   const cnt = new Map(); for (const R of keep) for (const L of [R.o, ...R.h]) for (let i = 0; i < L.length; i++) { const a = L[i], b = L[(i + 1) % L.length], r = b + '>' + a; if (cnt.get(r) > 0) cnt.set(r, cnt.get(r) - 1); else cnt.set(a + '>' + b, (cnt.get(a + '>' + b) || 0) + 1); }
   const E = []; for (const [k, c] of cnt) for (let i = 0; i < c; i++) E.push(k.split('>')); const out = new Map(); E.forEach((e, i) => { if (!out.has(e[0])) out.set(e[0], []); out.get(e[0]).push(i); });
@@ -1453,9 +1455,32 @@ function growChain(M, k) { const adj = new Map(), add = (a, b) => { if (!adj.has
   for (let g = 0; g < 100000; g++) { const cur = ids[0], prv = ids[1], nb = adj.get(cur); if (!nb || nb.size !== 2) break; const nx = [...nb].find(x => x !== prv); if (ids.includes(nx)) break; ids.unshift(nx); }
   return { ids, closed: false }; }
 
+/* ================= Programme dans la maquette (0.28) : locaux répartis par niveau, en blocs ================= */
+/* locaux posés en bandes : bandes de largeur sw parallèles à l'axe long du repère F, parcourues en serpentin ; la place de chaque bande est mesurée
+   (points du plancher : contours R moins les trous et les noyaux) ; chaque local prend la longueur de bande qu'il lui faut, et passe à la bande suivante au besoin.
+   Rend, par local, des morceaux [x0, x1, y0, y1] dans le repère F ; null si la place manque */
+function stripPack(R, minus, F, areas, sw, dx = 0.25) {
+  const L = R.flatMap(r => r.o.map(p => F.loc(p))), X0 = Math.min(...L.map(p => p[0])), X1 = Math.max(...L.map(p => p[0])), Y0 = Math.min(...L.map(p => p[1])), Y1 = Math.max(...L.map(p => p[1]));
+  const nS = Math.max(1, Math.round((Y1 - Y0) / Math.max(2, sw))), h = (Y1 - Y0) / nS, nX = Math.max(1, Math.ceil((X1 - X0) / dx)), sub = Math.max(2, Math.round(h / 0.25));
+  const inside = q => { const w = F.wld(q); return R.some(r => pip2(w, r.o) && !r.h.some(H => pip2(w, H))) && !minus.some(H => pip2(w, H)); };
+  const cols = []; for (let j = 0; j < nS; j++) for (let k = 0; k < nX; k++) { const i = j % 2 ? nX - 1 - k : k, x = X0 + (i + 0.5) * dx; let c = 0; for (let t = 0; t < sub; t++) if (inside([x, Y0 + j * h + (t + 0.5) * h / sub])) c++;
+    cols.push({ j, x0: X0 + i * dx, x1: X0 + (i + 1) * dx, a: c / sub * dx * h }); }
+  const out = []; let ci = 0;
+  for (const A of areas) { let got = 0; const parts = new Map();
+    while (ci < cols.length && got < A - 1e-9) { const c = cols[ci++]; if (c.a <= 1e-9) continue; got += c.a; const P = parts.get(c.j) || [Infinity, -Infinity]; parts.set(c.j, [Math.min(P[0], c.x0), Math.max(P[1], c.x1)]); }
+    out.push(got >= A * 0.97 - 1e-9 ? [...parts].map(([j, [a, b]]) => [a, b, Y0 + j * h, Y0 + (j + 1) * h]) : null); }
+  return out; }
+/* ordre des locaux : chaîne gloutonne qui garde voisins les locaux liés (adjacences), en partant du plus grand */
+function adjOrder(L) { const n = L.length, link = (a, b) => (L[a].adj || []).includes(b) || (L[b].adj || []).includes(a), used = new Array(n).fill(false), out = []; if (!n) return out;
+  let cur = L.map((x, i) => i).sort((a, b) => L[b].a - L[a].a)[0]; for (;;) { used[cur] = true; out.push(cur); if (out.length === n) break;
+    let nx = -1, best = -1; for (let j = 0; j < n; j++) if (!used[j]) { const s = (link(cur, j) ? 1000 : 0) + (L[j].grp === L[cur].grp ? 100 : 0) + L[j].a / 1e6; if (s > best) { best = s; nx = j; } } cur = nx; }
+  return out; }
+/* numéro de niveau d'un libellé : RDC 0, R+2 2, R-1 -1, « 3e étage » 3, sinon null */
+function levelNum(t) { t = String(t || '').toLowerCase().replace(/\s/g, ''); if (!t) return null; if (/^(rdc|rez|r\+0|0)/.test(t)) return 0; let m = t.match(/^r([+-]\d+)/); if (m) return +m[1]; m = t.match(/^(\d+)(e|er|ème|eme)?(étage|etage)?$/); if (m) return +m[1]; m = t.match(/^(ss|sous-sol|s-?s)(\d*)/); if (m) return -(+m[2] || 1); return null; }
+
 </script>
 <script>
-const APP_VERSION = '0.27';
+const APP_VERSION = '0.28';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const NF2 = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 /* unités : la maquette est en mètres ; les longueurs s'affichent et se saisissent dans l'unité choisie (m, cm, mm) ; surfaces en m², volumes en m³ */
@@ -2888,6 +2913,7 @@ const HELP = `<h3>Unités</h3><table>
 <tr><td>Bac à sable</td><td>Plus › Bac à sable : grille de départ (largeur, profondeur, pas) ; Modeler : clic sur le terrain pour une bosse du rayon et de la hauteur choisis, Maj+clic pour un creux, hauteur tapée au clavier ; Tamponner : le volume sélectionné (avec le terrain) reçoit une plateforme horizontale à son altitude basse, raccordée au terrain par un talus de la largeur choisie ; Projeter : traits, faces ou tracé sélectionnés drapés sur le terrain, dans un nouveau groupe. Marche aussi sur le terrain des courbes de niveau et le relief du site.</td></tr>
 <tr><td>Enveloppe du PLU</td><td>Plus › Enveloppe du PLU : la parcelle de l'étude de site (ou la face sélectionnée), ses côtés sur voie repérés d'après les parcelles voisines du cadastre, et les règles reprises de l'analyse du PLU du projet (ESQ › Règles du PLU) : reculs sur voie et sur limites, hauteur, emprise, pleine terre. Chaque valeur indique sa provenance (PLU avec l'article, saisie, à vérifier) et reste modifiable, côté par côté si besoin. « Dessiner » pose le volume translucide, la parcelle et les reculs cotés ; tableau : enveloppe au sol, emprise retenue, niveaux, surface de plancher théorique, reste libre et pleine terre exigée. Ni l'enveloppe ni la parcelle ne comptent dans les surfaces de la maquette.</td></tr>
 <tr><td>Variantes de volumes</td><td>Plus › Variantes de volumes (ou bouton du panneau de l'enveloppe) : volumes posés dans l'enveloppe du PLU et coupés par elle, d'après quelques réponses : forme (plots, barres, en L, en U, îlot, tours sur socle, socle courbe en lobes, plateau arrondi ou arc), hauteur, épaisseur, côté des plots ou des tours, nombre de bâtiments, écart, orientation (plus long côté, côté sur voie, angle libre), niveaux du socle, coût au m² de plancher. L'emprise autorisée est tenue (épaisseurs réduites au besoin). Pour chaque variante : emprise, CES, niveaux, surface de plancher théorique, COS, rendement par rapport à l'enveloppe, reste libre et pleine terre, linéaire de façade, coût. Plancher net estimé : par niveau, emprise moins l'épaisseur des murs de façade et les trémies des noyaux (un noyau par tranche d'étage, dès deux niveaux), et 10 % de moins pour des logements desservis par des parties communes intérieures (hypothèses réglables). Coût au m² tapé, ou repris d'une estimation TerraEstim du projet (total HT avec aléas ÷ surface). « Autre variante » tourne la forme d'un quart de tour ; « Garder » l'ajoute au tableau de comparaison, « Toutes les formes » ajoute une variante de chaque forme ; « Retenir » fige la variante en groupes ordinaires sur le calque Projet (« Libérer » les retire) ; tableau en CSV. La proposition est dessinée sur le calque Variantes et compte dans les surfaces.</td></tr>
+<tr><td>Programme</td><td>Plus › Programme : programme du projet (TerraSuite, ESQ › Programme, où Claude peut analyser celui du maître d'ouvrage), sinon programme saisi ou importé dans la maquette (nom, nombre, surface utile, niveau, exigences). Comparaison en direct : surface utile, plancher à prévoir (SU ÷ 0,82, réglable), plancher brut de la maquette et écart, aussi dans le bandeau des indicateurs. « Répartir dans les volumes » (sélectionnés, sinon tous) : noyaux (escalier, ascenseur, gaines) d'après la surface d'étage, aux mêmes places à tous les niveaux ; locaux posés niveau par niveau en blocs colorés, au niveau demandé sinon de bas en haut, les locaux cités dans les exigences d'un autre restant voisins ; étiquettes ; reste en circulations ; locaux sans place signalés ; distance maximale au noyau le plus proche (alerte au-delà de 40 m, contrôle indicatif). Blocs sur le calque Programme, à reprendre à la main, hors des surfaces de la maquette. « Rayons X » pour les voir à travers les volumes.</td></tr>
 <tr><td>Ensoleillement</td><td>Plus › Ensoleillement (ou Options, ou bouton du panneau des variantes) : heures de soleil direct pour le 20 mars, le 21 juin, le 21 décembre ou la date du panneau Ombres, au lieu et au fuseau de ce panneau, par quart d'heure. Carte de couleurs posée sur les faces et sur le sol autour (parcelle ou maquette, plus une marge, quand il n'y a pas de terrain modélisé) ; pas de 0,5 à 4 m. Tableau : façades par orientation, toitures et sol (surface, moyenne, minimum, part au-dessus du seuil, part sans soleil). Les groupes du calque Existant sont comptés comme voisins : heures avec et sans le projet, perte. « Planche des trois dates » : PNG de la vue actuelle aux trois dates, avec légende et chiffres. Le résultat s'efface dès que la maquette change.</td></tr>
 <tr><td>Indicateurs</td><td>Bandeau en haut de la vue, dès qu'une enveloppe du PLU est posée : emprise (en rouge au-delà de l'emprise autorisée), CES, surface de plancher brute (niveaux du panneau Niveaux, sinon sections tous les étages), COS, rendement par rapport à l'enveloppe, reste libre au sol (en rouge sous la pleine terre exigée). Recalculé à chaque modification ; × ou Options › Indicateurs pour le masquer ou le rétablir.</td></tr>
 <tr><td>Rendu réaliste</td><td>Plus › Rendu réaliste ou Fichier › Rendu réaliste : image par lancer de rayons (three-gpu-pathtracer, licence MIT), avec la lumière du soleil (date, heure et lieu du panneau Ombres) et du ciel, ombres douces, reflets et verre transparent. Matériaux reconnus par leur nom (verre, métal, zinc, eau, béton, bois…), textures reprises. Qualité : aperçu (32 passes), bonne (256), haute (1 024) ; taille : fenêtre, 1 920 ou 3 840 px de large ; fond ciel ou blanc ; sol. L'image s'affine à l'écran ; « Enregistrer l'image » en PNG ; « Toutes les vues » : une image par vue enregistrée. Clic sur l'image ou Échap pour revenir à la maquette. « Exporter en glTF » : fichier GLB (maquette, matériaux, soleil, caméra) pour Blender (Cycles) ou LuxCoreRender. Le moteur (1 Mo) est chargé au premier rendu ; il demande WebGL 2.</td></tr>
@@ -5519,7 +5545,7 @@ function ensDirs(ds) { const L = siteLL(), tz = sunTZ(sunCfg(), L), out = [];
 function ensGeom() { const occ = [], rec = []; let z0 = Infinity;
   const put = (m, info) => { for (const F of sunFaces(m, info)) { occ.push(F); for (const p of F.P) z0 = Math.min(z0, p[2]); if (F.n[2] > -0.7) rec.push(F); } };
   const base = { ...M, G: {} }; if (Object.keys(M.f).length) put(base, { nom: 'Géométrie libre' });
-  for (const gid in M.G || {}) { const g = M.G[gid]; if (g.plu || !gVis(M, gid) || !g.m || !Object.keys(g.m.f || {}).length) continue;
+  for (const gid in M.G || {}) { const g = M.G[gid]; if (g.plu || g.prog || !gVis(M, gid) || !g.m || !Object.keys(g.m.f || {}).length) continue;
     put(shiftModel(flatModel(g.m), g.t), { nom: g.nom || 'Groupe', gid, ex: g.tag === 'Existant' || g.mat === 'existant', ter: isTerrain(g) }); }
   return { occ, rec, z0: isFinite(z0) ? z0 : 0 }; }
 async function ensRun(dsArg) {
@@ -5615,7 +5641,7 @@ function kpiUpdate() {
   const sP = R.sP, pt = sP - emp, f = x => VNF0.format(Math.round(x)), cls = ok => ok ? '' : ' class="err"';
   el.innerHTML = `<b>Indicateurs</b> <span title="Emprise au sol des volumes (projection verticale)">Emprise <b${cls(!isFinite(R.empMax) || emp <= R.empMax + 0.5)}>${f(emp)} m²</b></span><span title="Coefficient d'emprise au sol">CES <b>${Math.round(100 * emp / sP)} %</b></span>
     <span title="Surface de plancher brute (${M.niv && M.niv.length ? 'niveaux du panneau Niveaux' : 'sections tous les ' + numL(+env().het || 3) + ' ' + UNIT}), ${niv} niveau(x)">Plancher <b>${f(sdp)} m²</b></span><span>COS <b>${String(Math.round(100 * sdp / sP) / 100).replace('.', ',')}</b></span>
-    <span title="Par rapport à la surface de plancher théorique de l'enveloppe (${f(R.sdp)} m²)">Rendement <b>${R.sdp > 0 ? Math.round(100 * sdp / R.sdp) + ' %' : '—'}</b></span><span title="Reste libre au sol${R.ptMin != null ? ', pleine terre exigée ' + f(R.ptMin) + ' m²' : ''}">Libre <b${cls(R.ptMin == null || pt >= R.ptMin - 0.5)}>${f(pt)} m²</b></span><button class="btn sm" data-a="kx" title="Masquer le bandeau (Options › Indicateurs pour le rétablir)">×</button>`;
+    ${typeof PG !== 'undefined' && PG.L && PG.L.length ? (() => { const need = PG.L.reduce((t, x) => t + pgSU(x), 0) / pgCfg().su; return `<span title="Plancher à prévoir pour le programme (surface utile ÷ ${String(pgCfg().su).replace('.', ',')})">Programme <b${cls(sdp >= need - 0.5)}>${sdp - need >= 0 ? '+' : ''}${f(sdp - need)} m²</b></span>`; })() : ''}<span title="Par rapport à la surface de plancher théorique de l'enveloppe (${f(R.sdp)} m²)">Rendement <b>${R.sdp > 0 ? Math.round(100 * sdp / R.sdp) + ' %' : '—'}</b></span><span title="Reste libre au sol${R.ptMin != null ? ', pleine terre exigée ' + f(R.ptMin) + ' m²' : ''}">Libre <b${cls(R.ptMin == null || pt >= R.ptMin - 0.5)}>${f(pt)} m²</b></span><button class="btn sm" data-a="kx" title="Masquer le bandeau (Options › Indicateurs pour le rétablir)">×</button>`;
   el.hidden = false; el.onclick = ev => { if (ev.target.closest('[data-a=kx]')) { rootM().kpi = false; save(); el.hidden = true; } }; }
 var KPIT = null; const kpiLater = () => { clearTimeout(KPIT); KPIT = setTimeout(kpiUpdate, 120); };
 
@@ -5658,7 +5684,7 @@ function renSun() { const c = sunCfg(), L = siteLL(), p = sunPos(sunUTC(c.d || n
 /* scène à rendre : groupe racine tourné (Z vers le haut de TerraModel → Y vers le haut de three.js et du glTF) */
 async function renScene(T, opt) {
   const c = renCfg(), sc = new T.Scene(), root = new T.Group(); root.name = 'TerraModel'; root.rotation.x = -Math.PI / 2; sc.add(root);
-  const src = { ...M, G: Object.fromEntries(Object.entries(M.G || {}).filter(([, g]) => !g.plu)) }, m = flatModel(visModel(src)), by = new Map();
+  const src = { ...M, G: Object.fromEntries(Object.entries(M.G || {}).filter(([, g]) => !g.plu && !g.prog)) }, m = flatModel(visModel(src)), by = new Map();
   for (const k in m.f) { const f = m.f[k]; if (f.hid) continue; const id = f.m || ''; if (!by.has(id)) by.set(id, []); by.get(id).push(k); }
   let lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity], hasTer = Object.values(src.G).some(g => isTerrain(g) && gVis(src, Object.keys(src.G).find(k => src.G[k] === g)));
   for (const [id, keys] of by) { const r = faceGeo(m, keys, null, null, true); if (!r || !r.g) continue; const A = r.g.attributes, geo = new T.BufferGeometry(), P = A.position.array.slice(), U = A.uv.array.slice(); r.g.dispose();
@@ -5772,6 +5798,112 @@ function renOpen() { if (ST.ctx) { setStatus('Fermez d\'abord le groupe ouvert')
   };
   T.vcb = function (t) { if (this.s && this.s.path) { const v = parseLen(t); if (!isFinite(v)) return false; this.make(Math.abs(v) * (this.s.sg || 1)); return true; } return fVcb.call(this, t); };
   window.TM16 = { offsetPath, pathSide, growChain };
+})();
+
+/* ================= TerraModel 0.28 : programme relié à la maquette (lot S2 repris de Snaptrude) =================
+   Programme du projet (TerraSuite, ESQ › Programme : locaux, nombre, surface utile, bâtiment, niveau, exigences ; import par Claude déjà en place) ou programme
+   propre à la maquette (M.prog) ; comparaison en direct avec la maquette (surface utile, plancher à prévoir, par niveau) ; « Répartir » : noyaux placés et
+   dimensionnés, locaux posés étage par étage en blocs colorés (disposition au carré, locaux liés voisins), à reprendre à la main ; contrôle indicatif des distances aux noyaux.
+   Groupes créés : g.prog (calque Programme), hors des surfaces de la maquette. */
+
+var PG = { L: [], src: null, rec: null, res: null };
+const PG_COL = ['#E8A87C', '#85C1E9', '#A9DFBF', '#F7DC6F', '#D7BDE2', '#F5B7B1', '#AED6F1', '#ABEBC6', '#F9E79F', '#D2B4DE', '#FAD7A0', '#A3E4D7'];
+const pgCfg = () => ({ su: 0.82, noyaux: true, etq: true, ...(rootM().progCfg || {}) });
+const pgNum = x => { const v = parseFloat(String(x ?? '').replace(',', '.')); return isFinite(v) ? v : 0; };
+const pgSU = x => pgNum(x.surface) * (pgNum(x.nombre) || 1);
+async function pgLoad() { PG.src = null; PG.rec = null; let L = null;
+  if (PR.rid !== LIBRE && HAS_LINK && TSLink.readDocs) { try { const R = []; for (const [, { data, projetId }] of await TSLink.readDocs('suite', 'prog')) if (projetId === PR.rid && data && Array.isArray(data.locaux)) R.push(data);
+      R.sort((a, b) => String(b.date || '').localeCompare(String(a.date || ''))); if (R[0]) { PG.rec = R[0]; L = R[0].locaux; PG.src = 'projet'; } } catch (e) {} }
+  if (!L) { L = (rootM().prog && rootM().prog.locaux) || []; PG.src = 'maquette'; } PG.L = L; return L; }
+/* plancher brut de la maquette, sans les blocs du programme */
+function pgMaq() { try { if (M.niv && M.niv.length) return nivAreas().reduce((s, n) => s + n.brute, 0); const fm = flatModel(sansTerrain(visModel(M))), Z = Object.values(fm.v).map(p => p[2]); if (!Z.length) return 0;
+  const z0 = Math.min(...Z), zt = Math.max(...Z), het = +env().het || 3; let s = 0; for (let z = z0; z < zt - 0.5; z += het) s += Math.max(0, sectionArea(fm, z + 0.05)); return s; } catch (e) { return 0; } }
+
+/* volumes visés : groupes sélectionnés, sinon tous les volumes du projet (hors terrain, enveloppe, existant, blocs du programme) */
+function pgTargets() { const ok = g => g && !g.plu && !g.prog && !isTerrain(g) && g.tag !== 'Existant' && g.mat !== 'existant' && g.m && Object.keys(g.m.f || {}).length;
+  const sel = [...ST.sel.g].filter(k => ok(M.G[k])); return sel.length ? sel : Object.keys(M.G || {}).filter(k => ok(M.G[k]) && gVis(M, k)); }
+function pgLevels(fm) { const Z = Object.values(fm.v).map(p => p[2]); if (!Z.length) return []; const z0 = Math.min(...Z), zt = Math.max(...Z);
+  if (M.niv && M.niv.length) { const N = M.niv.slice().sort((a, b) => a.z - b.z).filter(n => n.z < zt - 0.5); return N.map((n, i) => ({ nom: n.nom, z: n.z, h: ((N[i + 1] && N[i + 1].z) || zt) - n.z, num: levelNum(n.nom) ?? i })); }
+  const het = +env().het || 3, out = []; for (let z = z0, i = 0; z < zt - 0.5; z += het, i++) out.push({ nom: i ? 'R+' + i : 'RDC', z, h: Math.min(het, zt - z), num: i }); return out; }
+/* répartition : noyaux, puis locaux par niveau */
+function pgPlace() {
+  if (ST.ctx) { setStatus('Fermez d\'abord le groupe ouvert', 'err'); return; } const T = pgTargets(); if (!T.length) { setStatus('Aucun volume : dessinez ou retenez une variante, ou sélectionnez les volumes', 'err'); return; }
+  const L0 = PG.L.filter(x => pgSU(x) > 0); if (!L0.length) { setStatus('Programme vide', 'err'); return; } const c = pgCfg(), q = typeof vrQ === 'function' ? vrQ() : { noy: 25, noyPar: 600 };
+  const fm = flatModel({ v: {}, f: {}, l: {}, n: 0, G: Object.fromEntries(T.map(k => [k, M.G[k]])) }), LV = pgLevels(fm); if (!LV.length) { setStatus('Volumes trop bas pour un niveau', 'err'); return; }
+  for (const lv of LV) { const segs = sliceModel(fm, [0, 0, 1], lv.z + 0.05); lv.R = segs.length ? sectionRegions(chainLoops(segs), [1, 0, 0], [0, 1, 0]).map(R => ({ o: cleanPoly2(R.o), h: R.h.map(H => cleanPoly2(H)) })) : []; lv.A = lv.R.reduce((s, R) => s + Math.abs(area2(R.o)) - R.h.reduce((t, H) => t + Math.abs(area2(H)), 0), 0); }
+  const LVs = LV.filter(l => l.A > 1); if (!LVs.length) { setStatus('Aucune surface de plancher dans les volumes', 'err'); return; }
+  // noyaux : un par tranche d'étage (au plus grand niveau courant), placés sur l'axe long du plus grand contour, mêmes positions à tous les niveaux
+  const cores = []; let dMax = 0; if (c.noyaux && LVs.length >= 2) { const side = Math.sqrt(Math.max(4, +q.noy || 25)), base = LVs[0].R.slice().sort((a, b) => Math.abs(area2(b.o)) - Math.abs(area2(a.o)));
+    for (const R of base) { const A = Math.abs(area2(R.o)), n = Math.max(1, Math.ceil(A / Math.max(50, +q.noyPar || 600))), F = varFrame(R.o, longSide(R.o)), W = F.x1 - F.x0;
+      for (let k = 0; k < n; k++) { const cx = F.x0 + (k + 0.5) * W / n, cy = (F.y0 + F.y1) / 2; let P = [[cx - side / 2, cy - side / 2], [cx + side / 2, cy - side / 2], [cx + side / 2, cy + side / 2], [cx - side / 2, cy + side / 2]].map(F.wld); const ctr = F.wld([cx, cy]);
+        if (pip2(ctr, R.o) && !R.h.some(H => pip2(ctr, H))) cores.push({ P, c: ctr }); else { // centre hors du plancher (cour, forme en L) : sommet le plus proche à l'intérieur
+          const Q = R.o.map((p, i) => [(p[0] + R.o[(i + 1) % R.o.length][0]) / 2, (p[1] + R.o[(i + 1) % R.o.length][1]) / 2]).map(m => { const d = [m[0] - ctr[0], m[1] - ctr[1]], l = Math.hypot(...d) || 1; return [m[0] - d[0] / l * side, m[1] - d[1] / l * side]; }).filter(p => pip2(p, R.o)).sort((a, b) => Math.hypot(a[0] - ctr[0], a[1] - ctr[1]) - Math.hypot(b[0] - ctr[0], b[1] - ctr[1]))[0];
+          if (Q) cores.push({ P: [[Q[0] - side / 2, Q[1] - side / 2], [Q[0] + side / 2, Q[1] - side / 2], [Q[0] + side / 2, Q[1] + side / 2], [Q[0] - side / 2, Q[1] + side / 2]], c: Q }); } } }
+    for (const lv of LVs) for (const R of lv.R) for (const p of R.o) dMax = Math.max(dMax, Math.min(...cores.map(k => Math.hypot(p[0] - k.c[0], p[1] - k.c[1])))); }
+  // locaux : instances (nombre), ordre des adjacences, niveaux demandés puis remplissage de bas en haut
+  const inst = []; L0.forEach((x, i) => { const n = Math.min(200, Math.max(1, Math.round(pgNum(x.nombre) || 1))); for (let k = 0; k < n; k++) inst.push({ i, nom: x.nom || 'Local', a: pgNum(x.surface), grp: String(x.batiment || '') + '|' + String(x.nom || '').toLowerCase().split(/[\s\d]+/)[0], lv: levelNum(x.niveau), ex: String(x.exigences || '').toLowerCase() }); });
+  inst.forEach(r => { r.adj = inst.map((s, j) => s !== r && r.ex && s.nom && r.ex.includes(String(s.nom).toLowerCase()) ? j : -1).filter(j => j >= 0); }); const order = adjOrder(inst).map(j => inst[j]);
+  const holes = cores.map(k => k.P), cap = LVs.map(lv => { const free = lv.R.reduce((s, R) => s + regArea(bool2([R.o], null, [...R.h, ...holes])), 0); return { lv, free, left: free * c.su, rooms: [] }; });
+  const over = []; for (const r of order) { let t = r.lv != null ? cap.find(x => x.lv.num === r.lv) : null; if (t && t.left < r.a) t = null; if (!t && r.lv == null) t = cap.find(x => x.left >= r.a); if (!t) { over.push(r); continue; } t.rooms.push(r); t.left -= r.a; }
+  // dessin
+  const cols = new Map(); const colOf = g => { if (!cols.has(g)) cols.set(g, PG_COL[cols.size % PG_COL.length]); return cols.get(g); };
+  const res = { niv: [], over: over.length, overA: over.reduce((s, r) => s + r.a, 0), cores: cores.length, dMax, levels: LVs.length };
+  doOp(m => { for (const g in m.G || {}) if (m.G[g].prog) delete m.G[g]; for (const a in m.an || {}) if (m.an[a].prog) delete m.an[a]; m.tags = m.tags || {}; if (!m.tags.Programme) m.tags.Programme = { vis: true }; m.mat = m.mat || {};
+    const add = (nom, mod, extra) => { const Qv = Object.values(mod.v); if (!Qv.length) return; const t = [0, 1, 2].map(i => Math.min(...Qv.map(p => p[i]))), sub = shiftModel(mod, vmul(t, -1)); sub.l = sub.l || {}; m.G['g' + (m.n++)] = { nom, t, m: sub, tag: 'Programme', prog: 1, ...extra }; };
+    if (cores.length) { m.mat['prog:noyau'] = { nom: 'Programme : noyau', c: '#6E6E6E', a: 1 }; const z0 = LVs[0].z, z1 = LVs[LVs.length - 1].z + LVs[LVs.length - 1].h; cores.forEach((k, i) => add('Noyau ' + (i + 1), regionPrism([{ o: cleanPoly2(k.P), h: [] }], z0 + 0.01, z1 - z0 - 0.02), { mat: 'prog:noyau' })); }
+    for (const C of cap) { const lv = C.lv, rooms = C.rooms, used = rooms.reduce((s, r) => s + r.a, 0), nv = { nom: lv.nom, prog: used, free: C.free, rooms: rooms.length }; res.niv.push(nv); if (!rooms.length) continue;
+      const big = lv.R.slice().sort((a, b) => Math.abs(area2(b.o)) - Math.abs(area2(a.o))), F = varFrame(big[0].o, longSide(big[0].o)), hh = Math.max(0.5, lv.h - 0.25);
+      const Lc = big[0].o.map(p => F.loc(p)), D = Math.max(...Lc.map(p => p[1])) - Math.min(...Lc.map(p => p[1])), sw = D / Math.max(1, Math.round(D / 6)); // bandes d'environ 6 m de profondeur
+      const parts = stripPack(lv.R, holes, F, rooms.map(r => r.a), sw);
+      rooms.forEach((r, j) => { const pc = parts[j]; if (!pc) { over.push(r); res.over++; res.overA += r.a; return; }
+        const Rg = pc.flatMap(([xa, xb, ya, yb]) => { const P = [[xa, ya], [xb, ya], [xb, yb], [xa, yb]].map(F.wld); return lv.R.flatMap(R => bool2([P], R.o, [...R.h, ...holes])); }), Rm = Rg.length > 1 ? bool2(Rg.map(x => x.o)) : Rg; if (!Rm.length) { res.over++; res.overA += r.a; return; }
+        const id = 'prog:' + r.grp.replace(/[^a-z0-9|]/gi, '').slice(0, 30); if (!m.mat[id]) m.mat[id] = { nom: 'Programme : ' + r.nom, c: colOf(r.grp), a: 0.92 }; const ar = regArea(Rm);
+        add(`${r.nom} · ${lv.nom}`, regionPrism(Rm, lv.z + 0.02, hh), { mat: id, progA: r.a });
+        const best = Rm.slice().sort((a, b) => area2(b.o) - area2(a.o))[0], ct = best.o.reduce((s, p) => [s[0] + p[0] / best.o.length, s[1] + p[1] / best.o.length], [0, 0]), z = lv.z + hh + 0.05;
+        if (c.etq && ar >= 6) m.an['a' + (m.n++)] = { k: 'txt', a: [ct[0], ct[1], z], q: [ct[0], ct[1], z], t: `${r.nom} ${Math.round(r.a)} m²`, prog: 1 }; }); } });
+  PG.res = res; setStatus(`Programme réparti : ${inst.length - over.length} locaux sur ${LVs.length} niveau${LVs.length > 1 ? 'x' : ''}${cores.length ? ', ' + cores.length + ' noyau' + (cores.length > 1 ? 'x' : '') : ''}${over.length ? ` · ${over.length} locaux (${Math.round(res.overA)} m²) sans place` : ''}`, over.length ? 'err' : 'ok'); pgPanel(); }
+function pgClear() { doOp(m => { for (const g in m.G || {}) if (m.G[g].prog) delete m.G[g]; for (const a in m.an || {}) if (m.an[a].prog) delete m.an[a]; }); PG.res = null; pgPanel(); }
+
+/* ---- panneau ---- */
+function pgPanel() {
+  const el = $('#progP'); if (!el || el.hidden) return; const c = pgCfg(), L = PG.L, ed = PG.src === 'maquette', su = L.reduce((s, x) => s + pgSU(x), 0), need = su / c.su, maq = pgMaq(), nb = L.reduce((s, x) => s + (pgNum(x.nombre) || 1), 0), f = x => VNF0.format(Math.round(x));
+  const byLv = new Map(); L.forEach(x => { const k = x.niveau || '—'; byLv.set(k, (byLv.get(k) || 0) + pgSU(x)); });
+  const cell = (i, k, w, num) => ed ? `<td><input data-i="${i}" data-k="${k}" value="${escH(L[i][k] ?? '')}" style="width:${w}px"${num ? ' inputmode="decimal"' : ''}></td>` : `<td${num ? ' class="num mono"' : ''}>${escH(L[i][k] ?? '')}</td>`;
+  const R = PG.res, placed = Object.values(M.G || {}).filter(g => g.prog && g.progA).reduce((s, g) => s + g.progA, 0);
+  panel('progP', `<div class="vhead"><b>Programme</b><button class="btn sm" data-a="x">Fermer ×</button></div>
+    <div class="hint0">${PG.src === 'projet' ? `Programme du projet (TerraSuite, ESQ › Programme${PG.rec && PG.rec.date ? ', ' + escH(PG.rec.date) : ''}) : modifiable dans TerraSuite.` : PR.rid !== LIBRE ? 'Pas de programme dans le projet (TerraSuite, ESQ › Programme, où Claude peut analyser celui du maître d\'ouvrage) : saisissez-le ici, il reste avec la maquette.' : 'Programme de la maquette.'}</div>
+    <table class="nivt"><tbody><tr><th>Surface utile du programme</th><td class="num mono"><b>${f(su)} m²</b> <small class="hint0">${nb} ${nb > 1 ? 'locaux' : 'local'}</small></td></tr>
+      <tr><th>Plancher à prévoir (SU ÷ <input type="text" inputmode="decimal" data-c="su" value="${String(c.su).replace('.', ',')}" style="width:40px">)</th><td class="num mono">${f(need)} m²</td></tr>
+      <tr><th>Plancher brut de la maquette</th><td class="num mono">${f(maq)} m² <small class="${maq >= need ? 'hint0' : 'err'}">${maq >= need ? '+' : ''}${f(maq - need)} m²</small></td></tr>
+      ${placed ? `<tr><th>Placé dans les volumes</th><td class="num mono">${f(placed)} m² <small class="${placed >= su - 1 ? 'hint0' : 'err'}">${Math.round(100 * placed / Math.max(1, su))} %</small></td></tr>` : ''}</tbody></table>
+    ${byLv.size > 1 || R ? `<table class="nivt"><thead><tr><th>Niveau</th><th class="num">Programme m²</th>${R ? '<th class="num">Placé m²</th><th class="num">Libre m²</th>' : ''}</tr></thead><tbody>${[...byLv].map(([k, v]) => `<tr><td>${escH(k)}</td><td class="num mono">${f(v)}</td>${R ? '<td></td><td></td>' : ''}</tr>`).join('')}
+      ${R ? R.niv.map(n => `<tr class="hint0"><td>→ ${escH(n.nom)}</td><td></td><td class="num mono">${f(n.prog)}</td><td class="num mono">${f(n.free)}</td></tr>`).join('') : ''}</tbody></table>` : ''}
+    <details${ed || L.length < 25 ? ' open' : ''}><summary><b>Locaux</b></summary><div style="max-height:260px;overflow:auto"><table class="nivt"><thead><tr><th>Local</th><th class="num">Nb</th><th class="num">m²</th><th>Niveau</th><th>Exigences</th>${ed ? '<th></th>' : ''}</tr></thead><tbody>
+      ${L.map((x, i) => `<tr>${cell(i, 'nom', 120)}${cell(i, 'nombre', 34, 1)}${cell(i, 'surface', 48, 1)}${cell(i, 'niveau', 46)}${cell(i, 'exigences', 110)}${ed ? `<td><button class="btn sm" data-del="${i}" title="Supprimer">×</button></td>` : ''}</tr>`).join('')}</tbody></table></div>
+      ${ed ? '<div class="r"><button class="btn sm" data-a="add">+ Local</button><button class="btn sm" data-a="imp" title="Fichier terrasuite-programme (JSON) préparé par Claude">Importer…</button></div>' : ''}</details>
+    <div class="r"><label><input type="checkbox" data-c="noyaux"${c.noyaux ? ' checked' : ''}> Noyaux (${typeof vrQ === 'function' ? vrNum(vrQ().noy) : 25} m² par ${typeof vrQ === 'function' ? vrNum(vrQ().noyPar) : 600} m² d'étage)</label><label><input type="checkbox" data-c="etq"${c.etq ? ' checked' : ''}> Étiquettes</label></div>
+    <div class="r"><button class="btn sm pri" data-a="go" title="Dans les volumes sélectionnés, sinon dans tous les volumes">Répartir dans les volumes</button>${Object.values(M.G || {}).some(g => g.prog) ? '<button class="btn sm" data-a="clr">Effacer les blocs</button>' : ''}<button class="btn sm" data-a="xray" title="Voir les blocs à travers les volumes">${ST.style === 'xray' ? 'Vue normale' : 'Rayons X'}</button></div>
+    ${R ? `<div class="hint0">${R.cores ? `${R.cores} noyau${R.cores > 1 ? 'x' : ''} ; distance maximale d'un point du contour au noyau le plus proche : <b class="${R.dMax > 40 ? 'err' : ''}">${numL(Math.round(R.dMax * 10) / 10)} ${UNIT}</b>${R.dMax > 40 ? ' (plus de 40 m : prévoir un autre escalier)' : ''}. ` : ''}${R.over ? `<b class="err">${R.over} locaux (${f(R.overA)} m²) n'ont pas trouvé de place.</b> ` : ''}Blocs à reprendre à la main (calque Programme) ; ils ne comptent pas dans les surfaces.</div>` : ''}
+    <div class="hint0">Contrôle des distances indicatif : la règle dépend du type de bâtiment (habitation, ERP, code du travail).</div>`);
+  el.onclick = ev => { const b = ev.target.closest('button'); if (!b) return; const a = b.dataset.a;
+    if (b.dataset.del != null) { pgEdit(L2 => L2.splice(+b.dataset.del, 1)); return; }
+    if (a === 'x') el.hidden = true; else if (a === 'go') pgPlace(); else if (a === 'clr') pgClear(); else if (a === 'xray') { setStyle(ST.style === 'xray' ? 'mat' : 'xray'); pgPanel(); }
+    else if (a === 'add') pgEdit(L2 => L2.push({ nom: 'Local', nombre: 1, surface: 20, niveau: '' })); else if (a === 'imp') pgImport(); };
+  el.onchange = ev => { const t = ev.target; if (t.dataset.c) { const R0 = rootM(); R0.progCfg = { ...pgCfg(), [t.dataset.c]: t.type === 'checkbox' ? t.checked : Math.min(1, Math.max(0.3, pgNum(t.value) || 0.82)) }; save(); pgPanel(); kpiLater(); return; }
+    if (t.dataset.i != null) pgEdit(L2 => { L2[+t.dataset.i][t.dataset.k] = t.value; }); };
+}
+function pgEdit(fn) { const L2 = JSON.parse(JSON.stringify(PG.L)); fn(L2); doOp(m => { m.prog = { ...(m.prog || {}), locaux: L2, date: new Date().toISOString().slice(0, 10) }; }); PG.L = L2; pgPanel(); kpiLater(); }
+function pgImport() { const i = document.createElement('input'); i.type = 'file'; i.accept = '.json,application/json'; i.onchange = async () => { try { const j = JSON.parse(await i.files[0].text()), L2 = Array.isArray(j) ? j : j.locaux; if (!Array.isArray(L2)) throw new Error('pas de liste de locaux');
+    doOp(m => { m.prog = { locaux: L2, titre: j.titre || '', date: j.date || new Date().toISOString().slice(0, 10) }; }); PG.L = L2; pgPanel(); kpiLater(); setStatus(`${L2.length} lignes de programme importées`, 'ok'); } catch (e) { setStatus('Import impossible : ' + e.message, 'err'); } }; i.click(); }
+async function pgOpen() { if (ST.ctx) { setStatus('Fermez d\'abord le groupe ouvert'); return; } document.querySelectorAll('aside.vpanel').forEach(x => { if (x.id !== 'vpanel') x.hidden = true; }); $('#progP').hidden = false; await pgLoad(); pgPanel(); cv.focus(); }
+
+(function init17() {
+  for (const id of ['bProg']) { const b = $('#' + id); if (b) b.onclick = pgOpen; }
+  // les blocs du programme ne comptent pas dans les surfaces de la maquette
+  const st0 = sansTerrain; sansTerrain = function (m) { const r = st0(m); if (!r.G || !Object.values(r.G).some(g => g.prog)) return r; return { ...r, G: Object.fromEntries(Object.entries(r.G).filter(([, g]) => !g.prog)) }; };
+  const ch = changed; changed = function () { ch.apply(this, arguments); const el = $('#progP'); if (el && !el.hidden) pgPanel(); };
+  setTimeout(() => pgLoad().then(() => kpiLater()), 800);
+  window.TM17 = { pgLoad, pgPlace, pgClear, pgOpen, pgPanel, get pg() { return PG; } };
 })();
 
 </script>
