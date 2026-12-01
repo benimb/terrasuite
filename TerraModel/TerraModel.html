@@ -71,6 +71,7 @@ html.ts-embed .brand small{display:none}
 .stab .sact{padding:3px 5px;color:var(--muted)} .stab .sact:hover{color:var(--ink)}
 .stab.sadd{padding:3px 9px;cursor:pointer;color:var(--muted);border-style:dashed} .stab.sadd:hover{color:var(--ink);border-color:var(--muted)}
 
+#varP{width:min(560px,calc(100% - 16px))}#varP details{overflow-x:auto}#varP .vrt{font-size:11px}#varP .vrt td,#varP .vrt th{padding:2px 4px}#varP tr.ret td{font-weight:600;background:rgba(226,182,107,.2)}#varP .nowrap,#varP .vrt td:first-child{white-space:nowrap}
 .vpanel{position:absolute;top:44px;right:8px;bottom:8px;width:min(340px,calc(100% - 16px));overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:8px 10px;z-index:3;display:flex;flex-direction:column;gap:6px}
 .vpanel .vhead{display:flex;align-items:center;justify-content:space-between}
 #annot{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -263,6 +264,7 @@ html.ts-embed .brand small{display:none}
 <button class="mt" data-tool="arc3" title="Arc par trois points : début, point de passage, fin"><svg viewBox="0 0 24 24"><path d="M4 17a9 9 0 0 1 16 0"/><circle cx="4" cy="17" r="1.6"/><circle cx="12" cy="8.2" r="1.6"/><circle cx="20" cy="17" r="1.6"/></svg><span>Arc 3 points</span></button><button class="mt" data-tool="pie" title="Secteur (camembert) : centre, début de l'arc, angle"><svg viewBox="0 0 24 24"><path d="M12 12V3a9 9 0 0 1 8.5 12z"/></svg><span>Secteur</span></button><button class="mt" data-tool="free" title="Main levée : appuyer et glisser pour tracer"><svg viewBox="0 0 24 24"><path d="M3 17c3-6 5 2 8-3s4-7 6-4 2 5 4 3"/></svg><span>Main levée</span></button><div class="mh">Modifier</div><button class="mt" data-tool="offset" title="Décalage (F) : clic sur une face"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16"/><rect x="7.5" y="8.5" width="9" height="7" stroke-dasharray="2 1.6"/></svg><span>Décalage</span><kbd>F</kbd></button><button class="mt" data-tool="rotate" title="Rotation (Q) : centre, départ, angle"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.1-5"/><path d="M17.5 2.5l-.6 4.6-4.5-1"/><circle cx="12" cy="12" r="1.6"/></svg><span>Rotation</span><kbd>Q</kbd></button><button class="mt" data-tool="scale" title="Échelle (S) : point fixe, référence, facteur ; négatif : symétrie"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="10" height="10"/><path d="M8 3h13v13" stroke-dasharray="2 1.6"/><path d="M13 11l6-6M15 5h4v4"/></svg><span>Échelle</span><kbd>S</kbd></button><button class="mt" data-tool="follow" title="Suivez-moi (U) : sélectionnez le chemin, puis cliquez le profil"><svg viewBox="0 0 24 24"><path d="M4 20V9a5 5 0 0 1 5-5h11"/><path d="M2 20h5v-4H2zM17 2v5h4V2z" fill="currentColor" fill-opacity=".25"/></svg><span>Suivez-moi</span><kbd>U</kbd></button><button class="mt" data-tool="axes" title="Axes : nouvelle origine, direction de l'axe rouge, plan rouge-vert (façade biaise)"><svg viewBox="0 0 24 24"><path d="M5 19V6M5 19h13M5 19l-3 3"/><path d="M3 8l2-2 2 2M16 17l2 2-2 2"/></svg><span>Axes</span></button>
 <button class="mt" id="bSolid" title="Intersection des faces, union, soustraction, intersection de volumes : sélectionnez d'abord"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="11" height="11"/><rect x="10" y="10" width="11" height="11" fill="currentColor" fill-opacity=".25"/></svg><span>Solides…</span></button><div class="mh">Faisabilité</div>
 <button class="mt" id="bEnv" title="Enveloppe constructible : parcelle, reculs, hauteur, emprise et pleine terre repris du PLU"><svg viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M6 20V9l6-4 6 4v11" stroke-dasharray="2.2 1.6"/><path d="M9 20v-6h6v6"/></svg><span>Enveloppe du PLU</span></button>
+<button class="mt" id="bVar" title="Variantes de volumes dans l'enveloppe du PLU : plots, barres, L, U, îlot, tours sur socle, socle courbe ; comparaison des surfaces"><svg viewBox="0 0 24 24"><path d="M3 20h18"/><rect x="4" y="11" width="5" height="9"/><rect x="11" y="6" width="4" height="14"/><path d="M17 20v-7h3v7"/></svg><span>Variantes de volumes</span></button>
 <button class="mt" id="bTerrain" title="Terrain à partir des courbes de niveau sélectionnées (traits ou tracé importé)"><svg viewBox="0 0 24 24"><path d="M2 18l6-7 4 4 3-3 7 6z"/><path d="M5 13c3-2 5-2 8 0s5 2 8 0" stroke-dasharray="2 1.6"/></svg><span>Terrain</span></button>
 <button class="mt" id="bCal" title="Calques : visibilité, couleur, verrouillage, calque actif des nouveaux objets"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12l9 5 9-5M3 16l9 5 9-5"/></svg><span>Calques…</span></button>
 <button class="mt" id="bDyn" title="Composants paramétrables : lames, escalier, garde-corps, trame de poteaux, recalculés quand on change leurs cotes"><svg viewBox="0 0 24 24"><path d="M4 4v16M8 4v16M12 4v16M16 4v16M20 4v16"/></svg><span>Paramétrables…</span></button>
@@ -319,7 +321,7 @@ html.ts-embed .brand small{display:none}
         <div class="vsel r" id="vsel"></div>
         <div id="vlist"></div>
       </aside>
-      <aside class="vpanel" id="dispP" hidden aria-label="Affichage"></aside><aside class="vpanel" id="bgP" hidden aria-label="Images de fond"></aside><aside class="vpanel" id="texP" hidden aria-label="Position de la texture"></aside><aside class="vpanel" id="mepP" hidden aria-label="Mise en page"></aside><aside class="vpanel" id="structP" hidden aria-label="Structure de la maquette"></aside><aside class="vpanel" id="solP" hidden aria-label="Solides"></aside><aside class="vpanel" id="sbxP" hidden aria-label="Bac à sable"></aside><aside class="vpanel" id="calP" hidden aria-label="Calques"></aside><aside class="vpanel" id="dynP" hidden aria-label="Composants paramétrables"></aside><aside class="vpanel" id="libP" hidden aria-label="Bibliothèque"></aside><aside class="vpanel" id="scrP" hidden aria-label="Scripts"></aside><aside class="vpanel" id="envP" hidden aria-label="Enveloppe constructible"></aside><aside class="vpanel" id="matP" hidden aria-label="Matériaux"></aside><aside class="vpanel" id="sunP" hidden aria-label="Ombres"></aside><aside class="vpanel" id="compP" hidden aria-label="Composants"></aside><aside class="vpanel" id="imgP" hidden aria-label="Image"></aside><aside class="vpanel" id="nivP" hidden aria-label="Niveaux"></aside><div id="annot"></div>
+      <aside class="vpanel" id="dispP" hidden aria-label="Affichage"></aside><aside class="vpanel" id="bgP" hidden aria-label="Images de fond"></aside><aside class="vpanel" id="texP" hidden aria-label="Position de la texture"></aside><aside class="vpanel" id="mepP" hidden aria-label="Mise en page"></aside><aside class="vpanel" id="structP" hidden aria-label="Structure de la maquette"></aside><aside class="vpanel" id="solP" hidden aria-label="Solides"></aside><aside class="vpanel" id="sbxP" hidden aria-label="Bac à sable"></aside><aside class="vpanel" id="calP" hidden aria-label="Calques"></aside><aside class="vpanel" id="dynP" hidden aria-label="Composants paramétrables"></aside><aside class="vpanel" id="libP" hidden aria-label="Bibliothèque"></aside><aside class="vpanel" id="scrP" hidden aria-label="Scripts"></aside><aside class="vpanel" id="envP" hidden aria-label="Enveloppe constructible"></aside><aside class="vpanel" id="varP" hidden aria-label="Variantes de volumes"></aside><aside class="vpanel" id="matP" hidden aria-label="Matériaux"></aside><aside class="vpanel" id="sunP" hidden aria-label="Ombres"></aside><aside class="vpanel" id="compP" hidden aria-label="Composants"></aside><aside class="vpanel" id="imgP" hidden aria-label="Image"></aside><aside class="vpanel" id="nivP" hidden aria-label="Niveaux"></aside><div id="annot"></div>
       <div class="ctxbar" id="ctxBar" hidden></div><div class="ctxbar iso" id="isoBar" hidden></div><div class="selbar" id="selBar" hidden></div><div class="imp" id="imp" hidden></div>
       <div class="info" id="info"></div>
       <div class="help" id="help" hidden></div>
@@ -1297,9 +1299,101 @@ function dynBuild(type, p0) {
     for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) boxInto(m, i * p.ax - p.c / 2, j * p.ay - p.c / 2, 0, p.c, p.c, p.H); return { m, n: nx * ny, info: `${nx * ny} poteaux, trame ${p.ax} × ${p.ay} m`.replace(/\./g, ',') }; }
 }
 
+/* ================= Variantes de volumes (0.23) : opérations booléennes en plan, formes types posées dans l'enveloppe ================= */
+/* réunion des polygones subj (sens quelconque), coupée par le polygone clip s'il est donné ; rend des zones { o (sens direct), h (trous, sens indirect) } */
+function bool2(subj, clip) {
+  const polys = subj.map(cleanPoly2).filter(P => P.length >= 3 && Math.abs(area2(P)) > 1e-8), C0 = clip ? cleanPoly2(clip) : null; if (!polys.length) return [];
+  const S = []; for (const P of (C0 ? [...polys, C0] : polys)) for (let i = 0; i < P.length; i++) S.push([P[i], P[(i + 1) % P.length]]);
+  const cuts = S.map(() => [0, 1]);
+  for (let i = 0; i < S.length; i++) for (let j = i + 1; j < S.length; j++) { const x = segCross2(S[i][0], S[i][1], S[j][0], S[j][1]); if (x) { cuts[i].push(Math.min(1, Math.max(0, x.t))); cuts[j].push(Math.min(1, Math.max(0, x.u))); continue; }
+    for (const [A, B] of [[i, j], [j, i]]) { const [a, b] = S[A], d = [b[0] - a[0], b[1] - a[1]], l2 = d[0] * d[0] + d[1] * d[1]; if (l2 < 1e-14) continue;
+      for (const q of S[B]) { const t = ((q[0] - a[0]) * d[0] + (q[1] - a[1]) * d[1]) / l2, e = Math.abs((q[0] - a[0]) * d[1] - (q[1] - a[1]) * d[0]) / Math.sqrt(l2); if (t > 1e-9 && t < 1 - 1e-9 && e < 1e-6) cuts[A].push(t); } } }
+  const key = p => Math.round(p[0] * 1e5) + ',' + Math.round(p[1] * 1e5), P = new Map(), adj = new Map(), vk = p => { const k = key(p); if (!P.has(k)) { P.set(k, p); adj.set(k, new Set()); } return k; };
+  S.forEach(([a, b], i) => { const T = [...new Set(cuts[i].map(t => Math.round(t * 1e9) / 1e9))].sort((x, y) => x - y), Q = T.map(t => vk([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]));
+    for (let j = 0; j + 1 < Q.length; j++) if (Q[j] !== Q[j + 1]) { adj.get(Q[j]).add(Q[j + 1]); adj.get(Q[j + 1]).add(Q[j]); } });
+  const ang = (a, b) => { const p = P.get(a), q = P.get(b); return Math.atan2(q[1] - p[1], q[0] - p[0]); }, sorted = new Map(); for (const [v, s] of adj) sorted.set(v, [...s].sort((x, y) => ang(v, x) - ang(v, y)));
+  const used = new Set(), loops = [];
+  for (const [a, s] of adj) for (const b of s) { if (used.has(a + '>' + b)) continue; const L = []; let u = a, w = b, g = 0;
+    while (!used.has(u + '>' + w) && g++ < 200000) { used.add(u + '>' + w); L.push(u); const nb = sorted.get(w), i = nb.indexOf(u); u = w; w = nb[(i - 1 + nb.length) % nb.length]; } if (L.length >= 3) loops.push(L); }
+  const A2 = L => area2(L.map(k => P.get(k))), regs = loops.filter(L => A2(L) > 1e-10).map(L => ({ o: L, h: [] }));
+  for (const H of loops.filter(L => A2(L) < -1e-10)) { const q = P.get(H[0]); let best = null; for (const R of regs) { if (R.o.includes(H[0])) continue; if (pip2(q, R.o.map(k => P.get(k))) && (!best || A2(R.o) < A2(best.o))) best = R; } if (best) best.h.push(H); }
+  const inner = R => { const O = R.o.map(k => P.get(k)), Hs = R.h.map(H => H.map(k => P.get(k))), sz = Math.sqrt(Math.abs(area2(O))) * 1e-3 + 1e-6;
+    for (let i = 0; i < O.length; i++) { const a = O[i], b = O[(i + 1) % O.length], d = [b[0] - a[0], b[1] - a[1]], l = Math.hypot(d[0], d[1]) || 1, q = [(a[0] + b[0]) / 2 - d[1] / l * sz, (a[1] + b[1]) / 2 + d[0] / l * sz]; if (pip2(q, O) && !Hs.some(H => pip2(q, H))) return q; } return null; };
+  const keep = regs.filter(R => { const q = inner(R); return q && polys.some(Pp => pip2(q, Pp)) && (!C0 || pip2(q, C0)); });
+  // contour des zones gardées : arêtes qui ne sont pas partagées par deux zones gardées
+  const cnt = new Map(); for (const R of keep) for (const L of [R.o, ...R.h]) for (let i = 0; i < L.length; i++) { const a = L[i], b = L[(i + 1) % L.length], r = b + '>' + a; if (cnt.get(r) > 0) cnt.set(r, cnt.get(r) - 1); else cnt.set(a + '>' + b, (cnt.get(a + '>' + b) || 0) + 1); }
+  const E = []; for (const [k, c] of cnt) for (let i = 0; i < c; i++) E.push(k.split('>')); const out = new Map(); E.forEach((e, i) => { if (!out.has(e[0])) out.set(e[0], []); out.get(e[0]).push(i); });
+  const done = new Set(), B = [];
+  for (let s = 0; s < E.length; s++) { if (done.has(s)) continue; const L = [], st = E[s][0]; let cur = s;
+    for (let g = 0; g < E.length + 2; g++) { done.add(cur); const [a, b] = E[cur]; L.push(a); if (b === st) break; const cand = (out.get(b) || []).filter(i => !done.has(i)); if (!cand.length) break;
+      if (cand.length === 1) { cur = cand[0]; continue; } const pa = P.get(a), pb = P.get(b), din = [pb[0] - pa[0], pb[1] - pa[1]]; let best = cand[0], ba = Infinity; // le plus à droite : zones qui se touchent par un sommet gardées à part
+      for (const c of cand) { const pc = P.get(E[c][1]), dd = [pc[0] - pb[0], pc[1] - pb[1]], t = Math.atan2(din[0] * dd[1] - din[1] * dd[0], din[0] * dd[0] + din[1] * dd[1]); if (t < ba) { ba = t; best = c; } } cur = best; }
+    if (L.length >= 3) B.push(L.map(k => P.get(k))); }
+  const outer = B.filter(L => area2(L) > 1e-8).map(L => ({ o: cleanPoly2(L), h: [] })).filter(R => R.o.length >= 3);
+  for (const H of B.filter(L => area2(L) < -1e-8)) { const c = cleanPoly2(H).reverse(); if (c.length < 3) continue; let best = null; for (const R of outer) if (pip2(c[0], R.o) && (!best || area2(R.o) < area2(best.o))) best = R; if (best) best.h.push(c); }
+  return outer;
+}
+const regArea = Rs => Rs.reduce((s, R) => s + area2(R.o) + R.h.reduce((t, H) => t + area2(H), 0), 0);
+const regPerim = Rs => Rs.reduce((s, R) => s + [R.o, ...R.h].reduce((t, L) => t + L.reduce((u, p, i) => u + Math.hypot(L[(i + 1) % L.length][0] - p[0], L[(i + 1) % L.length][1] - p[1]), 0), 0), 0);
+/* volume d'une zone avec ses trous, de z0 à z0 + h */
+function regionPrism(Rs, z0, h) {
+  const M = newModel(); for (const R of Rs) { const o = R.o.map(p => addV(M, [p[0], p[1], z0])), hs = R.h.map(H => H.map(p => addV(M, [p[0], p[1], z0])));
+    const fid = addF(M, { o, h: hs }); fixT(M); if (h > 0) pushPull(M, fid, h); } return M; }
+/* repère de la variante : axe principal selon l'angle (degrés), origine au centre du polygone */
+function varFrame(Q, deg) { const a = deg * Math.PI / 180, u = [Math.cos(a), Math.sin(a)], v = [-u[1], u[0]], c = Q.reduce((s, p) => [s[0] + p[0] / Q.length, s[1] + p[1] / Q.length], [0, 0]);
+  const loc = p => [(p[0] - c[0]) * u[0] + (p[1] - c[1]) * u[1], (p[0] - c[0]) * v[0] + (p[1] - c[1]) * v[1]], wld = p => [c[0] + p[0] * u[0] + p[1] * v[0], c[1] + p[0] * u[1] + p[1] * v[1]], L = Q.map(loc);
+  return { loc, wld, x0: Math.min(...L.map(p => p[0])), x1: Math.max(...L.map(p => p[0])), y0: Math.min(...L.map(p => p[1])), y1: Math.max(...L.map(p => p[1])) }; }
+/* angle du plus long côté (degrés) */
+function longSide(Q) { let b = 0, a = 0; Q.forEach((p, i) => { const q = Q[(i + 1) % Q.length], l = Math.hypot(q[0] - p[0], q[1] - p[1]); if (l > b) { b = l; a = Math.atan2(q[1] - p[1], q[0] - p[0]); } }); return a * 180 / Math.PI; }
+const VAR_TYPES = { plot: 'Plots', barre: 'Barres', L: 'En L', U: 'En U', ilot: 'Îlot', tours: 'Tours sur socle', courbe: 'Socle courbe' };
+const VAR_FORMS = { lobes: 'lobes', arrondi: 'plateau arrondi', arc: 'arc' };
+/* formes en plan dans le repère F, échelle k des épaisseurs et des côtés (pour tenir l'emprise) ; rend { b: polygones des bâtiments, s: polygones du socle } */
+function varShapes(type, F, p, k) {
+  const rect = (x0, y0, x1, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]], W = F.x1 - F.x0, D = F.y1 - F.y0, e = Math.max(4, p.ep * k), s = Math.max(6, p.s * k), g = Math.max(0, p.gap), m = 0.01;
+  const circ = (cx, cy, r, n = 32) => Array.from({ length: n }, (_, i) => [cx + r * Math.cos(2 * Math.PI * i / n), cy + r * Math.sin(2 * Math.PI * i / n)]);
+  const grid = (sz, nMax) => { const nx = Math.max(1, Math.floor((W + g) / (sz + g))), ny = Math.max(1, Math.floor((D + g) / (sz + g))), ox = F.x0 + (W - (nx * sz + (nx - 1) * g)) / 2, oy = F.y0 + (D - (ny * sz + (ny - 1) * g)) / 2, out = [];
+    for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) { const x = ox + i * (sz + g), y = oy + j * (sz + g); out.push({ P: rect(x, y, x + sz, y + sz), d: Math.hypot(x + sz / 2 - (F.x0 + F.x1) / 2, y + sz / 2 - (F.y0 + F.y1) / 2) }); }
+    out.sort((a, b) => a.d - b.d); return out.slice(0, nMax > 0 ? nMax : out.length).map(o => o.P); };
+  if (type === 'barre') { const n = p.n > 0 ? p.n : Math.max(1, Math.floor((D + g) / (e + g) + 1e-9)), used = n * e + (n - 1) * g, oy = F.y0 + Math.max(0, (D - used) / 2), out = [];
+    for (let i = 0; i < n; i++) { const y = oy + i * (e + g); if (y + e > F.y1 + 1e-6 && i) break; out.push(rect(F.x0 - m, y, F.x1 + m, y + e)); } return { b: out }; }
+  if (type === 'plot') return { b: grid(s, p.n), filt: s * s * 0.6 };
+  if (type === 'L') return { b: [rect(F.x0 - m, F.y0 - m, F.x1 + m, F.y0 + e), rect(F.x0 - m, F.y0 - m, F.x0 + e, F.y1 + m)] };
+  if (type === 'U') return { b: [rect(F.x0 - m, F.y0 - m, F.x1 + m, F.y0 + e), rect(F.x0 - m, F.y0 - m, F.x0 + e, F.y1 + m), rect(F.x1 - e, F.y0 - m, F.x1 + m, F.y1 + m)] };
+  if (type === 'ilot') return { b: [rect(F.x0 - m, F.y0 - m, F.x1 + m, F.y0 + e), rect(F.x0 - m, F.y1 - e, F.x1 + m, F.y1 + m), rect(F.x0 - m, F.y0 - m, F.x0 + e, F.y1 + m), rect(F.x1 - e, F.y0 - m, F.x1 + m, F.y1 + m)] };
+  if (type === 'tours') { const ins = (1 - k) * Math.min(W, D) / 2; return { s: [rect(F.x0 - m + ins, F.y0 - m + ins, F.x1 + m - ins, F.y1 + m - ins)], b: grid(s, p.n > 0 ? p.n : 0), filt: s * s * 0.6 }; }
+  if (type === 'courbe') { const f = p.form || 'lobes';
+    if (f === 'arrondi') { const ins = (1 - k) * Math.min(W, D) / 2, x0 = F.x0 + ins, x1 = F.x1 - ins, y0 = F.y0 + ins, y1 = F.y1 - ins, r = Math.max(0.5, Math.min(x1 - x0, y1 - y0) / 3), P = [];
+      for (const [cx, cy, a0] of [[x1 - r, y0 + r, -90], [x1 - r, y1 - r, 0], [x0 + r, y1 - r, 90], [x0 + r, y0 + r, 180]]) for (let i = 0; i <= 8; i++) { const a = (a0 + i * 90 / 8) * Math.PI / 180; P.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); }
+      return { b: [P] }; }
+    if (f === 'arc') { const sag = Math.max(2, Math.min(D - e, W / 3)), R = (W * W / 4 + sag * sag) / (2 * sag), cx = (F.x0 + F.x1) / 2, cy = F.y0 + sag + e - R, a0 = Math.atan2(F.y0 - cy, F.x0 - cx), a1 = Math.atan2(F.y0 - cy, F.x1 - cx), n = 48, P = [];
+      const da = ((a0 - a1) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI); for (let i = 0; i <= n; i++) { const a = a1 + da * i / n; P.push([cx + (R + 0.5) * Math.cos(a), cy + (R + 0.5) * Math.sin(a)]); }
+      for (let i = n; i >= 0; i--) { const a = a1 + da * i / n; P.push([cx + (R - e) * Math.cos(a), cy + (R - e) * Math.sin(a)]); } return { b: [P] }; }
+    const r = s / 2, n = p.n > 0 ? p.n : Math.max(1, Math.floor((W - s) / (0.75 * s)) + 1), step = n > 1 ? Math.min(0.75 * s, (W - s) / (n - 1)) : 0, x = (F.x0 + F.x1) / 2 - step * (n - 1) / 2, cy = (F.y0 + F.y1) / 2, out = [];
+    for (let i = 0; i < n; i++) out.push(circ(x + i * step, cy + (i % 2 ? r * 0.25 : -r * 0.25), r)); return { b: out }; }
+  return { b: [] };
+}
+/* variante complète : formes coupées par l'enveloppe Q, emprise tenue (échelle réduite au besoin), niveaux et surfaces
+   p : { H, het, ep, s, n, gap, ang, hs (niveaux du socle), form, empMax } ; rend { parts: [{ nom, R, z, h, niv }], emp, sdp, niv, k, perim } */
+function varGen(type, Q, p) {
+  const F = varFrame(Q, p.ang || 0), niv = Math.max(1, Math.floor((+p.H || 0) / Math.max(2.2, +p.het || 3) + 1e-9)), het = Math.max(2.2, +p.het || 3), hsN = Math.min(niv, Math.max(1, Math.round(p.hs || 1)));
+  const mk = k => { const sh = varShapes(type, F, p, k), toW = P => P.map(F.wld); let b = (sh.b || []).map(toW).map(P => ({ P, R: bool2([P], Q) })).filter(x => x.R.length && (!sh.filt || regArea(x.R) >= sh.filt * k * k));
+    if (!b.length && sh.b && sh.b.length && type !== 'tours') { const one = toW(sh.b[0]), R = bool2([one], Q); if (R.length) b = [{ P: one, R }]; }
+    const S = (sh.s || []).map(toW), RS = S.length ? bool2(S, Q) : [], RB = b.length ? bool2(b.map(x => x.P), Q) : [], foot = bool2([...S, ...b.map(x => x.P)], Q);
+    return { RS, RB, foot, emp: regArea(foot) }; };
+  let k = 1, r = mk(1); const lim = p.empMax != null && isFinite(p.empMax) ? p.empMax : Infinity;
+  if (r.emp > lim + 1e-6) { let lo = 0.2, hi = 1; for (let i = 0; i < 18; i++) { const mid = (lo + hi) / 2, t = mk(mid); if (t.emp > lim) hi = mid; else lo = mid; } k = lo; r = mk(lo); }
+  if (!r.foot.length) return { err: 'Aucune forme de ce type ne tient dans l\'enveloppe : réduisez l\'épaisseur, le côté ou l\'écart' };
+  const z0 = p.z0 || 0, parts = [];
+  if (type === 'tours') { if (r.RS.length) parts.push({ nom: 'Socle', R: r.RS, z: z0, h: hsN * het, niv: hsN });
+    const RT = r.RB.map(R => [R]); RT.forEach((R, i) => { if (niv > hsN) parts.push({ nom: 'Tour ' + (i + 1), R, z: z0 + hsN * het, h: (niv - hsN) * het, niv: niv - hsN }); }); }
+  else r.RB.forEach((R, i) => parts.push({ nom: (r.RB.length > 1 ? 'Bâtiment ' + String.fromCharCode(65 + i) : 'Bâtiment'), R: [R], z: z0, h: niv * het, niv }));
+  const sdp = parts.reduce((s, x) => s + regArea(x.R) * x.niv, 0);
+  return { parts, emp: r.emp, sdp, niv, k, perim: regPerim(r.foot), nb: type === 'tours' ? r.RB.length : r.RB.length };
+}
+
 </script>
 <script>
-const APP_VERSION = '0.22';
+const APP_VERSION = '0.23';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const NF2 = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 /* unités : la maquette est en mètres ; les longueurs s'affichent et se saisissent dans l'unité choisie (m, cm, mm) ; surfaces en m², volumes en m³ */
@@ -2729,6 +2823,7 @@ const HELP = `<h3>Unités</h3><table>
 <tr><td>Terrain</td><td>Sélectionnez les courbes de niveau (traits placés à leur altitude, ou le groupe d'un tracé DXF importé en 3D), puis « Terrain » : surface triangulée passant par les courbes, groupe « Terrain » sur le calque Terrain, gazon, arêtes adoucies. Le terrain ne compte ni dans les surfaces, ni dans les niveaux, ni dans l'emprise.</td></tr>
 <tr><td>Bac à sable</td><td>Plus › Bac à sable : grille de départ (largeur, profondeur, pas) ; Modeler : clic sur le terrain pour une bosse du rayon et de la hauteur choisis, Maj+clic pour un creux, hauteur tapée au clavier ; Tamponner : le volume sélectionné (avec le terrain) reçoit une plateforme horizontale à son altitude basse, raccordée au terrain par un talus de la largeur choisie ; Projeter : traits, faces ou tracé sélectionnés drapés sur le terrain, dans un nouveau groupe. Marche aussi sur le terrain des courbes de niveau et le relief du site.</td></tr>
 <tr><td>Enveloppe du PLU</td><td>Plus › Enveloppe du PLU : la parcelle de l'étude de site (ou la face sélectionnée), ses côtés sur voie repérés d'après les parcelles voisines du cadastre, et les règles reprises de l'analyse du PLU du projet (ESQ › Règles du PLU) : reculs sur voie et sur limites, hauteur, emprise, pleine terre. Chaque valeur indique sa provenance (PLU avec l'article, saisie, à vérifier) et reste modifiable, côté par côté si besoin. « Dessiner » pose le volume translucide, la parcelle et les reculs cotés ; tableau : enveloppe au sol, emprise retenue, niveaux, surface de plancher théorique, reste libre et pleine terre exigée. Ni l'enveloppe ni la parcelle ne comptent dans les surfaces de la maquette.</td></tr>
+<tr><td>Variantes de volumes</td><td>Plus › Variantes de volumes (ou bouton du panneau de l'enveloppe) : volumes posés dans l'enveloppe du PLU et coupés par elle, d'après quelques réponses : forme (plots, barres, en L, en U, îlot, tours sur socle, socle courbe en lobes, plateau arrondi ou arc), hauteur, épaisseur, côté des plots ou des tours, nombre de bâtiments, écart, orientation (plus long côté, côté sur voie, angle libre), niveaux du socle, coût au m² de plancher. L'emprise autorisée est tenue (épaisseurs réduites au besoin). Pour chaque variante : emprise, CES, niveaux, surface de plancher théorique, COS, rendement par rapport à l'enveloppe, reste libre et pleine terre, linéaire de façade, coût. « Autre variante » tourne la forme d'un quart de tour ; « Garder » l'ajoute au tableau de comparaison, « Toutes les formes » ajoute une variante de chaque forme ; « Retenir » fige la variante en groupes ordinaires sur le calque Projet (« Libérer » les retire) ; tableau en CSV. La proposition est dessinée sur le calque Variantes et compte dans les surfaces.</td></tr>
 <tr><td>Relief du site</td><td>Plus › Relief du site (maquette d'un projet placé dans l'étude de site TerraGeo) : terrain repris de l'altimétrie IGN autour du point d'insertion (rayon au choix), altitudes rapportées au niveau 0 du projet, limites des parcelles drapées dessus. Un nouvel appel remplace le terrain précédent.</td></tr>
 <tr><td>Texte 3D</td><td>Plus › Texte 3D : clic sur une face ou au sol, puis le texte, la hauteur des lettres et l'épaisseur (0 : à plat). Le texte devient un groupe.</td></tr>
 <tr><td>Correction</td><td>Juste après un rectangle, un cercle ou un pousser/tirer, une nouvelle saisie au clavier corrige la cote.</td></tr></table>
@@ -5193,6 +5288,128 @@ function calRename(a, b) {
   for (const id of ['bCal', 'bCalM']) { const b = $('#' + id); if (b) b.onclick = open; }
   const sb = selBar; selBar = function () { sb.apply(this, arguments); calPanel(); };
   window.TM12 = { calPanel, calRename, layColor, open };
+})();
+
+/* ================= TerraModel 0.23 : variantes de volumes dans l'enveloppe du PLU =================
+   Reprise de Snaptrude (claude/CONCURRENTS.md, lot S1) : quelques questions (forme, hauteur, épaisseur, nombre de bâtiments, écart, orientation),
+   volumes posés dans l'enveloppe constructible (app4.js) et coupés par elle, emprise maximale tenue ; pour chaque variante : emprise, niveaux,
+   surface de plancher, CES, COS, rendement par rapport à l'enveloppe, pleine terre, coût. Variantes gardées et comparées, une variante retenue figée.
+   Données : M.vars = { q (réponses), L (variantes gardées), seq, ret (variante retenue) } ; groupes dessinés : g.vr (proposition, recalculée), g.vrFig (retenue, figée). */
+
+const VQ_DEF = { type: 'barre', form: 'lobes', H: null, ep: 12, s: 18, n: null, gap: null, ori: 'long', ang: 0, rot: 0, hs: 1, cout: null };
+const vrQ = () => ({ ...VQ_DEF, ...((M.vars && M.vars.q) || {}) });
+const vrNum = v => v == null || v === '' ? '' : String(Math.round(v * 100) / 100).replace('.', ',');
+/* angle de la variante : plus long côté de la parcelle, plus long côté sur voie, ou angle tapé ; plus le quart de tour demandé par « Autre variante » */
+function vrAngle(q) { const P = ENVS.P || [], e = env(); let a = 0;
+  if (q.ori === 'libre') a = +q.ang || 0;
+  else if (q.ori === 'voie' && e.kinds && e.kinds.includes('voie')) { let b = 0; P.forEach((p, i) => { if (e.kinds[i] !== 'voie') return; const r = P[(i + 1) % P.length], l = Math.hypot(r[0] - p[0], r[1] - p[1]); if (l > b) { b = l; a = Math.atan2(r[1] - p[1], r[0] - p[0]) * 180 / Math.PI; } }); }
+  else a = longSide(P); return a + (+q.rot || 0); }
+/* paramètres du noyau d'après les réponses et l'enveloppe */
+function vrParams(q) { const e = env(), R = envCalc(), H = Math.min(+e.H || 0, q.H != null && q.H !== '' ? +q.H : +e.H || 0);
+  return { H, het: +e.het || 3, ep: +q.ep || 12, s: +q.s || 18, n: q.n > 0 ? Math.round(q.n) : 0, gap: q.gap != null && q.gap !== '' ? +q.gap : Math.max(6, Math.round(H / 2)), ang: vrAngle(q), hs: +q.hs || 1, form: q.form, empMax: R && isFinite(R.empMax) ? R.empMax : null, z0: ENVS.z || 0 }; }
+function vrRun(type, p) { const R = envCalc(); if (!R || !R.Q) return { err: 'Pas d\'enveloppe constructible : ouvrez d\'abord l\'enveloppe du PLU' }; try { return varGen(type, R.Q, p); } catch (e) { return { err: 'Calcul impossible : ' + e.message }; } }
+/* indicateurs d'une variante calculée */
+function vrInd(G, q) { const R = envCalc(); if (!R || G.err) return null; const sP = R.sP, cout = q && q.cout > 0 ? G.sdp * q.cout : null;
+  return { emp: G.emp, ces: G.emp / sP, niv: G.niv, sdp: G.sdp, cos: G.sdp / sP, rend: R.sdp > 0 ? G.sdp / R.sdp : null, pt: sP - G.emp, ptOk: R.ptMin == null || sP - G.emp >= R.ptMin - 1e-6, fac: G.perim, nb: G.parts.length, k: G.k, cout }; }
+const vrLabel = (type, form) => VAR_TYPES[type] + (type === 'courbe' ? ' (' + VAR_FORMS[form || 'lobes'] + ')' : '');
+const VNF0 = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 });
+const vrPct = x => x == null ? '—' : Math.round(x * 100) + ' %';
+
+/* ---- dessin : groupes d'une variante (proposition ou variante gardée), sur le calque Variantes ---- */
+function vrDraw(m, nom, G, mark) {
+  m.G = m.G || {}; for (const g in m.G) if (m.G[g].vr) delete m.G[g]; if (!G || G.err) return; matEnsure(m, 'projet'); m.tags = m.tags || {}; if (!m.tags.Variantes) m.tags.Variantes = { vis: true };
+  for (const x of G.parts) { const mod = regionPrism(x.R, x.z, x.h), Qv = Object.values(mod.v); if (!Qv.length) continue; const t = [0, 1, 2].map(i => Math.min(...Qv.map(p => p[i]))), sub = shiftModel(mod, vmul(t, -1)); sub.l = sub.l || {};
+    m.G['g' + (m.n++)] = { nom: nom + ' · ' + x.nom, t, m: sub, tag: 'Variantes', mat: 'projet', vr: mark || 'cur' }; }
+}
+const vrDrawn = () => Object.values(M.G || {}).some(g => g.vr);
+function vrShow(entry) { const q = entry ? { ...vrQ(), ...entry.q } : vrQ(), type = entry ? entry.type : q.type, G = vrRun(type, entry ? entry.p : vrParams(q));
+  if (G.err) { setStatus(G.err, 'err'); return; } const nom = entry ? entry.nom : 'Proposition'; doOp(m => { vrDraw(m, nom, G, entry ? entry.id : 'cur'); });
+  const I = vrInd(G, q); setStatus(`${nom} · ${vrLabel(type, q.form)} : emprise ${fmtA(I.emp)}, ${I.niv} niveau${I.niv > 1 ? 'x' : ''}, surface de plancher ${fmtA(I.sdp)}${I.k < 0.999 ? ' (épaisseurs réduites pour tenir l\'emprise)' : ''}`, 'ok'); vrPanel(); }
+/* garder la proposition en cours (ou une forme donnée) dans la liste */
+function vrKeep(types) { const q = vrQ(), out = [];
+  const ok = doOp(m => { const V = m.vars = { q, L: [], seq: 0, ...(m.vars || {}) }; V.L = (V.L || []).slice();
+    for (const type of types || [q.type]) { const p = vrParams({ ...q, type }), G = vrRun(type, p); if (G.err) continue; const id = 'v' + (++V.seq); out.push(id);
+      V.L.push({ id, nom: 'Variante ' + V.seq, type, form: q.form, q: { ...q, type }, p, date: new Date().toISOString().slice(0, 10) }); } if (!out.length) return false; });
+  if (ok === false) { setStatus('Aucune variante possible avec ces réponses', 'err'); return; } setStatus(out.length > 1 ? `${out.length} variantes ajoutées au tableau` : 'Variante gardée dans le tableau', 'ok'); vrPanel(); }
+/* retenir : la variante est dessinée puis figée (groupes ordinaires sur le calque Projet, plus recalculés) */
+function vrRetain(id) { const V = M.vars || {}, E = (V.L || []).find(x => x.id === id); if (!E) return; const G = vrRun(E.type, E.p); if (G.err) { setStatus(G.err, 'err'); return; }
+  if (V.ret && V.ret !== id && !confirm(`Remplacer la variante retenue (${((V.L || []).find(x => x.id === V.ret) || {}).nom || V.ret}) ? Ses volumes figés seront retirés de la maquette.`)) return;
+  doOp(m => { for (const g in m.G || {}) if (m.G[g].vrFig) delete m.G[g]; vrDraw(m, E.nom, G, id); m.tags.Projet = m.tags.Projet || { vis: true };
+    for (const g in m.G) if (m.G[g].vr) { m.G[g].vrFig = id; delete m.G[g].vr; m.G[g].tag = 'Projet'; m.G[g].nom = m.G[g].nom.replace(E.nom + ' · ', ''); }
+    m.vars = { ...m.vars, ret: id, L: m.vars.L.map(x => ({ ...x, fig: x.id === id, r: x.id === id ? vrInd(G, x.q) : x.r })) }; });
+  setStatus(`${E.nom} retenue : ses volumes sont figés sur le calque Projet, à reprendre à la main`, 'ok'); vrPanel(); }
+function vrFree() { doOp(m => { for (const g in m.G || {}) if (m.G[g].vrFig) delete m.G[g]; if (m.vars) m.vars = { ...m.vars, ret: null, L: (m.vars.L || []).map(x => ({ ...x, fig: false })) }; }); setStatus('Variante libérée : volumes figés retirés'); vrPanel(); }
+function vrDel(id) { doOp(m => { if (!m.vars) return; for (const g in m.G || {}) if (m.G[g].vr === id) delete m.G[g]; m.vars = { ...m.vars, L: m.vars.L.filter(x => x.id !== id) }; if (m.vars.ret === id) m.vars.ret = null; }); vrPanel(); }
+
+/* ---- panneau ---- */
+function vrPanel() {
+  const el = $('#varP'); if (!el || el.hidden) return; const R = envCalc(), q = vrQ(), e = env();
+  if (!ENVS.P || !R || !R.Q) { panel('varP', `<div class="vhead"><b>Variantes de volumes</b><button class="btn sm" data-a="x">Fermer ×</button></div>
+    <div class="hint0">Les variantes se posent dans l'enveloppe constructible. ${!ENVS.P ? 'Ouvrez d\'abord l\'enveloppe du PLU (parcelle de l\'étude de site, ou face de la parcelle sélectionnée).' : 'Les reculs ne laissent rien de constructible : revoyez l\'enveloppe.'}</div>
+    <div class="r"><button class="btn sm pri" data-a="env">Enveloppe du PLU…</button></div>`); el.onclick = ev => { const b = ev.target.closest('button'); if (!b) return; if (b.dataset.a === 'x') el.hidden = true; else { el.hidden = true; envOpen(); } }; return; }
+  const p = vrParams(q), G = vrRun(q.type, p), I = vrInd(G, q), V = M.vars || {}, L = V.L || [];
+  const opt = (o, v) => Object.entries(o).map(([k, t]) => `<option value="${k}"${k === v ? ' selected' : ''}>${t}</option>`).join('');
+  const inp = (k, ph, w = 56) => `<input type="text" inputmode="decimal" data-q="${k}" value="${vrNum(q[k])}" placeholder="${ph}" style="width:${w}px">`;
+  const show = { s: ['plot', 'tours', 'courbe'].includes(q.type) && !(q.type === 'courbe' && q.form !== 'lobes'), ep: !['plot', 'tours'].includes(q.type) && !(q.type === 'courbe' && q.form !== 'arc'), n: ['barre', 'plot', 'tours', 'courbe'].includes(q.type) && !(q.type === 'courbe' && q.form !== 'lobes'), gap: ['barre', 'plot', 'tours'].includes(q.type), hs: q.type === 'tours' };
+  const res = G.err ? `<div class="err">${escH(G.err)}</div>` : `<table class="nivt"><tbody>
+    <tr><th>Emprise au sol</th><td class="num mono"><b>${fmtA(I.emp)}</b> <small class="hint0">CES ${vrPct(I.ces)}${I.k < 0.999 ? ' · réduite pour tenir l\'emprise autorisée' : ''}</small></td></tr>
+    <tr><th>Bâtiments · niveaux</th><td class="num mono">${I.nb} · ${I.niv} (${numL(p.H)} ${UNIT})</td></tr>
+    <tr><th>Surface de plancher théorique</th><td class="num mono"><b>${fmtA(I.sdp)}</b> <small class="hint0">COS ${String(Math.round(I.cos * 100) / 100).replace('.', ',')}</small></td></tr>
+    <tr><th>Rendement (enveloppe : ${fmtA(R.sdp)})</th><td class="num mono">${vrPct(I.rend)}</td></tr>
+    <tr><th>Reste libre au sol</th><td class="num mono">${fmtA(I.pt)}${R.ptMin != null ? ` <small class="${I.ptOk ? 'hint0' : 'err'}">pleine terre exigée ${fmtA(R.ptMin)}</small>` : ''}</td></tr>
+    <tr><th>Linéaire de façade</th><td class="num mono">${numL(I.fac)} ${UNIT}</td></tr>
+    ${I.cout != null ? `<tr><th>Coût de construction</th><td class="num mono">${VNF0.format(Math.round(I.cout / 1000) * 1000)} € HT</td></tr>` : ''}</tbody></table>`;
+  const row = x => { const Gx = vrRun(x.type, x.p), Ix = x.fig && x.r ? x.r : vrInd(Gx, x.q); return `<tr data-id="${x.id}"${x.fig ? ' class="ret"' : ''}><td>${x.fig ? '★ ' : ''}${escH(x.nom)}<br><small class="hint0">${escH(vrLabel(x.type, x.form))}</small></td>${!Ix ? '<td colspan="7" class="err">plus possible dans l\'enveloppe</td>' :
+    `<td class="num mono">${VNF0.format(Math.round(Ix.emp))}</td><td class="num mono">${Ix.niv}</td><td class="num mono"><b>${VNF0.format(Math.round(Ix.sdp))}</b></td><td class="num mono">${vrPct(Ix.ces)}</td><td class="num mono">${String(Math.round(Ix.cos * 100) / 100).replace('.', ',')}</td><td class="num mono">${vrPct(Ix.rend)}</td><td class="num ${Ix.ptOk ? '' : 'err'}">${Ix.ptOk ? 'oui' : 'non'}</td>`}
+    ${q.cout > 0 ? `<td class="num mono">${Ix ? VNF0.format(Math.round(Ix.sdp * q.cout / 1e3)) : ''}</td>` : ''}
+    <td class="nowrap"><button class="btn sm" data-v="show" title="Dessiner cette variante">Voir</button>${x.fig ? '<button class="btn sm" data-v="free" title="Retirer les volumes figés">Libérer</button>' : `<button class="btn sm" data-v="ret" title="Retenir : volumes figés sur le calque Projet">Retenir</button>`}<button class="btn sm" data-v="del" title="Supprimer du tableau">×</button></td></tr>`; };
+  const best = L.length > 1 ? L.map(x => ({ x, I: vrInd(vrRun(x.type, x.p), x.q) })).filter(o => o.I).sort((a, b) => b.I.sdp - a.I.sdp)[0] : null;
+  panel('varP', `<div class="vhead"><b>Variantes de volumes</b><button class="btn sm" data-a="x">Fermer ×</button></div>
+    <div class="hint0">Volumes posés dans l'enveloppe du PLU (${fmtA(R.sQ)} au sol, ${numL(+e.H)} ${UNIT}), coupés par elle, emprise autorisée tenue.</div>
+    <table class="nivt env"><tbody>
+      <tr><th>Forme</th><td colspan="2"><select class="btn sm" data-q="type">${opt(VAR_TYPES, q.type)}</select>${q.type === 'courbe' ? ` <select class="btn sm" data-q="form">${opt(VAR_FORMS, q.form)}</select>` : ''}</td></tr>
+      <tr><th>Hauteur</th><td>${inp('H', numL(+e.H))} ${UNIT}</td><td><small class="hint0">au plus celle du PLU</small></td></tr>
+      ${show.ep ? `<tr><th>Épaisseur des bâtiments</th><td>${inp('ep', '12')} ${UNIT}</td><td></td></tr>` : ''}
+      ${show.s ? `<tr><th>${q.type === 'courbe' ? 'Diamètre des lobes' : q.type === 'tours' ? 'Côté des tours' : 'Côté des plots'}</th><td>${inp('s', '18')} ${UNIT}</td><td></td></tr>` : ''}
+      ${show.n ? `<tr><th>Nombre de bâtiments</th><td>${inp('n', 'auto')}</td><td><small class="hint0">vide : autant qu'il en tient</small></td></tr>` : ''}
+      ${show.gap ? `<tr><th>Écart entre bâtiments</th><td>${inp('gap', numL(p.gap))} ${UNIT}</td><td><small class="hint0">vide : la moitié de la hauteur, 6 m au moins</small></td></tr>` : ''}
+      ${show.hs ? `<tr><th>Niveaux du socle</th><td>${inp('hs', '1')}</td><td></td></tr>` : ''}
+      <tr><th>Orientation</th><td colspan="2"><select class="btn sm" data-q="ori">${opt({ long: 'plus long côté', voie: 'côté sur voie', libre: 'angle libre' }, q.ori)}</select>${q.ori === 'libre' ? ` ${inp('ang', '0', 48)}°` : ''}${q.rot ? ` <small class="hint0">+${q.rot}°</small>` : ''}</td></tr>
+      <tr><th>Coût au m² de plancher</th><td>${inp('cout', '—', 64)} € HT</td><td><span class="pv hy">hypothèse</span></td></tr></tbody></table>
+    ${res}
+    <div class="r"><button class="btn sm pri" data-a="draw">${vrDrawn() ? 'Redessiner' : 'Dessiner'}</button><button class="btn sm" data-a="next" title="Même forme, orientation tournée d'un quart de tour">Autre variante</button><button class="btn sm" data-a="keep" title="Ajouter au tableau de comparaison">Garder</button><button class="btn sm" data-a="all" title="Une variante de chaque forme avec ces réponses">Toutes les formes</button>${vrDrawn() ? '<button class="btn sm" data-a="rm">Effacer</button>' : ''}</div>
+    ${L.length ? `<details open><summary><b>Comparaison</b> <span class="hint0">${L.length} variante${L.length > 1 ? 's' : ''}${best ? ' · plus de plancher : ' + escH(best.x.nom) : ''}</span></summary>
+    <table class="nivt vrt"><thead><tr><th>Variante</th><th class="num">Emprise m²</th><th class="num">Niv.</th><th class="num">Plancher m²</th><th class="num">CES</th><th class="num">COS</th><th class="num">Rend.</th><th>Pleine terre</th>${q.cout > 0 ? '<th class="num">Coût k€</th>' : ''}<th></th></tr></thead><tbody>${L.map(row).join('')}</tbody></table>
+    <div class="r"><button class="btn sm" data-a="csv">Tableau CSV</button></div></details>` : ''}
+    <div class="hint0">Volumes théoriques en surface de plancher brute (emprise × niveaux), avant noyaux, circulations et épaisseur des murs. La variante retenue devient des groupes ordinaires, à retoucher.</div>`);
+  el.onclick = ev => { const b = ev.target.closest('button'); if (!b) return; const a = b.dataset.a, v = b.dataset.v, id = b.closest('tr[data-id]') && b.closest('tr[data-id]').dataset.id;
+    if (a === 'x') el.hidden = true; else if (a === 'draw') vrShow(); else if (a === 'keep') vrKeep(); else if (a === 'all') vrKeep(Object.keys(VAR_TYPES));
+    else if (a === 'next') { doOp(m => { m.vars = { ...(m.vars || {}), q: { ...vrQ(), rot: ((+vrQ().rot || 0) + 90) % 360 } }; }); vrShow(); }
+    else if (a === 'rm') { doOp(m => { for (const g in m.G || {}) if (m.G[g].vr) delete m.G[g]; }); vrPanel(); }
+    else if (a === 'csv') vrCsv();
+    else if (v === 'show') vrShow((M.vars.L || []).find(x => x.id === id)); else if (v === 'ret') vrRetain(id); else if (v === 'free') vrFree(); else if (v === 'del') vrDel(id); cv.focus(); };
+  el.onchange = ev => { const t = ev.target, k = t.dataset.q; if (!k) return; const sel = t.tagName === 'SELECT', val = sel ? t.value : String(t.value).trim() === '' ? null : parseFloat(String(t.value).replace(',', '.'));
+    const q2 = { ...vrQ(), [k]: val }; if (k === 'type' || k === 'ori' || k === 'form') q2.rot = 0; const drawn = Object.values(M.G || {}).some(g => g.vr === 'cur');
+    doOp(m => { m.vars = { ...(m.vars || {}), q: q2 }; }); if (drawn) vrShow(); else vrPanel(); };
+}
+function vrCsv() { const L = (M.vars && M.vars.L) || [], q = vrQ(), c = v => '"' + String(v).replace(/"/g, '""') + '"', n = x => x == null ? '' : String(Math.round(x * 100) / 100).replace('.', ',');
+  const rows = [['Variante', 'Forme', 'Retenue', 'Emprise (m²)', 'Niveaux', 'Surface de plancher (m²)', 'CES', 'COS', 'Rendement', 'Reste libre (m²)', 'Pleine terre respectée', 'Linéaire de façade (m)', 'Coût (€ HT)']];
+  for (const x of L) { const I = x.fig && x.r ? x.r : vrInd(vrRun(x.type, x.p), x.q); if (!I) continue; rows.push([x.nom, vrLabel(x.type, x.form), x.fig ? 'oui' : '', n(I.emp), I.niv, n(I.sdp), n(I.ces), n(I.cos), n(I.rend), n(I.pt), I.ptOk ? 'oui' : 'non', n(I.fac), q.cout > 0 ? n(I.sdp * q.cout) : '']); }
+  const blob = new Blob(['﻿' + rows.map(r => r.map(c).join(';')).join('\r\n')], { type: 'text/csv;charset=utf-8' }), a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = (PR.projet ? projLabel(PR.projet) : 'maquette') + ' - variantes.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
+async function vrOpen() {
+  if (ST.ctx) { setStatus('Fermez d\'abord le groupe ouvert'); return; }
+  document.querySelectorAll('aside.vpanel').forEach(x => { if (x.id !== 'vpanel') x.hidden = true; }); const el = $('#varP'); el.hidden = false;
+  if (!ENVS.P) { panel('varP', '<div class="vhead"><b>Variantes de volumes</b></div><div class="hint0">Lecture de la parcelle et des règles du PLU…</div>'); await envPrepare(); }
+  vrPanel(); cv.focus();
+}
+(function init13() {
+  for (const id of ['bVar']) { const b = $('#' + id); if (b) b.onclick = () => vrOpen(); }
+  // bouton dans le panneau de l'enveloppe
+  const ep = envPanel; envPanel = function () { ep.apply(this, arguments); vrPanel(); const el = $('#envP'); if (!el || el.hidden || !ENVS.P) return; const r = el.querySelector('.r'); if (r && !r.querySelector('[data-a="vars"]')) { const b = document.createElement('button'); b.className = 'btn sm'; b.dataset.a = 'vars'; b.textContent = 'Variantes de volumes…'; b.onclick = ev => { ev.stopPropagation(); vrOpen(); }; r.appendChild(b); } };
+  // un autre panneau qui s'ouvre referme celui des variantes (les panneaux plus anciens ne connaissent pas varP)
+  const vp = $('#varP'); if (vp && window.MutationObserver) new MutationObserver(L => { if (vp.hidden) return; for (const r of L) if (r.target !== vp && r.target.classList && r.target.classList.contains('vpanel') && r.target.id !== 'vpanel' && !r.target.hidden) { vp.hidden = true; return; } })
+    .observe(document.body, { subtree: true, attributes: true, attributeFilter: ['hidden'] });
+  window.TM13 = { vrOpen, vrPanel, vrShow, vrKeep, vrRetain, vrFree, vrDel, vrParams, vrInd, vrRun };
 })();
 
 </script>
