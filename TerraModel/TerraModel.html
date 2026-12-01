@@ -75,6 +75,10 @@ html.ts-embed .brand small{display:none}
 #progP{width:min(520px,calc(100% - 16px))}#progP input{font:inherit}
 #ensP{width:min(420px,calc(100% - 16px))}#ensP .ens{font-size:11px}#ensP .ens td,#ensP .ens th{padding:2px 4px}.enslg{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11px}.enslg i{display:inline-block;width:14px;height:10px;margin-right:4px;vertical-align:-1px;border-radius:2px}
 .kpib{position:absolute;top:44px;left:8px;z-index:2;display:flex;gap:4px 10px;align-items:center;flex-wrap:wrap;max-width:calc(100% - 380px);white-space:nowrap;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:12px;box-shadow:0 4px 12px rgba(0,0,0,.12)}.kpib .err{color:#C0392B}.kpib .btn{padding:0 6px}
+#annC{position:absolute;left:0;top:0;z-index:3;pointer-events:none}#annC.ed{pointer-events:auto;cursor:crosshair;touch-action:none}
+.annbar{position:absolute;top:84px;left:8px;right:8px;margin:0 auto;width:fit-content;z-index:7;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;justify-content:center;max-width:calc(100% - 16px);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:5px 8px;font-size:12px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.annsw{display:inline-flex;gap:4px;margin:0 2px}.annc{width:20px;height:20px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);padding:0;cursor:pointer}.annc.on{box-shadow:0 0 0 2px var(--accent)}
+@media (max-width:760px){.annbar{top:auto;bottom:70px;gap:4px;padding:4px 6px}.annbar>b{display:none}.annc{width:26px;height:26px}}
 @media (max-width:760px){.kpib{top:auto;bottom:118px;max-width:calc(100% - 16px);gap:8px;font-size:11px}}
 #varP{width:min(560px,calc(100% - 16px))}#varP details{overflow-x:auto}#varP .vrt{font-size:11px}#varP .vrt td,#varP .vrt th{padding:2px 4px}#varP tr.ret td{font-weight:600;background:rgba(226,182,107,.2)}#varP .nowrap,#varP .vrt td:first-child{white-space:nowrap}
 .vpanel{position:absolute;top:44px;right:8px;bottom:8px;width:min(340px,calc(100% - 16px));overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:8px 10px;z-index:3;display:flex;flex-direction:column;gap:6px}
@@ -216,6 +220,7 @@ html.ts-embed .brand small{display:none}
         <button id="bSave">Enregistrer une copie<span class="k">Ctrl+S</span></button>
         <hr>
         <button id="bMepM">Mise en page et PDF…<span class="k">à l'échelle, cartouche</span></button>
+        <button id="bAnnM">Annoter la vue (réunion)…<span class="k">tableau blanc, PNG</span></button>
         <button id="bRenM">Rendu réaliste…<span class="k">lancer de rayons, PNG, glTF</span></button>
         <button id="bPcM">Pièces du permis (PC2, PC3, PC5)…</button>
         <button id="bIfc">Exporter en IFC (BIM)<span class="k">Revit, ArchiCAD…</span></button>
@@ -276,6 +281,7 @@ html.ts-embed .brand small{display:none}
 <button class="mt" id="bProg" title="Programme : locaux et surfaces comparés à la maquette, noyaux, locaux répartis étage par étage en blocs colorés"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 10h18M3 15h18M10 4v16M15 10v10"/></svg><span>Programme</span></button>
 <button class="mt" id="bEns" title="Ensoleillement : heures de soleil sur les façades et au sol (carte de couleurs), voisins avec et sans le projet, planche des trois dates"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.5"/><path d="M12 2v2M12 14v2M5 9H3M21 9h-2M7 4l1.4 1.4M17 4l-1.4 1.4"/><path d="M3 21h18M6 21v-3h12v3"/></svg><span>Ensoleillement</span></button>
 <button class="mt" id="bRen" title="Rendu réaliste : lancer de rayons (soleil, ciel, ombres douces, reflets, verre), image PNG, export glTF pour Blender"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="16" cy="9.5" r="1.8"/><path d="M3 17l5-5 4 4 3-3 6 6"/></svg><span>Rendu réaliste</span></button>
+<button class="mt" id="bAnn" title="Annoter la vue pour une réunion : crayon, flèche, cadre, texte, sur la vue figée ou sur un tableau blanc ; gardé dans un onglet de vue, partagé avec le projet"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 7l3 3"/><path d="M3 22h18" stroke-dasharray="2 1.6"/></svg><span>Annoter (réunion)…</span></button>
 <button class="mt" id="bTerrain" title="Terrain à partir des courbes de niveau sélectionnées (traits ou tracé importé)"><svg viewBox="0 0 24 24"><path d="M2 18l6-7 4 4 3-3 7 6z"/><path d="M5 13c3-2 5-2 8 0s5 2 8 0" stroke-dasharray="2 1.6"/></svg><span>Terrain</span></button>
 <button class="mt" id="bCal" title="Calques : visibilité, couleur, verrouillage, calque actif des nouveaux objets"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12l9 5 9-5M3 16l9 5 9-5"/></svg><span>Calques…</span></button>
 <button class="mt" id="bDyn" title="Composants paramétrables : lames, escalier, garde-corps, trame de poteaux, recalculés quand on change leurs cotes"><svg viewBox="0 0 24 24"><path d="M4 4v16M8 4v16M12 4v16M16 4v16M20 4v16"/></svg><span>Paramétrables…</span></button>
@@ -1480,7 +1486,7 @@ function levelNum(t) { t = String(t || '').toLowerCase().replace(/\s/g, ''); if 
 
 </script>
 <script>
-const APP_VERSION = '0.28';
+const APP_VERSION = '0.29';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const NF2 = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 /* unités : la maquette est en mètres ; les longueurs s'affichent et se saisissent dans l'unité choisie (m, cm, mm) ; surfaces en m², volumes en m³ */
@@ -2928,6 +2934,8 @@ const HELP = `<h3>Unités</h3><table>
 <tr><td>Affichage</td><td>Arêtes : profils (contours épais), arêtes arrière en tireté, arêtes prolongées. Arrière-plan : ciel, sol, brouillard. Une vue enregistrée garde le style, les arêtes, l'arrière-plan, les ombres, les calques visibles, les objets masqués et la coupe active (case « Affichage mémorisé » dans Vues et caméras).</td></tr>
 <tr><td>Composants collés</td><td>Outils de vue › Composants : « Collage » (murs, sols et plafonds, toutes les faces) et « découpe l'ouverture ». « Poser » : clic sur la face, le point visé est le coin bas gauche ; le composant s'oriente sur la face, son côté le plus mince entre dans le mur, et l'ouverture est percée à travers le mur (fenêtres, portes en pied de mur). Pour la déplacer ensuite, annulez et reposez : l'ouverture ne suit pas.</td></tr>
 <tr><td>Mise en page</td><td>Fichier › Mise en page et PDF : pages A4 à A0, fenêtres de vues à l'échelle (plan, façades, coupes, vues enregistrées ; une vue en perspective donne une image), glissées sur l'aperçu ; cartouche avec l'agence (fiche « Mon agence » de TerraContacts) et le projet ; échelle graphique, nord. PDF en traits vectoriels, lignes cachées retirées, parties coupées remplies : imprimez-le à 100 % (taille réelle). DXF de la page en millimètres.</td></tr>
+<tr><td>Planche de présentation</td><td>Mise en page › Planche de présentation : page A3 avec la perspective (première vue enregistrée en perspective, sinon la vue actuelle), l'ensoleillement au 21 décembre, le plan des reculs et les chiffres du projet. Chaque fenêtre peut aussi être posée seule (+ Fenêtre, puis la liste) : « Chiffres du projet » (parcelle, zone constructible, emprise et CES, hauteur, niveaux, plancher brut et par niveau, COS, rendement, reste libre, plancher net et coût de la variante retenue, écart au programme ; valeur en rouge si une règle n'est pas tenue), « Plan des reculs » (vue de dessus à l'échelle, parcelle, bande de recul grisée, limite constructible en tireté, recul coté et type de chaque côté), « Ensoleillement » (21 décembre, 20 mars, 21 juin ou les trois, calculé à l'export, avec légende et moyennes).</td></tr>
+<tr><td>Annoter (réunion)</td><td>Plus › Annoter (ou Fichier) : la vue se fige ; crayon, flèche, cadre, texte, gomme, cinq couleurs ; « tableau blanc » pour dessiner sur une page vierge. Ctrl+Z retire le dernier trait, Échap ferme. Enregistrer garde le dessin dans un onglet de vue (« Réunion du … ») : il revient avec l'onglet, disparaît quand on tourne autour, se modifie par le bouton Modifier ; il est enregistré avec la maquette et partagé avec le projet. PNG pour l'envoyer ; en mise en page, la vue annotée donne une fenêtre avec les traits en vectoriel.</td></tr>
 <tr><td>Permis</td><td>Fichier › Pièces du permis : PC2 plan de masse, PC3 coupe (coupe verticale existante, sinon une coupe créée au milieu), PC5 quatre façades à la même échelle, A3 paysage avec cartouche. À compléter (cotes, terrain naturel et fini, raccordements) avant le dépôt.</td></tr>
 <tr><td>Rapport, IFC</td><td>Fichier › Rapport des entités : CSV pour Excel (groupes et composants, matériaux et surfaces, niveaux, totaux). Barre de sélection, groupes : type IFC (mur, dalle, toiture, poteau, poutre, porte, fenêtre, escalier, garde-corps, mobilier…), sinon déduit du nom, repris à l'export IFC.</td></tr>
 <tr><td>Texture</td><td>Barre de sélection, faces texturées : « Texture… » décale, tourne, met à l'échelle et étire (hauteur / largeur) l'image sur les faces choisies ; « Régler à la souris » : glisser sur la face déplace l'image, Maj : la tourne, Ctrl : l'agrandit ou la réduit, autour du point saisi.</td></tr>
@@ -4616,6 +4624,8 @@ function pjOf() { const p = PR.projet || {}, o = mepOf().pj || {}; const d = { n
 /* caméra d'une fenêtre (vue parallèle à l'échelle) ; null pour une vue en perspective (image) */
 function vpView(vp) {
   const s = vp.src || {}; let f, up, c = vp.c;
+  if (s.k === 'chif' || s.k === 'rec' || s.k === 'ens') return { sp: s.k };
+  if (s.k === 'scene') { const sa = ST.scenes.find(x => x.id === s.id); if (sa && sa.ann) return { sp: 'ann', sc: sa }; }
   if (s.k === 'vue') { f = vnorm(VIEWS[s.vue] || VIEWS.top); up = Math.abs(f[2]) > 0.999 ? [0, 1, 0] : [0, 0, 1]; }
   else if (s.k === 'cut') { const k = (rootM().cuts || {})[s.id]; if (!k) return { err: 'coupe introuvable' }; f = vmul(vnorm(k.n), -1); up = Math.abs(f[2]) > 0.999 ? [0, 1, 0] : [0, 0, 1]; }
   else if (s.k === 'scene') { const sc = ST.scenes.find(x => x.id === s.id); if (!sc) return { err: 'vue introuvable' }; if (isCam(sc) || !sc.cam || !sc.cam.o) return { persp: sc }; const q = new THREE.Quaternion().fromArray(sc.cam.q), d = new THREE.Vector3(0, 0, -1).applyQuaternion(q), u = new THREE.Vector3(0, 1, 0).applyQuaternion(q); f = d.toArray(); up = u.toArray(); c = c || sc.cam.f; }
@@ -4659,6 +4669,7 @@ function drawPage(pg, D, out, i, n) {
   R(10, 10, W - 20, H - 20, .35);
   for (const vp of pg.vps) {
     const v = vpView(vp);
+    if (v.sp) { spDraw(vp, v, D, out, L, R, Tx, pg); continue; }
     if (v.persp) { if (D) { const im = vpImage(v.persp, vp.w, vp.h); D.image(im.d, im.w, im.h, vp.x, vp.y, vp.w, vp.h); } else R(vp.x, vp.y, vp.w, vp.h, .13, 'FENETRES'); if (pg.vps.length > 1) Tx(vp.x, vp.y + vp.h + 5, 9, (vp.titre || v.persp.nom) + ' · sans échelle', {}, 'TEXTES'); continue; }
     if (v.err) { R(vp.x, vp.y, vp.w, vp.h, .13, 'FENETRES'); Tx(vp.x + 3, vp.y + 6, 8, 'Fenêtre vide : ' + v.err, {}, 'TEXTES'); continue; }
     const r = vpLines(vp); if (D) D.clip(vp.x, vp.y, vp.w, vp.h);
@@ -4682,13 +4693,13 @@ function drawPage(pg, D, out, i, n) {
   const c = pg.cart || {}, xs = x + w * .62 + 3, cw = w * .62 - 6, ti = c.titre || pg.nom || '', fit = (t, pt, bold) => { while (pt > 5.5 && pdfTextW(t, pt, bold) > cw) pt -= .5; return pt; };
   Tx(x + 3, y + 27.8, 6, 'Projet', { rgb: [90, 90, 90] }); Tx(x + 3, y + 32, fit(pj.nom, 8.5, true), pj.nom, { bold: true }); Tx(x + 3, y + 36.5, fit(ti, 8, false), ti); Tx(x + 3, y + 41.5, 6.5, pj.adresse); Tx(x + 3, y + 45.5, 6.5, pj.moa ? 'Maître d\'ouvrage : ' + pj.moa : '');
   Tx(xs, y + 33, 16, c.piece || '', { bold: true });
-  const echs = [...new Set(pg.vps.filter(vp => { const v = vpView(vp); return !v.persp && !v.err; }).map(vp => '1:' + vp.ech))].join(', ');
+  const echs = [...new Set(pg.vps.filter(vp => { const v = vpView(vp); return (!v.persp && !v.err && !v.sp) || v.sp === 'rec'; }).map(vp => '1:' + vp.ech))].join(', ');
   Tx(xs, y + 41, 6.5, 'Échelle ' + (echs || '—')); Tx(xs, y + 45, 6.5, 'Indice ' + (c.indice || 'A') + ' · ' + (c.date ? c.date.split('-').reverse().join('/') : new Date().toLocaleDateString('fr-FR')) + (n > 1 ? ' · ' + (i + 1) + '/' + n : ''));
 }
 function pageNomFichier(pg) { return (pg.cart && pg.cart.piece ? pg.cart.piece + ' ' : '') + (pg.nom || 'Page'); }
 async function mepPDF(pgs, print) {
   if (!pgs.length) { setStatus('Aucune page', 'err'); return null; } await agenceLoad(); if (ST.ctx) exitGroup(true);
-  setStatus('PDF en cours…'); await new Promise(r => setTimeout(r, 30));
+  setStatus('PDF en cours…'); await new Promise(r => setTimeout(r, 30)); if (await mepPrep(pgs) === false) return null;
   const D = pdfDoc(); pgs.forEach((pg, i) => { const [W, H] = pageSize(pg); D.page(W, H); drawPage(pg, D, null, i, pgs.length); });
   const b = new Blob([D.out()], { type: 'application/pdf' }), nom = `TerraModel ${pgs.length === 1 ? pageNomFichier(pgs[0]) : pjOf().nom + ' ' + pgs.length + ' pages'} ${stamp()}.pdf`.replace(/[\\/:*?"<>|]/g, '-');
   const url = URL.createObjectURL(b);
@@ -4698,7 +4709,7 @@ async function mepPDF(pgs, print) {
 }
 /* DXF de la page : en millimètres papier, calques par nature (traits vus, coupe, cotes, textes, cadre, cartouche) */
 async function mepDXF(pg) {
-  await agenceLoad(); if (ST.ctx) exitGroup(true); const out = []; drawPage(pg, null, out, 0, 1); const [, H] = pageSize(pg), f = v => (+v).toFixed(3), layers = [...new Set(out.map(o => o[1]))];
+  await agenceLoad(); if (ST.ctx) exitGroup(true); if (await mepPrep([pg]) === false) return null; const out = []; drawPage(pg, null, out, 0, 1); const [, H] = pageSize(pg), f = v => (+v).toFixed(3), layers = [...new Set(out.map(o => o[1]))];
   const col = { ARETES: 7, COUPE: 1, COTATIONS: 5, TEXTES: 3, CADRE: 7, CARTOUCHE: 7, SOL: 7, NORD: 7, ECHELLE: 7, FENETRES: 8 };
   let s = '0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1009\n9\n$INSUNITS\n70\n4\n0\nENDSEC\n0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nLAYER\n70\n' + layers.length + '\n';
   for (const L of layers) s += `0\nLAYER\n2\n${L}\n70\n0\n62\n${col[L] || 7}\n6\nCONTINUOUS\n`;
@@ -4712,21 +4723,22 @@ var MEPSEL;
 function mepNew(o) { const pg = { id: newId(), nom: 'Page ' + (mepOf().pages.length + 1), fmt: 'A3', or: 'L', cart: { piece: '', titre: '', indice: 'A', date: new Date().toISOString().slice(0, 10) }, vps: [], ...o }; mepOf().pages.push(pg); return pg; }
 function vpNew(pg, src, titre, box) {
   const [W, H] = pageSize(pg), cb = cartBox(pg), b = box || { x: 15, y: 15, w: W - 30, h: cb.y - 30 }, vp = { id: newId(), titre: titre || '', src, ech: 100, ...b, c: null, nord: true };
-  const v = vpView(vp); if (!v.err && !v.persp) { const e = vpExtent(v.f, v.up); vp.ech = fitScale(e.w, e.h, vp.w, vp.h); vp.c = e.c; } pg.vps.push(vp); return vp;
+  const v = vpView(vp); if (v.sp) spFit(vp, v); else if (!v.err && !v.persp) { const e = vpExtent(v.f, v.up); vp.ech = fitScale(e.w, e.h, vp.w, vp.h); vp.c = e.c; } pg.vps.push(vp); return vp;
 }
 function srcOpts(cur) {
   const o = [], add = (v, t) => o.push(`<option value="${escH(v)}"${v === cur ? ' selected' : ''}>${escH(t)}</option>`);
   for (const k in VUEN) add('vue:' + k, VUEN[k]); for (const [id, c] of Object.entries(rootM().cuts || {})) add('cut:' + id, 'Coupe : ' + c.nom);
-  for (const sc of ST.scenes) add('scene:' + sc.id, 'Vue : ' + sc.nom + (isCam(sc) || !sc.cam || !sc.cam.o ? ' (image)' : '')); return o.join('');
+  for (const sc of ST.scenes) add('scene:' + sc.id, (sc.ann ? 'Annotations : ' : 'Vue : ') + sc.nom + (!sc.ann && (isCam(sc) || !sc.cam || !sc.cam.o) ? ' (image)' : ''));
+  add('chif:', 'Chiffres du projet'); add('rec:', 'Plan des reculs'); for (const [d, t] of SP_ENS) add('ens:' + d, 'Ensoleillement ' + t); return o.join('');
 }
-const srcKey = s => s ? s.k + ':' + (s.vue || s.id) : '', srcOf = k => { const [a, b] = String(k).split(':'); return a === 'vue' ? { k: 'vue', vue: b } : { k: a, id: b }; };
+const srcKey = s => s ? s.k + ':' + (s.vue || s.id || s.d || '') : '', srcOf = k => { const [a, b] = String(k).split(':'); return a === 'vue' ? { k: 'vue', vue: b } : a === 'ens' ? { k: 'ens', d: b || '-12-21' } : a === 'chif' || a === 'rec' ? { k: a } : { k: a, id: b }; };
 function mepPanel() { MEPSEL = MEPSEL || { pg: null, vp: null };
   const el = $('#mepP'); if (!el || el.hidden) return; const E = mepOf(), pg = E.pages.find(p => p.id === MEPSEL.pg) || E.pages[0]; if (pg) MEPSEL.pg = pg.id;
   const vp = pg && (pg.vps.find(v => v.id === MEPSEL.vp) || null), ag = agOf(), pj = pjOf(), A = E.ag || {}, PJ = E.pj || {};
   const inp = (k, v, w, t) => `<input type="text" data-k="${k}" value="${escH(v == null ? '' : v)}"${w ? ` style="width:${w}px"` : ''}${t ? ` title="${escH(t)}"` : ''}>`;
   panel('mepP', `<div class="vhead"><b>Mise en page</b><button class="btn sm" data-a="x">Fermer ×</button></div>
     <div class="hint0">Pages avec fenêtres de vues à l'échelle et cartouche, en PDF (traits vectoriels, lignes cachées retirées) ou en DXF. Imprimez le PDF à 100 % (taille réelle) pour garder l'échelle.</div>
-    <div class="r"><select class="btn sm" data-k="pg" style="flex:1">${E.pages.map(p => `<option value="${p.id}"${pg && p.id === pg.id ? ' selected' : ''}>${escH(pageNomFichier(p))}</option>`).join('') || '<option>Aucune page</option>'}</select><button class="btn sm" data-a="new">+ Page</button><button class="btn sm" data-a="pc" title="Plan de masse (PC2), coupe (PC3), façades (PC5), à l'échelle, avec cartouche">Pièces du PC…</button></div>
+    <div class="r"><select class="btn sm" data-k="pg" style="flex:1">${E.pages.map(p => `<option value="${p.id}"${pg && p.id === pg.id ? ' selected' : ''}>${escH(pageNomFichier(p))}</option>`).join('') || '<option>Aucune page</option>'}</select><button class="btn sm" data-a="new">+ Page</button><button class="btn sm" data-a="pc" title="Plan de masse (PC2), coupe (PC3), façades (PC5), à l'échelle, avec cartouche">Pièces du PC…</button><button class="btn sm" data-a="pres" title="Planche A3 pour la réunion : perspective, plan des reculs, chiffres du projet, ensoleillement au 21 décembre">Planche de présentation</button></div>
     ${pg ? `<div class="r"><span class="hint0">Nom</span> ${inp('nom', pg.nom, 130)} <select class="btn sm" data-k="fmt">${Object.keys(FMTS).map(f => `<option${pg.fmt === f ? ' selected' : ''}>${f}</option>`).join('')}</select><select class="btn sm" data-k="or"><option value="L"${pg.or !== 'P' ? ' selected' : ''}>paysage</option><option value="P"${pg.or === 'P' ? ' selected' : ''}>portrait</option></select></div>
     <div class="r"><span class="hint0">Pièce</span> ${inp('piece', pg.cart.piece, 44, 'PC2, PC3, PC5…')} <span class="hint0">Titre</span> ${inp('titre', pg.cart.titre, 150)}</div>
     <div class="r"><span class="hint0">Indice</span> ${inp('indice', pg.cart.indice, 30)} <span class="hint0">Date</span> <input type="date" data-k="date" value="${escH(pg.cart.date || '')}"> <button class="btn sm danger" data-a="delpg" title="Supprimer la page">×</button></div>
@@ -4745,7 +4757,7 @@ function mepPanel() { MEPSEL = MEPSEL || { pg: null, vp: null };
 }
 function mepSvg(pg) {
   const [W, H] = pageSize(pg), cb = cartBox(pg); let s = `<rect x="10" y="10" width="${W - 20}" height="${H - 20}" fill="none" stroke="#555" stroke-width="0.6"/><rect x="${cb.x}" y="${cb.y}" width="${cb.w}" height="${cb.h}" fill="#f3efe6" stroke="#555" stroke-width="0.6"/><text x="${cb.x + 3}" y="${cb.y + 9}" font-size="7" fill="#555">${escH(pg.cart.piece || 'Cartouche')}</text>`;
-  for (const vp of pg.vps) { const on = vp.id === MEPSEL.vp, v = vpView(vp); s += `<g data-vp="${vp.id}" style="cursor:move"><rect x="${vp.x}" y="${vp.y}" width="${vp.w}" height="${vp.h}" fill="${on ? 'rgba(47,111,208,.10)' : 'rgba(0,0,0,.03)'}" stroke="${on ? '#2F6FD0' : '#888'}" stroke-width="${on ? 1.2 : .6}" stroke-dasharray="${v.persp ? '' : '3 2'}"/><text x="${vp.x + 3}" y="${vp.y + 9}" font-size="${Math.max(6, Math.min(10, vp.w / 18))}" fill="#333">${escH((vp.titre || '') + (v.persp ? ' · image' : v.err ? ' · ' + v.err : ' · 1:' + vp.ech))}</text></g>`; }
+  for (const vp of pg.vps) { const on = vp.id === MEPSEL.vp, v = vpView(vp); s += `<g data-vp="${vp.id}" style="cursor:move"><rect x="${vp.x}" y="${vp.y}" width="${vp.w}" height="${vp.h}" fill="${on ? 'rgba(47,111,208,.10)' : 'rgba(0,0,0,.03)'}" stroke="${on ? '#2F6FD0' : '#888'}" stroke-width="${on ? 1.2 : .6}" stroke-dasharray="${v.persp ? '' : '3 2'}"/><text x="${vp.x + 3}" y="${vp.y + 9}" font-size="${Math.max(6, Math.min(10, vp.w / 18))}" fill="#333">${escH((vp.titre || (v.sp ? ({ chif: 'Chiffres du projet', rec: 'Plan des reculs', ens: 'Ensoleillement', ann: 'Annotations' })[v.sp] : '')) + (v.sp ? (v.sp === 'rec' ? ' · 1:' + vp.ech : '') : v.persp ? ' · image' : v.err ? ' · ' + v.err : ' · 1:' + vp.ech))}</text></g>`; }
   return s;
 }
 function mepDrag(sv, pg) {
@@ -4760,10 +4772,11 @@ function mepWire() {
     if (a === 'x') { el.hidden = true; return; }
     if (a === 'new') { const p = mepNew(); MEPSEL = { pg: p.id, vp: null }; }
     else if (a === 'pc') { pcPages(); }
+    else if (a === 'pres') { presPage(); return; }
     else if (a === 'delpg' && pg) { if (!confirm('Supprimer la page « ' + pg.nom + ' » ?')) return; E.pages = E.pages.filter(p => p !== pg); MEPSEL = { pg: null, vp: null }; }
     else if (a === 'addvp' && pg) { const v = vpNew(pg, { k: 'vue', vue: 'top' }, 'Plan', { x: 20, y: 20, w: Math.min(160, pageSize(pg)[0] - 40), h: 100 }); MEPSEL.vp = v.id; }
     else if (a === 'delvp' && pg && vp) { pg.vps = pg.vps.filter(v => v !== vp); MEPSEL.vp = null; }
-    else if (a === 'fit' && vp) { const v = vpView(vp); if (!v.err && !v.persp) { const ex = vpExtent(v.f, v.up); vp.c = ex.c; vp.ech = fitScale(ex.w, ex.h, vp.w, vp.h); } }
+    else if (a === 'fit' && vp) { const v = vpView(vp); if (v.sp) spFit(vp, v); else if (!v.err && !v.persp) { const ex = vpExtent(v.f, v.up); vp.c = ex.c; vp.ech = fitScale(ex.w, ex.h, vp.w, vp.h); } }
     else if (a === 'here' && vp) vp.c = pointUnder(view.clientWidth / 2, view.clientHeight / 2);
     else if (a === 'pdf' && pg) { await mepPDF([pg]); return; } else if (a === 'pdfall') { await mepPDF(E.pages); return; } else if (a === 'print' && pg) { await mepPDF([pg], true); return; } else if (a === 'dxf' && pg) { await mepDXF(pg); return; }
     save(); mepPanel(); };
@@ -4771,7 +4784,7 @@ function mepWire() {
     if (t.dataset.ag) { E.ag = E.ag || {}; E.ag[t.dataset.ag] = t.value.trim(); save(); return; } if (t.dataset.pj) { E.pj = E.pj || {}; E.pj[t.dataset.pj] = t.value.trim(); save(); return; }
     if (k === 'pg') { MEPSEL = { pg: t.value, vp: null }; mepPanel(); return; } if (!pg) return;
     if (k === 'nom') pg.nom = t.value.trim() || pg.nom; else if (k === 'fmt') pg.fmt = t.value; else if (k === 'or') pg.or = t.value; else if (k === 'piece' || k === 'titre' || k === 'indice' || k === 'date') pg.cart[k] = t.value.trim();
-    else if (vp) { if (k === 'src') { vp.src = srcOf(t.value); vp.c = null; const v = vpView(vp); if (!v.err && !v.persp) { const ex = vpExtent(v.f, v.up); vp.c = ex.c; vp.ech = fitScale(ex.w, ex.h, vp.w, vp.h); } if (!vp.titre || /^(Plan|Façade|Coupe|Vue)/.test(vp.titre)) vp.titre = t.selectedOptions[0].textContent.replace(/^(Coupe|Vue) : /, '').replace(' (image)', '').replace(' (vue de dessus)', ''); }
+    else if (vp) { if (k === 'src') { vp.src = srcOf(t.value); vp.c = null; const v = vpView(vp); if (v.sp) spFit(vp, v); else if (!v.err && !v.persp) { const ex = vpExtent(v.f, v.up); vp.c = ex.c; vp.ech = fitScale(ex.w, ex.h, vp.w, vp.h); } if (!vp.titre || /^(Plan|Façade|Coupe|Vue|Chiffres|Ensoleillement|Annotations)/.test(vp.titre)) vp.titre = t.selectedOptions[0].textContent.replace(/^(Coupe|Vue|Annotations) : /, '').replace(' (image)', '').replace(' (vue de dessus)', ''); }
       else if (k === 'vtitre') vp.titre = t.value.trim(); else if (k === 'ech') vp.ech = +t.value; else if (k === 'nord') vp.nord = t.checked;
       else if (/^v[xywh]$/.test(k)) { const v = parseFloat(String(t.value).replace(',', '.')); if (isFinite(v) && (k === 'vx' || k === 'vy' || v >= 10)) vp[k[1]] = v; } }
     save(); mepPanel(); };
@@ -5631,13 +5644,18 @@ function ensPanel() {
 function ensOpen() { if (ST.ctx) { setStatus('Fermez d\'abord le groupe ouvert'); return; } document.querySelectorAll('aside.vpanel').forEach(x => { if (x.id !== 'vpanel') x.hidden = true; }); $('#ensP').hidden = false; ensPanel(); cv.focus(); }
 
 /* ================= Indicateurs en direct : bandeau sur la vue quand une enveloppe du PLU existe ================= */
-function kpiUpdate() {
-  const el = $('#kpiB'); if (!el) return; const show = !!(M.env && ENVS.P) && !ST.ctx && rootM().kpi !== false; if (!show) { el.hidden = true; return; }
-  const R = envCalc(); if (!R) { el.hidden = true; return; } let emp = 0, sdp = 0, niv = 0;
+/* emprise, plancher brut et niveaux de la maquette, comparés à l'enveloppe du PLU (bandeau, chiffres de la mise en page) */
+function kpiCalc() {
+  const R = envCalc(); if (!R) return null; let emp = 0, sdp = 0, niv = 0;
   try { const z = ENVS.z || 0, flat = k => { const f = M.f[k]; return f.o.every(i => Math.abs(M.v[i][2] - z) < 0.02); }, ex = g => g.tag === 'Existant' || g.mat === 'existant', hasEx = Object.values(M.G || {}).some(ex), M2 = Object.keys(M.f).some(flat) || hasEx ? { ...M, f: Object.fromEntries(Object.entries(M.f).filter(([k]) => !flat(k))), G: Object.fromEntries(Object.entries(M.G || {}).filter(([, g]) => !ex(g))) } : M; // la parcelle tracée à plat et les bâtiments existants (calque Existant) ne comptent pas
     const fm = flatModel(sansTerrain(visModel(M2))); emp = M2 === M ? empriseM() : emprise(fm);
     const Z = [...new Set(Object.values(fm.v).map(p => Math.round(p[2] * 100) / 100))].sort((a, b) => a - b), z0 = Z[0] || 0, zt = Z[Z.length - 1] || 0, het = +env().het || 3;
     if (M.niv && M.niv.length) sdp = nivAreas().reduce((s, n) => s + n.brute, 0), niv = M.niv.length; else for (let z = z0; z < zt - 0.5; z += het) { sdp += Math.max(0, sectionArea(fm, z + 0.05)); niv++; } } catch (e) {}
+  return { R, emp, sdp, niv };
+}
+function kpiUpdate() {
+  const el = $('#kpiB'); if (!el) return; const show = !!(M.env && ENVS.P) && !ST.ctx && rootM().kpi !== false; if (!show) { el.hidden = true; return; }
+  const K = kpiCalc(); if (!K) { el.hidden = true; return; } const { R, emp, sdp, niv } = K;
   const sP = R.sP, pt = sP - emp, f = x => VNF0.format(Math.round(x)), cls = ok => ok ? '' : ' class="err"';
   el.innerHTML = `<b>Indicateurs</b> <span title="Emprise au sol des volumes (projection verticale)">Emprise <b${cls(!isFinite(R.empMax) || emp <= R.empMax + 0.5)}>${f(emp)} m²</b></span><span title="Coefficient d'emprise au sol">CES <b>${Math.round(100 * emp / sP)} %</b></span>
     <span title="Surface de plancher brute (${M.niv && M.niv.length ? 'niveaux du panneau Niveaux' : 'sections tous les ' + numL(+env().het || 3) + ' ' + UNIT}), ${niv} niveau(x)">Plancher <b>${f(sdp)} m²</b></span><span>COS <b>${String(Math.round(100 * sdp / sP) / 100).replace('.', ',')}</b></span>
@@ -5904,6 +5922,307 @@ async function pgOpen() { if (ST.ctx) { setStatus('Fermez d\'abord le groupe ouv
   const ch = changed; changed = function () { ch.apply(this, arguments); const el = $('#progP'); if (el && !el.hidden) pgPanel(); };
   setTimeout(() => pgLoad().then(() => kpiLater()), 800);
   window.TM17 = { pgLoad, pgPlace, pgClear, pgOpen, pgPanel, get pg() { return PG; } };
+})();
+
+/* ================= TerraModel 0.29 : présentation (lot S3 repris de Snaptrude) =================
+   Mise en page : fenêtres « Chiffres du projet » (tableau tiré de l'enveloppe, de la maquette, de la variante retenue et du programme), « Plan des reculs »
+   (vue de dessus, parcelle, bande de recul, limite constructible, recul coté par côté), « Ensoleillement » (une date ou les trois), vues annotées ;
+   planche de présentation A3 en un clic. Annotations de réunion : crayon, flèche, cadre, texte, gomme, posés sur la vue 3D figée ou sur un tableau blanc,
+   gardés dans un onglet de vue (sc.ann = { fond, S }), donc enregistrés avec la maquette et partagés avec le projet ; PNG, fenêtre de mise en page.
+   Traits des annotations : p en coordonnées de l'écran rapportées à sa hauteur, autour de son centre horizontal ([(x − L/2) / H, y / H]). */
+
+const SP_ENS = [['-12-21', '21 déc.'], ['-03-20', '20 mars'], ['-06-21', '21 juin'], ['trois', 'trois dates']];
+var MEPX = {}; // images préparées avant le dessin des pages (ensoleillement, annotations)
+const hex2rgb = c => { c = String(c || '#000').replace('#', ''); if (c.length === 3) c = c.split('').map(x => x + x).join(''); return [0, 2, 4].map(i => parseInt(c.slice(i, i + 2), 16) || 0); };
+
+/* parcelle relue dans la maquette (groupe « Parcelle » de l'enveloppe) quand l'étude de site n'a pas été relue depuis l'ouverture */
+function envFromModel() {
+  if (ENVS.P) return true; const g = Object.values(M.G || {}).find(x => x.plu && x.nom === 'Parcelle' && x.m && x.m.v); if (!g) return false;
+  const ids = Object.keys(g.m.v).map(Number).sort((a, b) => a - b); if (ids.length < 3) return false; const P = ids.map(i => vadd(g.m.v[i], g.t || [0, 0, 0]));
+  ENVS.P = cleanPoly2(P); ENVS.z = P[0][2] - 0.01; ENVS.parc = ENVS.parc || 'parcelle de la maquette'; return ENVS.P.length >= 3;
+}
+function recData() {
+  envFromModel(); const P = ENVS.P; if (!P) return null; const e = env(), n = P.length, kinds = Array.isArray(e.kinds) && e.kinds.length === n ? e.kinds : P.map(() => 'limite');
+  const D = P.map((_, i) => (e.dx && e.dx[i] != null && isFinite(e.dx[i])) ? +e.dx[i] : kinds[i] === 'voie' ? +e.voie || 0 : +e.lim || 0);
+  return { P, Q: insetPoly2(P, D), D, kinds, e };
+}
+
+/* ---- chiffres du projet ---- */
+function chifRows() {
+  const rows = [], f0 = x => VNF0.format(Math.round(x)) + ' m²', pc = x => Math.round(100 * x) + ' %', dec = x => String(Math.round(x * 100) / 100).replace('.', ',');
+  envFromModel(); let K = null; try { K = kpiCalc(); } catch (err) {} const e = env(), N = (() => { try { return nivAreas(); } catch (err) { return []; } })();
+  let sdp = 0;
+  if (K) { const { R, emp, niv } = K, sP = R.sP; sdp = K.sdp;
+    rows.push(['Parcelle', f0(sP)]);
+    if (R.Q) rows.push(['Zone constructible (après reculs)', f0(R.sQ)]);
+    if (isFinite(R.empMax)) rows.push([`Emprise maximale du PLU (${String(e.emp).replace('.', ',')} %)`, f0(R.empMax)]);
+    rows.push(['Emprise du projet', f0(emp) + ' · CES ' + pc(emp / sP), !isFinite(R.empMax) || emp <= R.empMax + 0.5]);
+    if (+e.H > 0) rows.push(['Hauteur maximale du PLU', numL(+e.H) + ' ' + UNIT]);
+    rows.push(['Niveaux', String(niv)]);
+    rows.push(['Surface de plancher brute', f0(sdp)]);
+    rows.push(['COS', dec(sdp / sP)]);
+    if (R.sdp > 0) rows.push(['Rendement de l\'enveloppe', pc(sdp / R.sdp)]);
+    rows.push(['Reste libre au sol', f0(sP - emp) + (R.ptMin != null ? ' (pleine terre ' + f0(R.ptMin) + ')' : ''), R.ptMin == null || sP - emp >= R.ptMin - 0.5]);
+  } else { let emp = 0; try { emp = empriseM(); } catch (err) {} if (emp > 0) rows.push(['Emprise au sol', f0(emp)]); if (N.length) { sdp = N.reduce((t, n) => t + n.brute, 0); rows.push(['Niveaux', String(N.length)]); rows.push(['Surface de plancher brute', f0(sdp)]); } }
+  if (N.length && N.length <= 8) for (const n of N) rows.push(['   ' + (n.nom || 'Niveau'), f0(n.brute), true, 1]);
+  const V = M.vars || {}, E = (V.L || []).find(x => x.id === V.ret); let I = null; if (E) { I = E.r || null; if (!I) try { I = vrInd(vrRun(E.type, E.p), E.q); } catch (err) {} }
+  if (I && I.net) rows.push(['Plancher net estimé (variante retenue)', f0(I.net)]);
+  const q = typeof vrQ === 'function' ? vrQ() : {};
+  if (I && I.cout != null) rows.push(['Coût de construction estimé', VNF0.format(Math.round(I.cout / 1000) * 1000) + ' € HT']);
+  else if (q.cout > 0 && sdp > 0) rows.push(['Coût de construction estimé', VNF0.format(Math.round(sdp * q.cout / 1000) * 1000) + ' € HT']);
+  if (typeof PG !== 'undefined' && PG.L && PG.L.length) { const su = PG.L.reduce((t, x) => t + pgSU(x), 0), need = su / pgCfg().su; rows.push(['Programme : surface utile', f0(su)]); if (sdp > 0) rows.push(['Écart au programme (plancher)', (sdp - need >= 0 ? '+' : '') + f0(sdp - need), sdp >= need - 0.5]); }
+  return rows;
+}
+function spChif(vp, D, L, R, Tx) {
+  const rows = chifRows(); R(vp.x, vp.y, vp.w, vp.h, .2, 'CHIFFRES');
+  if (!rows.length) { Tx(vp.x + 3, vp.y + 7, 8, 'Aucun chiffre : dessinez l\'enveloppe du PLU ou des niveaux', {}, 'CHIFFRES'); return; }
+  const rh = Math.min(5.4, (vp.h - 4) / rows.length), pt = Math.max(5, Math.min(8, rh * 72 / 25.4 * .6));
+  rows.forEach((r, i) => { const y = vp.y + 2 + rh * (i + 1) - rh * .28, red = r[2] === false ? [190, 40, 30] : r[3] ? [90, 90, 90] : [0, 0, 0];
+    let lab = r[0]; while (lab.length > 6 && pdfTextW(lab, pt) > vp.w * .58) lab = lab.slice(0, -2) + '…'; Tx(vp.x + 2.5, y, r[3] ? pt * .92 : pt, lab, { rgb: r[3] ? [90, 90, 90] : [0, 0, 0] }, 'CHIFFRES');
+    Tx(vp.x + vp.w - 2.5, y, r[3] ? pt * .92 : pt, r[1], { align: 'r', bold: !r[3], rgb: red }, 'CHIFFRES');
+    if (i < rows.length - 1 && !(rows[i + 1][3])) L(vp.x + 1.5, vp.y + 2 + rh * (i + 1), vp.x + vp.w - 1.5, vp.y + 2 + rh * (i + 1), .08, 'CHIFFRES'); });
+}
+
+/* ---- plan des reculs ---- */
+function spRec(vp, D, out, L, R, Tx) {
+  const rd = recData(), s = 1000 / vp.ech, c = vp.c || [0, 0, 0], X = p => vp.x + vp.w / 2 + (p[0] - c[0]) * s, Y = p => vp.y + vp.h / 2 - (p[1] - c[1]) * s, red = [200, 60, 40];
+  const ln = (x1, y1, x2, y2, lw, rgb, dash, layer) => { if (D) D.line(x1, y1, x2, y2, lw, rgb, dash); if (out) out.push(['LINE', layer, x1, y1, x2, y2]); };
+  if (D) D.clip(vp.x, vp.y, vp.w, vp.h);
+  if (rd && rd.Q && D) D.poly([rd.P.map(p => [X(p), Y(p)]), rd.Q.map(p => [X(p), Y(p)])], [230, 227, 220]);
+  // maquette vue de dessus, sans le volume de l'enveloppe ni ses cotes
+  const tg = M.tags && M.tags.PLU, was = tg ? tg.vis : undefined, an = M.an; if (tg) tg.vis = false; if (an) M.an = Object.fromEntries(Object.entries(an).filter(([, a]) => !a.env));
+  let r = null; try { r = vpLines({ ...vp, src: { k: 'vue', vue: 'top' }, c }); } catch (err) { console.warn(err); } finally { if (tg) tg.vis = was; if (an) M.an = an; }
+  if (r && r.lines) { if (D) for (const f of r.fills) D.poly(f, [60, 58, 54]); for (const l of r.lines) L(l[0], l[1], l[2], l[3], l[4] === 'COUPE' ? .5 : .2, l[4]); for (const t of r.texts) Tx(t[0], t[1], 7, t[2], { align: 'c', rot: readAng(t[4]) }, t[3]); }
+  if (rd) { const P = rd.P, n = P.length;
+    if (rd.Q) rd.Q.forEach((p, i) => { const q = rd.Q[(i + 1) % rd.Q.length]; ln(X(p), Y(p), X(q), Y(q), .3, red, [2, 1], 'ENVELOPPE'); });
+    P.forEach((p, i) => { const q = P[(i + 1) % n]; L(X(p), Y(p), X(q), Y(q), .5, 'PARCELLE'); });
+    P.forEach((p, i) => { const q = P[(i + 1) % n], len = Math.hypot(q[0] - p[0], q[1] - p[1]); if (len * s < 6) return; const t = [(q[0] - p[0]) / len, (q[1] - p[1]) / len], nn = [-t[1], t[0]], m = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], ang = readAng(Math.atan2(t[1], t[0])), d = rd.D[i];
+      const o = 2.6 / s, mo = [m[0] - nn[0] * o, m[1] - nn[1] * o], up = Math.abs(ang - Math.atan2(t[1], t[0])) > 1e-6, mo2 = up ? [m[0] - nn[0] * (o + 1.6 / s), m[1] - nn[1] * (o + 1.6 / s)] : mo;
+      Tx(X(mo2), Y(mo2), 5.5, (rd.kinds[i] === 'voie' ? 'voie' : 'limite') + ' · ' + numL(len) + ' ' + UNIT, { align: 'c', rot: ang, rgb: [80, 80, 80] }, 'RECULS');
+      if (d > 0) { const a = m, b = [m[0] + nn[0] * d, m[1] + nn[1] * d], tk = .7 / s, mk = (z) => ln(X([z[0] - t[0] * tk, z[1] - t[1] * tk]), Y([z[0] - t[0] * tk, z[1] - t[1] * tk]), X([z[0] + t[0] * tk, z[1] + t[1] * tk]), Y([z[0] + t[0] * tk, z[1] + t[1] * tk]), .18, red, null, 'RECULS');
+        ln(X(a), Y(a), X(b), Y(b), .18, red, null, 'RECULS'); mk(a); mk(b); const xm = (X(a) + X(b)) / 2, ym = (Y(a) + Y(b)) / 2;
+        if (Math.abs(t[0]) > Math.abs(t[1])) Tx(xm + 1.3, ym + 1.1, 6.5, numL(d) + ' ' + UNIT, { bold: true, rgb: red }, 'RECULS'); else Tx(xm, ym - 1.3, 6.5, numL(d) + ' ' + UNIT, { bold: true, rgb: red, align: 'c' }, 'RECULS'); } });
+  }
+  if (D) D.unclip(); R(vp.x, vp.y, vp.w, vp.h, .13, 'FENETRES');
+  if (!rd) { Tx(vp.x + 3, vp.y + 7, 8, 'Pas d\'enveloppe du PLU : menu Plus, Enveloppe du PLU, puis Dessiner l\'enveloppe', { rgb: red }, 'TEXTES'); }
+  // légende, nord, échelle graphique
+  if (rd) { const lx = vp.x + 3, ly = vp.y + vp.h - 11; if (D) { D.rect(lx, ly - 1, 52, 10, .1, [150, 150, 150], [255, 255, 255]); D.rect(lx + 1.5, ly + .3, 5, 2.2, 0, [0, 0, 0], [230, 227, 220]); }
+    Tx(lx + 8, ly + 2.3, 5.5, 'bande de recul', {}, 'RECULS'); ln(lx + 1.5, ly + 5.2, lx + 6.5, ly + 5.2, .3, red, [2, 1], 'RECULS'); Tx(lx + 8, ly + 6, 5.5, 'limite constructible' + (+rd.e.H > 0 ? ' · H max ' + numL(+rd.e.H) + ' ' + UNIT : ''), {}, 'RECULS'); L(lx + 28.5, ly + 1.4, lx + 33.5, ly + 1.4, .5, 'RECULS'); Tx(lx + 35, ly + 2.3, 5.5, 'parcelle', {}, 'RECULS'); }
+  const nx = vp.x + vp.w - 8, ny = vp.y + 12; L(nx, ny + 6, nx, ny - 6, .35, 'NORD'); L(nx, ny - 6, nx - 2.5, ny, .35, 'NORD'); L(nx, ny - 6, nx + 2.5, ny, .35, 'NORD'); Tx(nx, ny - 8, 8, 'N', { bold: true, align: 'c' }, 'NORD');
+  const Lm = niceLen(30 * vp.ech / 1000 / 4) * 4, seg = Lm * 1000 / vp.ech / 4, sx = vp.x + vp.w - 3 - Lm * 1000 / vp.ech, sy = vp.y + vp.h - 6;
+  for (let k = 0; k < 4; k++) { if (D) D.rect(sx + k * seg, sy, seg, 1.4, .13, [0, 0, 0], k % 2 ? [255, 255, 255] : [0, 0, 0]); else R(sx + k * seg, sy, seg, 1.4, .13, 'ECHELLE'); }
+  Tx(sx, sy + 4, 5.5, '0', { align: 'c' }, 'ECHELLE'); Tx(sx + Lm * 1000 / vp.ech, sy + 4, 5.5, String(Lm).replace('.', ',') + ' m', { align: 'c' }, 'ECHELLE');
+}
+
+/* ---- ensoleillement ---- */
+const ensImgH = vp => Math.max(20, vp.h - 21);
+const ensDatesOf = vp => { const d = (vp.src || {}).d || '-12-21'; return d === 'trois' ? ENS_DATES.map(x => x[0]) : [d]; };
+function spEns(vp, D, out, L, R, Tx) {
+  const dates = ensDatesOf(vp), k = dates.length, gap = 4, iw = (vp.w - gap * (k - 1)) / k, ih = ensImgH(vp);
+  dates.forEach((md, j) => { const x = vp.x + j * (iw + gap), S = MEPX[vp.id + md];
+    if (S && D) D.image(S.img.d, S.img.w, S.img.h, x, vp.y, iw, ih); else R(x, vp.y, iw, ih, .13, 'FENETRES');
+    if (!S) { Tx(x + 3, vp.y + 6, 7, 'Ensoleillement non calculé', {}, 'TEXTES'); return; }
+    const st = S.R.st, lab = (ENS_DATES.find(z => z[0] === md) || [0, ensFmtD(ensYear() + md)])[1], ln = [`${lab} · jour de ${ensH(S.R.day)}`];
+    if (st.sol.a) ln.push(`Sol : ${ensH(st.sol.h / st.sol.a)} en moyenne, ${Math.round(100 * st.sol.ok / st.sol.a)} % au moins ${st.seuil} h`);
+    const fo = ['S', 'E', 'O', 'N'].filter(o => st.fac[o].a).map(o => `${o} ${ensH(st.fac[o].h / st.fac[o].a)}`); if (fo.length) ln.push('Façades : ' + fo.join(' · '));
+    if (st.vois.a) ln.push(`Voisins : ${ensH(st.vois.h0 / st.vois.a)} sans le projet, ${ensH(st.vois.h / st.vois.a)} avec`);
+    ln.slice(0, 4).forEach((t, i) => { let pt = i ? 6 : 7; while (pt > 4.5 && pdfTextW(t, pt, !i) > iw) pt -= .5; Tx(x, vp.y + ih + 3.6 + i * 3.1, pt, t, i ? {} : { bold: true }, 'TEXTES'); }); });
+  const n = ENS_CL.length, cw = vp.w / n, ly = vp.y + vp.h - 2.6;
+  ENS_CL.forEach(([, col, t], i) => { const x = vp.x + i * cw; if (D) D.rect(x, ly - 2.2, 3.2, 2.4, 0, [0, 0, 0], hex2rgb(col)); else R(x, ly - 2.2, 3.2, 2.4, .1, 'LEGENDE'); let pt = 5.5; while (pt > 4 && pdfTextW(t, pt) > cw - 5) pt -= .5; Tx(x + 4.2, ly, pt, t, {}, 'LEGENDE'); });
+}
+
+/* ---- vue annotée ---- */
+function spAnn(vp, sc, D, out, L, R, Tx) {
+  const A = sc.ann || {}, S = MEPX[vp.id], X = p => vp.x + vp.w / 2 + p[0] * vp.h, Y = p => vp.y + p[1] * vp.h;
+  const ln = (x1, y1, x2, y2, lw, rgb) => { if (D) D.line(x1, y1, x2, y2, lw, rgb); if (out) out.push(['LINE', 'ANNOTATIONS', x1, y1, x2, y2]); };
+  if (D) D.clip(vp.x, vp.y, vp.w, vp.h); if (A.fond !== 'blanc' && S && D) D.image(S.d, S.w, S.h, vp.x, vp.y, vp.w, vp.h);
+  for (const k of A.S || []) { const rgb = hex2rgb(k.c), lw = Math.max(.2, (k.w || .004) * vp.h), P = (k.p || []).map(p => [X(p), Y(p)]); if (!P.length) continue;
+    if (k.t === 'tx') { Tx(P[0][0], P[0][1], Math.max(5, (k.z || .026) * vp.h * 72 / 25.4), k.s, { bold: true, rgb }, 'ANNOTATIONS'); continue; }
+    if (k.t === 'rc' && P.length > 1) { const [a, b] = [P[0], P[P.length - 1]]; ln(a[0], a[1], b[0], a[1], lw, rgb); ln(b[0], a[1], b[0], b[1], lw, rgb); ln(b[0], b[1], a[0], b[1], lw, rgb); ln(a[0], b[1], a[0], a[1], lw, rgb); continue; }
+    for (let i = 1; i < P.length; i++) ln(P[i - 1][0], P[i - 1][1], P[i][0], P[i][1], lw, rgb);
+    if (k.t === 'fl' && P.length > 1) { const a = P[P.length - 2], b = P[P.length - 1], an = Math.atan2(b[1] - a[1], b[0] - a[0]), h = Math.max(2, lw * 5); for (const s of [-1, 1]) ln(b[0], b[1], b[0] - h * Math.cos(an + s * .45), b[1] - h * Math.sin(an + s * .45), lw, rgb); } }
+  if (D) D.unclip(); R(vp.x, vp.y, vp.w, vp.h, .13, 'FENETRES');
+}
+
+/* ---- branchement dans le dessin des pages ---- */
+function spDraw(vp, v, D, out, L, R, Tx, pg) {
+  const multi = pg.vps.length > 1, title = t => { if (multi) Tx(vp.x, vp.y + vp.h + 5, 9, t, { bold: true }, 'TEXTES'); };
+  if (v.sp === 'chif') { spChif(vp, D, L, R, Tx); title(vp.titre || 'Chiffres du projet'); }
+  else if (v.sp === 'rec') { spRec(vp, D, out, L, R, Tx); title((vp.titre || 'Plan des reculs') + ' · 1:' + vp.ech); }
+  else if (v.sp === 'ens') { spEns(vp, D, out, L, R, Tx); title(vp.titre || 'Ensoleillement'); }
+  else if (v.sp === 'ann') { spAnn(vp, v.sc, D, out, L, R, Tx); title(vp.titre || v.sc.nom); }
+}
+function spFit(vp, v) {
+  vp.c = null; if (v.sp !== 'rec') return; const rd = recData(); let P = rd ? rd.P.slice() : [];
+  if (!P.length) { const fm = flatModel(sansTerrain(visModel(M))); P = Object.values(fm.v); } if (!P.length) { vp.c = [0, 0, 0]; vp.ech = 100; return; }
+  const x0 = Math.min(...P.map(p => p[0])), x1 = Math.max(...P.map(p => p[0])), y0 = Math.min(...P.map(p => p[1])), y1 = Math.max(...P.map(p => p[1]));
+  vp.c = [(x0 + x1) / 2, (y0 + y1) / 2, 0]; vp.ech = fitScale(x1 - x0, y1 - y0, Math.max(20, vp.w - 18), Math.max(20, vp.h - 26), 50);
+}
+
+/* ---- images rendues hors écran ---- */
+function renderShot(cam, W, H) {
+  cam.updateMatrixWorld(); cam.updateProjectionMatrix(); if (hoverObj) hover(null); const keep = [rubberObj, guideObj, selObj, typeof PLGHOST !== 'undefined' ? PLGHOST : null].filter(Boolean); keep.forEach(o => o.visible = false);
+  const pr = renderer.getPixelRatio(), gv = gridObj && gridObj.visible; if (gridObj) gridObj.visible = false;
+  renderer.setPixelRatio(1); renderer.setSize(W, H, false); renderer.render(scene, cam); const d = renderer.domElement.toDataURL('image/jpeg', .88);
+  renderer.setPixelRatio(pr); resize(); if (gridObj) gridObj.visible = gv; keep.forEach(o => o.visible = true); req(); return { d, w: W, h: H };
+}
+function ensShot(w, h) {
+  const K = Math.min(2400 / Math.max(w, h), 8), W = Math.round(w * K), H = Math.round(h * K), f = vnorm([0.3, 0.75, -0.75]), up0 = [0, 0, 1], r = vnorm(vcross(f, up0)), u = vcross(r, f);
+  // boîte à cadrer : volumes visibles, plus le sol étudié (parcelle ou maquette, élargie de la marge)
+  const fm = flatModel(sansTerrain(visModel(M))), V = Object.values(fm.v), mg = +ensCfg().marge || 0, Pg = ENVS.P && ENVS.P.length ? ENVS.P : V; if (!V.length) return renderShot(new THREE.PerspectiveCamera(35, W / H, .05, 2e4), W, H);
+  const lo = [Math.min(...Pg.map(p => p[0])) - mg, Math.min(...Pg.map(p => p[1])) - mg, Math.min(...V.map(p => p[2]))], hi = [Math.max(...Pg.map(p => p[0])) + mg, Math.max(...Pg.map(p => p[1])) + mg, Math.max(...V.map(p => p[2]))];
+  for (const p of V) for (let i = 0; i < 2; i++) { lo[i] = Math.min(lo[i], p[i]); hi[i] = Math.max(hi[i], p[i]); }
+  const c = vmul(vadd(lo, hi), .5), vf = 35 * Math.PI / 180, tv = Math.tan(vf / 2), th = tv * W / H; let dist = 1;
+  for (let k = 0; k < 8; k++) { const p = [k & 1 ? hi[0] : lo[0], k & 2 ? hi[1] : lo[1], k & 4 ? hi[2] : lo[2]], d = vsub(p, c), z = vdot(d, f); dist = Math.max(dist, Math.abs(vdot(d, r)) / th - z, Math.abs(vdot(d, u)) / tv - z); }
+  // resserrer le cadrage sur l'image réelle des coins (la perspective agrandit l'avant de la boîte)
+  const cam = new THREE.PerspectiveCamera(35, W / H, 0.05, 20000), v3 = new THREE.Vector3(); cam.up.set(0, 0, 1); let cc = c.slice();
+  for (let it = 0; it < 4; it++) { cam.position.set(...vsub(cc, vmul(f, dist))); cam.lookAt(...cc); cam.updateMatrixWorld(); cam.updateProjectionMatrix(); let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    for (let k = 0; k < 8; k++) { v3.set(k & 1 ? hi[0] : lo[0], k & 2 ? hi[1] : lo[1], k & 4 ? hi[2] : lo[2]).project(cam); x0 = Math.min(x0, v3.x); x1 = Math.max(x1, v3.x); y0 = Math.min(y0, v3.y); y1 = Math.max(y1, v3.y); }
+    cc = vadd(cc, vadd(vmul(r, (x0 + x1) / 2 * dist * th), vmul(u, (y0 + y1) / 2 * dist * tv))); dist *= Math.max((x1 - x0) / 2, (y1 - y0) / 2) / 0.94; }
+  cam.position.set(...vsub(cc, vmul(f, dist))); cam.lookAt(...cc); return renderShot(cam, W, H);
+}
+function annImage(sc, w, h) {
+  const K = Math.min(2400 / Math.max(w, h), 8), W = Math.round(w * K), H = Math.round(h * K), c = isCam(sc) ? camView(sc) : sc.cam || camJSON(); let cam;
+  if (c.o) { const a = W / H; cam = new THREE.OrthographicCamera(-a, a, 1, -1, camO.near, camO.far); cam.zoom = c.z || 1; } else cam = new THREE.PerspectiveCamera(c.fov || camP.fov, W / H, camP.near, camP.far);
+  cam.up.set(0, 0, 1); cam.position.set(...c.p); cam.quaternion.fromArray(c.q); return renderShot(cam, W, H);
+}
+/* calculs avant le dessin des pages : parcelle, ensoleillement des dates demandées, vues annotées */
+async function mepPrep(pgs) {
+  MEPX = {}; const vps = pgs.flatMap(p => p.vps), kOf = vp => (vp.src || {}).k;
+  if (vps.some(vp => kOf(vp) === 'rec' || kOf(vp) === 'chif') && !ENVS.P && M.env) { if (!envFromModel()) try { await envPrepare(); } catch (err) {} }
+  for (const vp of vps) { const v = vpView(vp); if (v.sp === 'ann' && (v.sc.ann || {}).fond !== 'blanc') MEPX[vp.id] = annImage(v.sc, vp.w, vp.h); }
+  const ens = vps.filter(vp => kOf(vp) === 'ens'); if (!ens.length) return true;
+  const need = [...new Set(ens.flatMap(ensDatesOf))], tg = M.tags && M.tags.PLU, was = tg ? tg.vis : undefined; if (tg && was !== false) { tg.vis = false; rebuild(); }
+  try { for (const md of need) { setStatus('PDF : ensoleillement du ' + ensFmtD(ensYear() + md) + '…'); const R = await ensRun(ensYear() + md); if (!R) { setStatus('Ensoleillement impossible : PDF annulé', 'err'); return false; }
+      for (const vp of ens) if (ensDatesOf(vp).includes(md)) { const k = ensDatesOf(vp).length, iw = (vp.w - 4 * (k - 1)) / k; MEPX[vp.id + md] = { R, img: ensShot(iw, ensImgH(vp)) }; } } }
+  finally { ensClear(); if (tg && was !== false) { tg.vis = was; rebuild(); } const ep = $('#ensP'); if (ep && !ep.hidden) ensPanel(); }
+  setStatus('PDF en cours…'); return true;
+}
+
+/* ---- planche de présentation : perspective, ensoleillement au 21 décembre, plan des reculs, chiffres (A3 paysage) ---- */
+function presPage() {
+  if (ST.ctx) exitGroup(true); const date = new Date().toISOString().slice(0, 10);
+  let sc = ST.scenes.find(s => !s.ann && !s.photo && (isCam(s) || (s.cam && !s.cam.o)));
+  if (!sc) { if (isO()) setProjection(false); sc = { id: newId(), nom: uniqName('Perspective'), cam: camJSON(), img: thumb(), st: sceneState() }; ST.scenes.push(sc); renderScenes(); }
+  envFromModel(); const pg = mepNew({ nom: 'Présentation', fmt: 'A3', or: 'L', cart: { piece: '', titre: 'Esquisse : présentation du projet', indice: 'A', date } });
+  vpNew(pg, { k: 'scene', id: sc.id }, sc.nom, { x: 15, y: 15, w: 250, h: 160 });
+  vpNew(pg, { k: 'ens', d: '-12-21' }, 'Ensoleillement au 21 décembre', { x: 15, y: 186, w: 250, h: 95 });
+  vpNew(pg, { k: 'rec' }, 'Plan des reculs', { x: 275, y: 15, w: 130, h: 118 });
+  vpNew(pg, { k: 'chif' }, 'Chiffres du projet', { x: 275, y: 144, w: 130, h: 86 });
+  MEPSEL = { pg: pg.id, vp: null }; save(); if ($('#mepP').hidden) mepOpen(); else mepPanel();
+  setStatus('Planche de présentation créée (A3 paysage) : remplacez une fenêtre au besoin, puis exportez le PDF', 'ok'); return pg;
+}
+
+/* ================= Annotations de réunion ================= */
+var ANN = { ed: null, show: null };
+const ANN_COL = ['#D2452F', '#2F6FD0', '#2E8B57', '#222222', '#E08A00'];
+const ANN_T = [['pen', 'Crayon'], ['fl', 'Flèche'], ['rc', 'Cadre'], ['tx', 'Texte'], ['gom', 'Gomme']];
+function annEls() {
+  let c = $('#annC'); if (!c) { c = document.createElement('canvas'); c.id = 'annC'; c.hidden = true; cv.insertAdjacentElement('afterend', c); const b = document.createElement('div'); b.id = 'annBar'; b.className = 'annbar'; b.hidden = true; view.appendChild(b); annPointer(c); }
+  return { c, b: $('#annBar') };
+}
+const annN = (x, y) => { const W = view.clientWidth, H = view.clientHeight || 1; return [(x - W / 2) / H, y / H]; };
+const annXY = p => { const W = view.clientWidth, H = view.clientHeight; return [W / 2 + p[0] * H, p[1] * H]; };
+function annStroke(g, k, H, P) {
+  P = P || k.p.map(annXY); g.strokeStyle = g.fillStyle = k.c; g.lineWidth = Math.max(1, (k.w || .004) * H); g.lineCap = g.lineJoin = 'round';
+  if (k.t === 'tx') { const z = (k.z || .026) * H; g.font = `bold ${Math.round(z)}px Helvetica, Arial, sans-serif`; const [x, y] = P[0], w = g.measureText(k.s).width; g.fillStyle = 'rgba(255,255,255,.82)'; g.fillRect(x - 3, y - z, w + 6, z * 1.3); g.fillStyle = k.c; g.fillText(k.s, x, y); return; }
+  if (k.t === 'rc') { const a = P[0], b = P[P.length - 1]; g.strokeRect(Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.abs(b[0] - a[0]), Math.abs(b[1] - a[1])); return; }
+  g.beginPath(); P.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke();
+  if (k.t === 'fl' && P.length > 1) { const a = P[P.length - 2], b = P[P.length - 1], an = Math.atan2(b[1] - a[1], b[0] - a[0]), h = Math.max(10, g.lineWidth * 5); g.beginPath(); for (const s of [-1, 1]) { g.moveTo(b[0], b[1]); g.lineTo(b[0] - h * Math.cos(an + s * .45), b[1] - h * Math.sin(an + s * .45)); } g.stroke(); }
+}
+function annPaint(A) {
+  const { c } = annEls(), W = view.clientWidth, H = view.clientHeight, dpr = devicePixelRatio || 1; c.hidden = !A; if (!A) return;
+  c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); c.style.width = W + 'px'; c.style.height = H + 'px'; const g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+  if (A.fond === 'blanc') { g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.strokeStyle = '#EEF1F5'; g.lineWidth = 1; g.beginPath(); for (let x = W / 2 % 40; x < W; x += 40) { g.moveTo(x, 0); g.lineTo(x, H); } for (let y = 40; y < H; y += 40) { g.moveTo(0, y); g.lineTo(W, y); } g.stroke(); }
+  for (const k of A.S || []) annStroke(g, k, H); if (A.cur) annStroke(g, A.cur, H);
+}
+function annPointer(c) {
+  const at = e => { const r = c.getBoundingClientRect(); return annN(e.clientX - r.left, e.clientY - r.top); };
+  const erase = p => { const E = ANN.ed, H = view.clientHeight, tol = 12 / H; const d2 = (p, a, b) => { const u = [b[0] - a[0], b[1] - a[1]], l = u[0] * u[0] + u[1] * u[1], t = l ? Math.max(0, Math.min(1, ((p[0] - a[0]) * u[0] + (p[1] - a[1]) * u[1]) / l)) : 0; return Math.hypot(p[0] - a[0] - u[0] * t, p[1] - a[1] - u[1] * t); };
+    for (let i = E.S.length - 1; i >= 0; i--) { const k = E.S[i]; let hit = false;
+      if (k.t === 'tx') { const z = k.z || .026, w = String(k.s).length * z * .6; hit = p[0] >= k.p[0][0] - tol && p[0] <= k.p[0][0] + w + tol && p[1] >= k.p[0][1] - z - tol && p[1] <= k.p[0][1] + tol; }
+      else if (k.t === 'rc') { const [a, b] = [k.p[0], k.p[k.p.length - 1]], Q = [a, [b[0], a[1]], b, [a[0], b[1]]]; hit = Q.some((q, j) => d2(p, q, Q[(j + 1) % 4]) < tol); }
+      else hit = k.p.some((q, j) => j && d2(p, k.p[j - 1], q) < tol) || (k.p.length === 1 && Math.hypot(p[0] - k.p[0][0], p[1] - k.p[0][1]) < tol);
+      if (hit) { E.S.splice(i, 1); E.dirty = true; annPaint(E); annBar(); return; } } };
+  c.onpointerdown = e => { const E = ANN.ed; if (!E) return; e.preventDefault(); const p = at(e);
+    if (E.tool === 'tx') { setTimeout(() => { const s = prompt('Texte de l\'annotation'); if (s && s.trim()) { E.S.push({ t: 'tx', c: E.col, p: [p], s: s.trim().slice(0, 200), z: .026 }); E.dirty = true; annPaint(E); annBar(); } }, 0); return; }
+    try { c.setPointerCapture(e.pointerId); } catch (err) {}
+    if (E.tool === 'gom') { E.erasing = true; erase(p); return; }
+    E.cur = { t: E.tool, c: E.col, w: .0035, p: [p, p] }; annPaint(E); };
+  c.onpointermove = e => { const E = ANN.ed; if (!E) return; const p = at(e); if (E.erasing) { erase(p); return; } if (!E.cur) return;
+    if (E.cur.t === 'pen') { const q = E.cur.p[E.cur.p.length - 1]; if (Math.hypot(p[0] - q[0], p[1] - q[1]) > .002) E.cur.p.push(p); } else E.cur.p[1] = p; annPaint(E); };
+  c.onpointerup = c.onpointercancel = () => { const E = ANN.ed; if (!E) return; E.erasing = false; const k = E.cur; E.cur = null; if (!k) return;
+    const P = k.p; if (k.t === 'pen' && P.length > 2) P.splice(0, 1); const big = Math.hypot(P[P.length - 1][0] - P[0][0], P[P.length - 1][1] - P[0][1]) > .004;
+    if (k.t === 'pen' || big) { k.p = P.map(q => [Math.round(q[0] * 1e4) / 1e4, Math.round(q[1] * 1e4) / 1e4]); E.S.push(k); E.dirty = true; } annPaint(E); annBar(); };
+  c.addEventListener('wheel', e => { if (ANN.ed) { e.preventDefault(); e.stopPropagation(); } }, { passive: false });
+}
+function annBar() {
+  const { b } = annEls(), E = ANN.ed, sh = ANN.show && ST.scenes.find(s => s.id === ANN.show.id);
+  if (!E && !sh) { b.hidden = true; return; } b.hidden = false;
+  if (!E) { b.innerHTML = `<b>Annotations</b><span class="hint0">${escH(sh.nom)}</span><button class="btn sm" data-a="edit">Modifier</button><button class="btn sm" data-a="png">PNG</button><button class="btn sm" data-a="hide" title="Masquer les annotations (elles reviennent avec l'onglet)">×</button>`; }
+  else b.innerHTML = `<b>Annoter</b>${ANN_T.map(([k, t]) => `<button class="btn sm${E.tool === k ? ' pri' : ''}" data-t="${k}">${t}</button>`).join('')}
+    <span class="annsw">${ANN_COL.map(c => `<button class="annc${E.col === c ? ' on' : ''}" data-c="${c}" style="background:${c}" title="Couleur" aria-label="Couleur ${c}"></button>`).join('')}</span>
+    <select class="btn sm" data-k="fond" title="Dessiner sur la vue 3D figée ou sur une page blanche"><option value="vue"${E.fond !== 'blanc' ? ' selected' : ''}>sur la vue</option><option value="blanc"${E.fond === 'blanc' ? ' selected' : ''}>tableau blanc</option></select>
+    <button class="btn sm" data-a="undo" title="Retirer le dernier trait (Ctrl+Z)"${E.S.length ? '' : ' disabled'}>↶</button><button class="btn sm" data-a="clr"${E.S.length ? '' : ' disabled'}>Tout effacer</button>
+    <button class="btn sm pri" data-a="save" title="Garder les annotations dans un onglet de vue, avec la maquette (partagé avec le projet)">Enregistrer${E.dirty ? ' •' : ''}</button><button class="btn sm" data-a="png">PNG</button><button class="btn sm" data-a="x">Fermer</button>`;
+  b.onclick = e => { const t = e.target.closest('button'); if (!t) return; const E2 = ANN.ed;
+    if (t.dataset.t) { E2.tool = t.dataset.t; annBar(); return; } if (t.dataset.c) { E2.col = t.dataset.c; annBar(); return; }
+    const a = t.dataset.a; if (a === 'edit') annStart(ANN.show.id); else if (a === 'hide') annHide(); else if (a === 'png') annPNG();
+    else if (a === 'undo') { E2.S.pop(); E2.dirty = true; annPaint(E2); annBar(); } else if (a === 'clr') { if (!confirm('Effacer toutes les annotations ?')) return; E2.S = []; E2.dirty = true; annPaint(E2); annBar(); }
+    else if (a === 'save') annSave(); else if (a === 'x') annClose(); };
+  b.onchange = e => { if (e.target.dataset.k === 'fond' && ANN.ed) { ANN.ed.fond = e.target.value; ANN.ed.dirty = true; annPaint(ANN.ed); annBar(); } };
+}
+function annStart(id) {
+  if (ANN.ed) return; if (ST.ctx) exitGroup(true); cancelTool(); const sc = id && ST.scenes.find(s => s.id === id && s.ann);
+  if (sc && ANN.show && ANN.show.id !== id) annHide();
+  document.querySelectorAll('aside.vpanel').forEach(x => { x.hidden = true; });
+  ANN.ed = { S: sc ? JSON.parse(JSON.stringify(sc.ann.S || [])) : [], fond: sc ? sc.ann.fond || 'vue' : 'vue', id: sc ? sc.id : null, tool: 'pen', col: ANN_COL[0], cam: sc && ANN.show ? sc.cam : camJSON(), dirty: false };
+  ANN.show = null; const { c } = annEls(); c.classList.add('ed'); annPaint(ANN.ed); annBar();
+  setStatus('Annoter : la vue est figée pendant le dessin ; Enregistrer garde les annotations dans un onglet de vue'); return ANN.ed;
+}
+function annCompose(W2, H2, A) {
+  const W = view.clientWidth, H = view.clientHeight, k = Math.max(W2 / W, H2 / H), ox = (W2 - W * k) / 2, oy = (H2 - H * k) / 2, c = document.createElement('canvas'); c.width = W2; c.height = H2; const g = c.getContext('2d');
+  g.fillStyle = '#fff'; g.fillRect(0, 0, W2, H2);
+  if (A.fond !== 'blanc') { const keep = [hoverObj, rubberObj, guideObj, selObj].filter(Boolean); keep.forEach(o => o.visible = false); renderer.render(scene, camera); g.drawImage(cv, ox, oy, W * k, H * k); keep.forEach(o => o.visible = true); req(); }
+  g.setTransform(k, 0, 0, k, ox, oy); for (const s of A.S || []) annStroke(g, s, H); return c;
+}
+function annSave() {
+  const E = ANN.ed; if (!E) return; const ann = { fond: E.fond, S: E.S, date: new Date().toISOString() }; let sc = E.id && ST.scenes.find(s => s.id === E.id), img = null;
+  try { img = annCompose(160, 100, E).toDataURL('image/jpeg', .62); } catch (err) {}
+  if (sc) { sc.ann = ann; sc.img = img; } else { sc = { id: newId(), nom: uniqName('Réunion du ' + new Date().toLocaleDateString('fr-FR')), cam: E.cam, st: sceneState(), img, ann }; ST.scenes.push(sc); E.id = sc.id; }
+  ST.scene = sc.id; ST.dirty = false; E.dirty = false; renderScenes(); save(); annBar();
+  setStatus(`Annotations enregistrées dans l'onglet « ${sc.nom} »${HAS_LINK && PR.rid !== LIBRE ? ', partagées avec le projet' : ''} ; Mise en page › + Fenêtre pour les poser sur une planche`, 'ok'); return sc;
+}
+function annClose(force) {
+  const E = ANN.ed; if (!E) return true; if (E.dirty && !force && !confirm('Fermer sans enregistrer les annotations ?')) return false;
+  const { c } = annEls(); c.classList.remove('ed'); ANN.ed = null; const sc = E.id && ST.scenes.find(s => s.id === E.id && s.ann);
+  if (sc) annShow(sc); else { annPaint(null); annBar(); } setStatus(''); cv.focus(); return true;
+}
+function annShow(sc) { if (ANN.ed || !sc || !sc.ann) return; ANN.show = { id: sc.id, p: camera.position.clone(), q: camera.quaternion.clone() }; annPaint(sc.ann); annBar(); }
+function annHide() { if (ANN.ed) return; ANN.show = null; annPaint(null); annBar(); }
+function annPNG() {
+  const A = ANN.ed || (ANN.show && (ST.scenes.find(s => s.id === ANN.show.id) || {}).ann); if (!A) return; const W = view.clientWidth, H = view.clientHeight, k = Math.min(2, 3000 / W);
+  const nom = ((ANN.ed && ANN.ed.id) || (ANN.show && ANN.show.id)) ? (ST.scenes.find(s => s.id === ((ANN.ed && ANN.ed.id) || ANN.show.id)) || {}).nom : 'annotations';
+  annCompose(Math.round(W * k), Math.round(H * k), A).toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `TerraModel ${nom || 'annotations'} ${stamp()}.png`.replace(/[\\/:*?"<>|]/g, '-'); document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000); setStatus('Image annotée enregistrée (PNG)', 'ok'); }, 'image/png');
+}
+
+(function init18() {
+  for (const id of ['bAnn', 'bAnnM']) { const b = $('#' + id); if (b) b.onclick = () => { annStart(); }; }
+  // onglet d'une vue annotée : les annotations reviennent une fois la vue en place
+  const sg = sceneGo; sceneGo = function (id) { if (ANN.ed && !annClose()) return; if (ANN.show) annHide(); const r = sg.apply(this, arguments), sc = ST.scenes.find(s => s.id === id);
+    if (sc && sc.ann) { const t0 = performance.now(), f = () => { if (camBusy && performance.now() - t0 < 3000) { requestAnimationFrame(f); return; } annShow(sc); }; requestAnimationFrame(f); } return r; };
+  // elles disparaissent dès que le point de vue change
+  const pr = preRender; preRender = function () { pr(); if (ANN.show && !ANN.ed && (camera.position.distanceTo(ANN.show.p) > 1e-4 || camera.quaternion.angleTo(ANN.show.q) > 1e-4)) annHide(); };
+  addEventListener('resize', () => setTimeout(() => { if (ANN.ed) annPaint(ANN.ed); else if (ANN.show) { const sc = ST.scenes.find(s => s.id === ANN.show.id); if (sc) annPaint(sc.ann); } }, 60));
+  addEventListener('keydown', e => { if (!ANN.ed) return; if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return; e.stopPropagation();
+    if (e.key === 'Escape') { e.preventDefault(); annClose(); } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); ANN.ed.S.pop(); ANN.ed.dirty = true; annPaint(ANN.ed); annBar(); }
+    else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); annSave(); } }, true);
+  // fenêtre sans échelle (chiffres, ensoleillement, vue annotée) : réglages d'échelle et de cadrage masqués
+  const mp = mepPanel; mepPanel = function () { mp.apply(this, arguments); const el = $('#mepP'); if (!el || el.hidden || !MEPSEL || !MEPSEL.vp) return; const E = mepOf(), pg = E.pages.find(p => p.id === MEPSEL.pg), vp = pg && pg.vps.find(v => v.id === MEPSEL.vp); if (!vp) return;
+    const v = vpView(vp); if (!v.sp || v.sp === 'rec') return; const ech = el.querySelector('select[data-k=ech]'); if (ech) { ech.hidden = true; if (ech.previousElementSibling && ech.previousElementSibling.textContent.trim() === '1:') ech.previousElementSibling.hidden = true; }
+    for (const q of ['[data-a=fit]', '[data-a=here]']) { const x = el.querySelector(q); if (x) x.hidden = true; } const nd = el.querySelector('[data-k=nord]'); if (nd) nd.closest('label').hidden = true;
+    if (v.sp === 'ens' || v.sp === 'chif') { const r = el.querySelector('[data-a=fit]'); if (r) r.parentNode.insertAdjacentHTML('beforeend', `<span class="hint0">${v.sp === 'ens' ? 'Calculé à l\'export du PDF (quelques secondes par date)' : 'Valeurs reprises à l\'export du PDF'}</span>`); } };
+  window.TM18 = { chifRows, recData, envFromModel, spFit, mepPrep, presPage, annStart, annSave, annClose, annShow, annHide, annCompose, annPNG, get ann() { return ANN; }, get mepx() { return MEPX; } };
 })();
 
 </script>
