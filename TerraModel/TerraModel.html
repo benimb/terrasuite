@@ -6666,7 +6666,7 @@ function dockOthers(cb) { if (!dockOn()) document.querySelectorAll('aside.vpanel
   const chip = document.createElement('div'); chip.id = 'realChip'; chip.hidden = true; chip.innerHTML = '<b>Rendu réaliste</b><span class="bar"><i></i></span><span class="n"></span><button class="btn sm" data-c="set">Réglages</button><button class="btn sm" data-c="save">Enregistrer</button><button class="btn sm" data-c="stop">Fermer</button>'; view.appendChild(chip);
   const shown = () => !!(REN.cnv && !REN.cnv.hidden);
   const realOff = () => { REAL.live = false; if (shown() || REN.on) renClose(); syncSeg(); };
-  const realOn = async () => { REAL.live = true; syncSeg(); const ok = await renStart(); if (ok === false && !REN.on && !shown()) { REAL.live = false; } syncSeg(); };
+  const realOn = () => { REAL.live = true; REAL.moved = 0; syncSeg(); renStart().then(ok => { if (ok === false && !REN.on && !shown() && !renCfg().suivre) REAL.live = false; syncSeg(); }); };
   function syncSeg() { const real = REAL.live || shown(); seg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.s === 'real' ? real : (!real && b.dataset.s === ST.style))); }
   seg.addEventListener('click', e => { const b = e.target.closest('button[data-s]'); if (!b) return; const s = b.dataset.s; if (s === 'real') { if (REAL.live || shown()) realOff(); else realOn(); } else { if (REAL.live || shown()) realOff(); setStyle(s); syncSeg(); } cv.focus(); });
   chip.addEventListener('click', e => { const b = e.target.closest('button[data-c]'); if (!b) return; const c = b.dataset.c; if (c === 'set') { if ($('#renP').hidden) renOpen(); } else if (c === 'save') { renSave().then(ok => { if (ok) setStatus('Image enregistrée (PNG)', 'ok'); }); } else if (c === 'stop') realOff(); });
@@ -6674,7 +6674,7 @@ function dockOthers(cb) { if (!dockOn()) document.querySelectorAll('aside.vpanel
 
   /* option « Continuer quand la vue bouge », dans le panneau du rendu */
   const rp = renPanel; renPanel = function () { const r = rp.apply(this, arguments); const el = $('#renP'); if (el && !el.hidden && !el.querySelector('[data-k="suivre"]')) { const t = el.querySelector('table.nivt tbody'); if (t) { const tr = document.createElement('tr'); tr.innerHTML = `<th>Vue qui bouge</th><td><label title="Le calcul reprend dès que la vue s'arrête : pratique pour chercher un point de vue, mais chaque reprise recommence le calcul"><input type="checkbox" data-k="suivre"${renCfg().suivre ? ' checked' : ''}> Continuer le rendu (plus lent)</label></td>`; t.appendChild(tr); } } return r; };
-  const rs = renStart; renStart = async function () { REAL.key = camKey(); return rs.apply(this, arguments); };
+  const rs = renStart; renStart = async function () { REAL.key = camKey(); REAL.pending = true; const t = setInterval(() => { if (REN.on) { REAL.pending = false; clearInterval(t); } }, 100); try { return await rs.apply(this, arguments); } finally { REAL.pending = false; clearInterval(t); } };
   const camKey = () => { const c = camera; if (!c) return ''; return [...c.position.toArray(), ...c.quaternion.toArray(), c.zoom || 1].map(v => (+v).toFixed(3)).join(','); };
   // vue qui bouge pendant le rendu : fermé (par défaut) ou repris quand la vue s'arrête
   setInterval(() => {
@@ -6683,8 +6683,8 @@ function dockOthers(cb) { if (!dockOn()) document.querySelectorAll('aside.vpanel
     if (REAL.live && !REN.batch) {
       const k = camKey();
       if (k !== REAL.key) { REAL.key = k; REAL.moved = performance.now(); if (vis || REN.on) { if (follow) { renStop(true); REN.cnv.hidden = true; REN.done = false; } else { REAL.live = false; renClose(); } } }
-      else if (follow && !vis && !REN.on && REAL.moved && performance.now() - REAL.moved > 600) { REAL.moved = 0; renStart(); }
-      else if (!follow && !vis && !REN.on && !REAL.moved) REAL.live = false;
+      else if (follow && !vis && !REN.on && !REAL.pending && REAL.moved && performance.now() - REAL.moved > 600) { REAL.moved = 0; renStart(); }
+      else if (!follow && !vis && !REN.on && !REAL.pending) REAL.live = false;
     }
     // bandeau d'avancement
     const on = vis || (REAL.live && REN.on); chip.hidden = !on || !$('#renP').hidden;
