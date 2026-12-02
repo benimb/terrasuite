@@ -66,6 +66,17 @@ function renTan(P, U, Nn) { const t = new Float32Array(P.length / 3 * 4);
     const c = [n[1] * T3[2] - n[2] * T3[1], n[2] * T3[0] - n[0] * T3[2], n[0] * T3[1] - n[1] * T3[0]], w = c[0] * B3[0] + c[1] * B3[1] + c[2] * B3[2] < 0 ? -1 : 1;
     for (let v = 0; v < 3; v++) t.set([...T3, w], (i * 3 + v) * 4); }
   return t; }
+/* ciel des reflets : dégradé, nuages doux, horizon et sol sombre (sans horizon, un métal ou une vitre ne renvoient qu'une teinte unie) */
+window.RENENV = null;
+function renEnv(T) { if (RENENV) return RENENV; const W = 512, H = 256, d = new Float32Array(W * H * 4), rnd = renRnd(4242), oct = [];
+  for (let o = 0; o < 4; o++) { const n = 8 << o, g = new Float32Array((n + 1) * (n / 2 + 1)); for (let i = 0; i < g.length; i++) g[i] = rnd(); oct.push([n, g]); }
+  const vn = (u, v) => { let s = 0, a = 0.5; for (const [n, g] of oct) { const m = n / 2, x = u * n, y = v * m, i = Math.floor(x), j = Math.floor(y), fx = x - i, fy = y - j, G = (a2, b2) => g[Math.min(m, b2) * (n + 1) + (a2 % n)]; s += a * ((G(i, j) * (1 - fx) + G(i + 1, j) * fx) * (1 - fy) + (G(i, j + 1) * (1 - fx) + G(i + 1, j + 1) * fx) * fy); a /= 2; } return s; };
+  const mix = (a, b, t) => a.map((v, k) => v + (b[k] - v) * t), Z = [0.25, 0.45, 0.78], HZ = [0.86, 0.9, 0.93], G0 = [0.42, 0.40, 0.36], G1 = [0.2, 0.19, 0.17];
+  for (let j = 0; j < H; j++) { const el = (j / (H - 1) - 0.5) * Math.PI; for (let i = 0; i < W; i++) { let c;
+      if (el >= 0) { c = mix(HZ, Z, Math.pow(Math.sin(el), 0.55)); const cl = Math.max(0, vn(i / W, j / H) - 0.52) * 2.2 * Math.min(1, el * 6); c = mix(c, [0.97, 0.97, 0.98], Math.min(0.85, cl)); }
+      else c = mix(G0, G1, Math.min(1, -el * 2.5));
+      const p = (j * W + i) * 4; d[p] = c[0]; d[p + 1] = c[1]; d[p + 2] = c[2]; d[p + 3] = 1; } }
+  const t = new T.DataTexture(d, W, H, T.RGBAFormat, T.FloatType); t.mapping = T.EquirectangularReflectionMapping; t.wrapS = T.RepeatWrapping; t.magFilter = t.minFilter = T.LinearFilter; t.needsUpdate = true; RENENV = t; return t; }
 async function renMat(T, id) {
   const d = id ? matOf(rootM(), id) : null, nom = (String(id || '') + ' ' + (d && d.nom || '')).toLowerCase(), m = new T.MeshPhysicalMaterial({ color: d ? d.c : '#EEEAE2', roughness: 0.85, metalness: 0, side: T.DoubleSide });
   let rep = null;
@@ -87,7 +98,7 @@ async function renMat(T, id) {
   if (K && renCfg().motifs !== false) { const P = renProc(T, K, d ? d.c : '#cccccc'); m.map = P.map; m.normalMap = P.normalMap; m.roughnessMap = P.roughnessMap; m.roughness = 1; m.color.set('#ffffff'); rep = P.rep; }
   return { m, rep };
 }
-function renScene(T, opt) {
+async function renScene(T, opt) {
   const c = renCfg(), sc = new T.Scene(), root = new T.Group(); root.name = 'TerraModel'; root.rotation.x = -Math.PI / 2; sc.add(root);
   const src = { ...M, G: Object.fromEntries(Object.entries(M.G || {}).filter(([, g]) => !g.plu && !g.prog)) }, m = flatModel(visModel(src)), by = new Map();
   for (const k in m.f) { const f = m.f[k]; if (f.hid) continue; const id = f.m || ''; if (!by.has(id)) by.set(id, []); by.get(id).push(k); }
@@ -100,7 +111,7 @@ function renScene(T, opt) {
   if (!isFinite(lo[0])) return null; const ctr = [0, 1, 2].map(i => (lo[i] + hi[i]) / 2), rad = Math.max(5, Math.hypot(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]) / 2);
   if (c.sol && !hasTer && !(opt && opt.gltf)) { const g = new T.Mesh(new T.PlaneGeometry(rad * 40, rad * 40), new T.MeshPhysicalMaterial({ color: '#CFCBC2', roughness: 1 })); g.position.set(ctr[0], ctr[1], lo[2] - 0.003); g.name = 'Sol'; root.add(g); }
   const sun = c.soleil ? renSun() : null; if (sun) { const L = new T.DirectionalLight('#FFF3E0', 2.6 * Math.min(1, 0.4 + Math.sin(sun.alt) * 1.3)); L.name = 'Soleil'; L.position.set(...ctr.map((v, i) => v + sun.dir[i] * rad * 4)); L.target.position.set(...ctr); root.add(L, L.target); }
-  const sky = new REN.lib.GradientEquirectTexture(); sky.topColor.set('#6FA3DA'); sky.bottomColor.set('#E9E6DF'); sky.exponent = 2; sky.update(); sc.environment = sky; sc.environmentIntensity = sun ? 0.55 : 1.1;
+  const sky = new REN.lib.GradientEquirectTexture(); sky.topColor.set('#6FA3DA'); sky.bottomColor.set('#E9E6DF'); sky.exponent = 2; sky.update(); sc.environment = renEnv(T); sc.environmentIntensity = sun ? 0.6 : 1.15;
   sc.background = c.fond === 'blanc' ? new T.Color('#ffffff') : sky; sc.backgroundIntensity = 1;
   return { sc, root, ctr, rad };
 }
