@@ -1488,7 +1488,7 @@ function levelNum(t) { t = String(t || '').toLowerCase().replace(/\s/g, ''); if 
 
 </script>
 <script>
-const APP_VERSION = '0.34.1';
+const APP_VERSION = '0.35';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const NF2 = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 /* unités : la maquette est en mètres ; les longueurs s'affichent et se saisissent dans l'unité choisie (m, cm, mm) ; surfaces en m², volumes en m³ */
@@ -3372,7 +3372,7 @@ async function showHome(on) {
   { const el = $('#scenes'); renderScenes();
     el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'sAdd') sceneAdd(); else if (b.id === 'sMgr') openPanel(); else if (b.classList.contains('supd')) sceneAct(b.dataset.id, 'upd'); else { const id = b.closest('.stab').dataset.id; if (b.dataset.a) sceneAct(id, b.dataset.a); else if (e.detail === 2) sceneAct(id, 'ren'); else if (e.detail < 2) sceneGo(id); } cv.focus(); }); }
   $('#bCenter').onclick = centerView;
-  const panes = ['dispP', 'nivP', 'sunP', 'compP', 'imgP', 'matP', 'structP', 'solP', 'envP', 'bgP', 'texP', 'mepP'], toggle = (id, fn) => { const p = $('#' + id); const was = p.hidden; panes.forEach(x => $('#' + x).hidden = true); p.hidden = !was; fn(); };
+  const panes = ['dispP', 'nivP', 'sunP', 'compP', 'imgP', 'matP', 'structP', 'solP', 'envP', 'bgP', 'texP', 'mepP'], toggle = (id, fn) => { const p = $('#' + id); const was = p.hidden; if (!dockOn()) panes.forEach(x => $('#' + x).hidden = true); p.hidden = !was; fn(); };
   $('#bImg').onclick = () => toggle('imgP', imgPanel); $('#bSun').onclick = () => toggle('sunP', sunPanel); $('#bComp').onclick = () => toggle('compP', compPanel);
   $('#bDxf').onclick = () => { exportDXF2D(); cv.focus(); }; $('#bPaste').onclick = () => { startPaste(getClip()); cv.focus(); }; $('#bPasteH').onclick = () => { pasteInPlace(); cv.focus(); }; pasteBtns();
   window.addEventListener('storage', e => { if (e.key === CLIP_KEY) { CLIP = null; pasteBtns(); } });
@@ -5327,7 +5327,7 @@ function scrRun(code) {
 }
 
 /* ================= branchements ================= */
-function p11Open(id) { document.querySelectorAll('aside.vpanel').forEach(a => { if (a.id !== 'vpanel' && a.id !== id) a.hidden = true; }); $('#' + id).hidden = false; ({ dynP: dynPanel, libP: libPanel, scrP: scrPanel })[id](); if (id === 'libP') libPull(); }
+function p11Open(id) { dockOthers(a => { if (a.id !== 'vpanel' && a.id !== id) a.hidden = true; }); $('#' + id).hidden = false; ({ dynP: dynPanel, libP: libPanel, scrP: scrPanel })[id](); if (id === 'libP') libPull(); }
 (function init11() {
   const w = (id, fn) => { const b = $('#' + id); if (b) b.onclick = () => { fn(); cv.focus(); }; };
   w('bPhoto', phNew); w('bDyn', () => p11Open('dynP')); w('bLib', () => p11Open('libP')); w('bScr', () => p11Open('scrP'));
@@ -5397,7 +5397,7 @@ function calRename(a, b) {
   for (const sc of ST.scenes) if (sc.st && sc.st.tags && a in sc.st.tags) { sc.st.tags[b] = sc.st.tags[a]; delete sc.st.tags[a]; } save(); setStatus(`Calque renommé : « ${b} »`, 'ok');
 }
 (function init12() {
-  const open = () => { document.querySelectorAll('aside.vpanel').forEach(x => { if (x.id !== 'vpanel' && x.id !== 'calP') x.hidden = true; }); $('#calP').hidden = false; calPanel(); cv.focus(); };
+  const open = () => { dockOthers(x => { if (x.id !== 'vpanel' && x.id !== 'calP') x.hidden = true; }); $('#calP').hidden = false; calPanel(); cv.focus(); };
   for (const id of ['bCal', 'bCalM']) { const b = $('#' + id); if (b) b.onclick = open; }
   const sb = selBar; selBar = function () { sb.apply(this, arguments); calPanel(); };
   window.TM12 = { calPanel, calRename, layColor, open };
@@ -5528,7 +5528,7 @@ function vrCsv() { const L = (M.vars && M.vars.L) || [], q = vrQ(), c = v => '"'
   const blob = new Blob(['﻿' + rows.map(r => r.map(c).join(';')).join('\r\n')], { type: 'text/csv;charset=utf-8' }), a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = (PR.projet ? projLabel(PR.projet) : 'maquette') + ' - variantes.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
 async function vrOpen() {
   if (ST.ctx) { setStatus('Fermez d\'abord le groupe ouvert'); return; }
-  document.querySelectorAll('aside.vpanel').forEach(x => { if (x.id !== 'vpanel') x.hidden = true; }); const el = $('#varP'); el.hidden = false;
+  dockOthers(x => { if (x.id !== 'vpanel') x.hidden = true; }); const el = $('#varP'); el.hidden = false;
   if (!ENVS.P) { panel('varP', '<div class="vhead"><b>Variantes de volumes</b></div><div class="hint0">Lecture de la parcelle et des règles du PLU…</div>'); await envPrepare(); }
   await vrEstLoad();
   vrPanel(); cv.focus();
@@ -5538,7 +5538,7 @@ async function vrOpen() {
   // bouton dans le panneau de l'enveloppe
   const ep = envPanel; envPanel = function () { ep.apply(this, arguments); vrPanel(); const el = $('#envP'); if (!el || el.hidden || !ENVS.P) return; const r = el.querySelector('.r'); if (r && !r.querySelector('[data-a="vars"]')) { const b = document.createElement('button'); b.className = 'btn sm'; b.dataset.a = 'vars'; b.textContent = 'Variantes de volumes…'; b.onclick = ev => { ev.stopPropagation(); vrOpen(); }; r.appendChild(b); } };
   // un autre panneau qui s'ouvre referme celui des variantes (les panneaux plus anciens ne connaissent pas varP)
-  const vp = $('#varP'); if (vp && window.MutationObserver) new MutationObserver(L => { if (vp.hidden) return; for (const r of L) if (r.target !== vp && r.target.classList && r.target.classList.contains('vpanel') && r.target.id !== 'vpanel' && !r.target.hidden) { vp.hidden = true; return; } })
+  const vp = $('#varP'); if (vp && window.MutationObserver) new MutationObserver(L => { if (vp.hidden || dockOn()) return; for (const r of L) if (r.target !== vp && r.target.classList && r.target.classList.contains('vpanel') && r.target.id !== 'vpanel' && !r.target.hidden) { vp.hidden = true; return; } })
     .observe(document.body, { subtree: true, attributes: true, attributeFilter: ['hidden'] });
   window.TM13 = { vrOpen, vrPanel, vrShow, vrKeep, vrRetain, vrFree, vrDel, vrParams, vrInd, vrRun };
 })();
@@ -5648,7 +5648,7 @@ function ensPanel() {
   el.onchange = ev => { const k = ev.target.dataset.k; if (!k) return; const R0 = rootM(), v = k === 'sol' ? ev.target.checked : k === 'cad' ? ev.target.value : parseFloat(String(ev.target.value).replace(',', '.')); if (k !== 'sol' && k !== 'cad' && !(v >= 0)) return; R0.ens = { ...ensCfg(), [k]: v }; save();
     if (ENS.res && k === 'seuil') ENS.res.st = ensStats(ENS.res.S, ENS.res.H, ENS.res.H0, v); ensPanel(); };
 }
-function ensOpen() { if (ST.ctx) { setStatus('Fermez d\'abord le groupe ouvert'); return; } document.querySelectorAll('aside.vpanel').forEach(x => { if (x.id !== 'vpanel') x.hidden = true; }); $('#ensP').hidden = false; ensPanel(); cv.focus(); }
+function ensOpen() { if (ST.ctx) { setStatus('Fermez d\'abord le groupe ouvert'); return; } dockOthers(x => { if (x.id !== 'vpanel') x.hidden = true; }); $('#ensP').hidden = false; ensPanel(); cv.focus(); }
 
 /* ================= Indicateurs en direct : bandeau sur la vue quand une enveloppe du PLU existe ================= */
 /* emprise, plancher brut et niveaux de la maquette, comparés à l'enveloppe du PLU (bandeau, chiffres de la mise en page) */
@@ -5870,7 +5870,7 @@ function renPanel() {
     else if (a === 'all') renAll(); else if (a === 'gltf') renGLTF(); else if (a === 'sun') { el.hidden = true; renClose(); $('#sunP').hidden = false; sunPanel(); } };
   el.onchange = ev => { const k = ev.target.dataset.k; if (!k) return; const R0 = rootM(); R0.ren = { ...renCfg(), [k]: ev.target.type === 'checkbox' ? ev.target.checked : ev.target.value }; save(); renPanel(); };
 }
-function renOpen() { if (ST.ctx) { setStatus('Fermez d\'abord le groupe ouvert'); return; } document.querySelectorAll('aside.vpanel').forEach(x => { if (x.id !== 'vpanel') x.hidden = true; }); $('#renP').hidden = false; renPanel(); cv.focus(); }
+function renOpen() { if (ST.ctx) { setStatus('Fermez d\'abord le groupe ouvert'); return; } dockOthers(x => { if (x.id !== 'vpanel') x.hidden = true; }); $('#renP').hidden = false; renPanel(); cv.focus(); }
 (function init15() {
   for (const id of ['bRen', 'bRenM']) { const b = $('#' + id); if (b) b.onclick = renOpen; }
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && REN.cnv && !REN.cnv.hidden) renClose(); }, true);
@@ -6009,7 +6009,7 @@ function pgPanel() {
 function pgEdit(fn) { const L2 = JSON.parse(JSON.stringify(PG.L)); fn(L2); doOp(m => { m.prog = { ...(m.prog || {}), locaux: L2, date: new Date().toISOString().slice(0, 10) }; }); PG.L = L2; pgPanel(); kpiLater(); }
 function pgImport() { const i = document.createElement('input'); i.type = 'file'; i.accept = '.json,application/json'; i.onchange = async () => { try { const j = JSON.parse(await i.files[0].text()), L2 = Array.isArray(j) ? j : j.locaux; if (!Array.isArray(L2)) throw new Error('pas de liste de locaux');
     doOp(m => { m.prog = { locaux: L2, titre: j.titre || '', date: j.date || new Date().toISOString().slice(0, 10) }; }); PG.L = L2; pgPanel(); kpiLater(); setStatus(`${L2.length} lignes de programme importées`, 'ok'); } catch (e) { setStatus('Import impossible : ' + e.message, 'err'); } }; i.click(); }
-async function pgOpen() { if (ST.ctx) { setStatus('Fermez d\'abord le groupe ouvert'); return; } document.querySelectorAll('aside.vpanel').forEach(x => { if (x.id !== 'vpanel') x.hidden = true; }); $('#progP').hidden = false; await pgLoad(); pgPanel(); cv.focus(); }
+async function pgOpen() { if (ST.ctx) { setStatus('Fermez d\'abord le groupe ouvert'); return; } dockOthers(x => { if (x.id !== 'vpanel') x.hidden = true; }); $('#progP').hidden = false; await pgLoad(); pgPanel(); cv.focus(); }
 
 (function init17() {
   for (const id of ['bProg']) { const b = $('#' + id); if (b) b.onclick = pgOpen; }
@@ -6272,7 +6272,7 @@ function annBar() {
 function annStart(id) {
   if (ANN.ed) return; if (ST.ctx) exitGroup(true); cancelTool(); const sc = id && ST.scenes.find(s => s.id === id && s.ann);
   if (sc && ANN.show && ANN.show.id !== id) annHide();
-  document.querySelectorAll('aside.vpanel').forEach(x => { x.hidden = true; });
+  dockOthers(x => { x.hidden = true; });
   ANN.ed = { S: sc ? JSON.parse(JSON.stringify(sc.ann.S || [])) : [], fond: sc ? sc.ann.fond || 'vue' : 'vue', id: sc ? sc.id : null, tool: 'pen', col: ANN_COL[0], cam: sc && ANN.show ? sc.cam : camJSON(), dirty: false };
   ANN.show = null; const { c } = annEls(); c.classList.add('ed'); annPaint(ANN.ed); annBar();
   setStatus('Annoter : la vue est figée pendant le dessin ; Enregistrer garde les annotations dans un onglet de vue'); return ANN.ed;
@@ -6457,7 +6457,7 @@ function batPanel() {
   el.onchange = ev => { const k = ev.target.dataset.k; if (!k) return; const v = ['mw', 'md', 'mt', 'mp'].includes(k) ? ev.target.value : parseFloat(String(ev.target.value).replace(',', '.')); if (typeof v === 'number' && !(v >= 0)) return;
     const R0 = rootM(); if (R0.bat) R0.bat[k] = v; else R0.batCfg = { ...(R0.batCfg || {}), [k]: v }; save(); };
 }
-function batOpen() { if (ST.ctx) exitGroup(true); document.querySelectorAll('aside.vpanel').forEach(x => { x.hidden = true; }); $('#batP').hidden = false; batPanel(); cv.focus(); }
+function batOpen() { if (ST.ctx) exitGroup(true); dockOthers(x => { x.hidden = true; }); $('#batP').hidden = false; batPanel(); cv.focus(); }
 
 (function init19() {
   if (!$('#batP')) $('#kpiB').insertAdjacentHTML('beforebegin', '<aside class="vpanel" id="batP" hidden aria-label="Du volume au bâtiment"></aside>');
@@ -6540,7 +6540,7 @@ function chPanel() {
   el.onchange = ev => { const t = ev.target; if (t.dataset.ok) { doOp(m => { m.chain = { ...(m.chain || {}), ok: { ...((m.chain || {}).ok || {}), [t.dataset.ok]: t.checked } }; }); chPanel(); }
     else if (t.dataset.k === 'force') { doOp(m => { m.chain = { ok: {}, ...(m.chain || {}), force: t.checked }; }); chPanel(); } };
 }
-async function chOpen() { if (ST.ctx) exitGroup(true); document.querySelectorAll('aside.vpanel').forEach(x => { x.hidden = true; }); $('#chainP').hidden = false; await pgLoad(); chPanel(); cv.focus(); }
+async function chOpen() { if (ST.ctx) exitGroup(true); dockOthers(x => { x.hidden = true; }); $('#chainP').hidden = false; await pgLoad(); chPanel(); cv.focus(); }
 
 (function init20() {
   if (!$('#chainP')) $('#kpiB').insertAdjacentHTML('beforebegin', '<aside class="vpanel" id="chainP" hidden aria-label="Mise à jour en chaîne"></aside>');
@@ -6550,6 +6550,151 @@ async function chOpen() { if (ST.ctx) exitGroup(true); document.querySelectorAll
   // programme modifié depuis la dernière mise à jour : signalé à l'ouverture
   setTimeout(async () => { try { const c = rootM().chain; if (!c || !c.pg) return; await pgLoad(); if (c.pg !== chPg()) setStatus('Le programme a changé depuis la dernière mise à jour : Plus › Mise à jour en chaîne'); } catch (e) {} }, 2500);
   window.TM20 = { chRun, chState, chFitVariant, chOpen, chPanel, chPg, chVol };
+})();
+
+
+/* ================= TerraModel 0.35 : panneaux ancrés à droite, tous les outils visibles, rendu réaliste dans l'affichage =================
+   Écran large (900 px et plus) : les panneaux quittent la vue et s'empilent dans une colonne à droite, plusieurs à la fois ; une barre d'icônes
+   les ouvre et les ferme ; les panneaux ouverts sont repris à la séance suivante. Les outils de dessin, de modification et de mesure sont tous
+   dans la barre de gauche (sur deux colonnes). Barre de la vue : styles d'affichage, dont « Réaliste » qui lance le rendu sur place.
+   Rendu réaliste et vue qui bouge : par défaut le rendu se ferme ; option « Continuer quand la vue bouge » : il reprend dès que la vue s'arrête.
+   Écran étroit (téléphone) : panneaux en volet du bas, un à la fois, comme avant ; bouton « Réaliste » dans la barre de la vue. */
+function dockOn() { return !!(window.DOCK && window.DOCK.on); }
+function dockOthers(cb) { if (!dockOn()) document.querySelectorAll('aside.vpanel').forEach(cb); }
+(function init35() {
+  const DOCK = window.DOCK = { on: false }, DK = 'terramodel-panneaux', REAL = window.REAL = { live: false, key: '', moved: 0 };
+  const view = $('#view'), work = $('.work'), wide = window.matchMedia('(min-width: 900px)').matches;
+  const css = document.createElement('style'); css.textContent = `
+#dock{width:330px;flex:none;overflow:auto;background:var(--sunk);border-left:1px solid var(--line);display:flex;flex-direction:column}
+#dock.empty{display:none}
+#dock>.vpanel{position:static;inset:auto;width:auto;max-height:none;overflow:visible;box-shadow:none;border:0;border-bottom:1px solid var(--line);border-radius:0;z-index:auto;flex:none;background:var(--panel)}
+#rail{width:60px;flex:none;overflow-y:auto;background:var(--panel);border-left:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0}
+#rail button{width:52px;min-height:44px;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--ink);font:inherit;font-size:10px;line-height:1.1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:4px 0;cursor:pointer}
+#rail button:hover{background:var(--sunk)}
+#rail button.on{border-color:var(--accent);background:var(--accent-soft)}
+#rail .sep{width:34px;height:1px;background:var(--line);margin:4px 0;flex:none}
+#rail svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tools.grid2{display:grid;grid-template-columns:repeat(2,52px);gap:2px;align-content:start;padding:6px 5px}
+.tools.grid2 .tb{width:52px;height:46px}
+.tools.grid2 .sep,.tools.grid2 .dd{grid-column:1/-1}
+.tools.grid2 .sep{margin:3px 2px}
+.vseg{display:flex;border:1px solid var(--line);border-radius:7px;overflow:hidden;background:var(--panel)}
+.vseg button{border:0;border-right:1px solid var(--line2);background:var(--panel);color:var(--ink);font:inherit;font-size:12px;padding:0 9px;min-height:30px;cursor:pointer}
+.vseg button:last-child{border-right:0}
+.vseg button.on{background:var(--accent-soft);font-weight:600}
+.vseg button.real.on{background:var(--accent);color:var(--accent-ink)}
+#realChip{position:absolute;left:10px;bottom:10px;z-index:4;display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:12px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+#realChip[hidden]{display:none}
+#realChip .bar{width:120px;height:5px;border-radius:3px;background:var(--line2)}
+#realChip .bar i{display:block;height:5px;border-radius:3px;background:var(--accent)}`;
+  document.head.appendChild(css);
+
+  /* ---- outils : tous dans la barre de gauche sur écran large ---- */
+  if (wide) {
+    const nav = $('.tools'), dd = $('#ddMore'), mv = $('#mMore');
+    if (nav && dd && mv) {
+      const take = sel => [...mv.querySelectorAll(sel)].map(b => { b.classList.remove('mt'); b.classList.add('tb'); const sp = b.querySelector('span'); if (sp) sp.classList.add('lb'); return b; });
+      const after = (ref, list) => { let r = ref; for (const b of list) { r.after(b); r = b; } return r; };
+      const sep = () => { const d = document.createElement('div'); d.className = 'sep'; return d; };
+      const tr = take('[data-tool="arc"],[data-tool="poly"],[data-tool="arc3"],[data-tool="pie"],[data-tool="free"]');
+      const md = take('[data-tool="offset"],[data-tool="rotate"],[data-tool="scale"],[data-tool="follow"],[data-tool="axes"]');
+      const ms = take('[data-tool]'); // mesurer, annoter, naviguer : le reste des outils
+      const circ = nav.querySelector('[data-tool="circle"]'), mov = nav.querySelector('[data-tool="move"]');
+      if (circ) after(circ, tr); if (mov) after(mov, md);
+      const s1 = sep(); dd.before(s1); for (const b of ms) dd.before(b); dd.before(sep());
+      nav.classList.add('grid2'); const bm = $('#bMore'); if (bm) bm.title = 'Autres commandes : terrain, relief du site, annoter, solides…';
+    }
+  }
+
+  /* ---- panneaux ancrés à droite ---- */
+  const RAIL = [
+    ['Entité', 'structP', 'bStruct', '<circle cx="12" cy="12" r="8"/><path d="M12 11v5M12 8v.5"/>'],
+    ['Calques', 'calP', 'bCal', '<path d="M12 4l8 4-8 4-8-4z"/><path d="M4 12l8 4 8-4M4 16l8 4 8-4"/>'],
+    ['Compos.', 'compP', 'bComp', '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>'],
+    ['Biblio.', 'libP', 'bLib', '<path d="M5 4h4v16H5zM10 4h4v16h-4zM15 5l3.5-1 2.5 15-3.5 1z"/>'],
+    ['Paramét.', 'dynP', 'bDyn', '<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>'],
+    ['Niveaux', 'nivP', 'bNiv', '<path d="M4 6h16M4 12h16M4 18h16"/>'],
+    ['Vues', 'vpanel', null, '<rect x="3" y="6" width="14" height="12" rx="2"/><path d="M17 10l4-2v8l-4-2"/>'],
+    0,
+    ['Affich.', 'dispP', 'bDisp', '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'],
+    ['Ombres', 'sunP', 'bSun', '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/>'],
+    ['Ensoleil.', 'ensP', 'bEns', '<path d="M3 18h18M6 18a6 6 0 0 1 12 0"/><path d="M12 6V4M5.6 9.6L4.2 8.2M18.4 9.6l1.4-1.4"/>'],
+    ['Rendu', 'renP', 'bRen', '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="16" cy="9.5" r="1.8"/><path d="M3 17l5-5 4 4 3-3 6 6"/>'],
+    0,
+    ['PLU', 'envP', 'bEnv', '<path d="M4 20V9l8-5 8 5v11z" stroke-dasharray="3 2"/><path d="M9 20v-6h6v6"/>'],
+    ['Variantes', 'varP', 'bVar', '<rect x="3" y="10" width="6" height="10"/><rect x="11" y="5" width="4" height="15"/><rect x="17" y="13" width="4" height="7"/>'],
+    ['Program.', 'progP', 'bProg', '<rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 10h16M12 10v10"/>'],
+    ['Bâtir', 'batP', 'bBat', '<path d="M4 20h16M6 20V8h12v12M6 13h12M10 8v12"/>'],
+    ['Chaîne', 'chainP', 'bChain', '<path d="M9 15l6-6"/><path d="M11 6.5l1.5-1.5a4 4 0 0 1 6 6L17 12.5M13 17.5L11.5 19a4 4 0 0 1-6-6L7 11.5"/>'],
+    0,
+    ['Page', 'mepP', 'bMep', '<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M8 7h8M8 11h8M8 15h5"/>'],
+    ['Fond', 'bgP', 'bBg', '<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 15l5-4 5 4 3-2 5 3"/>'],
+    ['Solides', 'solP', 'bSolid', '<circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/>'],
+    ['Sable', 'sbxP', 'bSbx', '<path d="M3 17c3-6 6-6 9-2s6 1 9-4"/><path d="M3 20h18"/>'],
+    ['Scripts', 'scrP', 'bScr', '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 6l-2 12"/>']
+  ];
+  let rail = null, dock = null, rz = 0;
+  const saveOpen = () => { if (!dock) return; try { localStorage.setItem(DK, JSON.stringify([...dock.querySelectorAll(':scope > aside.vpanel')].filter(a => !a.hidden && RAIL.some(r => r && r[1] === a.id)).map(a => a.id))); } catch (e) {} };
+  const refresh = () => {
+    if (rail) rail.querySelectorAll('button[data-p]').forEach(b => { const p = $('#' + b.dataset.p); b.classList.toggle('on', !!p && !p.hidden); });
+    if (dock) { const any = [...dock.children].some(a => !a.hidden); if (dock.classList.contains('empty') === any) { dock.classList.toggle('empty', !any); clearTimeout(rz); rz = setTimeout(() => window.dispatchEvent(new Event('resize')), 30); } }
+  };
+  const openP = r => { const [, pid, opener] = r; if (pid === 'vpanel') { openPanel(true); return; } const b = opener && $('#' + opener); if (b) b.click(); };
+  const closeP = el => { const x = el.querySelector('[data-a="x"]') || (el.id === 'vpanel' && $('#vClose')); if (x) x.click(); else el.hidden = true; if (el.id === 'vpanel') openPanel(false); };
+  if (wide && view && work) {
+    DOCK.on = true;
+    dock = document.createElement('aside'); dock.id = 'dock'; dock.className = 'empty'; dock.setAttribute('aria-label', 'Panneaux ouverts');
+    rail = document.createElement('nav'); rail.id = 'rail'; rail.setAttribute('aria-label', 'Panneaux');
+    rail.innerHTML = RAIL.map(r => r ? `<button data-p="${r[1]}" title="${r[0]}" aria-label="${r[0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${r[3]}</svg><span>${r[0]}</span></button>` : '<div class="sep"></div>').join('');
+    view.after(dock); dock.after(rail);
+    view.querySelectorAll(':scope > aside.vpanel').forEach(a => dock.appendChild(a));
+    rail.addEventListener('click', e => { const b = e.target.closest('button[data-p]'); if (!b) return; const r = RAIL.find(x => x && x[1] === b.dataset.p), el = $('#' + b.dataset.p); if (!r || !el) return; if (!el.hidden) closeP(el); else openP(r); setTimeout(refresh, 0); cv.focus(); });
+    // panneau qui s'ouvre : en tête de la colonne
+    new MutationObserver(L => { let ch = false; for (const m of L) { const t = m.target; if (t.parentNode !== dock) continue; ch = true; if (!t.hidden && m.oldValue !== null) { dock.prepend(t); dock.scrollTop = 0; } } if (ch) { refresh(); saveOpen(); } })
+      .observe(dock, { subtree: true, attributes: true, attributeFilter: ['hidden'], attributeOldValue: true });
+    // panneaux des menus : repris par la barre d'icônes
+    ['bDispM', 'bCalM', 'bSunM', 'bEnsM'].forEach(id => { const b = $('#' + id); if (b) b.hidden = true; });
+    // séance précédente : panneaux rouverts
+    setTimeout(() => { let L = []; try { L = JSON.parse(localStorage.getItem(DK) || '[]'); } catch (e) {} for (const pid of L.slice().reverse()) { const r = RAIL.find(x => x && x[1] === pid), el = $('#' + pid); if (r && el && el.hidden) { try { openP(r); } catch (e) {} } } refresh(); }, 900);
+  }
+
+  /* ---- barre de la vue : styles d'affichage et rendu réaliste ---- */
+  const vb = $('.viewbar'), seg = document.createElement('div'); seg.className = 'vseg'; seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', "Style d'affichage");
+  const short = { mat: 'Matériaux', mono: 'Monochrome', xray: 'Rayons X', wire: 'Filaire', noedge: 'Sans arêtes' };
+  seg.innerHTML = (wide ? STYLES.filter(([k]) => k !== 'noedge').map(([k]) => `<button data-s="${k}">${short[k]}</button>`).join('') : '') + '<button data-s="real" class="real" title="Rendu réaliste par lancer de rayons, calculé sur place">Réaliste</button>';
+  if (vb) vb.prepend(seg);
+  const chip = document.createElement('div'); chip.id = 'realChip'; chip.hidden = true; chip.innerHTML = '<b>Rendu réaliste</b><span class="bar"><i></i></span><span class="n"></span><button class="btn sm" data-c="set">Réglages</button><button class="btn sm" data-c="save">Enregistrer</button><button class="btn sm" data-c="stop">Fermer</button>'; view.appendChild(chip);
+  const shown = () => !!(REN.cnv && !REN.cnv.hidden);
+  const realOff = () => { REAL.live = false; if (shown() || REN.on) renClose(); syncSeg(); };
+  const realOn = async () => { REAL.live = true; syncSeg(); const ok = await renStart(); if (ok === false && !REN.on && !shown()) { REAL.live = false; } syncSeg(); };
+  function syncSeg() { const real = REAL.live || shown(); seg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.s === 'real' ? real : (!real && b.dataset.s === ST.style))); }
+  seg.addEventListener('click', e => { const b = e.target.closest('button[data-s]'); if (!b) return; const s = b.dataset.s; if (s === 'real') { if (REAL.live || shown()) realOff(); else realOn(); } else { if (REAL.live || shown()) realOff(); setStyle(s); syncSeg(); } cv.focus(); });
+  chip.addEventListener('click', e => { const b = e.target.closest('button[data-c]'); if (!b) return; const c = b.dataset.c; if (c === 'set') { if ($('#renP').hidden) renOpen(); } else if (c === 'save') { renSave().then(ok => { if (ok) setStatus('Image enregistrée (PNG)', 'ok'); }); } else if (c === 'stop') realOff(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && (REAL.live || shown())) { REAL.live = false; setTimeout(syncSeg, 0); } }, true);
+
+  /* option « Continuer quand la vue bouge », dans le panneau du rendu */
+  const rp = renPanel; renPanel = function () { const r = rp.apply(this, arguments); const el = $('#renP'); if (el && !el.hidden && !el.querySelector('[data-k="suivre"]')) { const t = el.querySelector('table.nivt tbody'); if (t) { const tr = document.createElement('tr'); tr.innerHTML = `<th>Vue qui bouge</th><td><label title="Le calcul reprend dès que la vue s'arrête : pratique pour chercher un point de vue, mais chaque reprise recommence le calcul"><input type="checkbox" data-k="suivre"${renCfg().suivre ? ' checked' : ''}> Continuer le rendu (plus lent)</label></td>`; t.appendChild(tr); } } return r; };
+  const rs = renStart; renStart = async function () { REAL.key = camKey(); return rs.apply(this, arguments); };
+  const camKey = () => { const c = camera; if (!c) return ''; return [...c.position.toArray(), ...c.quaternion.toArray(), c.zoom || 1].map(v => (+v).toFixed(3)).join(','); };
+  // vue qui bouge pendant le rendu : fermé (par défaut) ou repris quand la vue s'arrête
+  setInterval(() => {
+    const vis = shown(), follow = !!renCfg().suivre;
+    if (REN.cnv) REN.cnv.style.pointerEvents = REAL.live && follow ? 'none' : '';
+    if (REAL.live && !REN.batch) {
+      const k = camKey();
+      if (k !== REAL.key) { REAL.key = k; REAL.moved = performance.now(); if (vis || REN.on) { if (follow) { renStop(true); REN.cnv.hidden = true; REN.done = false; } else { REAL.live = false; renClose(); } } }
+      else if (follow && !vis && !REN.on && REAL.moved && performance.now() - REAL.moved > 600) { REAL.moved = 0; renStart(); }
+      else if (!follow && !vis && !REN.on && !REAL.moved) REAL.live = false;
+    }
+    // bandeau d'avancement
+    const on = vis || (REAL.live && REN.on); chip.hidden = !on || !$('#renP').hidden;
+    if (!chip.hidden && REN.pt) { const t = +renCfg().q || 256, n = Math.min(t, Math.floor(REN.pt.samples || 0)); chip.querySelector('i').style.width = Math.round(100 * n / t) + '%'; chip.querySelector('.n').textContent = REN.done ? 'terminé' : `${n} / ${t} passes`; }
+    syncSeg();
+  }, 200);
+  // modification de la maquette pendant un rendu suivi : il reprend
+  const ch = changed; changed = function () { const keep = REAL.live && renCfg().suivre; ch.apply(this, arguments); if (keep) { REAL.live = true; REAL.moved = performance.now(); } };
+  syncSeg(); refresh();
+  window.TM35 = { DOCK, REAL, realOn, realOff, refresh };
 })();
 
 </script>
