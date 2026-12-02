@@ -1,8 +1,8 @@
 window.TD_DONNEES = {
  "app": "TerraDocs",
  "format": 1,
- "stamp": "base-publique-2026-11-26",
- "label": "base publique : Egger, Grosjean Solutions Bois, compléments Sika (membranes, cuvelage), mise à niveau des gammes du 18-19/11",
+ "stamp": "base-publique-2026-12-02",
+ "label": "base publique : Fundermax (bardage Max Compact Exterior, eclip's, m.look A2, garde-corps, compacts intérieurs, Max HPL, Star Favorit, Alucompact)",
  "lots": [
   {
    "id": "L00",
@@ -57,7 +57,8 @@ window.TD_DONNEES = {
     "Raccords, accessoires de pose, motorisation",
     "Tuiles terre cuite",
     "Bacs acier, supports d'étanchéité",
-    "Tuiles de verre"
+    "Tuiles de verre",
+    "Panneaux de toiture isolants (sarking)"
    ]
   },
   {
@@ -69,7 +70,8 @@ window.TD_DONNEES = {
     "Désenfumage naturel (exutoires DENFC)",
     "Éclairage zénithal continu (voûtes filantes)",
     "Systèmes d'étanchéité liquide (SEL)",
-    "Membranes synthétiques et étanchéité liquide"
+    "Membranes synthétiques et étanchéité liquide",
+    "Isolants de toiture-terrasse"
    ]
   },
   {
@@ -106,7 +108,8 @@ window.TD_DONNEES = {
    "nom": "Serrurerie, métallerie",
    "sous": [
     "Grilles, clôtures, portails",
-    "Portes et cloisons acier"
+    "Portes et cloisons acier",
+    "Remplissages de garde-corps, brise-vue"
    ]
   },
   {
@@ -269,7 +272,8 @@ window.TD_DONNEES = {
     "Rangements, bibliothèques, parois aménagées",
     "Tables, bureaux",
     "Lits, armoires, dressings",
-    "Cuisines"
+    "Cuisines",
+    "Paillasses et plans de travail de laboratoire"
    ]
   }
  ],
@@ -42164,6 +42168,932 @@ window.TD_DONNEES = {
    "verifie": "",
    "cree": "2026-11-26",
    "maj": "2026-11-26"
+  },
+  {
+   "statut": "ref",
+   "fav": false,
+   "perf": "",
+   "projets": "",
+   "notes": "Versions standard, postformable et ignifugée selon décor : classement feu à vérifier sur formica.info.",
+   "verifie": "",
+   "cree": "2026-11-30",
+   "maj": "2026-11-30",
+   "id": "formica-hpl",
+   "lot": "L10",
+   "sous": "Panneaux décoratifs (stratifiés HPL, compacts, placages, métal)",
+   "fabricant": "Formica",
+   "nom": "Stratifiés HPL Formica Collection (unis, bois, matières)",
+   "reference": "Formica® Laminate, finitions AR Plus, Arcosa, Microdot, Naturelle, Plex, Satin",
+   "tags": [
+    "stratifié",
+    "HPL",
+    "agencement",
+    "postformable",
+    "EN 438"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://formica.com/fr-fr/products/laminate",
+     "titre": "Formica® Laminate Collection"
+    },
+    {
+     "type": "cat",
+     "url": "https://formica.com/fr-fr/Surface-in-360",
+     "titre": "Finitions de surface"
+    },
+    {
+     "type": "autre",
+     "url": "https://www.formica.info/",
+     "titre": "Documents techniques et certificats (FT, DoP, FDS, feu)"
+    },
+    {
+     "type": "bim",
+     "url": "https://formica.com/fr-fr/bim",
+     "titre": "Objets BIM Formica"
+    }
+   ]
+  },
+  {
+   "statut": "ref",
+   "fav": false,
+   "perf": "",
+   "projets": "",
+   "notes": "",
+   "verifie": "",
+   "cree": "2026-11-30",
+   "maj": "2026-11-30",
+   "id": "formica-colorcore",
+   "lot": "L10",
+   "sous": "Panneaux décoratifs (stratifiés HPL, compacts, placages, métal)",
+   "fabricant": "Formica",
+   "nom": "ColorCore et ColorCore Compact (stratifié teinté dans la masse)",
+   "reference": "ColorCore®, ColorCore® Compact",
+   "tags": [
+    "stratifié",
+    "compact",
+    "teinté dans la masse",
+    "HPL"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://formica.com/fr-fr/products/COLCORE",
+     "titre": "ColorCore®"
+    },
+    {
+     "type": "site",
+     "url": "https://formica.com/fr-fr/products/FMCOCOCO",
+     "titre": "ColorCore® Compact"
+    },
+    {
+     "type": "autre",
+     "url": "https://www.formica.info/",
+     "titre": "Documents techniques et certificats"
+    }
+   ]
+  },
+  {
+   "statut": "ref",
+   "fav": false,
+   "perf": "",
+   "projets": "",
+   "notes": "",
+   "verifie": "",
+   "cree": "2026-11-30",
+   "maj": "2026-11-30",
+   "id": "formica-homapal",
+   "lot": "L10",
+   "sous": "Panneaux décoratifs (stratifiés HPL, compacts, placages, métal)",
+   "fabricant": "Formica",
+   "nom": "Homapal Metals Collection (stratifiés à parement métal)",
+   "reference": "Homapal®",
+   "tags": [
+    "stratifié",
+    "métal",
+    "agencement"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://formica.com/fr-fr/Collections/Homapal",
+     "titre": "Homapal® Metals Collection"
+    },
+    {
+     "type": "autre",
+     "url": "https://www.formica.info/",
+     "titre": "Documents techniques et certificats"
+    }
+   ]
+  },
+  {
+   "statut": "ref",
+   "fav": false,
+   "perf": "",
+   "projets": "",
+   "notes": "",
+   "verifie": "",
+   "cree": "2026-11-30",
+   "maj": "2026-11-30",
+   "id": "formica-portes",
+   "lot": "L10",
+   "sous": "Portes intérieures",
+   "fabricant": "Formica",
+   "nom": "Stratifiés grand format pour portes (Doors Collection)",
+   "reference": "Formica® Doors Collection",
+   "tags": [
+    "stratifié",
+    "porte",
+    "HPL"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://formica.com/fr-fr/products/door",
+     "titre": "Formica® Doors Collection"
+    },
+    {
+     "type": "autre",
+     "url": "https://www.formica.info/",
+     "titre": "Documents techniques et certificats"
+    }
+   ]
+  },
+  {
+   "statut": "ref",
+   "fav": false,
+   "perf": "",
+   "projets": "",
+   "notes": "",
+   "verifie": "",
+   "cree": "2026-11-30",
+   "maj": "2026-11-30",
+   "id": "formica-plans",
+   "lot": "L20",
+   "sous": "Cuisines",
+   "fabricant": "Formica",
+   "nom": "Plans de travail et crédences stratifiés Formica",
+   "reference": "Formica® Residential Ranges",
+   "tags": [
+    "plan de travail",
+    "crédence",
+    "stratifié",
+    "cuisine"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://formica.com/fr-fr/Collections/Residential-Ranges",
+     "titre": "Plans de travail et crédences"
+    },
+    {
+     "type": "autre",
+     "url": "https://www.formica.info/",
+     "titre": "Documents techniques et certificats"
+    }
+   ]
+  },
+  {
+   "statut": "ref",
+   "fav": false,
+   "perf": "",
+   "projets": "",
+   "notes": "Décors identiques en mélaminé, HPL et chants ; HPL en versions ignifugée, compacte et teintée dans la masse.",
+   "verifie": "",
+   "cree": "2026-11-30",
+   "maj": "2026-11-30",
+   "id": "unilin-evola",
+   "lot": "L10",
+   "sous": "Panneaux décoratifs (stratifiés HPL, compacts, placages, métal)",
+   "fabricant": "Unilin",
+   "nom": "Panneaux décoratifs UNILIN Evola (mélaminés, HPL, chants assortis)",
+   "reference": "Unilin Panels, collection Evola, Master Oak",
+   "tags": [
+    "mélaminé",
+    "stratifié",
+    "HPL",
+    "agencement",
+    "bois recyclé"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.unilinpanels.com",
+     "titre": "Unilin Panels"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.architonic.com/en/b/unilin-division-panels/10002998",
+     "titre": "Decorative Range (Architonic, téléchargement)"
+    }
+   ]
+  },
+  {
+   "statut": "ref",
+   "fav": false,
+   "perf": "Standard D-s2,d0 ; Clicwall FR ignifugé (classement B à confirmer sur la DoP) ; 10 mm, 600 x 2785 mm",
+   "projets": "",
+   "notes": "",
+   "verifie": "",
+   "cree": "2026-11-30",
+   "maj": "2026-11-30",
+   "id": "unilin-clicwall",
+   "lot": "L10",
+   "sous": "Habillages, agencements",
+   "fabricant": "Unilin",
+   "nom": "Clicwall, panneaux muraux MDF mélaminés à clipser",
+   "reference": "Clicwall, Clicwall FR, Clicwall Paint (Unilin Panels)",
+   "tags": [
+    "habillage mural",
+    "MDF",
+    "pose sèche",
+    "Uniclic",
+    "cloison"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.unilinpanels.com",
+     "titre": "Unilin Panels"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.cmesmat.fr/media/akeneo_documents/e/f/ef467bcab6597486aeba832a80d5ae33a5d1722d_792ef848_1a70_465a_a5a6_ffe99a3db927.pdf",
+     "titre": "Fiche technique Clicwall (FR, via distributeur)"
+    },
+    {
+     "type": "cat",
+     "url": "https://pdf.archiexpo.com/pdf/unilin-panels/clicwall-decorative-wall-covering/80036-406050.html",
+     "titre": "Brochure Clicwall"
+    }
+   ]
+  },
+  {
+   "statut": "ref",
+   "fav": false,
+   "perf": "λ 0,022 W/(m.K) ; ISOLE I5 S2 O3 L2 E4 ; ACERMI Roof A n° 14/121/972",
+   "projets": "",
+   "notes": "FDES sur INIES (réf. Utherm Roof PIR L FRA). DoP Roof L FRA n° 2020004.",
+   "verifie": "",
+   "cree": "2026-11-30",
+   "maj": "2026-11-30",
+   "id": "unilin-utherm-roof",
+   "lot": "L05",
+   "sous": "Isolants de toiture-terrasse",
+   "fabricant": "Unilin",
+   "nom": "Utherm Roof, isolants PIR de toiture-terrasse (L, A, Tapered)",
+   "reference": "Utherm Roof L, Roof A (bac acier), Roof Tapered (pente intégrée) – Unilin Insulation",
+   "tags": [
+    "isolant",
+    "PIR",
+    "toiture-terrasse",
+    "support d'étanchéité"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.unilininsulation.com/fr-fr/applications/utherm",
+     "titre": "Gamme Utherm"
+    },
+    {
+     "type": "ft",
+     "url": "https://aem.mohawkind.com/content/dam/insulation/products/brochure-docs/technical-datasheet/utherm/fr_FR_DOC_TB_Utherm_Roof_L.pdf",
+     "titre": "Utherm Roof L (protection lourde)"
+    },
+    {
+     "type": "ft",
+     "url": "https://aem.mohawkind.com/content/dam/insulation/products/brochure-docs/technical-datasheet/utherm/fr_FR_DOC_TB_Utherm_Roof_A.pdf",
+     "titre": "Utherm Roof A (bac acier, écran thermique)"
+    },
+    {
+     "type": "ft",
+     "url": "https://aem.mohawkind.com/content/dam/insulation/products/brochure-docs/technical-datasheet/utherm/Fr_FR_DOC_TB_Utherm_Roof_Tapered.pdf",
+     "titre": "Utherm Roof Tapered"
+    },
+    {
+     "type": "at",
+     "url": "https://aem.mohawkind.com/content/dam/insulation/products/brochure-docs/regulatory/utherm/fr_FR_DOC_RB_Utherm_Roof_A_AT_Thermal_Screen.pdf",
+     "titre": "ATEx 2237-A, Utherm Roof PIR A avec écran thermique"
+    },
+    {
+     "type": "cat",
+     "url": "https://aem.mohawkind.com/content/dam/insulation/products/brochure-docs/commercial/utherm/fr_FR_DOC_CB_Utherm.pdf",
+     "titre": "Brochure plaques isolantes Utherm"
+    }
+   ]
+  },
+  {
+   "statut": "ref",
+   "fav": false,
+   "perf": "",
+   "projets": "",
+   "notes": "",
+   "verifie": "",
+   "cree": "2026-11-30",
+   "maj": "2026-11-30",
+   "id": "unilin-utherm-mur-sol",
+   "lot": "L09",
+   "sous": "Isolants",
+   "fabricant": "Unilin",
+   "nom": "Utherm, isolants PIR pour murs et sols",
+   "reference": "Utherm Wall, Utherm Floor – Unilin Insulation",
+   "tags": [
+    "isolant",
+    "PIR",
+    "doublage",
+    "sol"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.unilininsulation.com/fr-fr/applications/isolation-de-mur",
+     "titre": "Isolation des murs"
+    },
+    {
+     "type": "site",
+     "url": "https://www.unilininsulation.com/fr-fr/applications/isolation-du-sol",
+     "titre": "Isolation des sols"
+    },
+    {
+     "type": "autre",
+     "url": "https://www.unilininsulation.com/fr-fr/documentations",
+     "titre": "Documentations Unilin Insulation"
+    }
+   ]
+  },
+  {
+   "statut": "ref",
+   "fav": false,
+   "perf": "",
+   "projets": "",
+   "notes": "",
+   "verifie": "",
+   "cree": "2026-11-30",
+   "maj": "2026-11-30",
+   "id": "unilin-usystem",
+   "lot": "L04",
+   "sous": "Panneaux de toiture isolants (sarking)",
+   "fabricant": "Unilin",
+   "nom": "Usystem Roof, panneaux de toiture isolants autoportants",
+   "reference": "Usystem Roof HB PIR, OS PIR, DS – Unilin Insulation",
+   "tags": [
+    "sarking",
+    "panneau de toiture",
+    "PIR",
+    "toiture en pente"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.unilininsulation.com/fr-fr/applications/usystem",
+     "titre": "Gamme Usystem"
+    },
+    {
+     "type": "site",
+     "url": "https://www.unilininsulation.com/fr-fr/applications/usystem/nouvelle-gamme-usystem-roof",
+     "titre": "Nouvelle gamme Usystem Roof (HB, OS)"
+    },
+    {
+     "type": "autre",
+     "url": "https://www.unilininsulation.com/fr-fr/documentations",
+     "titre": "Documentations Unilin Insulation"
+    }
+   ]
+  },
+  {
+   "statut": "ref",
+   "fav": false,
+   "perf": "",
+   "projets": "",
+   "notes": "",
+   "verifie": "",
+   "cree": "2026-11-30",
+   "maj": "2026-11-30",
+   "id": "unilin-quickstep",
+   "lot": "L12",
+   "sous": "Sols stratifiés et design",
+   "fabricant": "Unilin",
+   "nom": "Sols stratifiés, vinyles et parquets Quick-Step",
+   "reference": "Quick-Step (Unilin Flooring)",
+   "tags": [
+    "sol stratifié",
+    "LVT",
+    "parquet contrecollé"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.quick-step.fr",
+     "titre": "Quick-Step"
+    }
+   ]
+  },
+  {
+   "statut": "ref",
+   "fav": false,
+   "perf": "",
+   "projets": "",
+   "notes": "Euroclasse B-s2,d0 (qualité F). Avis techniques CSTB : ME06 2.2/16-1716_V2, ME01 2.2/16-1749_V1, Scaleo sur bois 2.2/23-1851_V2 et sur béton 2.2/14-1623_V2 ; certificat QB15/QB54. ATEx 3353_V1 (fixation traversante sur façade à ossature bois), valide jusqu'au 03/10/2028. Au-delà de 28 m et en IGH, voir m.look (A2). Validité des avis à contrôler sur evaluation.cstb.fr.",
+   "verifie": "",
+   "cree": "2026-12-02",
+   "maj": "2026-12-02",
+   "id": "fundermax-max-exterior",
+   "lot": "L06",
+   "sous": "Bardages",
+   "fabricant": "Fundermax",
+   "nom": "Max Compact Exterior, bardage rapporté HPL compact",
+   "reference": "Max Compact Exterior et Max Compact Universal, qualité F, 6 à 13 mm, finitions NT, NP, NG, NY, NH ; systèmes ME01 FR (fixations invisibles), ME03 FR Scaleo (clins), ME05 à ME08 FR",
+   "tags": [
+    "bardage",
+    "HPL",
+    "compact",
+    "EN 438-6",
+    "B-s2,d0",
+    "biosourcé"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.fundermax.com/fr/Produits/Exterior/Max%20Compact%20Exterior",
+     "titre": "Panneaux Max Compact Exterior"
+    },
+    {
+     "type": "pose",
+     "url": "https://www.fundermax.com/Downloads/Technische%20Informationen/TI%20Exterior/PR.107_Exterior_Technik_Brosch%C3%BCre_FR.pdf",
+     "titre": "Technique Max Compact Exterior, directives de mise en œuvre (édition France)"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.fundermax.com/Downloads/Kollektionen%20%26%20Prospekte/Kollektionen/Exterior/PR.101_Exterior%202.3%20Essential_Brosch%C3%BCre_FR.pdf",
+     "titre": "Collection Exterior 2.3 Essential (décors, programme de livraison)"
+    },
+    {
+     "type": "fdes",
+     "url": "https://www.fundermax.com/Downloads/Zertifikate/20260223_FDES_Fundermax_Max_Exterior_16mm_final.pdf",
+     "titre": "FDES Max Compact Exterior 16 mm (NF EN 15804+A2, 2026)"
+    },
+    {
+     "type": "at",
+     "url": "https://www.fundermax.com/Downloads/Zulassungen%20und%20Pr%C3%BCfzeugnisse/Max%20Compact/AT%20ME06%20-%202.2%2016-1716_V2.pdf",
+     "titre": "Avis technique ME06, 2.2/16-1716_V2"
+    },
+    {
+     "type": "at",
+     "url": "https://www.fundermax.com/Downloads/Zulassungen%20und%20Pr%C3%BCfzeugnisse/Max%20Compact/atex%20fob%20Max%20Compac%20Exterior.pdf",
+     "titre": "ATEx 3353_V1, fixation traversante sur FOB (jusqu'au 03/10/2028)"
+    },
+    {
+     "type": "cert",
+     "url": "https://www.fundermax.com/Downloads/Zulassungen%20und%20Pr%C3%BCfzeugnisse/2505%20QB15-Nr%20TF%2036%2002%20transformer.pdf",
+     "titre": "Certificat QB15 transformateur (systèmes sous avis technique)"
+    },
+    {
+     "type": "cert",
+     "url": "https://www.fundermax.com/Downloads/Zulassungen%20und%20Pr%C3%BCfzeugnisse/2505%20QB15-Nr%2036%2087%20V5.pdf",
+     "titre": "Certificat QB15 Max Compact Exterior / Universal"
+    },
+    {
+     "type": "autre",
+     "url": "https://www.fundermax.com/fr/Service/Telecharger",
+     "titre": "Téléchargements Fundermax (certificats, DoP, avis techniques)"
+    }
+   ]
+  },
+  {
+   "statut": "ref",
+   "fav": false,
+   "perf": "",
+   "projets": "",
+   "notes": "ATEx 2952_V2, valide du 30/09/2024 au 30/09/2027. Formation obligatoire de l'entreprise de pose par Fundermax France (attestation nominative).",
+   "verifie": "",
+   "cree": "2026-12-02",
+   "maj": "2026-12-02",
+   "id": "fundermax-eclips",
+   "lot": "L06",
+   "sous": "Bardages",
+   "fabricant": "Fundermax",
+   "nom": "Max Exterior eclip's, bardage HPL grands panneaux à fixation invisible",
+   "reference": "Système eclip's (pattes agrafes sur inserts, panneaux de 8 mm minimum)",
+   "tags": [
+    "bardage",
+    "HPL",
+    "fixation invisible",
+    "ATEx"
+   ],
+   "liens": [
+    {
+     "type": "at",
+     "url": "https://www.fundermax.com/Downloads/Zulassungen%20und%20Pr%C3%BCfzeugnisse/ATex%202952-v2%20Max%20Exterior%20ECLIPS_valid%20till%202027%20.pdf",
+     "titre": "ATEx 2952_V2 Max Exterior eclip's (jusqu'au 30/09/2027)"
+    },
+    {
+     "type": "pose",
+     "url": "https://www.fundermax.com/Downloads/Technische%20Informationen/TI%20Exterior/PR.107_Exterior_Technik_Brosch%C3%BCre_FR.pdf",
+     "titre": "Technique Max Compact Exterior, directives de mise en œuvre (édition France)"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.fundermax.com/Downloads/Kollektionen%20%26%20Prospekte/Kollektionen/Exterior/PR.101_Exterior%202.3%20Essential_Brosch%C3%BCre_FR.pdf",
+     "titre": "Collection Exterior 2.3 Essential (décors, programme de livraison)"
+    },
+    {
+     "type": "autre",
+     "url": "https://www.fundermax.com/fr/Service/Telecharger",
+     "titre": "Téléchargements Fundermax (certificats, DoP, avis techniques)"
+    }
+   ]
+  },
+  {
+   "statut": "ref",
+   "fav": false,
+   "perf": "",
+   "projets": "",
+   "notes": "Euroclasse A2-s1,d0 : bâtiments de plus de 28 m et IGH. Avis technique ML08 Fr sur ossature métallique 2.2/21-1831_V2, valide jusqu'au 30/06/2029. ETA-25/0730 (rivets).",
+   "verifie": "",
+   "cree": "2026-12-02",
+   "maj": "2026-12-02",
+   "id": "fundermax-mlook-exterior",
+   "lot": "L06",
+   "sous": "Bardages",
+   "fabricant": "Fundermax",
+   "nom": "m.look Exterior, panneau de façade minéral A2 à surface HPL",
+   "reference": "m.look Exterior (collection Exterior Pro 2.6), 7 et 9 mm, format 3580 × 1580 mm, finition NT",
+   "tags": [
+    "bardage",
+    "A2-s1,d0",
+    "incombustible",
+    "IGH",
+    "plus de 28 m"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.fundermax.com/fr/Produits/Exterior/m.look%20Exterior",
+     "titre": "Panneaux m.look Exterior"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.fundermax.com/Downloads/Kollektionen%20%26%20Prospekte/Kollektionen/m.look/PR.301_m.look%20Kollektion_Brosch%C3%BCre_FR.pdf",
+     "titre": "Collection m.look Exterior (A2)"
+    },
+    {
+     "type": "at",
+     "url": "https://www.fundermax.com/Downloads/Zulassungen%20und%20Pr%C3%BCfzeugnisse/m.look/ATec%20ML08%20m.look_21-1831-v2_valid%20till%202029.pdf",
+     "titre": "Avis technique ML08 Fr, 2.2/21-1831_V2 (jusqu'au 30/06/2029)"
+    },
+    {
+     "type": "cert",
+     "url": "https://www.fundermax.com/Downloads/Zulassungen%20und%20Pr%C3%BCfzeugnisse/m.look/EU%20-%20ETA%20250730%20Fundermax%20mlook%20with%20rivets.pdf",
+     "titre": "ETA-25/0730, m.look fixé par rivets"
+    },
+    {
+     "type": "autre",
+     "url": "https://www.fundermax.com/fr/Service/Telecharger",
+     "titre": "Téléchargements Fundermax (certificats, DoP, avis techniques)"
+    }
+   ]
+  },
+  {
+   "statut": "ref",
+   "fav": false,
+   "perf": "",
+   "projets": "",
+   "notes": "Épaisseur selon la structure du garde-corps et les essais : à justifier par le serrurier.",
+   "verifie": "",
+   "cree": "2026-12-02",
+   "maj": "2026-12-02",
+   "id": "fundermax-balcons",
+   "lot": "L08",
+   "sous": "Remplissages de garde-corps, brise-vue",
+   "fabricant": "Fundermax",
+   "nom": "Remplissages de garde-corps et brise-vue en Max Compact Exterior",
+   "reference": "Max Compact Exterior, 6, 8, 10 ou 13 mm selon garde-corps",
+   "tags": [
+    "garde-corps",
+    "balcon",
+    "HPL",
+    "compact"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.fundermax.com/fr/Applications/Applications%20Exterior/Balcons",
+     "titre": "Applications balcons"
+    },
+    {
+     "type": "pose",
+     "url": "https://www.fundermax.com/Downloads/Technische%20Informationen/TI%20Exterior/PR.107_Exterior_Technik_Brosch%C3%BCre_FR.pdf",
+     "titre": "Technique Max Compact Exterior, directives de mise en œuvre (édition France)"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.fundermax.com/Downloads/Kollektionen%20%26%20Prospekte/Kollektionen/Exterior/PR.101_Exterior%202.3%20Essential_Brosch%C3%BCre_FR.pdf",
+     "titre": "Collection Exterior 2.3 Essential (décors, programme de livraison)"
+    }
+   ]
+  },
+  {
+   "statut": "ref",
+   "fav": false,
+   "perf": "",
+   "projets": "",
+   "notes": "Habillages muraux, cabines et cloisons sanitaires, plateaux, sous-faces. Classement feu selon qualité (standard ou F) : à préciser.",
+   "verifie": "",
+   "cree": "2026-12-02",
+   "maj": "2026-12-02",
+   "id": "fundermax-compact-interior",
+   "lot": "L10",
+   "sous": "Panneaux décoratifs (stratifiés HPL, compacts, placages, métal)",
+   "fabricant": "Fundermax",
+   "nom": "Max Compact Interior, stratifié compact intérieur",
+   "reference": "Max Compact Interior noyau noir, blanc ou coloré, qualité F en option, 2 à 25 mm ; Compactforming (postformage)",
+   "tags": [
+    "compact",
+    "HPL",
+    "EN 438-4",
+    "sanitaires",
+    "cabines",
+    "habillage mural"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.fundermax.com/fr/Produits/Interior/Stratifi%C3%A9%20Max%20Compact%20Interior",
+     "titre": "Stratifié Max Compact Interior"
+    },
+    {
+     "type": "pose",
+     "url": "https://www.fundermax.com/Downloads/Technische%20Informationen/TI%20Interior/PR.002_Interior%20Technik_Brosch%C3%BCre_FR.pdf",
+     "titre": "Technologie Interior (mai 2025) : produits, usinage, mise en œuvre"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.fundermax.com/Downloads/Kollektionen%20%26%20Prospekte/Kollektionen/Interior/PR.009_Interior%202.3%20Essential_Brosch%C3%BCre_FR.pdf",
+     "titre": "Collection Interior 2.3 Essential"
+    },
+    {
+     "type": "fdes",
+     "url": "https://www.fundermax.com/Downloads/Zertifikate/260403_FDES_Fundermax_Max_Interior_6mm_final.pdf",
+     "titre": "FDES Max Compact Interior 6 mm (vérifiée le 03/04/2026)"
+    },
+    {
+     "type": "autre",
+     "url": "https://www.fundermax.com/fr/Service/Telecharger",
+     "titre": "Téléchargements Fundermax (certificats, DoP, avis techniques)"
+    }
+   ]
+  },
+  {
+   "statut": "ref",
+   "fav": false,
+   "perf": "",
+   "projets": "",
+   "notes": "Surface fermée, sans pores, désinfectable : établissements de santé, laboratoires, circulations très fréquentées.",
+   "verifie": "",
+   "cree": "2026-12-02",
+   "maj": "2026-12-02",
+   "id": "fundermax-compact-interior-plus",
+   "lot": "L10",
+   "sous": "Panneaux décoratifs (stratifiés HPL, compacts, placages, métal)",
+   "fabricant": "Fundermax",
+   "nom": "Max Compact Interior Plus, compact à surface hygiénique",
+   "reference": "Max Compact Interior Plus (IP), surface uréthane-acrylate doublement durcie, type CGS EN 438-4",
+   "tags": [
+    "compact",
+    "HPL",
+    "hygiène",
+    "santé",
+    "désinfection",
+    "laboratoire"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.fundermax.com/fr/Produits/Interior/Stratifi%C3%A9%20Max%20Compact%20Interior",
+     "titre": "Stratifié Max Compact Interior (gamme Plus)"
+    },
+    {
+     "type": "pose",
+     "url": "https://www.fundermax.com/Downloads/Technische%20Informationen/TI%20Interior/PR.002_Interior%20Technik_Brosch%C3%BCre_FR.pdf",
+     "titre": "Technologie Interior (mai 2025) : produits, usinage, mise en œuvre"
+    },
+    {
+     "type": "fdes",
+     "url": "https://www.fundermax.com/Downloads/Zertifikate/260403_FDES_Fundermax_Max_Interior_6mm_final.pdf",
+     "titre": "FDES Max Compact Interior 6 mm (vérifiée le 03/04/2026)"
+    },
+    {
+     "type": "autre",
+     "url": "https://www.fundermax.com/fr/Service/Telecharger",
+     "titre": "Téléchargements Fundermax (certificats, DoP, avis techniques)"
+    }
+   ]
+  },
+  {
+   "statut": "ref",
+   "fav": false,
+   "perf": "",
+   "projets": "",
+   "notes": "Pas de page produit dédiée sur le site : surface RE Resistance du Max Compact Interior.",
+   "verifie": "",
+   "cree": "2026-12-02",
+   "maj": "2026-12-02",
+   "id": "fundermax-resistance2",
+   "lot": "L20",
+   "sous": "Paillasses et plans de travail de laboratoire",
+   "fabricant": "Fundermax",
+   "nom": "Max Resistance², plans de travail de laboratoire",
+   "reference": "Max Compact Interior à surface RE Resistance (résistance chimique), plans et paillasses",
+   "tags": [
+    "laboratoire",
+    "paillasse",
+    "résistance chimique",
+    "compact"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.fundermax.com/fr/Produits/Interior/Stratifi%C3%A9%20Max%20Compact%20Interior",
+     "titre": "Stratifié Max Compact Interior (surface RE Resistance)"
+    },
+    {
+     "type": "pose",
+     "url": "https://www.fundermax.com/Downloads/Technische%20Informationen/TI%20Interior/PR.002_Interior%20Technik_Brosch%C3%BCre_FR.pdf",
+     "titre": "Technologie Interior (mai 2025) : produits, usinage, mise en œuvre"
+    },
+    {
+     "type": "autre",
+     "url": "https://www.fundermax.com/fr/Service/Telecharger",
+     "titre": "Téléchargements Fundermax (certificats, DoP, avis techniques)"
+    }
+   ]
+  },
+  {
+   "statut": "ref",
+   "fav": false,
+   "perf": "",
+   "projets": "",
+   "notes": "Brochure technique française en copie (crb.ch) ; version anglaise sur fundermax.com.",
+   "verifie": "",
+   "cree": "2026-12-02",
+   "maj": "2026-12-02",
+   "id": "fundermax-max-hpl",
+   "lot": "L10",
+   "sous": "Panneaux décoratifs (stratifiés HPL, compacts, placages, métal)",
+   "fabricant": "Fundermax",
+   "nom": "Max HPL, stratifié décoratif haute pression",
+   "reference": "Max HPL types HGS, HGP (postformable), HGF (ignifugé) ; surface Aptico anti-traces",
+   "tags": [
+    "stratifié",
+    "HPL",
+    "EN 438",
+    "postformable",
+    "agencement"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.fundermax.com/fr/Produits/Interior/Stratifi%C3%A9%20Max%20HPL",
+     "titre": "Stratifié Max HPL"
+    },
+    {
+     "type": "pose",
+     "url": "https://prd-media.crb.ch/media/125733/PR.010_Interior_Technik_HPL_&_Aptico_Brosch%C3%BCre_FR.pdf",
+     "titre": "Technique Max HPL & Aptico (FR, copie crb.ch)"
+    },
+    {
+     "type": "pose",
+     "url": "https://www.fundermax.com/Downloads/Technische%20Informationen/PR.010_Interior%20Technik%20HPL%20%26%20Aptico_Brosch%C3%BCre_EN.pdf",
+     "titre": "Technique Max HPL & Aptico (EN)"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.fundermax.com/Downloads/Kollektionen%20%26%20Prospekte/Kollektionen/Interior/PR.009_Interior%202.3%20Essential_Brosch%C3%BCre_FR.pdf",
+     "titre": "Collection Interior 2.3 Essential"
+    },
+    {
+     "type": "autre",
+     "url": "https://www.fundermax.com/fr/Service/Telecharger",
+     "titre": "Téléchargements Fundermax (certificats, DoP, avis techniques)"
+    }
+   ]
+  },
+  {
+   "statut": "ref",
+   "fav": false,
+   "perf": "",
+   "projets": "",
+   "notes": "Habillages muraux et plafonds où l'A2 est exigé (circulations, ERP).",
+   "verifie": "",
+   "cree": "2026-12-02",
+   "maj": "2026-12-02",
+   "id": "fundermax-mlook-interior",
+   "lot": "L10",
+   "sous": "Panneaux décoratifs (stratifiés HPL, compacts, placages, métal)",
+   "fabricant": "Fundermax",
+   "nom": "m.look Interior, panneau minéral A2 pour habillages intérieurs",
+   "reference": "m.look Interior, A2-s1,d0",
+   "tags": [
+    "A2-s1,d0",
+    "habillage mural",
+    "ERP",
+    "plafond"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.fundermax.com/fr/Produits/Interior/Stratifi%C3%A9%20m.look%20Interior",
+     "titre": "Stratifié m.look Interior"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.fundermax.com/Downloads/Kollektionen%20%26%20Prospekte/Kollektionen/Interior/PR.009_Interior%202.3%20Essential_Brosch%C3%BCre_FR.pdf",
+     "titre": "Collection Interior 2.3 Essential"
+    },
+    {
+     "type": "autre",
+     "url": "https://www.fundermax.com/fr/Service/Telecharger",
+     "titre": "Téléchargements Fundermax (certificats, DoP, avis techniques)"
+    }
+   ]
+  },
+  {
+   "statut": "ref",
+   "fav": false,
+   "perf": "",
+   "projets": "",
+   "notes": "",
+   "verifie": "",
+   "cree": "2026-12-02",
+   "maj": "2026-12-02",
+   "id": "fundermax-star-favorit",
+   "lot": "L10",
+   "sous": "Panneaux décoratifs (stratifiés HPL, compacts, placages, métal)",
+   "fabricant": "Fundermax",
+   "nom": "Star Favorit, panneaux de particules mélaminés",
+   "reference": "Star Favorit et Star Favorit Superfront",
+   "tags": [
+    "mélaminé",
+    "panneau de particules",
+    "agencement",
+    "mobilier"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.fundermax.com/fr/Produits/Interior/Panneaux%20m%C3%A9lamin%C3%A9s%20Star%20Favorit",
+     "titre": "Panneaux mélaminés Star Favorit"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.fundermax.com/Downloads/Kollektionen%20%26%20Prospekte/Kollektionen/Interior/PR.009_Interior%202.3%20Essential_Brosch%C3%BCre_FR.pdf",
+     "titre": "Collection Interior 2.3 Essential"
+    },
+    {
+     "type": "autre",
+     "url": "https://www.fundermax.com/fr/Service/Telecharger",
+     "titre": "Téléchargements Fundermax (certificats, DoP, avis techniques)"
+    }
+   ]
+  },
+  {
+   "statut": "ref",
+   "fav": false,
+   "perf": "",
+   "projets": "",
+   "notes": "",
+   "verifie": "",
+   "cree": "2026-12-02",
+   "maj": "2026-12-02",
+   "id": "fundermax-alucompact",
+   "lot": "L10",
+   "sous": "Panneaux décoratifs (stratifiés HPL, compacts, placages, métal)",
+   "fabricant": "Fundermax",
+   "nom": "Alucompact, compact HPL à parement aluminium",
+   "reference": "Max Alucompact (collection Interior Pro 2.4)",
+   "tags": [
+    "compact",
+    "aluminium",
+    "métal",
+    "agencement"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.fundermax.com/fr/Produits/Collections/Interior/Alucompact%20Interior",
+     "titre": "Alucompact (Interior Pro 2.4)"
+    },
+    {
+     "type": "pose",
+     "url": "https://www.fundermax.com/Downloads/Technische%20Informationen/TI%20Interior/PR.002_Interior%20Technik_Brosch%C3%BCre_FR.pdf",
+     "titre": "Technologie Interior (mai 2025) : produits, usinage, mise en œuvre"
+    },
+    {
+     "type": "autre",
+     "url": "https://www.fundermax.com/fr/Service/Telecharger",
+     "titre": "Téléchargements Fundermax (certificats, DoP, avis techniques)"
+    }
+   ]
   }
  ],
  "complements": [
@@ -43322,6 +44252,34 @@ window.TD_DONNEES = {
   "grosjean solutions bois": {
    "site": "pro.grosjean-bois.com",
    "notes": "Négoce bois et panneaux (groupement Nebopan). 2 rue Colbert, ZAC de Montavas, 91320 Wissous. 01 69 75 88 88, contact@grosjean-bois.com. Atelier découpe, usinage numérique, placage de chants."
+  },
+  "formica": {
+   "site": "formica.com/fr-fr",
+   "docs": "https://www.formica.info/",
+   "notes": "Formica, La Plaine, 11500 Quillan (usine française)."
+  },
+  "unilin": {
+   "site": "unilin.com",
+   "docs": "https://www.unilininsulation.com/fr-fr/documentations",
+   "commercial": {
+    "nom": "Unilin Insulation SAS, service commercial",
+    "tel": "04 77 43 53 70",
+    "mail": "info.insulation.fr@unilin.com"
+   },
+   "notes": "Trois divisions : Panels (Evola, Clicwall : info.panels@unilin.com, unilinpanels.com), Insulation (Utherm, Usystem ; usine de Sury-le-Comtal), Flooring (Quick-Step, Pergo)."
+  },
+  "fundermax": {
+   "site": "fundermax.com/fr",
+   "docs": "https://www.fundermax.com/fr/Service/Telecharger",
+   "commercial": {
+    "nom": "Fundermax France",
+    "tel": "04 78 68 28 31",
+    "mail": "accueil@fundermax.biz"
+   },
+   "echantillons": {
+    "url": "https://www.fundermax.com/fr/Commande%20d%27%C3%A9chantillons"
+   },
+   "notes": "Fundermax France, 29 rue Maurice Flandrin, 69003 Lyon (adresse de la FDES 2026 ; ancienne adresse 3 cours Albert Thomas). Assistance technique : support@fundermax.biz. Fabrication en Autriche (Wiener Neudorf, St. Veit an der Glan)."
   }
  },
  "liensRemplaces": {
