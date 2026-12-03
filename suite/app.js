@@ -3,7 +3,7 @@
    plus le planning et la fiche, transversaux. Les modules existants (TerraGeo, TerraEstim, TerraPlanning, TerraChantier,
    TerraDocs, TerraContacts, TerraModel) s'ouvrent dans l'onglet, sur le projet ; leurs données sont synchronisées par ts-link.js et sync.js.
    Les bibliothèques communes à tous les projets (catalogue des produits, base de prix, articles de CCTP, contacts, veille AO) sont à part. */
-const TS_VERSION = '0.10.32';
+const TS_VERSION = '0.10.33';
 const TSApp = (() => {
   const SVG = {
     back: '<path d="M15 18l-6-6 6-6"/>', plus: '<path d="M12 5v14M5 12h14"/>', cam: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
@@ -172,7 +172,7 @@ const TSApp = (() => {
       <div class="pcur"><b>${E(p.code || '—')}</b><span>${E(p.nom || 'Projet sans nom')}</span></div>
       <nav class="ptree" aria-label="Rubriques du projet">${h}</nav>
       <a class="litem libs-link" href="#/b">${ico('lib')}Bibliothèques communes</a>
-      <div class="side-f"><a class="sync" id="syncSt" href="#/compte"><span id="syncTx">Synchronisation</span></a><a href="#/compte">Compte</a></div>`;
+      <div class="side-f"><a class="sync" id="syncSt" href="#/compte"><span id="syncTx">Synchronisation</span></a><span class="sf-r"><button type="button" class="lnk" data-report title="Ce qui ne marche pas, ce qui est faux ou ce qui manque : arrive sur la liste des choses à faire">Signaler</button><a href="#/compte">Compte</a></span></div>`;
     paintSync();
   }
   function drawSide() {
@@ -188,7 +188,7 @@ const TSApp = (() => {
       <nav class="plist" aria-label="Projets">${st.q.trim().length >= 2 ? `<a class="pitem gall" href="#/cherche/${encodeURIComponent(st.q.trim())}">${ico('list')}Chercher « ${E(st.q.trim())} » partout</a>` : ''}${act.map(item).join('') || (st.q ? '' : '<div class="empty" style="padding:8px 12px">Aucun projet</div>')}${old.length ? `<details style="margin-top:6px"><summary class="hint" style="padding:6px 12px;cursor:pointer">Terminés, archivés (${old.length})</summary>${old.map(item).join('')}</details>` : ''}</nav>
       <div class="libs"><span class="cap">Applications seules</span>${APPS.map(b => `<a class="litem${r[0] === 'a' && r[1] === b.id ? ' on' : ''}" href="#/a/${b.id}"><span class="dot" style="background:${b.c}"></span>${E(b.nom)}</a>`).join('')}</div>
       <div class="libs"><span class="cap">Commun à tous les projets</span>${LIBS.map(b => `<a class="litem${curL === b.id ? ' on' : ''}" href="#/b/${b.id}"><span class="dot" style="background:${b.c}"></span>${E(b.nom)}<span class="n">${E(st.counts[b.id] ?? '')}</span></a>`).join('')}</div>
-      <div class="side-f"><a class="sync" id="syncSt" href="#/compte"><span id="syncTx">Synchronisation</span></a><a href="#/compte">Compte</a></div>`;
+      <div class="side-f"><a class="sync" id="syncSt" href="#/compte"><span id="syncTx">Synchronisation</span></a><span class="sf-r"><button type="button" class="lnk" data-report title="Ce qui ne marche pas, ce qui est faux ou ce qui manque : arrive sur la liste des choses à faire">Signaler</button><a href="#/compte">Compte</a></span></div>`;
     const qi = document.getElementById('pq'); qi.oninput = () => { st.q = qi.value; const pos = qi.selectionStart; drawSide(); const n = document.getElementById('pq'); n.focus(); n.setSelectionRange(pos, pos); if (st.route[0] === 'projets') drawHome(); };
     qi.onkeydown = e => { if (e.key === 'Enter' && qi.value.trim().length >= 2) go('#/cherche/' + encodeURIComponent(qi.value.trim())); };
     document.getElementById('newP').onclick = newProject;
@@ -484,6 +484,7 @@ const TSApp = (() => {
       <div class="body"><div class="wrap" style="max-width:860px;display:flex;flex-direction:column;gap:14px">
         <div class="card note"><div><b>Profil de l'agence</b><div class="muted">Nom, adresse, logo, architectes : en tête des CR, des PV et des documents.</div></div><a class="btn" href="#/agence">Compléter ou corriger</a></div>
         <div id="tsaBox"></div>
+        <div class="card"><h2>Problèmes relevés</h2><p class="muted" style="margin:0 0 10px">Les erreurs du logiciel, les fichiers ou services qui ne répondent pas et les liens morts sont relevés d'eux-mêmes et envoyés, sans donnée personnelle, sur la liste des choses à faire de TerraSuite. Pour ce qu'un programme ne voit pas, signalez-le.</p><div id="incList"></div><div class="row" style="margin-top:10px"><button class="btn pri" data-report>Signaler un problème</button></div></div>
         <div class="card"><h2>Synchronisation</h2><p class="muted" style="margin:0 0 10px" id="syMsg"></p><div class="row"><button class="btn pri" id="syNow">Synchroniser maintenant</button></div>
           <p class="hint" style="margin:10px 0 0">Projets, estimations, DPGF, CCTP, plannings, études de site, produits, contacts, chantiers et photos sont enregistrés sur cet appareil et sur le serveur de l'agence. Hors réseau, tout reste utilisable ; l'envoi reprend au retour du réseau.</p></div>
         <div class="card"><h2>Installer TerraSuite sur cet appareil</h2><p class="muted" style="margin:0 0 10px">Une seule application pour le PC, la tablette et le téléphone, à la même adresse : ${E(location.origin + location.pathname)}</p>
@@ -492,6 +493,8 @@ const TSApp = (() => {
     try { TSA.panel(document.getElementById('tsaBox')); } catch (e) { document.getElementById('tsaBox').innerHTML = '<div class="card">Compte indisponible : ' + E(e.message) + '</div>'; }
     const m = () => { const s = Sync.state(); const el = document.getElementById('syMsg'); if (el) el.textContent = s.msg; }; m();
     document.getElementById('syNow').onclick = async () => { await Sync.run(); m(); paintSync(); };
+    { const il = document.getElementById('incList'), L = typeof TSIncidents !== 'undefined' ? TSIncidents.list() : [], NAT = { erreur: 'Erreur du logiciel', fichier: 'Fichier manquant', service: 'Service injoignable', lien: 'Lien mort', signalement: 'Signalé' };
+      if (il) il.innerHTML = L.length ? `<div class="tscroll"><table class="t"><thead><tr><th>Nature</th><th>Application</th><th>Problème</th><th style="text-align:right">Fois</th></tr></thead><tbody>${L.slice(0, 20).map(x => `<tr><td>${E(NAT[x.kind] || x.kind)}</td><td>${E(x.app)}</td><td>${E(x.message)}</td><td style="text-align:right">${x.n}</td></tr>`).join('')}</tbody></table></div>` : '<p class="hint" style="margin:0">Aucun problème relevé sur cet appareil.</p>'; }
     const ib = document.getElementById('inst'); if (ib) ib.onclick = async () => { st.installEvt.prompt(); await st.installEvt.userChoice; st.installEvt = null; drawCompte(); };
   }
 
@@ -508,6 +511,7 @@ const TSApp = (() => {
     };
   }
 
+  document.addEventListener('click', e => { if (e.target.closest('[data-report]') && typeof TSIncidents !== 'undefined') { e.preventDefault(); TSIncidents.report(); } });
   /* ---------- aiguillage ---------- */
   async function loadProjets() { try { st.projets = await TSP.all(); } catch (e) { st.projets = []; } }
   async function counts() {

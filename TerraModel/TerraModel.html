@@ -253,6 +253,7 @@ html.ts-embed .brand small{display:none}
         <label><input type="checkbox" id="oKeys"> Raccourcis clavier sur les outils</label>
         <label title="Faces et arêtes masquées, arêtes adoucies : affichées en tireté et sélectionnables"><input type="checkbox" id="oHid"> Géométrie cachée</label>
         <label class="ounit">Unité des longueurs <select id="unit2" class="btn"><option value="m">m</option><option value="cm">cm</option><option value="mm">mm</option></select></label>
+        <button type="button" id="bReport" onclick="window.TSIncidents && TSIncidents.report()" title="Ce qui ne marche pas, ce qui est faux ou ce qui manque : arrive sur la liste des choses à faire">Signaler un problème…</button>
         <div class="mh">Projet</div>
         <select class="btn" id="proj" hidden aria-label="Projet de la maquette" title="Projet de la maquette" style="margin:2px 8px 6px"></select>
       </div>
@@ -362,6 +363,7 @@ html.ts-embed .brand small{display:none}
 <script src="../TerraChantier/projets-api.js"></script>
 <script src="../TerraChantier/ts-link.js"></script>
 <script src="../TerraChantier/ts-tip.js" onerror="this.remove()"></script>
+<script src="../TerraChantier/ts-incidents.js" onerror="this.remove()"></script>
 <script src="../TerraChantier/ori.js" onerror="this.remove()"></script>
 <script>
 /* ================= TerraModel : noyau géométrique =================
@@ -1489,7 +1491,7 @@ function levelNum(t) { t = String(t || '').toLowerCase().replace(/\s/g, ''); if 
 
 </script>
 <script>
-const APP_VERSION = '0.39';
+const APP_VERSION = '0.40';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const NF2 = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 /* unités : la maquette est en mètres ; les longueurs s'affichent et se saisissent dans l'unité choisie (m, cm, mm) ; surfaces en m², volumes en m³ */
