@@ -221,10 +221,11 @@ body.wide3d .work{grid-template-columns:1fr} body.wide3d .side{display:none}
 <script src="../TerraChantier/projets-api.js" onerror="this.remove()"></script>
 <script src="../TerraChantier/ts-link.js" onerror="this.remove()"></script>
 <script src="../TerraChantier/ts-undo.js" onerror="this.remove()"></script>
+<script src="../TerraChantier/ts-tip.js" onerror="this.remove()"></script>
 <style>.ts-embed #homeLink,.ts-embed #back,.ts-embed .suite-btn{display:none!important}</style>
 <script src="../TerraChantier/terrasuite-compte.js" onerror="this.remove()"></script>
 <script>
-const APP_VERSION = '0.28.1';
+const APP_VERSION = '0.28.2';
 /* ================= Outils ================= */
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

@@ -160,7 +160,7 @@ input.bad{border-color:var(--err);box-shadow:0 0 0 1px var(--err)}
 </style>
 <div id="app">
   <header class="top">
-    <div class="brand">TerraEstim <span class="ver" title="Version bêta">v0.24 bêta</span><small>Base de prix et estimations</small></div>
+    <div class="brand">TerraEstim <span class="ver" title="Version bêta">v0.28.1 bêta</span><small>Base de prix et estimations</small></div>
     <nav class="tabs" role="tablist" aria-label="Vues">
       <button role="tab" data-tab="home" aria-selected="false">Accueil</button>
       <button role="tab" data-tab="lib" aria-selected="true">Bibliothèque<span class="n" id="nLib"></span></button>
@@ -195,6 +195,7 @@ input.bad{border-color:var(--err);box-shadow:0 0 0 1px var(--err)}
 <script src="../TerraChantier/projets-api.js" onerror="this.remove()"></script>
 <script src="../TerraChantier/ts-link.js" onerror="this.remove()"></script>
 <script src="../TerraChantier/ts-undo.js" onerror="this.remove()"></script>
+<script src="../TerraChantier/ts-tip.js" onerror="this.remove()"></script>
 <style>.ts-embed #homeLink,.ts-embed #back,.ts-embed .suite-btn{display:none!important}
 /* ouvert dans un projet de TerraSuite : la suite fournit la navigation ; la base (onglets, sauvegarde) reste dans Bibliothèques */
 .proj-embed .top .tabs,.proj-embed .expwrap:has(#btnSave){display:none!important}.pe-est #btnImport{display:none!important}.pe-dpgf .top:has(+ #view .empty #emImp) #btnImport{display:none!important}
@@ -382,7 +383,7 @@ function migrateLots(D) {
 }
 /* index par défaut de chaque lot (modifiable dans Indices et réglages) */
 const LOT_INDEX = Object.fromEntries(NOMENCLATURE.map(([c, , i]) => [c, i]));
-const APP_VERSION = '0.28';
+const APP_VERSION = '0.28.1';
 const LOTS_DEFAULT = NOMENCLATURE.map(([code, nom]) => ({ code, nom, indice: '' }));
 const SETTINGS_DEFAULT = { lots: LOTS_DEFAULT, stat: 'median', partFixe: 0, retenuesOnly: false, defIndex: 'BT01', tva: 20, aleas: 5, locNorm: true };
 

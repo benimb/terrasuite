@@ -186,9 +186,10 @@ table.t{border-collapse:separate;border-spacing:0;width:100%;font-size:12.5px}
 <!-- avis des plateformes (AWS…), fichier déposé par la collecte quotidienne ; absent : seul le BOAMP est interrogé -->
 <script src="TerraSourcing-plateformes.js"></script>
 <script src="../TerraChantier/ts-undo.js" onerror="this.remove()"></script>
+<script src="../TerraChantier/ts-tip.js" onerror="this.remove()"></script>
 <script>
 /* ================= TerraSourcing : noyau ================= */
-const APP_VERSION = '0.5';
+const APP_VERSION = '0.5.1';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

@@ -361,6 +361,7 @@ html.ts-embed .brand small{display:none}
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script src="../TerraChantier/projets-api.js"></script>
 <script src="../TerraChantier/ts-link.js"></script>
+<script src="../TerraChantier/ts-tip.js" onerror="this.remove()"></script>
 <script src="../TerraChantier/ori.js" onerror="this.remove()"></script>
 <script>
 /* ================= TerraModel : noyau géométrique =================
@@ -6700,10 +6701,8 @@ function dockOthers(cb) { if (!dockOn()) document.querySelectorAll('aside.vpanel
 
 
 /* ================= TerraModel 0.36 : infobulles =================
-   Chaque bouton, icône ou liste montre au survol (souris), au focus clavier ou par un appui long (doigt) une infobulle :
-   le nom de la fonction, son raccourci clavier et une ligne d'explication. Elle remplace l'info-bulle du navigateur (lente, absente au doigt).
-   Le contenu est tiré du title des éléments (« Nom (R) : explication », « Nom : explication », ou le seul raccourci « Ctrl+G »),
-   complété par les raccourcis des outils et par les noms complets de la barre des panneaux. */
+   Moteur commun : TerraChantier/ts-tip.js (survol, focus clavier, appui long au doigt : nom, raccourci, explication).
+   Ici : raccourcis des outils, noms des boutons sans title, noms complets de la barre des panneaux et des styles d'affichage. */
 (function init36() {
   const TIP_KEYS = { select: 'Espace', move: 'M', line: 'L', rect: 'R', circle: 'C', poly: 'G', push: 'P', orbit: 'O', pan: 'H', erase: 'E', tape: 'T', offset: 'F', rotate: 'Q', arc: 'A', dim: 'D', text: 'X', paint: 'B', scale: 'S', follow: 'U' };
   /* éléments sans title, ou dont le title ne dit pas tout : [nom, raccourci, explication] */
@@ -6766,97 +6765,12 @@ function dockOthers(cb) { if (!dockOn()) document.querySelectorAll('aside.vpanel
     noedge: ['Sans arêtes', 'Faces seules, sans arêtes'],
     real: ['Réaliste', 'Rendu par lancer de rayons, calculé sur place ; Échap pour le fermer']
   };
-  const KEY_RE = /^(?:(?:Ctrl|Maj|Alt|Cmd)\s*\+\s*)*(?:[A-Z0-9]|Espace|Suppr|Échap|Entrée|Tab|F\d{1,2})$/;
-  const isKey = s => KEY_RE.test(String(s).trim());
-  const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const clean = t => String(t || '').replace(/\s+/g, ' ').replace(/[▾…]+\s*$/, '').trim();
-  /* texte visible du bouton (sans la touche affichée ni les précisions) */
-  function visible(el) {
-    if (el.tagName === 'SELECT' || el.tagName === 'INPUT') return '';
-    const c = el.cloneNode(true); c.querySelectorAll('kbd,.k,small,svg,.sh,select,option,input').forEach(x => x.remove());
-    return clean(c.textContent);
-  }
-  /* title lu une fois puis retiré (sinon le navigateur affiche aussi le sien) ; un title remis par le code est relu */
-  function rawTitle(el) {
-    const t = el.getAttribute('title'); if (t) { el.dataset.tt = t; el.removeAttribute('title'); if (!el.getAttribute('aria-label') && !visible(el)) el.setAttribute('aria-label', t); }
-    return el.dataset.tt || '';
-  }
-  function parse(el) {
-    let name = '', key = '', desc = '';
-    const id = el.id, t = rawTitle(el), vis = visible(el), aria = clean(el.getAttribute('aria-label'));
+  if (window.TSTip) TSTip.define({ byId: BY_ID, keys: TIP_KEYS, custom: el => {
     const railP = el.closest('#rail') && el.dataset.p, st = el.closest('.vseg') && el.dataset.s;
-    if (railP && RAIL_FULL[railP]) [name, desc] = RAIL_FULL[railP];
-    else if (st && STYLE_TIP[st]) [name, desc] = STYLE_TIP[st];
-    else if (t) {
-      const m = /^(.+?)\s*\(([^()]{1,24})\)\s*[;:,]?\s*(.*)$/.exec(t);
-      if (m && isKey(m[2])) { name = m[1]; key = m[2]; desc = m[3]; }
-      else if (isKey(t)) { name = vis || aria; key = t; }
-      else { const i = t.indexOf(' : '); if (i > 0 && i < 48) { name = t.slice(0, i); desc = t.slice(i + 3); } else if (vis && clean(t) !== vis) { name = vis; desc = t; } else name = t; }
-    }
-    if (BY_ID[id]) { const [n, k, d] = BY_ID[id]; name = n || name; key = key || k; desc = d || desc; }
-    const tool = el.dataset.tool; if (tool && !key && TIP_KEYS[tool]) key = TIP_KEYS[tool];
-    if (!name) name = vis || aria;
-    name = clean(name); desc = clean(desc); if (desc) desc = desc[0].toUpperCase() + desc.slice(1);
-    if (desc && (desc.toLowerCase() === name.toLowerCase() || clean(el.textContent).includes(desc))) desc = ''; // déjà écrit sur le bouton
-    /* rien à apprendre de plus que le libellé visible : pas d'infobulle */
-    if (!name || (!key && !desc && name === vis)) return null;
-    return { name, key, desc };
-  }
-  const kbdHTML = k => k.split(/\s*\+\s*/).map(x => `<kbd>${esc(x)}</kbd>`).join('+');
-
-  const css = document.createElement('style'); css.textContent = `
-#tmTip{position:fixed;z-index:9999;max-width:300px;pointer-events:none;background:var(--ink,#2a2723);color:var(--panel,#fff);border-radius:7px;padding:6px 9px;font-size:12px;line-height:1.35;box-shadow:0 4px 14px rgba(0,0,0,.22);opacity:0;transition:opacity .12s}
-#tmTip.on{opacity:1}
-#tmTip b{font-weight:600}
-#tmTip .k{margin-left:8px;white-space:nowrap}
-#tmTip kbd{display:inline-block;min-width:16px;padding:0 4px;border:1px solid rgba(255,255,255,.45);border-radius:4px;font-family:var(--f-mono,monospace);font-size:11px;line-height:16px;text-align:center}
-#tmTip .d{display:block;margin-top:2px;opacity:.85}
-@media (prefers-color-scheme: dark){#tmTip kbd{border-color:rgba(0,0,0,.35)}}`;
-  document.head.appendChild(css);
-  const tip = document.createElement('div'); tip.id = 'tmTip'; tip.setAttribute('role', 'tooltip'); tip.hidden = true; document.body.appendChild(tip);
-  const SEL = 'button, select, a.btn, input[type=text], input[type=number], label[title], [title], [data-tt]';
-  let cur = null, timer = 0, lastHide = 0, hideT = 0;
-  function place(el) {
-    const r = el.getBoundingClientRect(), W = innerWidth, H = innerHeight, tw = tip.offsetWidth, th = tip.offsetHeight, g = 8;
-    let x, y;
-    const bar = el.closest('.tools, #rail'), br = bar && bar.getBoundingClientRect(), vert = br && br.height > br.width * 1.5;
-    if (vert && bar.id !== 'rail') { x = br.right + g; y = r.top + (r.height - th) / 2; }       // barre d'outils de gauche : à sa droite
-    else if (vert) { x = br.left - tw - g; y = r.top + (r.height - th) / 2; }                   // barre des panneaux : à sa gauche
-    else { x = r.left + (r.width - tw) / 2; y = r.bottom + g; if (y + th > H - 4 || r.top > H * 0.6) y = r.top - th - g; } // bas de l'écran : au-dessus
-    if (x + tw > W - 4) x = W - tw - 4; if (x < 4) x = 4;
-    y = Math.max(4, Math.min(H - th - 4, y)); tip.style.left = Math.round(x) + 'px'; tip.style.top = Math.round(y) + 'px';
-  }
-  function show(el, touch) {
-    const p = parse(el); if (!p) { hide(); return; }
-    tip.innerHTML = `<b>${esc(p.name)}</b>${p.key && !touch ? `<span class="k">${kbdHTML(p.key)}</span>` : ''}${p.desc ? `<span class="d">${esc(p.desc)}</span>` : ''}`;
-    tip.hidden = false; place(el); tip.classList.add('on'); cur = el; el.setAttribute('aria-describedby', 'tmTip');
-  }
-  function hide() { clearTimeout(timer); clearTimeout(hideT); if (cur) { cur.removeAttribute('aria-describedby'); lastHide = performance.now(); } cur = null; tip.classList.remove('on'); tip.hidden = true; }
-  const target = e => { const el = e.target && e.target.closest && e.target.closest(SEL); return el && el !== document.body && !el.closest('#tmTip') && el.id !== 'cv' ? el : null; };
-  document.addEventListener('pointerover', e => {
-    if (e.pointerType === 'touch') return; const el = target(e); if (el === cur) return; clearTimeout(timer);
-    if (!el) { if (cur) hide(); return; }
-    rawTitle(el); if (cur) hide();
-    const quick = performance.now() - lastHide < 700; timer = setTimeout(() => { if (el.isConnected && el.matches(':hover')) show(el); }, quick ? 60 : 450);
-  });
-  document.addEventListener('pointerout', e => { if (cur && (!e.relatedTarget || !cur.contains(e.relatedTarget))) hide(); });
-  document.addEventListener('focusin', e => { const el = target(e); if (el && el.matches(':focus-visible') && el.tagName !== 'INPUT') { rawTitle(el); show(el); } });
-  document.addEventListener('focusout', () => { if (cur) hide(); });
-  ['pointerdown', 'wheel', 'keydown'].forEach(ev => document.addEventListener(ev, e => { if (ev === 'keydown' && cur && cur.matches(':focus-visible')) return; if (cur || timer) hide(); }, true));
-  addEventListener('blur', hide); addEventListener('resize', hide); document.addEventListener('scroll', hide, true);
-  /* au doigt : appui long sur un bouton = infobulle, sans déclencher le bouton */
-  let lp = null, eatClick = false;
-  document.addEventListener('pointerdown', e => {
-    if (e.pointerType !== 'touch') return; const el = target(e); if (!el) return; rawTitle(el); clearTimeout(lp && lp.t);
-    lp = { el, x: e.clientX, y: e.clientY, t: setTimeout(() => { if (!parse(el)) return; eatClick = true; show(el, true); try { navigator.vibrate && navigator.vibrate(10); } catch (err) {} hideT = setTimeout(hide, 3000); }, 500) };
-  }, true);
-  document.addEventListener('pointermove', e => { if (lp && Math.hypot(e.clientX - lp.x, e.clientY - lp.y) > 10) { clearTimeout(lp.t); lp = null; } }, true);
-  ['pointerup', 'pointercancel'].forEach(ev => document.addEventListener(ev, () => { if (lp) { clearTimeout(lp.t); lp = null; } if (eatClick) setTimeout(() => { eatClick = false; }, 700); }, true));
-  document.addEventListener('click', e => { if (!eatClick) return; eatClick = false; e.preventDefault(); e.stopImmediatePropagation(); }, true);
-  document.addEventListener('contextmenu', e => { if (eatClick || (lp && target(e))) e.preventDefault(); }, true);
-  window.TM36 = { parse, show, hide };
+    if (railP && RAIL_FULL[railP]) return [RAIL_FULL[railP][0], '', RAIL_FULL[railP][1]];
+    if (st && STYLE_TIP[st]) return [STYLE_TIP[st][0], '', STYLE_TIP[st][1]];
+    return null; } });
 })();
-
 </script>
 </body>
 </html>
