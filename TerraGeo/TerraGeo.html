@@ -1605,6 +1605,7 @@ function build3d() {
   if (!v3.renderer) {
     v3.renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, preserveDrawingBuffer: true });
     v3.camera = new THREE.PerspectiveCamera(45, 1, 1, 20000);
+    v3.camera.up.set(0, 0, 1); // axe vertical Z avant de créer les contrôles : OrbitControls fixe son repère à la création (sinon l'inclinaison est mesurée depuis le nord et la vue plongeante est bloquée)
     v3.controls = new THREE.OrbitControls(v3.camera, cv);
     v3.controls.maxPolarAngle = Math.PI / 2 - 0.02; bindFacPick();
     const loop = () => { v3.raf = requestAnimationFrame(loop); if (!$('#v3d').hidden && v3.scene) { resize3d(); v3.renderer.render(v3.scene, v3.camera); } };
