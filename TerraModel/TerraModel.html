@@ -1489,7 +1489,7 @@ function levelNum(t) { t = String(t || '').toLowerCase().replace(/\s/g, ''); if 
 
 </script>
 <script>
-const APP_VERSION = '0.36';
+const APP_VERSION = '0.37';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const NF2 = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 /* unités : la maquette est en mètres ; les longueurs s'affichent et se saisissent dans l'unité choisie (m, cm, mm) ; surfaces en m², volumes en m³ */
@@ -2299,7 +2299,7 @@ function setTool(t, keep) {
   const sg = t === 'circle' || t === 'poly' || t === 'arc' || t === 'arc3' || t === 'pie'; $('#segsL').hidden = !sg; if (sg) { $('#segsT').textContent = t === 'poly' ? 'Côtés' : 'Segments'; $('#segs').value = ST.segs[t === 'arc3' || t === 'pie' ? 'arc' : t]; } ST.lock = null; if (!keep && ST.last && ST.last.arr) ST.last.arr = null; updateAnnot();
   cv.style.cursor = t === 'orbit' || t === 'pan' || t === 'look' || t === 'walk' ? 'grab' : t === 'select' ? 'default' : 'crosshair'; hover(null);
   if (T.start) T.start();
-  if (t === 'paint') { ['dispP', 'nivP', 'sunP', 'compP', 'imgP', 'structP', 'solP', 'bgP', 'texP', 'mepP'].forEach(id => $('#' + id).hidden = true); $('#matP').hidden = false; matPanel(); }
+  if (t === 'paint') { hideOthers(['dispP', 'nivP', 'sunP', 'compP', 'imgP', 'structP', 'solP', 'bgP', 'texP', 'mepP']); $('#matP').hidden = false; matPanel(); }
 }
 
 /* ================= Souris, toucher ================= */
@@ -2980,6 +2980,7 @@ const HELP = `<h3>Unités</h3><table>
 <tr><td>Sélection</td><td>Outil par défaut : après chaque action (rectangle, pousser, déplacer…), TerraModel revient à la sélection ; une cote tapée juste après corrige encore l'action. Peindre et Gommer restent actifs pour enchaîner les clics.</td></tr>
 <tr><td>Formes qui se chevauchent</td><td>Un rectangle, un cercle ou un polygone tracé à cheval sur une autre forme du même plan la coupe : chaque zone devient une face (la partie commune aussi), qu'on peut tirer, peindre ou effacer séparément. Pour des formes déjà tracées : sélectionnez-les puis « Intersecter ».</td></tr>
 <tr><td>Espace · E</td><td>Sélection : clic, ou fenêtre en glissant (vers la droite : ce qui est entièrement dedans ; vers la gauche : ce qui touche le cadre) ; au doigt, appui long puis glisser. Gomme. Suppr : effacer la sélection.</td></tr>
+<tr><td>Panneaux</td><td>Sur grand écran, à droite : la barre d'icônes ouvre et ferme les panneaux (plusieurs à la fois). Clic sur la barre de titre d'un panneau : le replier ou le déplier ; glisser la barre de titre : changer l'ordre ; glisser le bord gauche de la colonne : sa largeur (double-clic : largeur d'origine).</td></tr>
 <tr><td>Infobulles</td><td>Survolez un bouton ou une icône (au doigt : appui long) : nom de la fonction, raccourci clavier et ce qu'elle fait.</td></tr>
 <tr><td>Ctrl+Z · Ctrl+Y</td><td>Annuler, rétablir. Ctrl+S : enregistrer le fichier.</td></tr>
 <tr><td>Faces</td><td>Face avant claire, face arrière bleutée (comme SketchUp). Une maquette par projet TerraSuite, gardée dans ce navigateur et synchronisée entre les appareils de l'agence.</td></tr></table>`;
@@ -3703,7 +3704,7 @@ function exportOBJMTL() {
 /* ---- démarrage des fonctions 0.11 ---- */
 (function init2() {
   const b1 = $('#bSolid'), b2 = $('#bTerrain'), sp = $('#solP');
-  if (b1) b1.onclick = () => { ['dispP', 'nivP', 'sunP', 'compP', 'imgP', 'matP', 'structP', 'envP'].forEach(id => $('#' + id).hidden = true); sp.hidden = false; solPanel(); };
+  if (b1) b1.onclick = () => { hideOthers(['dispP', 'nivP', 'sunP', 'compP', 'imgP', 'matP', 'structP', 'envP']); sp.hidden = false; solPanel(); };
   if (b2) b2.onclick = () => terrainSel();
   { const bm = $('#bMore'), mm = $('#mMore'); if (bm && mm) bm.addEventListener('click', () => { if (matchMedia('(max-width:760px)').matches) { const t = $('.tools').getBoundingClientRect(); mm.style.bottom = Math.max(8, innerHeight - t.top + 6) + 'px'; } else mm.style.bottom = ''; }); }
   camStable();
@@ -3941,7 +3942,7 @@ function envPanel() {
 }
 async function envOpen() {
   if (ST.ctx) { setStatus('Fermez d\'abord le groupe ouvert'); return; }
-  ['dispP', 'nivP', 'sunP', 'compP', 'imgP', 'matP', 'structP', 'solP'].forEach(id => { const x = $('#' + id); if (x) x.hidden = true; }); const el = $('#envP'); el.hidden = false;
+  hideOthers(['dispP', 'nivP', 'sunP', 'compP', 'imgP', 'matP', 'structP', 'solP']); const el = $('#envP'); el.hidden = false;
   panel('envP', '<div class="vhead"><b>Enveloppe constructible</b></div><div class="hint0">Lecture de la parcelle, des parcelles voisines et des règles du PLU…</div>');
   await envPrepare(); envPanel();
 }
@@ -4237,7 +4238,7 @@ function bgAdd(nom, data, W, H) {
   const w = Math.max(1, Math.round(worldPx(c) * view.clientWidth * 0.6)), h = w * H / W, p = vsub(vsub(c, vmul(AXES[0], w / 2)), vmul(AXES[1], h / 2));
   const id = 'i' + Date.now().toString(36); IMGD[id] = data;
   doOp(m => { m.img = m.img || {}; m.img[id] = { nom: nom || 'Image', p, u: vmul(AXES[0], w), v: vmul(AXES[1], h), op: 0.7, px: [W, H] }; });
-  ST.bgSel = id; const el = $('#bgP'); ['dispP', 'nivP', 'sunP', 'compP', 'imgP', 'matP', 'structP', 'solP', 'envP', 'texP'].forEach(x => $('#' + x).hidden = true); el.hidden = false; bgPanel(); bgShow();
+  ST.bgSel = id; const el = $('#bgP'); hideOthers(['dispP', 'nivP', 'sunP', 'compP', 'imgP', 'matP', 'structP', 'solP', 'envP', 'texP']); el.hidden = false; bgPanel(); bgShow();
   setTimeout(() => setTool('bgscale'), 0); setStatus(`Image posée (${numL(w)} × ${numL(h)} ${UNIT}, échelle provisoire) : cliquez les deux extrémités d'une cote connue, puis tapez sa longueur réelle`, 'ok');
 }
 function bgOp(fn) { if (ST.ctx) { setStatus('Fermez d\'abord le groupe ouvert', 'err'); return false; } return doOp(fn); }
@@ -4465,7 +4466,7 @@ function sceneStHtml(sc) {
 
 /* ---- position de la texture : f.tx = { x, y (m), a (°), s (échelle) } sur les faces choisies ---- */
 function texOfFace(f) { const d = f && f.m ? matOf(rootM(), f.m) : null; return d && d.tex ? d : null; }
-function texOpen() { ['dispP', 'nivP', 'sunP', 'compP', 'imgP', 'matP', 'structP', 'solP', 'envP', 'bgP'].forEach(x => $('#' + x).hidden = true); $('#texP').hidden = false; texPanel(); }
+function texOpen() { hideOthers(['dispP', 'nivP', 'sunP', 'compP', 'imgP', 'matP', 'structP', 'solP', 'envP', 'bgP']); $('#texP').hidden = false; texPanel(); }
 var TXSTEP;
 function texPanel() {
   const el = $('#texP'); if (!el || el.hidden) return; const fs = [...ST.sel.f].filter(k => M.f[k] && texOfFace(M.f[k])), f0 = fs.length ? M.f[fs[0]] : null, t = (f0 && f0.tx) || {}, st = TXSTEP || 0.1;
@@ -4798,7 +4799,7 @@ function mepWire() {
       else if (/^v[xywh]$/.test(k)) { const v = parseFloat(String(t.value).replace(',', '.')); if (isFinite(v) && (k === 'vx' || k === 'vy' || v >= 10)) vp[k[1]] = v; } }
     save(); mepPanel(); };
 }
-function mepOpen() { ['dispP', 'nivP', 'sunP', 'compP', 'imgP', 'matP', 'structP', 'solP', 'envP', 'bgP', 'texP'].forEach(x => $('#' + x).hidden = true); $('#mepP').hidden = false; MEPSEL = MEPSEL || { pg: null, vp: null }; agenceLoad().then(() => mepPanel()); mepPanel(); }
+function mepOpen() { hideOthers(['dispP', 'nivP', 'sunP', 'compP', 'imgP', 'matP', 'structP', 'solP', 'envP', 'bgP', 'texP']); $('#mepP').hidden = false; MEPSEL = MEPSEL || { pg: null, vp: null }; agenceLoad().then(() => mepPanel()); mepPanel(); }
 
 /* ---- pièces du permis de construire : PC2 plan de masse, PC3 coupe, PC5 façades (A3 paysage) ---- */
 const PCT = { PC2: 'Plan de masse des constructions', PC3: 'Plan en coupe du terrain et de la construction', PC5: 'Plan des façades et des toitures' };
@@ -4960,7 +4961,7 @@ function sbxPanel() {
     if (a === 'grid') sbxGrid(); else if (a === 'smoove') setTool('smoove'); else if (a === 'stamp') sbxStamp(); else if (a === 'drape') sbxDrape(); sbxPanel(); if (a !== 'smoove') cv.focus(); };
   el.onchange = e => { const k = e.target.dataset.k; if (!k) return; const v = parseLen(e.target.value); if (isFinite(v) && (v > 0 || k === 'h')) c[k] = v; else e.target.value = L(c[k]); if (ST.tool === 'smoove') hint(TOOLS.smoove.hint()); };
 }
-function sbxOpen() { ['dispP', 'nivP', 'sunP', 'compP', 'imgP', 'matP', 'structP', 'envP', 'solP', 'bgP', 'texP', 'mepP'].forEach(id => { const x = $('#' + id); if (x) x.hidden = true; }); $('#sbxP').hidden = false; sbxPanel(); }
+function sbxOpen() { hideOthers(['dispP', 'nivP', 'sunP', 'compP', 'imgP', 'matP', 'structP', 'envP', 'solP', 'bgP', 'texP', 'mepP']); $('#sbxP').hidden = false; sbxPanel(); }
 
 /* ---- Solides : Découper (le 2e moins le 1er, le 1er gardé), Diviser (trois parties), Enveloppe externe (tous les groupes sélectionnés réunis) ---- */
 function solidSel2(op) {
@@ -6562,6 +6563,8 @@ async function chOpen() { if (ST.ctx) exitGroup(true); dockOthers(x => { x.hidde
    Rendu réaliste et vue qui bouge : par défaut le rendu se ferme ; option « Continuer quand la vue bouge » : il reprend dès que la vue s'arrête.
    Écran étroit (téléphone) : panneaux en volet du bas, un à la fois, comme avant ; bouton « Réaliste » dans la barre de la vue. */
 function dockOn() { return !!(window.DOCK && window.DOCK.on); }
+/* autres panneaux fermés à l'ouverture d'un panneau : seulement sans colonne de panneaux (téléphone), où un seul panneau est ouvert à la fois */
+function hideOthers(L) { if (dockOn()) return; L.forEach(id => { const x = $('#' + id); if (x) x.hidden = true; }); }
 function dockOthers(cb) { if (!dockOn()) document.querySelectorAll('aside.vpanel').forEach(cb); }
 (function init35() {
   const DOCK = window.DOCK = { on: false }, DK = 'terramodel-panneaux', REAL = window.REAL = { live: false, key: '', moved: 0 };
@@ -6618,6 +6621,7 @@ function dockOthers(cb) { if (!dockOn()) document.querySelectorAll('aside.vpanel
     ['Niveaux', 'nivP', 'bNiv', '<path d="M4 6h16M4 12h16M4 18h16"/>'],
     ['Vues', 'vpanel', null, '<rect x="3" y="6" width="14" height="12" rx="2"/><path d="M17 10l4-2v8l-4-2"/>'],
     0,
+    ['Matériaux', 'matP', null, '<path d="M4 11l7-7 8 8-7 7z"/><path d="M4 11c-1 2-1 4 1 4s3-3 3-3"/><path d="M19 15s2 2.5 2 3.5a2 2 0 0 1-4 0c0-1 2-3.5 2-3.5z"/>'],
     ['Affich.', 'dispP', 'bDisp', '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'],
     ['Ombres', 'sunP', 'bSun', '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/>'],
     ['Ensoleil.', 'ensP', 'bEns', '<path d="M3 18h18M6 18a6 6 0 0 1 12 0"/><path d="M12 6V4M5.6 9.6L4.2 8.2M18.4 9.6l1.4-1.4"/>'],
@@ -6639,9 +6643,9 @@ function dockOthers(cb) { if (!dockOn()) document.querySelectorAll('aside.vpanel
   const saveOpen = () => { if (!dock) return; try { localStorage.setItem(DK, JSON.stringify([...dock.querySelectorAll(':scope > aside.vpanel')].filter(a => !a.hidden && RAIL.some(r => r && r[1] === a.id)).map(a => a.id))); } catch (e) {} };
   const refresh = () => {
     if (rail) rail.querySelectorAll('button[data-p]').forEach(b => { const p = $('#' + b.dataset.p); b.classList.toggle('on', !!p && !p.hidden); });
-    if (dock) { const any = [...dock.children].some(a => !a.hidden); if (dock.classList.contains('empty') === any) { dock.classList.toggle('empty', !any); clearTimeout(rz); rz = setTimeout(() => window.dispatchEvent(new Event('resize')), 30); } }
+    if (dock) { const any = [...dock.children].some(a => a.tagName === 'ASIDE' && !a.hidden); if (dock.classList.contains('empty') === any) { dock.classList.toggle('empty', !any); clearTimeout(rz); rz = setTimeout(() => window.dispatchEvent(new Event('resize')), 30); } }
   };
-  const openP = r => { const [, pid, opener] = r; if (pid === 'vpanel') { openPanel(true); return; } const b = opener && $('#' + opener); if (b) b.click(); };
+  const openP = r => { const [, pid, opener] = r; if (pid === 'vpanel') { openPanel(true); return; } if (pid === 'matP') { $('#matP').hidden = false; matPanel(); return; } const b = opener && $('#' + opener); if (b) b.click(); };
   const closeP = el => { const x = el.querySelector('[data-a="x"]') || (el.id === 'vpanel' && $('#vClose')); if (x) x.click(); else el.hidden = true; if (el.id === 'vpanel') openPanel(false); };
   if (wide && view && work) {
     DOCK.on = true;
@@ -6700,6 +6704,88 @@ function dockOthers(cb) { if (!dockOn()) document.querySelectorAll('aside.vpanel
 })();
 
 
+/* ================= TerraModel 0.37 : colonne de panneaux réglable =================
+   Écran large : chaque panneau de la colonne de droite se replie sans se fermer (clic sur sa barre de titre, ou la flèche),
+   se déplace en glissant sa barre de titre (poignée ⋮⋮), et la colonne s'élargit ou se rétrécit par son bord gauche.
+   Ordre, panneaux repliés et largeur sont repris à la séance suivante. Ouvrir un panneau ne ferme plus les autres (Peindre, Solides…). */
+(function init37() {
+  const dock = $('#dock'); if (!dock || !dockOn()) return;
+  const KO = 'terramodel-panneaux-ordre', KF = 'terramodel-panneaux-replies', KW = 'terramodel-panneaux-largeur';
+  const ld = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
+  const sv = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const css = document.createElement('style'); css.textContent = `
+#dock>.vpanel>.vhead{cursor:grab;user-select:none;-webkit-user-select:none;gap:6px}
+#dock>.vpanel>.vhead::before{content:'⋮⋮';color:var(--muted);font-size:11px;letter-spacing:-2px;margin-right:2px}
+#dock>.vpanel>.vhead>b{flex:1}
+#dock .pfold{border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:13px;width:24px;height:24px;border-radius:5px;padding:0;flex:none;order:-1}
+#dock .pfold:hover{background:var(--sunk);color:var(--ink)}
+#dock>.vpanel.fold>:not(.vhead){display:none!important}
+#dock>.vpanel.fold>.vhead{margin-bottom:0}
+#dock>.vpanel.drag{opacity:.55;outline:2px dashed var(--accent);outline-offset:-2px}
+#dockRz{flex:none;width:7px;margin-right:-7px;position:relative;z-index:6;cursor:ew-resize}
+#dockRz:has(+ #dock.empty){display:none}
+#dockRz:hover,#dockRz.on{background:var(--accent);opacity:.35}
+#dockMark{height:3px;background:var(--accent);border-radius:2px;margin:0 6px;flex:none}`;
+  document.head.appendChild(css);
+
+  /* largeur : bord gauche de la colonne */
+  const setW = w => { w = Math.max(240, Math.min(640, Math.round(w))); dock.style.width = w + 'px'; return w; };
+  setW(ld(KW, 330));
+  const rz = document.createElement('div'); rz.id = 'dockRz'; rz.title = 'Largeur des panneaux : glisser ; double-clic : largeur d\'origine'; dock.before(rz);
+  let rzS = null;
+  rz.addEventListener('pointerdown', e => { e.preventDefault(); rz.setPointerCapture(e.pointerId); rzS = { x: e.clientX, w: dock.offsetWidth }; rz.classList.add('on'); });
+  rz.addEventListener('pointermove', e => { if (!rzS) return; setW(rzS.w + (rzS.x - e.clientX)); window.dispatchEvent(new Event('resize')); });
+  const rzEnd = () => { if (!rzS) return; rzS = null; rz.classList.remove('on'); sv(KW, dock.offsetWidth); window.dispatchEvent(new Event('resize')); };
+  rz.addEventListener('pointerup', rzEnd); rz.addEventListener('pointercancel', rzEnd);
+  rz.addEventListener('dblclick', () => { setW(330); sv(KW, 330); window.dispatchEvent(new Event('resize')); });
+
+  /* replier : la barre de titre reste, le contenu est masqué ; l'état tient à l'élément (le contenu est redessiné souvent) */
+  const folded = new Set(ld(KF, []));
+  const panels = () => [...dock.querySelectorAll(':scope > aside.vpanel')];
+  function decorate() {
+    for (const a of panels()) {
+      a.classList.toggle('fold', folded.has(a.id));
+      const h = a.querySelector(':scope > .vhead'); if (!h || h.querySelector('.pfold')) continue;
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'pfold'; b.dataset.fold = '1';
+      b.textContent = folded.has(a.id) ? '▸' : '▾'; b.title = folded.has(a.id) ? 'Déplier le panneau' : 'Replier le panneau (il reste ouvert)';
+      h.prepend(b);
+    }
+  }
+  function fold(a, on) { if (on) folded.add(a.id); else folded.delete(a.id); sv(KF, [...folded]); const b = a.querySelector('.pfold'); if (b) b.remove(); decorate(); }
+  new MutationObserver(() => decorate()).observe(dock, { childList: true, subtree: true });
+  decorate();
+
+  /* ordre : glisser la barre de titre ; clic simple sur la barre : replier ou déplier */
+  const order = ld(KO, []);
+  const applyOrder = () => { const L = panels(); L.sort((x, y) => { const i = order.indexOf(x.id), j = order.indexOf(y.id); return (i < 0 ? 999 : i) - (j < 0 ? 999 : j); }); for (const a of L) dock.appendChild(a); };
+  const saveOrder = () => { const ids = panels().map(a => a.id); order.splice(0, order.length, ...ids); sv(KO, ids); };
+  applyOrder();
+  let D = null, mark = null;
+  dock.addEventListener('pointerdown', e => {
+    const h = e.target.closest('#dock > aside.vpanel > .vhead'); if (!h || e.button !== 0) return;
+    if (e.target.closest('button:not(.pfold), input, select, label, a')) return;
+    D = { a: h.parentNode, y: e.clientY, moved: false, id: e.pointerId, fold: !!e.target.closest('.pfold') }; h.setPointerCapture(e.pointerId);
+  });
+  dock.addEventListener('pointermove', e => {
+    if (!D || e.pointerId !== D.id) return;
+    if (!D.moved) { if (Math.abs(e.clientY - D.y) < 6) return; D.moved = true; D.a.classList.add('drag'); mark = document.createElement('div'); mark.id = 'dockMark'; }
+    const L = panels().filter(x => x !== D.a && !x.hidden); let before = null;
+    for (const x of L) { const r = x.getBoundingClientRect(); if (e.clientY < r.top + r.height / 2) { before = x; break; } }
+    dock.insertBefore(mark, before);
+    const r = dock.getBoundingClientRect(); if (e.clientY < r.top + 30) dock.scrollTop -= 12; else if (e.clientY > r.bottom - 30) dock.scrollTop += 12;
+  });
+  const end = e => {
+    if (!D || (e && e.pointerId !== D.id)) return; const d = D; D = null;
+    if (d.moved) { d.a.classList.remove('drag'); if (mark && mark.parentNode) { dock.insertBefore(d.a, mark); mark.remove(); } mark = null; saveOrder(); }
+    else if (e && e.type === 'pointerup') fold(d.a, !folded.has(d.a.id));
+  };
+  dock.addEventListener('pointerup', end); dock.addEventListener('pointercancel', end);
+  /* la colonne remet en tête un panneau qui s'ouvre : seulement s'il n'a pas de place enregistrée */
+  new MutationObserver(L => { for (const m of L) { const t = m.target; if (t.parentNode === dock && !t.hidden && m.oldValue !== null && order.includes(t.id)) { applyOrder(); t.scrollIntoView({ block: 'nearest' }); } } })
+    .observe(dock, { subtree: true, attributes: true, attributeFilter: ['hidden'], attributeOldValue: true });
+  window.TM37 = { fold, setW, applyOrder, folded, order };
+})();
+
 /* ================= TerraModel 0.36 : infobulles =================
    Moteur commun : TerraChantier/ts-tip.js (survol, focus clavier, appui long au doigt : nom, raccourci, explication).
    Ici : raccourcis des outils, noms des boutons sans title, noms complets de la barre des panneaux et des styles d'affichage. */
@@ -6738,6 +6824,7 @@ function dockOthers(cb) { if (!dockOn()) document.querySelectorAll('aside.vpanel
     structP: ['Structure et infos sur l\'entité', 'Arborescence de la maquette, propriétés de l\'objet sélectionné'],
     calP: ['Calques', 'Visibilité, couleur, verrouillage, calque actif des nouveaux objets'],
     compP: ['Composants', 'Composants de la maquette : sélectionner les instances, placer, renommer'],
+    matP: ['Matériaux', 'Choisir un matériau ou une couleur, puis peindre les faces (outil Peindre, B)'],
     libP: ['Bibliothèque', 'Composants de l\'agence à placer dans la maquette'],
     dynP: ['Composants paramétrables', 'Lames, escalier, garde-corps, trame de poteaux, recalculés quand on change leurs cotes'],
     nivP: ['Niveaux et surfaces', 'Niveaux, surfaces brute et de plancher par niveau, emprise au sol (reprises par l\'estimation)'],
