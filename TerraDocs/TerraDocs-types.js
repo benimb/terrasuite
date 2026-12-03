@@ -7,6 +7,7 @@
 (() => {
   const R = (x, y, w, h, c, rx) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" class="${c}"${rx ? ` rx="${rx}"` : ''}/>`;
   const P = (pts, c) => `<polygon points="${pts}" class="${c}"/>`;
+  const PL = (pts, c) => `<polyline points="${pts}" class="${c || 'ln'}"/>`;
   const L = (x1, y1, x2, y2, c) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${c || 'ln'}"/>`;
   const C = (cx, cy, r, c) => `<circle cx="${cx}" cy="${cy}" r="${r}" class="${c}"/>`;
   const PA = (d, c) => `<path d="${d}" class="${c}"/>`;
@@ -56,7 +57,91 @@
         fabs: [['Saint-Gobain'], ['La Rochère']],
         sw: R(10, 6, 140, 88, 'c-void2') + tiles(10, 6, 140, 56, 20, 10, ['c-glass2', 'c-glass'], true) + R(10, 62, 140, 32, 'c-wood') + R(10, 60, 140, 3, 'c-work') }
     ],
+    '04': [
+      { s: /^tuiles terre cuite/, id: 'emb', nom: 'Tuiles à emboîtement', k: /emboitement|panne|losangee/,
+        fabs: [['Koramic'], ['Terreal'], ['Edilians', 'edilians.com'], ['Monier', 'monier.fr']],
+        sw: R(10, 6, 140, 88, 'c-void2') + tiles(10, 10, 140, 84, 20, 14, ['c-tile', 'c-brick'], true) + rep(6, i => PA(`M${10} ${24 + i * 14} q70 -6 140 0`, 'ln-l')) },
+      { s: /^tuiles terre cuite/, id: 'plate', nom: 'Tuiles plates', k: /plate/,
+        fabs: [['Koramic'], ['Terreal'], ['Edilians', 'edilians.com']],
+        sw: R(10, 6, 140, 88, 'c-void2') + tiles(10, 10, 140, 84, 12, 9, ['c-tile', 'c-brick', 'c-tile'], true) },
+      { s: /^tuiles terre cuite/, id: 'canal', nom: 'Tuiles canal, romanes, galbées', k: /canal|romane|galbe/,
+        fabs: [['Koramic'], ['Terreal'], ['Edilians', 'edilians.com']],
+        sw: R(10, 6, 140, 88, 'c-void2') + rep(6, c => rep(5, r => PA(`M${14 + c * 23} ${14 + r * 16} q11 -10 22 0 v12 q-11 -8 -22 0z`, (c + r) % 2 ? 'c-tile' : 'c-brick'))) },
+      { s: /bacs? acier|supports? d.etancheite/, id: 'bac', nom: 'Bacs de couverture', k: /couverture|trapeza|authentique|frequence|mauka|komet|eclectic/,
+        fabs: [['ArcelorMittal'], ['Bacacier', 'bacacier.com'], ['Kalzip', 'kalzip.com'], ['Joris Ide', 'joriside.com']],
+        sw: R(10, 6, 140, 88, 'c-void2') + P('10,80 150,40 150,52 10,92', 'c-metal2') + rep(12, i => L(10 + i * 12, 80 - i * 3.4, 10 + i * 12, 92 - i * 3.4, 'ln2')) },
+      { s: /bacs? acier|supports? d.etancheite/, id: 'support', nom: 'Supports d\'étanchéité, plateaux', k: /support d.etancheite|hacierco|plateau/,
+        fabs: [['ArcelorMittal'], ['Bacacier', 'bacacier.com']],
+        sw: R(10, 6, 140, 88, 'c-void2') + R(10, 40, 140, 6, 'c-membrane') + R(10, 46, 140, 16, 'c-ins') + rep(7, i => R(14 + i * 20, 62, 12, 10, 'c-metal')) + R(10, 62, 140, 3, 'c-metal') },
+      { s: /fenetres? de toit/, id: 'rot', nom: 'Fenêtres de toit à rotation', k: /rotation/,
+        fabs: [['VELUX'], ['FAKRO'], ['Roto', 'roto-frank.com']],
+        sw: R(10, 6, 140, 88, 'c-void2') + P('10,94 150,34 150,46 10,94', 'c-tile') + P('50,77 110,51 112,70 54,92', 'c-frame') + P('56,77 106,55 108,68 60,87', 'c-glass') + L(54, 84, 109, 61, 'rail') },
+      { s: /fenetres? de toit/, id: 'proj', nom: 'Fenêtres de toit à projection', k: /projection/,
+        fabs: [['VELUX'], ['FAKRO'], ['Roto', 'roto-frank.com']],
+        sw: R(10, 6, 140, 88, 'c-void2') + P('10,94 150,34 150,46 10,94', 'c-tile') + P('50,77 110,51 120,40 60,66', 'c-frame') + P('56,73 106,51 114,44 64,66', 'c-glass') },
+      { s: /fenetres? de toit/, id: 'moto', nom: 'Motorisées, solaires', k: /motorise|electrique|solaire|integra/,
+        fabs: [['VELUX'], ['FAKRO']],
+        sw: R(10, 6, 140, 88, 'c-void2') + P('10,94 150,34 150,46 10,94', 'c-tile') + P('50,77 110,51 112,70 54,92', 'c-frame') + P('56,77 106,55 108,68 60,87', 'c-glass') + C(128, 22, 9, 'c-light') + R(60, 64, 10, 6, 'c-dark') },
+      { s: /fenetres? de toit/, id: 'verr', nom: 'Verrières, balcons, combinaisons', k: /verriere|balcon|terrasse|combinaison|allege|jumo/,
+        fabs: [['VELUX'], ['FAKRO']],
+        sw: R(10, 6, 140, 88, 'c-void2') + P('10,94 150,34 150,46 10,94', 'c-tile') + rep(2, i => P(`${40 + i * 44},84 ${78 + i * 44},68 ${80 + i * 44},84 ${42 + i * 44},94`, 'c-glass')) + rep(2, i => R(40 + i * 44, 84, 38, 10, 'c-glass')) }
+    ],
+    '07': [
+      { s: /^aluminium$|^acier|^bois$|mixte|pvc/, id: 'fen', nom: 'Fenêtres, portes-fenêtres', k: /fenetre|porte-fenetre|ouvrant|kalory|kassiopee|soleal|star65/,
+        fabs: [['Technal'], ['Schüco'], ['Kawneer'], ['Reynaers', 'reynaers.fr'], ['K-Line', 'k-line.fr']],
+        sw: R(10, 6, 140, 88, 'c-render') + R(40, 14, 80, 72, 'c-frame') + R(46, 20, 32, 60, 'c-glass') + R(82, 20, 32, 60, 'c-glass') + R(76, 46, 3, 10, 'c-dark') },
+      { s: /^aluminium$|^acier|^bois$|mixte|pvc|portes et coulissants/, id: 'coul', nom: 'Coulissants, portes, entrées automatiques', k: /coulissant|porte automatique|\bsas\b|porte\b/,
+        fabs: [['Technal'], ['Schüco'], ['Gretsch-Unitas (GU)'], ['Kawneer']],
+        sw: R(10, 6, 140, 88, 'c-render') + R(20, 14, 120, 76, 'c-frame') + R(26, 20, 56, 70, 'c-glass') + R(70, 20, 64, 70, 'c-glass2') + L(70, 20, 70, 90, 'rail') },
+      { s: /^aluminium$|^acier|^bois$|mixte|pvc/, id: 'acc', nom: 'Vitrages, quincaillerie, accessoires', k: /vitrage|intercalaire|cremone|butoir|desenfumage|verre/,
+        fabs: [['Saint-Gobain'], ['Vachette'], ['Swisspacer']],
+        sw: R(10, 6, 140, 88, 'c-void2') + R(30, 14, 16, 76, 'c-glass') + R(46, 14, 6, 76, 'c-dark') + R(52, 14, 16, 76, 'c-glass') + R(100, 30, 10, 40, 'c-metal', 3) + R(84, 46, 24, 7, 'c-metal', 3) },
+      { s: /occultation/, id: 'vr', nom: 'Volets roulants', k: /volet roulant/,
+        fabs: [['Bubendorff'], ['VELUX'], ['FAKRO'], ['Somfy', 'somfy.fr']],
+        sw: R(10, 6, 140, 88, 'c-render') + R(40, 10, 80, 12, 'c-frame') + rep(8, i => R(42, 22 + i * 6, 76, 5, 'c-metal2')) + R(42, 70, 76, 16, 'c-glass') },
+      { s: /occultation/, id: 'store', nom: 'Stores extérieurs, screens', k: /store|screen|toile|pare-soleil/,
+        fabs: [['Griesser'], ['Franciaflex'], ['Mermet'], ['Somfy', 'somfy.fr']],
+        sw: R(10, 6, 140, 88, 'c-render') + R(30, 10, 100, 10, 'c-frame') + P('34,20 126,20 140,60 20,60', 'c-fabric') + rep(6, i => L(34 + i * 18, 20, 20 + i * 24, 60, 'ln-l')) + R(40, 60, 80, 28, 'c-glass') },
+      { s: /occultation/, id: 'int', nom: 'Stores intérieurs, moustiquaires', k: /interieur|moustiquaire|occultant|plisse|venitien/,
+        fabs: [['VELUX'], ['FAKRO']],
+        sw: R(10, 6, 140, 88, 'c-void2') + R(40, 12, 80, 76, 'c-glass') + rep(10, i => R(42, 14 + i * 5, 76, 3, 'c-fabric2')) },
+      { s: /vitrages? isolants|controle solaire/, id: 'ctl', nom: 'Contrôle solaire', k: /controle solaire|selectivite|cool-lite|stopray|suncool/,
+        fabs: [['Saint-Gobain'], ['AGC'], ['Pilkington'], ['Guardian', 'guardianglass.com']],
+        sw: R(10, 6, 140, 88, 'c-void2') + C(28, 22, 10, 'c-light') + R(70, 10, 12, 80, 'c-glass2') + R(84, 10, 12, 80, 'c-glass') + rep(3, i => L(36 + i * 8, 28 + i * 8, 70, 46 + i * 6, 'water')) },
+      { s: /vitrages? isolants|controle solaire/, id: 'fe', nom: 'Faible émissivité, double et triple vitrage', k: /faible emissivite|double vitrage|triple|planitherm|iplus|climaplus|climatop/,
+        fabs: [['Saint-Gobain'], ['AGC'], ['Pilkington']],
+        sw: R(10, 6, 140, 88, 'c-void2') + rep(3, i => R(50 + i * 22, 10, 8, 80, 'c-glass')) + rep(2, i => R(58 + i * 22, 10, 14, 80, 'c-void2')) + R(50, 10, 74, 4, 'c-dark') + R(50, 86, 74, 4, 'c-dark') },
+      { s: /vitrages? isolants|controle solaire/, id: 'spec', nom: 'Extra-clair, autonettoyant', k: /extra-clair|autonettoyant|bioclean|optiwhite/,
+        fabs: [['Pilkington'], ['Saint-Gobain']],
+        sw: R(10, 6, 140, 88, 'c-void2') + R(40, 10, 80, 80, 'c-glass-op') + rep(6, i => PA(`M${50 + i * 12} 20 q3 8 0 14`, 'water')) }
+    ],
+    '15': [
+      { s: /pompes? a chaleur|climatisation/, id: 'ae', nom: 'PAC air/eau', k: /air\/eau|altherma|alfea|wellea|aquaset|haute temperature/,
+        fabs: [['Atlantic'], ['Daikin'], ['Airwell'], ['Technibel'], ['Viessmann']],
+        sw: R(10, 6, 140, 88, 'c-void2') + R(20, 40, 50, 44, 'c-white', 4) + C(45, 62, 15, 'c-metal2') + rep(4, i => L(45, 62, 45 + 13 * Math.cos(i * 1.57), 62 + 13 * Math.sin(i * 1.57), 'ln2')) + PL('70,56 110,56 110,30', 'pipe') + R(104, 14, 30, 40, 'c-white', 3) },
+      { s: /pompes? a chaleur|climatisation/, id: 'geo', nom: 'PAC géothermiques, sur boucle d\'eau', k: /geotherm|eau\/eau|sol-eau|boucle/,
+        fabs: [['Atlantic'], ['Viessmann'], ['Sofath'], ['Daikin']],
+        sw: R(10, 6, 140, 30, 'c-void2') + R(10, 36, 140, 58, 'c-earth2') + R(60, 12, 40, 24, 'c-white', 3) + PL('70,36 70,90 90,90 90,36', 'pipe') },
+      { s: /pompes? a chaleur|climatisation/, id: 'clim', nom: 'Climatisation : split, cassettes, DRV', k: /climatis|split|cassette|gainable|drv|vrv|vrf|sky air|eau glacee/,
+        fabs: [['Daikin'], ['Airwell'], ['Technibel'], ['Mitsubishi Electric', 'mitsubishi-electric.fr']],
+        sw: R(10, 6, 140, 88, 'c-void2') + R(30, 14, 100, 26, 'c-white', 6) + rep(5, i => L(40, 30 + i * 2, 120, 30 + i * 2, 'ln-l')) + rep(3, i => PA(`M${50 + i * 30} 46 q6 10 0 20`, 'water')) },
+      { s: /radiateurs/, id: 'acier', nom: 'Radiateurs à eau chaude', k: /eau chaude|acier|panneaux|reggane|hudevad/,
+        fabs: [['Finimetal'], ['Hudevad'], ['Acova'], ['Zehnder', 'zehnder.fr']],
+        sw: R(10, 6, 140, 88, 'c-void2') + R(20, 30, 120, 50, 'c-white', 3) + rep(14, i => L(26 + i * 8, 34, 26 + i * 8, 76, 'ln-l')) + PL('22,84 22,92', 'pipe') },
+      { s: /radiateurs/, id: 'elec', nom: 'Radiateurs électriques, inertie', k: /electrique|inertie/,
+        fabs: [['Campa'], ['Rothelec'], ['Atlantic'], ['Acova']],
+        sw: R(10, 6, 140, 88, 'c-void2') + R(20, 30, 120, 50, 'c-paint2', 6) + R(120, 36, 12, 8, 'c-dark', 2) + rep(3, i => PA(`M${50 + i * 24} 22 q4 -6 0 -12`, 'ln2')) },
+      { s: /radiateurs/, id: 'ss', nom: 'Sèche-serviettes', k: /seche-serviettes|salle de bains/,
+        fabs: [['Acova'], ['Finimetal'], ['Zehnder', 'zehnder.fr']],
+        sw: R(10, 6, 140, 88, 'c-void2') + R(54, 10, 4, 80, 'c-metal') + R(102, 10, 4, 80, 'c-metal') + rep(10, i => R(58, 14 + i * 7, 44, 3, 'c-metal2')) + P('62,40 98,40 92,70 68,70', 'c-fabric2') }
+    ],
     '06': [
+      { s: /verre de facade/, id: 'email', nom: 'Verre émaillé, laqué (allèges)', k: /emaill|laque|emalit|colorbel|lacobel|opalit/,
+        fabs: [['Saint-Gobain'], ['AGC']],
+        sw: R(10, 6, 140, 88, 'c-render') + R(30, 10, 100, 36, 'c-glass') + R(30, 50, 100, 36, 'c-spandrel') + R(28, 46, 104, 4, 'c-frame') },
+      { s: /verre de facade/, id: 'vbard', nom: 'Bardage en verre attaché', k: /bardage|attache|lite-point|veture/,
+        fabs: [['Saint-Gobain']],
+        sw: R(10, 6, 140, 88, 'c-con') + tiles(14, 10, 132, 80, 44, 40, ['c-glass', 'c-glass2']) + rep(6, i => C(14 + (i % 4) * 44, 10 + Math.floor(i / 4) * 40, 2.4, 'c-metal')) },
       { s: /^bardages?$/, id: 'metal', nom: 'Bardage métallique : lames, cassettes, profils', k: /acier|alumin|metal|cassette|zinc|\blames?\b|profils?/,
         fabs: [['ArcelorMittal'], ['VMZinc', 'vmzinc.fr'], ['Kalzip', 'kalzip.com'], ['Bacacier', 'bacacier.com']],
         sw: R(10, 6, 140, 88, 'c-metal2') + rep(14, i => R(14 + i * 10, 6, 3, 88, 'c-metal')) + R(80, 30, 40, 40, 'c-glass') },
@@ -200,7 +285,16 @@
         sw: wall + floor('c-wood', 5) },
       { s: /sols? pvc/, id: 'secu', nom: 'Sols de sécurité, douches, podotactiles', k: /securite|antiderapant|douche|podotactile/,
         fabs: [['Gerflor', 'gerflor.fr'], ['Tarkett'], ['Forbo']],
-        sw: wall + P('10,98 150,98 122,52 38,52', 'c-soft') + rep(30, i => C(28 + (i * 29) % 104, 58 + (i * 11) % 36, 1.4, 'c-dark')) + rep(4, i => PA(`M${60 + i * 8} 10 q-4 18 0 36`, 'water')) }
+        sw: wall + P('10,98 150,98 122,52 38,52', 'c-soft') + rep(30, i => C(28 + (i * 29) % 104, 58 + (i * 11) % 36, 1.4, 'c-dark')) + rep(4, i => PA(`M${60 + i * 8} 10 q-4 18 0 36`, 'water')) },
+      { s: /sols? coules/, id: 'epoxy', nom: 'Résines époxy, polyuréthane', k: /epoxy|polyurethane|resine|epovic|neopox|sikafloor|solastra/,
+        fabs: [['Sika'], ['Janvic'], ['TLM'], ['Solastra']],
+        sw: wall + P('10,98 150,98 122,52 38,52', 'c-spandrel') + PA('M40 80 q30 -10 60 0', 'c-white') },
+      { s: /sols? coules/, id: 'caout', nom: 'Caoutchouc coulé', k: /caoutchouc|terrazoflex|haltopex|wigoflex/,
+        fabs: [['Boulenger']],
+        sw: wall + P('10,98 150,98 122,52 38,52', 'c-rubber2') + rep(30, i => C(28 + (i * 31) % 104, 58 + (i * 13) % 36, 1.3, 'c-paint')) },
+      { s: /sols? coules/, id: 'deco', nom: 'Coulés décoratifs, minéraux', k: /decoratif|pandomo|nuansol|decostone|miroir/,
+        fabs: [['Ardex'], ['Boulenger'], ['Janvic']],
+        sw: wall + P('10,98 150,98 122,52 38,52', 'c-con2') + PA('M30 90 q30 -20 60 -6 t50 -10', 'ln-l') }
     ]
   };
   window.TD_TYPES = T;
