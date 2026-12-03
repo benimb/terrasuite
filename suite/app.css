@@ -133,6 +133,8 @@ table.t td{padding:6px 10px;border-top:1px solid var(--line2);vertical-align:mid
 table.t td input,table.t td select{width:100%;height:36px;border:1px solid transparent;border-radius:6px;padding:0 8px;background:transparent}
 table.t td input:hover,table.t td select:hover,table.t td input:focus,table.t td select:focus{border-color:var(--line);background:var(--surface)}
 .tscroll{overflow-x:auto}
+/* message de tableau vide : reste dans l'écran quand le tableau défile de côté (téléphone) */
+.tscroll td.empty .emptyin{display:block;position:sticky;left:10px;max-width:calc(100vw - 90px);white-space:normal}
 .state{font-size:12px;font-weight:700;padding:3px 8px;border-radius:6px;white-space:nowrap}
 .soonbox{max-width:720px}
 .soonbox p{margin:6px 0 0}

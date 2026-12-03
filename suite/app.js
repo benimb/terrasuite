@@ -3,7 +3,7 @@
    plus le planning et la fiche, transversaux. Les modules existants (TerraGeo, TerraEstim, TerraPlanning, TerraChantier,
    TerraDocs, TerraContacts, TerraModel) s'ouvrent dans l'onglet, sur le projet ; leurs données sont synchronisées par ts-link.js et sync.js.
    Les bibliothèques communes à tous les projets (catalogue des produits, base de prix, articles de CCTP, contacts, veille AO) sont à part. */
-const TS_VERSION = '0.10.28';
+const TS_VERSION = '0.10.29';
 const TSApp = (() => {
   const SVG = {
     back: '<path d="M15 18l-6-6 6-6"/>', plus: '<path d="M12 5v14M5 12h14"/>', cam: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
@@ -414,7 +414,7 @@ const TSApp = (() => {
     body.innerHTML = `<div class="wrap"><div class="card">
       <div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 style="margin:0">Autorisations d'urbanisme</h2><button class="btn pri" id="aAdd">${ico('plus')}Dossier</button></div>
       <div class="tscroll"><table class="t"><thead><tr><th style="min-width:220px">Dossier</th><th style="min-width:150px">N°</th><th>Dépôt</th><th>Décision</th><th style="min-width:170px">État</th><th style="min-width:200px">Notes</th><th></th></tr></thead><tbody>
-      ${A.map((a, i) => `<tr data-i="${i}"><td><select data-k="type" aria-label="Type de dossier">${opt(A_TYPES, a.type)}</select></td><td><input data-k="num" value="${E(a.num || '')}" placeholder="PC 075 120 26 V0001" aria-label="Numéro"></td><td><input data-k="depot" type="date" value="${E(a.depot || '')}" aria-label="Date de dépôt"></td><td><input data-k="decision" type="date" value="${E(a.decision || '')}" aria-label="Date de décision"></td><td><select data-k="etat" aria-label="État" style="${etat(a.etat)};font-weight:700">${opt(A_ETATS.map(x => x[0]), a.etat)}</select></td><td><input data-k="notes" value="${E(a.notes || '')}" aria-label="Notes"></td><td><button class="btn sm danger" data-del="${i}" aria-label="Supprimer">✕</button></td></tr>`).join('') || '<tr><td colspan="7" class="empty" style="padding:14px 10px">Aucun dossier. « Dossier » ajoute un PC, un modificatif, une DP…</td></tr>'}
+      ${A.map((a, i) => `<tr data-i="${i}"><td><select data-k="type" aria-label="Type de dossier">${opt(A_TYPES, a.type)}</select></td><td><input data-k="num" value="${E(a.num || '')}" placeholder="PC 075 120 26 V0001" aria-label="Numéro"></td><td><input data-k="depot" type="date" value="${E(a.depot || '')}" aria-label="Date de dépôt"></td><td><input data-k="decision" type="date" value="${E(a.decision || '')}" aria-label="Date de décision"></td><td><select data-k="etat" aria-label="État" style="${etat(a.etat)};font-weight:700">${opt(A_ETATS.map(x => x[0]), a.etat)}</select></td><td><input data-k="notes" value="${E(a.notes || '')}" aria-label="Notes"></td><td><button class="btn sm danger" data-del="${i}" aria-label="Supprimer">✕</button></td></tr>`).join('') || '<tr><td colspan="7" class="empty" style="padding:14px 10px"><span class="emptyin">Aucun dossier. « Dossier » ajoute un PC, un modificatif, une DP…</span></td></tr>'}
       </tbody></table></div>
       <p class="hint" style="margin:10px 0 0">Délais d'instruction de droit commun : DP 1 mois, PC maison individuelle 2 mois, autres PC et PA 3 mois (majorations possibles : ABF, ERP, consultations). Recours des tiers : 2 mois à compter de l'affichage sur le terrain.</p>
     </div></div>`;
