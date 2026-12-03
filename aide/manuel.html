@@ -1,0 +1,569 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TerraSuite : guide utilisateur (pages en vis-à-vis)</title><link rel="icon" href="../suite/logo-petit.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:0}
+:root{--a:#b5532f;--t:#1f1d1a;--m:#6b665e;--l:#e7e2da}
+*{box-sizing:border-box}
+body{margin:0;background:#dcd6cd;font:10pt/1.45 Inter,system-ui,sans-serif;color:var(--t)}
+.bar{position:sticky;top:0;z-index:3;display:flex;gap:10px;align-items:center;padding:8px 16px;background:#fff;border-bottom:1px solid var(--l);font:14px Inter,sans-serif}
+.bar b{font:700 17px 'Space Grotesk',sans-serif}.bar b span{color:var(--a)}.bar .sp{flex:1}
+.bar a{color:var(--a);font-weight:600;text-decoration:none;border:1px solid var(--l);border-radius:8px;padding:5px 10px}
+.spread{display:flex;justify-content:center;gap:0;margin:22px auto;width:max-content;box-shadow:0 6px 28px rgba(0,0,0,.18)}
+.spread.one{justify-content:flex-end;box-shadow:none}.spread.one .page{box-shadow:0 6px 28px rgba(0,0,0,.18)}
+.page{position:relative;width:210mm;height:297mm;background:#fff;overflow:hidden}
+.page.pair{border-right:1px solid #eee}
+.in{position:absolute;inset:15mm 15mm 18mm 15mm;overflow:hidden}
+.pied{position:absolute;left:15mm;right:15mm;bottom:8mm;display:flex;gap:10px;font-size:7.5pt;color:var(--m);border-top:1px solid var(--l);padding-top:2mm}
+.pied b{color:var(--t)}.pair .pied{flex-direction:row-reverse}.pair .pied span:first-of-type{margin-left:auto}.impair .pied span:first-of-type{margin-right:auto}
+h1{font:700 22pt 'Space Grotesk',sans-serif;color:var(--a);margin:0 0 5mm}
+h2{font:600 12.5pt Inter,sans-serif;margin:5mm 0 2mm;color:var(--t)}
+h3{font:600 11pt Inter,sans-serif;margin:4mm 0 1.5mm}
+p{margin:0 0 2.4mm}ul,ol{margin:0 0 2.6mm;padding-left:5mm}li{margin:0 0 1mm}
+table{border-collapse:collapse;width:100%;margin:1.5mm 0 3.5mm;font-size:8.6pt}
+th,td{border:1px solid var(--l);padding:1.3mm 2mm;text-align:left;vertical-align:top}th{background:#f6f2ec}
+a{color:var(--a)}
+.dense{font-size:9pt;line-height:1.38}.dense table{font-size:8pt}
+.cols{column-count:2;column-gap:7mm}.cols h2{break-after:avoid;margin-top:0}.cols table,.cols li{break-inside:avoid}
+.ahead{display:flex;align-items:baseline;gap:4mm;border-bottom:3px solid var(--c);padding-bottom:2mm;margin-bottom:5mm}
+.ahead .an{font:700 22pt 'Space Grotesk',sans-serif;color:var(--c)}.ahead .as{font-size:11pt;color:var(--m)}
+.ahead.r{justify-content:flex-end}
+figure{margin:0 0 4mm}figure img{display:block;width:100%;border:1px solid var(--l);border-radius:2mm}
+figcaption{font-size:8.3pt;color:var(--m);margin-top:1.5mm;line-height:1.35}
+.paire{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.manque{aspect-ratio:16/10;border:1.5px dashed var(--c);border-radius:2mm;display:flex;align-items:center;justify-content:center;color:var(--c);font-weight:600}
+.cover{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 8mm}
+.clogo svg{width:34mm;height:34mm}.cwm{font:700 46pt 'Space Grotesk',sans-serif;margin-top:6mm}.cwm span{color:var(--a)}
+.ctag{font-size:12pt;color:var(--m);margin-top:2mm}.ctit{font:700 26pt 'Space Grotesk',sans-serif;margin-top:28mm;color:var(--a)}
+.cver{font-size:11pt;color:var(--m);margin-top:2mm}.capps{display:flex;flex-wrap:wrap;gap:2.5mm;margin-top:26mm}
+.capps span{border:1.5px solid var(--c);color:var(--c);border-radius:20mm;padding:1.2mm 4mm;font-weight:600;font-size:9.5pt}
+.curl{margin-top:auto;margin-bottom:6mm;color:var(--m)}
+.som{list-style:none;padding:0;font-size:12pt}.som li{display:flex;align-items:center;gap:3mm;padding:2.6mm 0;border-bottom:1px solid var(--l)}
+.som li::before{content:"";width:3mm;height:3mm;border-radius:50%;background:var(--c)}.som a{color:var(--t);text-decoration:none;flex:1}
+.fin{height:100%;display:flex;align-items:flex-end;justify-content:center;color:var(--m);font-size:9pt}
+@media screen and (max-width:900px){.spread{flex-direction:column;width:auto;transform:none}.page{width:100vw;height:auto;min-height:0}.in{position:static;padding:6mm}.pied{position:static;margin:0 6mm 6mm}}
+@media print{body{background:none}.bar{display:none}.spread{display:block;margin:0;box-shadow:none;width:auto}.spread.one .page{box-shadow:none}.page{break-after:page;border:0}}
+</style></head><body>
+<div class="bar"><b>Terra<span>Suite</span></b> Guide utilisateur, pages en vis-à-vis<span class="sp"></span><a href="index.html">Version à défiler</a><a href="#" onclick="print();return false">Imprimer</a><a href="../index.html">Retour à TerraSuite</a></div>
+<div class="spread one"><section class="page pcover impair" id="p1" style="--c:#b5532f"><div class="in"><div class="cover"><div class="clogo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#b5532f"/><path d="M13 15 H51 V49 H13 Z" fill="none" stroke="#f6dccf" stroke-width="3" stroke-dasharray="5 3.5" stroke-linejoin="round"/><path d="M13 34 L51 26" stroke="#f6dccf" stroke-width="2.2" opacity=".75"/><path d="M26 27 L37 21.5 L46 27.5 V41 H26 Z" fill="#fff"/><rect x="33" y="33.5" width="5.5" height="7.5" fill="#b5532f"/></svg>
+</div><div class="cwm">Terra<span>Suite</span></div>
+<div class="ctag">Le projet d'architecture, de l'esquisse à la garantie de parfait achèvement</div>
+<div class="ctit">Guide utilisateur</div><div class="cver">Version 0.10.35 (bêta) · décembre 2026</div>
+<div class="capps"><span style="--c:#b5532f">TerraSuite</span><span style="--c:#7c3aed">TerraModel</span><span style="--c:#0e7490">TerraGeo</span><span style="--c:#2f8f5b">TerraEstim</span><span style="--c:#be123c">TerraPlanning</span><span style="--c:#a16207">TerraChantier</span><span style="--c:#4338ca">TerraDocs</span><span style="--c:#9a3b6b">TerraContacts</span><span style="--c:#b45309">TerraSourcing</span></div>
+<div class="curl">benimb.github.io/terrasuite</div></div></div></section></div><div class="spread"><section class="page psom pair" id="p2" style="--c:#b5532f"><div class="in"><h1>Sommaire</h1><ol class="som"><li style="--c:#b5532f"><a href="#p3">Présentation</a><span>3</span></li><li style="--c:#b5532f"><a href="#p4">Premiers pas</a><span>4</span></li><li style="--c:#b5532f"><a href="#p6">TerraSuite</a><span>6</span></li><li style="--c:#7c3aed"><a href="#p8">TerraModel</a><span>8</span></li><li style="--c:#0e7490"><a href="#p10">TerraGeo</a><span>10</span></li><li style="--c:#2f8f5b"><a href="#p12">TerraEstim</a><span>12</span></li><li style="--c:#be123c"><a href="#p14">TerraPlanning</a><span>14</span></li><li style="--c:#a16207"><a href="#p16">TerraChantier</a><span>16</span></li><li style="--c:#4338ca"><a href="#p18">TerraDocs</a><span>18</span></li><li style="--c:#9a3b6b"><a href="#p20">TerraContacts</a><span>20</span></li><li style="--c:#b45309"><a href="#p22">TerraSourcing</a><span>22</span></li><li style="--c:#b5532f"><a href="#p24">Données communes</a><span>24</span></li><li style="--c:#b5532f"><a href="#p25">Pratique</a><span>25</span></li></ol></div><div class="pied"><span>TerraSuite · guide utilisateur</span><span>Sommaire</span><b>2</b></div></section><section class="page  impair" id="p3" style="--c:#b5532f"><div class="in"><h1>Présentation</h1><p>TerraSuite réunit dans une seule application web tout le suivi d'un projet d'architecture, de l'esquisse à la fin de la garantie de parfait achèvement. Le projet est au centre : on le crée une fois, puis chaque phase reprend ses données (adresse, maître d'ouvrage, lots, entreprises).</p>
+<p>Adresse : <a target="_blank" rel="noopener" href="https://benimb.github.io/terrasuite/">benimb.github.io/terrasuite</a>. Version décrite : TerraSuite 0.10.35 (bêta), décembre 2026.</p>
+<p><strong>Ce que contient la suite</strong></p>
+<table>
+<thead>
+<tr>
+<th>Application</th>
+<th>Rôle</th>
+<th>Où la trouver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TerraModel</td>
+<td>Maquette 3D type SketchUp : volumes, enveloppe du PLU, variantes, ensoleillement, rendu, plans de permis</td>
+<td>ESQ › Maquette 3D</td>
+</tr>
+<tr>
+<td>TerraGeo</td>
+<td>Étude de parcelle : cadastre, PLU, servitudes, risques, vue 3D du site</td>
+<td>ESQ › Site</td>
+</tr>
+<tr>
+<td>TerraEstim</td>
+<td>Estimation, base de prix, DPGF, CCTP, comparaison des devis</td>
+<td>ESQ, AVP, PRO / DCE, Analyse des offres</td>
+</tr>
+<tr>
+<td>TerraPlanning</td>
+<td>Planning de Gantt d'études, de chantier ou d'agence ; export MS Project</td>
+<td>Onglet Planning</td>
+</tr>
+<tr>
+<td>TerraChantier</td>
+<td>Visites, photos localisées sur plans, comptes-rendus, réserves</td>
+<td>Chantier, OPR</td>
+</tr>
+<tr>
+<td>TerraDocs</td>
+<td>Catalogue des produits et fiches techniques, classés par lot</td>
+<td>PRO / DCE › Produits, Bibliothèques</td>
+</tr>
+<tr>
+<td>TerraContacts</td>
+<td>Carnet de contacts : MOA, BET, entreprises et lots</td>
+<td>Fiche et intervenants, Bibliothèques</td>
+</tr>
+<tr>
+<td>TerraSourcing</td>
+<td>Veille des appels d'offres publics</td>
+<td>Bibliothèques › Veille appels d'offres</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Appareils</strong> : PC, tablette et téléphone, dans un navigateur récent (Chrome ou Edge de préférence ; Safari sur iPhone). L'application s'installe comme une appli (voir section 6) et fonctionne hors réseau : les données se synchronisent au retour de la connexion.</p></div><div class="pied"><span>TerraSuite · guide utilisateur</span><span>Présentation</span><b>3</b></div></section></div><div class="spread"><section class="page gauche pair" id="p4" style="--c:#b5532f"><div class="in"><div class="ahead" style="--c:#b5532f"><div class="an">Premiers pas</div><div class="as">Compte, agence, accueil</div></div><p>Cinq minutes suffisent pour créer son compte et son agence, puis essayer la suite sur le projet exemple.</p>
+<p><strong>Créer son compte et son agence</strong></p>
+<ol>
+<li>Ouvrez <a target="_blank" rel="noopener" href="https://benimb.github.io/terrasuite/">benimb.github.io/terrasuite</a> sur ordinateur.</li>
+<li>Cliquez sur « Se connecter » en bas de l'accueil (ou « Compte et appareils »).</li>
+<li>Saisissez votre e-mail, choisissez un mot de passe, puis « Créer mon compte ».</li>
+<li>Cliquez sur le lien de confirmation reçu par e-mail, puis revenez vous connecter.</li>
+<li>Dans « Votre agence » : votre nom, le nom de l'agence, acceptez les conditions, puis « Créer l'agence ».</li>
+</ol>
+<p>Un collègue qui rejoint une agence existante saisit le code d'invitation et clique sur « Rejoindre l'agence ». Chaque agence ne voit que ses propres projets.</p>
+<p>Sans compte, la suite fonctionne aussi : les données restent alors dans le navigateur de cet appareil.</p>
+<p><strong>Renseigner le profil de l'agence</strong></p>
+<p>Accueil › « Profil de l'agence » : logo, adresse, architectes. Ces informations figurent en tête des comptes-rendus, des PV et des documents imprimés. Le profil se complète ou se corrige à tout moment.</p>
+<p><strong>L'accueil : trois choix</strong></p>
+<table>
+<thead>
+<tr>
+<th>Choix</th>
+<th>Pour quoi faire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Travailler sur un projet</td>
+<td>Rouvrir un projet en cours (liste des projets)</td>
+</tr>
+<tr>
+<td>Créer un projet</td>
+<td>Code, nom, phase ; le reste se complète au fil des phases</td>
+</tr>
+<tr>
+<td>Utiliser une application</td>
+<td>Sans projet : maquette 3D, étude de parcelle, planning, estimation, visites. Pour un essai ou une étude rapide ; le travail peut être rattaché plus tard à un projet</td>
+</tr>
+</tbody>
+</table>
+<p>Sous les choix : « Cette semaine » (réunions, réserves et échéances de tous les projets), « Profil de l'agence », « Bibliothèques », « Compte et appareils ».</p>
+<p><strong>Essayer avec le projet exemple</strong></p>
+<p>Tant qu'aucun projet n'existe, l'accueil affiche une liste « Prise en main » en cinq étapes et le bouton « Ouvrir un projet exemple » : une maison de ville déjà remplie (permis, lots et entreprises, réserves, réunions de chantier). C'est le moyen le plus rapide de tout parcourir.</p>
+<p><strong>Se repérer</strong></p>
+<ul>
+<li>Sur PC, la colonne de gauche liste les projets et donne accès aux bibliothèques communes.</li>
+<li>Sur téléphone, la barre du bas donne Accueil, Projets, Photo et Bibliothèques.</li>
+<li>Chaque bouton montre au survol (ou par un appui long au doigt) son nom, son raccourci clavier et une ligne d'explication.</li>
+<li>Chaque rubrique affiche une aide courte à la première visite ; le bouton ⓘ de l'en-tête la rouvre.</li>
+<li>Le champ « Chercher » en haut de la colonne de gauche, puis Entrée, cherche dans toute l'agence : projets, contacts, produits, articles de CCTP, comptes-rendus et réserves.</li>
+</ul></div><div class="pied"><span>TerraSuite · guide utilisateur</span><span>Premiers pas</span><b>4</b></div></section><section class="page droite impair" id="p5" style="--c:#b5532f"><div class="in"><div class="ahead r" style="--c:#b5532f"><div class="an">Premiers pas</div><div class="as">Les écrans du départ</div></div><figure class="g"><img src="captures/suite-accueil.jpg" alt="Accueil : travailler sur un projet, en créer un, ou utiliser une application seule ; la prise en main en cinq étapes."><figcaption>Accueil : travailler sur un projet, en créer un, ou utiliser une application seule ; la prise en main en cinq étapes.</figcaption></figure><div class="paire"><figure class="p"><img src="captures/suite-agence.jpg" alt="Profil de l&#x27;agence : coordonnées, logo, architectes, repris en tête des CR et des PV."><figcaption>Profil de l&#x27;agence : coordonnées, logo, architectes, repris en tête des CR et des PV.</figcaption></figure><figure class="p"><img src="captures/suite-applications.jpg" alt="Utiliser une application sans projet : maquette, parcelle, planning, estimation, visites."><figcaption>Utiliser une application sans projet : maquette, parcelle, planning, estimation, visites.</figcaption></figure></div></div><div class="pied"><span>TerraSuite · guide utilisateur</span><span>Premiers pas</span><b>5</b></div></section></div><div class="spread"><section class="page gauche dense pair" id="p6" style="--c:#b5532f"><div class="in"><div class="ahead" style="--c:#b5532f"><div class="an">TerraSuite</div><div class="as">Le projet au centre</div></div><p>Un projet s'ouvre sur des onglets qui suivent les phases de la mission, plus deux onglets transversaux : Planning et Fiche et intervenants. Chaque onglet a ses sous-onglets ; les applications s'y ouvrent directement sur le projet.</p>
+<p><strong>Créer un projet</strong> : Accueil › « Créer un projet », puis code, nom et phase en cours. Commencez ensuite par la Fiche (adresse, maître d'ouvrage, intervenants, lots) : toutes les rubriques la reprennent.</p>
+<p><strong>Les onglets et leurs rubriques</strong></p>
+<table>
+<thead>
+<tr>
+<th>Onglet</th>
+<th>Rubriques</th>
+<th>Application</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vue d'ensemble</td>
+<td>État du projet, prochaines étapes, « Partager l'état du projet »</td>
+<td>TerraSuite</td>
+</tr>
+<tr>
+<td>ESQ (esquisse)</td>
+<td>Programme, Site, Règles du PLU, Incendie et accessibilité, Maquette 3D, Estimation</td>
+<td>TerraGeo, TerraModel, TerraEstim</td>
+</tr>
+<tr>
+<td>AVP (avant-projet, permis)</td>
+<td>Plans et notice, Estimation, PC, DP, modificatifs</td>
+<td>TerraEstim, TerraSuite</td>
+</tr>
+<tr>
+<td>PRO / DCE</td>
+<td>Estimation, Descriptif (CCTP), Produits, Dossier DCE</td>
+<td>TerraEstim, TerraDocs</td>
+</tr>
+<tr>
+<td>Analyse des offres</td>
+<td>Devis d'entreprises, Rapport d'analyse, Marchés</td>
+<td>TerraEstim, TerraSuite</td>
+</tr>
+<tr>
+<td>Chantier</td>
+<td>Visites et CR, Ordres de service, Situations</td>
+<td>TerraChantier, TerraSuite</td>
+</tr>
+<tr>
+<td>OPR</td>
+<td>Réserves, PV d'OPR</td>
+<td>TerraChantier, TerraSuite</td>
+</tr>
+<tr>
+<td>Réception</td>
+<td>PV de réception et levée des réserves, DOE et DIUO</td>
+<td>TerraSuite</td>
+</tr>
+<tr>
+<td>GPA</td>
+<td>Désordres signalés, Fin de GPA</td>
+<td>TerraSuite</td>
+</tr>
+<tr>
+<td>Planning</td>
+<td>Planning d'études et de chantier</td>
+<td>TerraPlanning</td>
+</tr>
+<tr>
+<td>Fiche et intervenants</td>
+<td>Fiche, intervenants, lots du marché et entreprises retenues</td>
+<td>TerraContacts</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ce que fait chaque rubrique</strong></p>
+<ul>
+<li><strong>Programme</strong> : locaux et surfaces utiles par bâtiment et niveau, saisis ou importés ; comparés en direct à la maquette 3D.</li>
+<li><strong>Site</strong> : la parcelle choisie dans TerraGeo sert à l'enveloppe du PLU, au bandeau du projet et à l'indice de prix du lieu.</li>
+<li><strong>Règles du PLU</strong> : « Récupérer le règlement » lit le règlement de la zone ; les règles retenues (hauteur, emprise, reculs, pleine terre) définissent l'enveloppe constructible de la maquette.</li>
+<li><strong>Incendie, accessibilité</strong> : classement du bâtiment (habitation, ERP, IGH, lieu de travail) et exigences correspondantes, contrôlées sur la maquette.</li>
+<li><strong>PC, DP, modificatifs</strong> : numéros, dates de dépôt et de délivrance, délais d'instruction et de recours, pièces demandées. Les modificatifs restent rangés avec leur permis.</li>
+<li><strong>Dossier DCE</strong> : assemblage du dossier de consultation (CCTP par pièce, DPGF vierges par lot, plans, planning).</li>
+<li><strong>Rapport d'analyse, Marchés</strong> : comparaison des offres, entreprise retenue et montant par lot, repris dans les intervenants, le planning et le chantier.</li>
+<li><strong>Ordres de service, Situations</strong> : OS de démarrage et modificatifs ; avancement et montants par lot et par mois, visa de l'architecte.</li>
+<li><strong>PV d'OPR, PV de réception, levée des réserves</strong> : reprennent les réserves relevées dans TerraChantier ; impression avec l'en-tête de l'agence.</li>
+<li><strong>DOE, DIUO, GPA</strong> : dossiers reçus par lot, désordres signalés pendant l'année de parfait achèvement, courrier de fin de GPA.</li>
+</ul>
+<p><strong>Partager l'état du projet</strong> (Vue d'ensemble) : produit une page autonome (lots, marchés, autorisations, réunions, réserves ouvertes) à envoyer au maître d'ouvrage ou aux entreprises.</p>
+<p><strong>Plein écran</strong> : une application ouverte dans un onglet du projet peut s'ouvrir en grand par le bouton « Plein écran » de l'en-tête.</p></div><div class="pied"><span>TerraSuite · guide utilisateur</span><span>TerraSuite</span><b>6</b></div></section><section class="page droite impair" id="p7" style="--c:#b5532f"><div class="in"><div class="ahead r" style="--c:#b5532f"><div class="an">TerraSuite</div><div class="as">En images</div></div><figure class="g"><img src="captures/suite-projet.jpg" alt="Vue d&#x27;ensemble d&#x27;un projet : une carte par phase, l&#x27;activité récente et la fiche du projet."><figcaption>Vue d&#x27;ensemble d&#x27;un projet : une carte par phase, l&#x27;activité récente et la fiche du projet.</figcaption></figure><div class="paire"><figure class="p"><img src="captures/suite-permis.jpg" alt="AVP › PC, DP, modificatifs : dates, délais et état de chaque autorisation."><figcaption>AVP › PC, DP, modificatifs : dates, délais et état de chaque autorisation.</figcaption></figure><figure class="p"><img src="captures/suite-os.jpg" alt="Chantier › Ordres de service : numérotation, nature, lot, montant et délai."><figcaption>Chantier › Ordres de service : numérotation, nature, lot, montant et délai.</figcaption></figure></div></div><div class="pied"><span>TerraSuite · guide utilisateur</span><span>TerraSuite</span><b>7</b></div></section></div><div class="spread"><section class="page gauche dense pair" id="p8" style="--c:#7c3aed"><div class="in"><div class="ahead" style="--c:#7c3aed"><div class="an">TerraModel</div><div class="as">Maquette 3D</div></div><p>Modeleur de volumes inspiré de SketchUp, posé sur la parcelle du site. Ses surfaces par niveau alimentent l'estimation, ses niveaux les plans du chantier.</p>
+<p><strong>Outils de dessin et de modification</strong></p>
+<table>
+<thead>
+<tr>
+<th>Outil</th>
+<th>Touche</th>
+<th>Outil</th>
+<th>Touche</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sélection</td>
+<td>Espace</td>
+<td>Pousser / tirer</td>
+<td>P</td>
+</tr>
+<tr>
+<td>Ligne</td>
+<td>L</td>
+<td>Déplacer (Ctrl : copier, puis x5 ou /5 pour un réseau)</td>
+<td>M</td>
+</tr>
+<tr>
+<td>Rectangle</td>
+<td>R</td>
+<td>Rotation</td>
+<td>Q</td>
+</tr>
+<tr>
+<td>Cercle</td>
+<td>C</td>
+<td>Décalage (comme DECALER d'AutoCAD)</td>
+<td>F</td>
+</tr>
+<tr>
+<td>Polygone</td>
+<td>G</td>
+<td>Suivez-moi</td>
+<td>U</td>
+</tr>
+<tr>
+<td>Arc</td>
+<td>A</td>
+<td>Peindre (Alt : pipette)</td>
+<td>B</td>
+</tr>
+<tr>
+<td>Gomme</td>
+<td>E</td>
+<td>Mètre et lignes de construction</td>
+<td>T</td>
+</tr>
+<tr>
+<td>Orbite (bouton du milieu)</td>
+<td>O</td>
+<td>Cotation</td>
+<td>D</td>
+</tr>
+<tr>
+<td>Panoramique (clic droit)</td>
+<td>H</td>
+<td>Annuler / Rétablir</td>
+<td>Ctrl+Z / Ctrl+Y</td>
+</tr>
+</tbody>
+</table>
+<p>Autres commandes utiles : Grouper (Ctrl+G), Copier (Ctrl+C), Coller (Ctrl+V), Coller sur place (Ctrl+Maj+V). Après chaque action, l'outil revient à la Sélection.</p>
+<p><strong>Panneaux</strong> (à droite de l'écran) : propriétés, matériaux, calques, composants, niveaux, vues et caméras, ombres, rendu.</p>
+<p><strong>Fonctions d'étude</strong></p>
+<ul>
+<li><strong>Enveloppe constructible</strong> : parcelle, reculs, hauteur, emprise et pleine terre repris du PLU.</li>
+<li><strong>Variantes de volumes</strong> dans l'enveloppe (plot, barre, L, U, îlot, tours sur socle) : SDP, niveaux, emprise, rendement ; tableau de comparaison, puis « Retenir ».</li>
+<li><strong>Programme</strong> : locaux comparés à la maquette, noyaux, locaux répartis étage par étage en blocs colorés.</li>
+<li><strong>Du volume au bâtiment</strong> : murs, planchers, toitures-terrasses et acrotères tirés des volumes.</li>
+<li><strong>Mise à jour en chaîne</strong> : programme, volumes, locaux, bâtiment et métrés de l'estimation, sans refaire les étapes validées.</li>
+<li><strong>Ensoleillement</strong> : heures de soleil sur les façades et au sol, voisins avec et sans le projet, planche des trois dates.</li>
+<li><strong>Terrain</strong> : relief IGN repris de TerraGeo, bac à sable (modeler, tamponner, projeter).</li>
+<li><strong>Calques</strong> : Existant, Projet, À démolir, Terrain, Tracé, Mobilier, Végétation ; visibilité, couleur, verrouillage.</li>
+<li><strong>Composants paramétrables</strong> : lames, escalier, garde-corps, trame de poteaux.</li>
+</ul>
+<p><strong>Présentation et sorties</strong></p>
+<ul>
+<li>Vues enregistrées et caméras (compatibles avec TerraGeo), annotations sur la vue figée ou sur un tableau blanc.</li>
+<li>Rendu réaliste par lancer de rayons (soleil, ciel, ombres douces, reflets), image PNG. Il s'arrête quand on tourne la vue, sauf option contraire.</li>
+<li>Planche A3 de réunion : perspective, plan des reculs, chiffres du projet, ensoleillement au 21 décembre.</li>
+<li>Plans de permis : plan de masse (PC2), coupe (PC3), façades (PC5), à l'échelle, avec cartouche.</li>
+<li>Fichier › Mise en page et PDF : pages A4 à A0, fenêtres de vues à l'échelle.</li>
+<li>Import : DWG, DXF (tracé 2D pour dessiner dessus, ou faces 3D), SketchUp, images.</li>
+<li>Export : IFC (BIM), DXF 2D et 3D, OBJ, glTF (Blender), COLLADA, STL, KMZ, rapport des entités pour Excel.</li>
+</ul></div><div class="pied"><span>TerraSuite · guide utilisateur</span><span>TerraModel</span><b>8</b></div></section><section class="page droite impair" id="p9" style="--c:#7c3aed"><div class="in"><div class="ahead r" style="--c:#7c3aed"><div class="an">TerraModel</div><div class="as">En images</div></div><figure class="g"><img src="captures/model-ombres.jpg" alt="Ombres du soleil au lieu du projet, à la date et à l&#x27;heure choisies ; panneaux à droite."><figcaption>Ombres du soleil au lieu du projet, à la date et à l&#x27;heure choisies ; panneaux à droite.</figcaption></figure><div class="paire"><figure class="p"><img src="captures/model-maquette.jpg" alt="Outils de dessin à gauche, styles d&#x27;affichage en haut, panneaux à droite."><figcaption>Outils de dessin à gauche, styles d&#x27;affichage en haut, panneaux à droite.</figcaption></figure><figure class="p"><img src="captures/model-rendu.jpg" alt="Rendu réaliste par lancer de rayons, calculé sur place."><figcaption>Rendu réaliste par lancer de rayons, calculé sur place.</figcaption></figure></div></div><div class="pied"><span>TerraSuite · guide utilisateur</span><span>TerraModel</span><b>9</b></div></section></div><div class="spread"><section class="page gauche pair" id="p10" style="--c:#0e7490"><div class="in"><div class="ahead" style="--c:#0e7490"><div class="an">TerraGeo</div><div class="as">Étude de parcelle</div></div><p>Rassemble les informations géographiques et urbanistiques d'une parcelle dans une fiche.</p>
+<ul>
+<li><strong>Parcelle</strong> : cliquer sur la carte sélectionne la parcelle cadastrale ; Maj + clic ou « + Ajouter des parcelles » en sélectionne plusieurs. Hors de France ou sans cadastre : dessiner le contour du terrain.</li>
+<li><strong>Calques</strong> : cartes du PLU (zonage, prescriptions, servitudes) du Géoportail de l'urbanisme, couches IGN, photo aérienne IGN ou Esri (monde entier), OpenStreetMap.</li>
+<li><strong>Vue 3D du site</strong> : bâtiments BD TOPO, relief IGN, toitures LiDAR HD, photo aérienne plaquée ; vue 3D photoréaliste Google (affichage seul).</li>
+<li><strong>Vue piéton</strong> : marcher dans la rue avec les flèches du clavier ; photos de rue Panoramax ou Google Street View.</li>
+<li><strong>Projet dans le site</strong> : masquer des bâtiments existants et placer la maquette TerraModel ; caméras avant / après.</li>
+<li><strong>Environnement</strong> : équipements et services OpenStreetMap dans un rayon de 500 m.</li>
+<li><strong>Sorties</strong> : imprimer les planches, imprimer la fiche en PDF, exporter ou importer les fiches (.json). « Reporter dans le projet » renvoie adresse, commune et parcelles vers la fiche du projet.</li>
+</ul></div><div class="pied"><span>TerraSuite · guide utilisateur</span><span>TerraGeo</span><b>10</b></div></section><section class="page droite impair" id="p11" style="--c:#0e7490"><div class="in"><div class="ahead r" style="--c:#0e7490"><div class="an">TerraGeo</div><div class="as">En images</div></div><figure class="g"><div class="manque">Capture à venir</div><figcaption>Parcelle sélectionnée sur le cadastre, avec la fiche : localisation, zonage, prescriptions, servitudes.</figcaption></figure><div class="paire"><figure class="p"><div class="manque">Capture à venir</div><figcaption>Vue 3D du site : bâtiments, relief et photo aérienne de l&#x27;IGN.</figcaption></figure></div></div><div class="pied"><span>TerraSuite · guide utilisateur</span><span>TerraGeo</span><b>11</b></div></section></div><div class="spread"><section class="page gauche pair" id="p12" style="--c:#2f8f5b"><div class="in"><div class="ahead" style="--c:#2f8f5b"><div class="an">TerraEstim</div><div class="as">Estimation, DPGF, CCTP</div></div><p>Estimation par lot à partir de la base de prix, DPGF pour les entreprises et CCTP reliés aux lignes.</p>
+<table>
+<thead>
+<tr>
+<th>Onglet</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accueil</td>
+<td>Point de départ et dernières estimations</td>
+</tr>
+<tr>
+<td>Bibliothèque</td>
+<td>Base de prix de l'agence (prestations, prix de référence, produits TerraDocs)</td>
+</tr>
+<tr>
+<td>Estimations</td>
+<td>Estimatifs par lot, de l'esquisse au PRO / DCE</td>
+</tr>
+<tr>
+<td>CCTP</td>
+<td>Articles de CCTP types ou propres au projet</td>
+</tr>
+<tr>
+<td>Devis d'entreprises</td>
+<td>DPGF reçues, comparées ligne à ligne à l'estimation</td>
+</tr>
+<tr>
+<td>Indices et réglages</td>
+<td>Indice du lieu (1 = médiane des départements), revalorisation INSEE</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Faire une estimation</strong> : « Nouvelle estimation », puis ajoutez des prestations tirées de la base de prix. Les métrés de la maquette 3D se mettent à jour d'eux-mêmes ; une quantité saisie à la main est gardée.</li>
+<li><strong>Lieu du projet</strong> : un indice de prix selon l'adresse s'applique aux prix de référence (environ 1,3 à Paris). Les prix saisis à la ligne ne changent pas.</li>
+<li><strong>Lots du marché</strong> : l'estimation suit la nomenclature commune (lots 00 à 20) ; les lots et sous-lots se regroupent ensuite en lots du marché pour obtenir le découpage réel du chantier.</li>
+<li><strong>CCTP</strong> : chaque ligne renvoie à un article de CCTP (plusieurs lignes peuvent partager un article). Le CCTP ne donne jamais de quantités, qui relèvent de la DPGF.</li>
+<li><strong>Exports</strong> : estimatif Excel ou PDF, DPGF vierge Excel, CCTP Word (.docx) par lot, export pour TerraPlanning (entreprises par lot).</li>
+<li><strong>Offres</strong> : « Importer une DPGF » (Excel, OpenDocument, CSV, ou tableau collé depuis Excel). Les devis se comparent ligne à ligne et leurs prix enrichissent la base.</li>
+</ul></div><div class="pied"><span>TerraSuite · guide utilisateur</span><span>TerraEstim</span><b>12</b></div></section><section class="page droite impair" id="p13" style="--c:#2f8f5b"><div class="in"><div class="ahead r" style="--c:#2f8f5b"><div class="an">TerraEstim</div><div class="as">En images</div></div><figure class="g"><img src="captures/estim-estimation.jpg" alt="Estimation PRO par lot du marché : chaque ligne est reliée à un article de CCTP et à ses produits."><figcaption>Estimation PRO par lot du marché : chaque ligne est reliée à un article de CCTP et à ses produits.</figcaption></figure><div class="paire"><figure class="p"><img src="captures/estim-cctp.jpg" alt="Articles de CCTP types, avec les prestations et les produits rattachés."><figcaption>Articles de CCTP types, avec les prestations et les produits rattachés.</figcaption></figure><figure class="p"><img src="captures/estim-offres.jpg" alt="Devis d&#x27;entreprises importés, rapprochés du projet et des lots."><figcaption>Devis d&#x27;entreprises importés, rapprochés du projet et des lots.</figcaption></figure></div></div><div class="pied"><span>TerraSuite · guide utilisateur</span><span>TerraEstim</span><b>13</b></div></section></div><div class="spread"><section class="page gauche pair" id="p14" style="--c:#be123c"><div class="in"><div class="ahead" style="--c:#be123c"><div class="an">TerraPlanning</div><div class="as">Planning</div></div><p>Planning de Gantt d'études, de chantier ou d'agence, et frises chronologiques.</p>
+<ul>
+<li><strong>Créer</strong> : « Nouveau planning » à partir d'un modèle, « Nouvelle frise », ou « Importer un fichier » (.json de l'application, MS Project XML).</li>
+<li><strong>Saisie</strong> : tâches, durées, liens avec décalage (-5 j pour un chevauchement, 2 sem pour une attente, « é » pour des jours calendaires), niveaux (Alt+Maj+← / →), jours exceptionnellement travaillés.</li>
+<li><strong>Sélection</strong> : Ctrl + clic sur un numéro ajoute une ligne, Maj + clic une plage ; Ctrl+C / Ctrl+V copient et collent ; zoom par Ctrl + molette.</li>
+<li><strong>Entreprises</strong> : « Importer les lots de TerraEstim », puis l'entreprise de chaque lot s'écrit dans la colonne Entreprise.</li>
+<li><strong>Consultation</strong> : suivi d'avancement ; une tâche en retard sur sa fin prévue ou sur la référence est signalée.</li>
+<li><strong>Mise en page</strong> : format, colonnes, cartouche, puis export PDF.</li>
+<li><strong>Exports</strong> : MS Project XML (2003 à 365, ProjectLibre), MS Project 98 et 2000, Excel et outils en ligne, PDF.</li>
+</ul></div><div class="pied"><span>TerraSuite · guide utilisateur</span><span>TerraPlanning</span><b>14</b></div></section><section class="page droite impair" id="p15" style="--c:#be123c"><div class="in"><div class="ahead r" style="--c:#be123c"><div class="an">TerraPlanning</div><div class="as">En images</div></div><figure class="g"><img src="captures/planning-consultation.jpg" alt="Consultation : le Gantt du chantier complet, tâches, liens et jalons."><figcaption>Consultation : le Gantt du chantier complet, tâches, liens et jalons.</figcaption></figure><div class="paire"><figure class="p"><img src="captures/planning-saisie.jpg" alt="Saisie : tâches, durées, dates et liens, avec le Gantt à côté."><figcaption>Saisie : tâches, durées, dates et liens, avec le Gantt à côté.</figcaption></figure><figure class="p"><img src="captures/planning-mise-en-page.jpg" alt="Mise en page : format, colonnes, cartouche, puis export PDF."><figcaption>Mise en page : format, colonnes, cartouche, puis export PDF.</figcaption></figure></div></div><div class="pied"><span>TerraSuite · guide utilisateur</span><span>TerraPlanning</span><b>15</b></div></section></div><div class="spread"><section class="page gauche pair" id="p16" style="--c:#a16207"><div class="in"><div class="ahead" style="--c:#a16207"><div class="an">TerraChantier</div><div class="as">Visites, comptes-rendus, réserves</div></div><p>Photos prises sur place, localisées sur les plans, et comptes-rendus rédigés sur tablette ou PC.</p>
+<ol>
+<li><strong>Préparer le chantier</strong> : intervenants, lots et entreprises sont repris du projet. Importez les plans de niveaux en PDF (« + Plan PDF ») : un PDF de plusieurs pages donne un niveau par page ; nommez chaque niveau (Sous-sol, RDC, R+1…).</li>
+<li><strong>Visite</strong> : prenez ou importez des photos. Touchez le plan pour placer le repère, puis le point visé pour la direction. Chaque photo porte une localisation, un texte et un destinataire.</li>
+<li><strong>Compte-rendu</strong> : « + Nouveau compte-rendu », par type de réunion (chantier, préparation, OPC, synthèse, maîtrise d'ouvrage, interne). Les questions non réglées du CR précédent sont reprises en questions en cours.</li>
+<li><strong>Diffusion</strong> : PDF complet, PDF par destinataire, ou Excel.</li>
+<li><strong>Réserves</strong> (onglet OPR) : relevées par lot sur les plans, avec photo ; reprises dans le PV d'OPR et la levée des réserves.</li>
+</ol>
+<p>Le bouton « Photo » de la barre du bas, sur téléphone, ouvre directement la visite du dernier projet consulté.</p></div><div class="pied"><span>TerraSuite · guide utilisateur</span><span>TerraChantier</span><b>16</b></div></section><section class="page droite impair" id="p17" style="--c:#a16207"><div class="in"><div class="ahead r" style="--c:#a16207"><div class="an">TerraChantier</div><div class="as">En images</div></div><figure class="g"><img src="captures/chantier-cr.jpg" alt="Compte-rendu de réunion de chantier : présences, convocations, observations par lot."><figcaption>Compte-rendu de réunion de chantier : présences, convocations, observations par lot.</figcaption></figure><div class="paire"><figure class="p"><img src="captures/chantier-comptes-rendus.jpg" alt="Comptes-rendus numérotés du projet."><figcaption>Comptes-rendus numérotés du projet.</figcaption></figure><figure class="p"><img src="captures/chantier-reserves.jpg" alt="Réserves par lot, filtrées par état et par phase ; export Excel et PDF."><figcaption>Réserves par lot, filtrées par état et par phase ; export Excel et PDF.</figcaption></figure></div></div><div class="pied"><span>TerraSuite · guide utilisateur</span><span>TerraChantier</span><b>17</b></div></section></div><div class="spread"><section class="page gauche pair" id="p18" style="--c:#4338ca"><div class="in"><div class="ahead" style="--c:#4338ca"><div class="an">TerraDocs</div><div class="as">Produits et fiches techniques</div></div><p>Catalogue des produits classés par lot (plâtrerie, façades, mobilier…), avec liens directs vers les documents des fabricants.</p>
+<table>
+<thead>
+<tr>
+<th>Onglet</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Produits</td>
+<td>Liste filtrable : fiches techniques, DoP, FDES, avis techniques</td>
+</tr>
+<tr>
+<td>Explorer</td>
+<td>Schémas d'ouvrage : choisir un type de matériau pour trouver les produits</td>
+</tr>
+<tr>
+<td>Lots</td>
+<td>Classement par lot de la nomenclature commune</td>
+</tr>
+<tr>
+<td>Ressources</td>
+<td>Bases officielles (FDES et PEP, avis techniques…)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Ajouter : coller un lien, créer une fiche avec « + Produit », « Importer un CSV » ou « Importer des favoris du navigateur ».</li>
+<li>Dans un projet (PRO / DCE › Produits), la liste se limite aux produits prescrits pour ce projet.</li>
+<li>Sorties : imprimer la liste par lot, exporter en CSV (Excel) ou JSON.</li>
+</ul></div><div class="pied"><span>TerraSuite · guide utilisateur</span><span>TerraDocs</span><b>18</b></div></section><section class="page droite impair" id="p19" style="--c:#4338ca"><div class="in"><div class="ahead r" style="--c:#4338ca"><div class="an">TerraDocs</div><div class="as">En images</div></div><figure class="g"><img src="captures/docs-explorer.jpg" alt="Explorer : cliquer une partie de la maison pour trouver les produits du lot."><figcaption>Explorer : cliquer une partie de la maison pour trouver les produits du lot.</figcaption></figure><div class="paire"><figure class="p"><img src="captures/docs-produits.jpg" alt="Produits classés par lot, avec leurs documents (fiches techniques, DoP, FDES, avis techniques)."><figcaption>Produits classés par lot, avec leurs documents (fiches techniques, DoP, FDES, avis techniques).</figcaption></figure></div></div><div class="pied"><span>TerraSuite · guide utilisateur</span><span>TerraDocs</span><b>19</b></div></section></div><div class="spread"><section class="page gauche pair" id="p20" style="--c:#9a3b6b"><div class="in"><div class="ahead" style="--c:#9a3b6b"><div class="an">TerraContacts</div><div class="as">Contacts et intervenants</div></div><p>Carnet de l'agence (maîtres d'ouvrage, BET, entreprises et leurs lots), où puisent la fiche du projet, les comptes-rendus, l'estimation et le planning.</p>
+<ul>
+<li>« + Nouveau contact », ou import et export Excel.</li>
+<li>Dans un projet, Fiche et intervenants : code, adresse, maître d'ouvrage, intervenants, lots du marché et entreprises retenues.</li>
+<li>Un lot sans entreprise peut recevoir automatiquement la seule entreprise du carnet qui déclare ce lot.</li>
+</ul></div><div class="pied"><span>TerraSuite · guide utilisateur</span><span>TerraContacts</span><b>20</b></div></section><section class="page droite impair" id="p21" style="--c:#9a3b6b"><div class="in"><div class="ahead r" style="--c:#9a3b6b"><div class="an">TerraContacts</div><div class="as">En images</div></div><figure class="g"><img src="captures/contacts-fiche.jpg" alt="Fiche du projet : code, adresse, maître d&#x27;ouvrage, dates, intervenants."><figcaption>Fiche du projet : code, adresse, maître d&#x27;ouvrage, dates, intervenants.</figcaption></figure><div class="paire"><figure class="p"><img src="captures/contacts-accueil.jpg" alt="Accueil : projets en cours, nouveau contact, carnet, profil de l&#x27;agence."><figcaption>Accueil : projets en cours, nouveau contact, carnet, profil de l&#x27;agence.</figcaption></figure></div></div><div class="pied"><span>TerraSuite · guide utilisateur</span><span>TerraContacts</span><b>21</b></div></section></div><div class="spread"><section class="page gauche pair" id="p22" style="--c:#b45309"><div class="in"><div class="ahead" style="--c:#b45309"><div class="an">TerraSourcing</div><div class="as">Veille des appels d&#x27;offres</div></div><p>Veille des appels d'offres publics (BOAMP et plateformes), collectée chaque jour.</p>
+<table>
+<thead>
+<tr>
+<th>Onglet</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recherche</td>
+<td>Avis filtrés par mots-clés, mots exclus, domaines et départements</td>
+</tr>
+<tr>
+<td>Veilles</td>
+<td>Critères enregistrés, relancés automatiquement</td>
+</tr>
+<tr>
+<td>Suivi des réponses</td>
+<td>Avis retenus, état de la réponse</td>
+</tr>
+<tr>
+<td>Attributions</td>
+<td>Marchés attribués par un acheteur</td>
+</tr>
+<tr>
+<td>Refusés</td>
+<td>Avis classés « pas intéressé »</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>« Enregistrer ces critères comme veille » transforme une recherche en veille.</li>
+<li>« Importer l'analyse de Claude » charge l'analyse d'un dossier de consultation préparée dans une conversation avec Claude.</li>
+<li>« Exporter tout » : un tableau par ligne de suivi, pour Excel.</li>
+</ul></div><div class="pied"><span>TerraSuite · guide utilisateur</span><span>TerraSourcing</span><b>22</b></div></section><section class="page droite impair" id="p23" style="--c:#b45309"><div class="in"><div class="ahead r" style="--c:#b45309"><div class="an">TerraSourcing</div><div class="as">En images</div></div><figure class="g"><img src="captures/sourcing-recherche.jpg" alt="Recherche : mots-clés, mots exclus, domaines, types de mission, départements."><figcaption>Recherche : mots-clés, mots exclus, domaines, types de mission, départements.</figcaption></figure><div class="paire"><figure class="p"><img src="captures/sourcing-accueil.jpg" alt="Accueil : recherche, veilles, suivi des réponses, attributions."><figcaption>Accueil : recherche, veilles, suivi des réponses, attributions.</figcaption></figure></div></div><div class="pied"><span>TerraSuite · guide utilisateur</span><span>TerraSourcing</span><b>23</b></div></section></div><div class="spread"><section class="page  pair" id="p24" style="--c:#b5532f"><div class="in"><h1>Données communes et sauvegarde</h1><p>Ce qui sert à tous les projets est rangé à part, dans <strong>Bibliothèques</strong> (colonne de gauche sur PC, barre du bas sur téléphone).</p>
+<table>
+<thead>
+<tr>
+<th>Bibliothèque</th>
+<th>Contenu</th>
+<th>Application</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Catalogue des produits</td>
+<td>Produits et fiches techniques, à chercher ou à feuilleter</td>
+<td>TerraDocs</td>
+</tr>
+<tr>
+<td>Base de prix</td>
+<td>Prestations et prix de référence de l'agence</td>
+<td>TerraEstim</td>
+</tr>
+<tr>
+<td>Articles de CCTP types</td>
+<td>Bibliothèque de rédaction</td>
+<td>TerraEstim</td>
+</tr>
+<tr>
+<td>Contacts</td>
+<td>Maîtres d'ouvrage, BET, entreprises et leurs lots</td>
+<td>TerraContacts</td>
+</tr>
+<tr>
+<td>Veille appels d'offres</td>
+<td>Recherches, veilles, suivi des réponses</td>
+<td>TerraSourcing</td>
+</tr>
+</tbody>
+</table>
+<p>Chaque bibliothèque s'ouvre dans la suite ou en grand avec « Plein écran ».</p>
+<p><strong>Où sont les données</strong></p>
+<ul>
+<li>Tout est d'abord enregistré sur l'appareil, ce qui permet de travailler hors réseau.</li>
+<li>Avec un compte, les données de l'agence (projets, estimations, plannings, études de site, produits, chantiers, photos et plans) sont synchronisées entre tous ses appareils et ses membres.</li>
+<li>L'état s'affiche dans la colonne de gauche : « Synchronisé », « Synchronisation… », « Hors réseau, enregistré ici » ou « Enregistré sur cet appareil » (sans compte).</li>
+<li>Si une même fiche est modifiée sur deux appareils, la modification la plus récente l'emporte.</li>
+<li>Compte et appareils › « Voir ce qui est envoyé » montre ce qui part vers la base commune, après anonymisation (noms, adresses, maîtres d'ouvrage retirés).</li>
+</ul>
+<p><strong>Annuler une erreur</strong> : le bouton ↶ (Ctrl+Z) annule les 10 dernières opérations, ↷ (Ctrl+Y) les rétablit. Dans un champ de saisie, Ctrl+Z annule la frappe.</p>
+<p><strong>Garder une copie</strong> : chaque application exporte ses données (Exporter ▾) : fiches TerraGeo et TerraDocs en JSON ou CSV, plannings en .json et MS Project, estimations en Excel, PDF et Word, maquettes en IFC, DXF, OBJ… Pendant la bêta, gardez une copie de ce que vous ne pourriez pas perdre.</p></div><div class="pied"><span>TerraSuite · guide utilisateur</span><span>Données communes</span><b>24</b></div></section><section class="page dense impair" id="p25" style="--c:#b5532f"><div class="in"><h1>Pratique</h1><div class="cols"><h2>6.1 Installer sur PC, tablette ou téléphone</h2>
+<p>Une seule application, à la même adresse sur tous les appareils.</p>
+<ul>
+<li><strong>PC (Chrome, Edge)</strong> : Compte et appareils › « Installer », ou l'icône d'installation de la barre d'adresse.</li>
+<li><strong>Android</strong> : menu du navigateur › « Ajouter à l'écran d'accueil ».</li>
+<li><strong>iPhone, iPad</strong> : dans Safari, bouton Partager, puis « Sur l'écran d'accueil ».</li>
+</ul>
+<p>Sur téléphone, l'interface se réduit à l'essentiel : barre du bas (Accueil, Projets, Photo, Bibliothèques) et volets modifiables au doigt. Un appui long sur un bouton affiche son infobulle.</p>
+<h2>6.2 Raccourcis communs</h2>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Raccourci</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Annuler</td>
+<td>Ctrl+Z</td>
+</tr>
+<tr>
+<td>Rétablir</td>
+<td>Ctrl+Y (ou Ctrl+Maj+Z)</td>
+</tr>
+<tr>
+<td>Copier, coller</td>
+<td>Ctrl+C, Ctrl+V</td>
+</tr>
+<tr>
+<td>Zoomer (planning, plans)</td>
+<td>Ctrl + molette</td>
+</tr>
+<tr>
+<td>Sortir du plein écran, abandonner une commande</td>
+<td>Échap</td>
+</tr>
+</tbody>
+</table>
+<p>Les raccourcis propres à la maquette 3D sont au 4.1 ; chaque infobulle rappelle le raccourci de son bouton.</p>
+<h2>6.3 Signaler un problème</h2>
+<p>Les erreurs du logiciel, les fichiers ou services qui ne répondent pas (cadastre, PLU, BOAMP…) et les liens morts sont relevés automatiquement, sans donnée personnelle ni contenu de projet, et rejoignent la liste des corrections à faire.</p>
+<p>Pour ce qu'un programme ne voit pas (résultat faux, fonction qui manque, libellé peu clair), cliquez sur « Signaler » en bas à gauche, ou Compte et appareils › « Signaler un problème », et décrivez-le en une phrase. Inutile de proposer une correction.</p>
+<h2>6.4 Limites de la version bêta</h2>
+<ul>
+<li>La base publique fournit les prestations et les articles de CCTP types, sans prix : chaque agence construit ses prix de référence à partir de ses estimations et des devis importés.</li>
+<li>Certaines fonctions dépendent de services publics français (cadastre, IGN, Géoportail de l'urbanisme, BOAMP) : hors de France, TerraGeo travaille sur un contour dessiné et la photo aérienne Esri.</li>
+<li>La maquette 3D n'écrit pas le DWG (DXF à la place) ; la mise à jour en chaîne se lance au bouton.</li>
+<li>Les appels d'offres privés ne sont pas encore couverts par TerraSourcing.</li>
+</ul>
+<h2>6.5 Questions fréquentes</h2>
+<p><strong>Je ne retrouve pas mon projet sur un autre appareil.</strong> Vérifiez que vous êtes connecté avec le même compte sur les deux appareils (état de synchronisation en bas à gauche), puis Compte et appareils › « Synchroniser maintenant ».</p>
+<p><strong>Un collègue voit-il mes projets ?</strong> Oui s'il a rejoint votre agence avec le code d'invitation ; non s'il a créé sa propre agence.</p>
+<p><strong>Puis-je travailler sans réseau, sur le chantier ?</strong> Oui. Tout est enregistré sur l'appareil et envoyé au retour du réseau.</p>
+<p><strong>J'ai fait une estimation sans projet. Comment la rattacher ?</strong> Depuis l'application elle-même, en choisissant le projet ; elle apparaît ensuite dans l'onglet de la phase.</p>
+<p><strong>Les fonctions d'analyse par IA (règlement de PLU, dossiers d'appels d'offres) ?</strong> Elles se font dans une conversation avec Claude : on y dépose les pièces, puis on importe le résultat dans la suite.</p></div></div><div class="pied"><span>TerraSuite · guide utilisateur</span><span>Pratique</span><b>25</b></div></section></div>
+</body></html>

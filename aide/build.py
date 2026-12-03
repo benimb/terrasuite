@@ -57,9 +57,11 @@ mark{{background:#ffe7a8}}
 <body>
 <header><img src="../suite/logo.svg" alt=""><div><div class="wm">Terra<span>Suite</span></div><div class="k">Guide utilisateur</div></div><span class="sp"></span>
 <input id="q" type="search" placeholder="Chercher dans l'aide" aria-label="Chercher dans l'aide">
+<a class="b" href="manuel.html" title="Une double page par application, avec les captures d'écran">Pages en vis-à-vis</a>
+<a class="b" href="TerraSuite-guide-utilisateur.pdf" download>PDF</a>
 <a class="b" href="../index.html">Retour à TerraSuite</a></header>
 <div class="w"><nav class="toc" aria-label="Sommaire">{toc}</nav>
-<main><h1>{html.escape(titre)}</h1><p class="sub">Version 0.10.33 (bêta) · décembre 2026</p>
+<main><h1>{html.escape(titre)}</h1><p class="sub">Version 0.10.35 (bêta) · décembre 2026</p>
 {h}
 </main></div>
 <script>

@@ -4,7 +4,7 @@
 
 TerraSuite réunit dans une seule application web tout le suivi d'un projet d'architecture, de l'esquisse à la fin de la garantie de parfait achèvement. Le projet est au centre : on le crée une fois, puis chaque phase reprend ses données (adresse, maître d'ouvrage, lots, entreprises).
 
-Adresse : [benimb.github.io/terrasuite](https://benimb.github.io/terrasuite/). Version décrite : TerraSuite 0.10.33 (bêta), décembre 2026.
+Adresse : [benimb.github.io/terrasuite](https://benimb.github.io/terrasuite/). Version décrite : TerraSuite 0.10.35 (bêta), décembre 2026.
 
 **Ce que contient la suite**
 
@@ -303,7 +303,7 @@ Pour ce qu'un programme ne voit pas (résultat faux, fonction qui manque, libell
 
 ### 6.4 Limites de la version bêta
 
-- Les données de prix et de produits de l'agence TERRAFORM ne sont pas fournies : chaque agence part de sa propre base, enrichie par ses estimations et les devis importés.
+- La base publique fournit les prestations et les articles de CCTP types, sans prix : chaque agence construit ses prix de référence à partir de ses estimations et des devis importés.
 - Certaines fonctions dépendent de services publics français (cadastre, IGN, Géoportail de l'urbanisme, BOAMP) : hors de France, TerraGeo travaille sur un contour dessiné et la photo aérienne Esri.
 - La maquette 3D n'écrit pas le DWG (DXF à la place) ; la mise à jour en chaîne se lance au bouton.
 - Les appels d'offres privés ne sont pas encore couverts par TerraSourcing.
