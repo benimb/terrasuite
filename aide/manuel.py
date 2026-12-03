@@ -103,7 +103,7 @@ for nom, sous, coul, (pref, rx, niv), caps in APPS:
          'gauche' + (' dense' if len(txt) > 2600 else ''), nom, coul)
     g, *autres = caps
     page(f'<div class="ahead r" style="--c:{coul}"><div class="an">{nom}</div><div class="as">{'En images' if nom != 'Premiers pas' else 'Les écrans du départ'}</div></div>'
-         + capture(*g, grande=True) + '<div class="paire">' + ''.join(capture(*c) for c in autres) + '</div>', 'droite', nom, coul)
+         + capture(*g, grande=True) + (capture(*autres[0], grande=True) if len(autres) == 1 else '<div class="paire">' + ''.join(capture(*c) for c in autres) + '</div>'), 'droite', nom, coul)
 
 # --- données communes, pratique
 page('<h1>Données communes et sauvegarde</h1>' + md(section(r'5\. Données communes', 2)), titre='Données communes')
