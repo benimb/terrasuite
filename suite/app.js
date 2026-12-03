@@ -3,7 +3,7 @@
    plus le planning et la fiche, transversaux. Les modules existants (TerraGeo, TerraEstim, TerraPlanning, TerraChantier,
    TerraDocs, TerraContacts, TerraModel) s'ouvrent dans l'onglet, sur le projet ; leurs données sont synchronisées par ts-link.js et sync.js.
    Les bibliothèques communes à tous les projets (catalogue des produits, base de prix, articles de CCTP, contacts, veille AO) sont à part. */
-const TS_VERSION = '0.10.33';
+const TS_VERSION = '0.10.34';
 const TSApp = (() => {
   const SVG = {
     back: '<path d="M15 18l-6-6 6-6"/>', plus: '<path d="M12 5v14M5 12h14"/>', cam: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
@@ -69,12 +69,14 @@ const TSApp = (() => {
     planning: "Planning du projet (TerraPlanning) : études et chantier, entreprises par lot reprises des lots du marché ; export MS Project.",
     fiche: "Fiche du projet : code, adresse, maître d'ouvrage, intervenants, lots du marché et entreprises retenues, repris par toutes les rubriques."
   };
+  /* section du guide utilisateur (aide/index.html) de chaque rubrique */
+  const GUIDE = { site: '42-terrageo-etude-de-parcelle', m3d: '41-terramodel-maquette-3d', esq: '43-terraestim-estimation-dpgf-cctp', estimA: '43-terraestim-estimation-dpgf-cctp', estim: '43-terraestim-estimation-dpgf-cctp', desc: '43-terraestim-estimation-dpgf-cctp', offres: '43-terraestim-estimation-dpgf-cctp', planning: '44-terraplanning-planning', chantier: '45-terrachantier-visites-comptes-rendus-reserves', opr: '45-terrachantier-visites-comptes-rendus-reserves', produits: '46-terradocs-produits-et-fiches-techniques', fiche: '47-terracontacts-contacts-et-intervenants' };
   const helpOf = sub => HELPS[sub[0]] || (SOON[sub[0]] && SOON[sub[0]][1]) || '';
   function introBar(sub, tab) {
     const bar = document.getElementById('pIntro'), btns = ['pInfo', 'pInfo2'].map(i => document.getElementById(i)).filter(Boolean), txt = helpOf(sub); if (!bar) return;
     if (!txt) { btns.forEach(b => b.hidden = true); return; }
     bar.style.setProperty('--c', tab.c);
-    bar.innerHTML = `<span class="ic">${ICO_INFO}</span><span class="tx"><b>${E(sub[1])}</b> · ${E(txt)}</span><button class="btn sm" id="pIntroX" aria-label="Masquer l'aide">Compris</button>`;
+    bar.innerHTML = `<span class="ic">${ICO_INFO}</span><span class="tx"><b>${E(sub[1])}</b> · ${E(txt)}</span><a class="btn sm" href="aide/index.html#${GUIDE[sub[0]] || '3-le-projet'}" target="_blank" rel="noopener" title="Section du guide utilisateur">Guide</a><button class="btn sm" id="pIntroX" aria-label="Masquer l'aide">Compris</button>`;
     const set = on => { bar.hidden = !on; btns.forEach(b => { b.setAttribute('aria-expanded', String(on)); b.classList.toggle('on', on); }); };
     const k = 'ts-aide-vue-' + sub[0]; set(!LS.get(k, false)); LS.set(k, true);
     document.getElementById('pIntroX').onclick = () => set(false);
@@ -172,7 +174,7 @@ const TSApp = (() => {
       <div class="pcur"><b>${E(p.code || '—')}</b><span>${E(p.nom || 'Projet sans nom')}</span></div>
       <nav class="ptree" aria-label="Rubriques du projet">${h}</nav>
       <a class="litem libs-link" href="#/b">${ico('lib')}Bibliothèques communes</a>
-      <div class="side-f"><a class="sync" id="syncSt" href="#/compte"><span id="syncTx">Synchronisation</span></a><span class="sf-r"><button type="button" class="lnk" data-report title="Ce qui ne marche pas, ce qui est faux ou ce qui manque : arrive sur la liste des choses à faire">Signaler</button><a href="#/compte">Compte</a></span></div>`;
+      <div class="side-f"><a class="sync" id="syncSt" href="#/compte"><span id="syncTx">Synchronisation</span></a><span class="sf-r"><button type="button" class="lnk" data-report title="Ce qui ne marche pas, ce qui est faux ou ce qui manque : arrive sur la liste des choses à faire">Signaler</button><a href="aide/index.html" target="_blank" rel="noopener" title="Guide utilisateur : toutes les fonctions de la suite">Aide</a><a href="#/compte">Compte</a></span></div>`;
     paintSync();
   }
   function drawSide() {
@@ -188,7 +190,7 @@ const TSApp = (() => {
       <nav class="plist" aria-label="Projets">${st.q.trim().length >= 2 ? `<a class="pitem gall" href="#/cherche/${encodeURIComponent(st.q.trim())}">${ico('list')}Chercher « ${E(st.q.trim())} » partout</a>` : ''}${act.map(item).join('') || (st.q ? '' : '<div class="empty" style="padding:8px 12px">Aucun projet</div>')}${old.length ? `<details style="margin-top:6px"><summary class="hint" style="padding:6px 12px;cursor:pointer">Terminés, archivés (${old.length})</summary>${old.map(item).join('')}</details>` : ''}</nav>
       <div class="libs"><span class="cap">Applications seules</span>${APPS.map(b => `<a class="litem${r[0] === 'a' && r[1] === b.id ? ' on' : ''}" href="#/a/${b.id}"><span class="dot" style="background:${b.c}"></span>${E(b.nom)}</a>`).join('')}</div>
       <div class="libs"><span class="cap">Commun à tous les projets</span>${LIBS.map(b => `<a class="litem${curL === b.id ? ' on' : ''}" href="#/b/${b.id}"><span class="dot" style="background:${b.c}"></span>${E(b.nom)}<span class="n">${E(st.counts[b.id] ?? '')}</span></a>`).join('')}</div>
-      <div class="side-f"><a class="sync" id="syncSt" href="#/compte"><span id="syncTx">Synchronisation</span></a><span class="sf-r"><button type="button" class="lnk" data-report title="Ce qui ne marche pas, ce qui est faux ou ce qui manque : arrive sur la liste des choses à faire">Signaler</button><a href="#/compte">Compte</a></span></div>`;
+      <div class="side-f"><a class="sync" id="syncSt" href="#/compte"><span id="syncTx">Synchronisation</span></a><span class="sf-r"><button type="button" class="lnk" data-report title="Ce qui ne marche pas, ce qui est faux ou ce qui manque : arrive sur la liste des choses à faire">Signaler</button><a href="aide/index.html" target="_blank" rel="noopener" title="Guide utilisateur : toutes les fonctions de la suite">Aide</a><a href="#/compte">Compte</a></span></div>`;
     const qi = document.getElementById('pq'); qi.oninput = () => { st.q = qi.value; const pos = qi.selectionStart; drawSide(); const n = document.getElementById('pq'); n.focus(); n.setSelectionRange(pos, pos); if (st.route[0] === 'projets') drawHome(); };
     qi.onkeydown = e => { if (e.key === 'Enter' && qi.value.trim().length >= 2) go('#/cherche/' + encodeURIComponent(qi.value.trim())); };
     document.getElementById('newP').onclick = newProject;
@@ -223,7 +225,7 @@ const TSApp = (() => {
         <a class="choice" href="#/a"><span class="ci">${APPS_ICO}</span><span class="ct">Utiliser une application</span><span class="cd">Sans projet : maquette 3D, étude de parcelle, planning, estimation, visites</span></a>
       </div>
       ${act.length ? '' : '<div id="homeX" class="homex" style="margin-top:22px"></div>'}
-      <div class="hlinks">${act.length ? '<a href="#/semaine">Cette semaine</a>' : ''}${!et.pret ? '<a href="#/compte" title="Sans compte, les projets restent sur cet appareil">Se connecter</a>' : ''}<a href="#/agence">${ag ? "Profil de l'agence" : "Renseigner le profil de l'agence"}</a><a href="#/b">Bibliothèques</a><a href="#/compte">Compte et appareils</a></div>
+      <div class="hlinks">${act.length ? '<a href="#/semaine">Cette semaine</a>' : ''}${!et.pret ? '<a href="#/compte" title="Sans compte, les projets restent sur cet appareil">Se connecter</a>' : ''}<a href="#/agence">${ag ? "Profil de l'agence" : "Renseigner le profil de l'agence"}</a><a href="#/b">Bibliothèques</a><a href="#/compte">Compte et appareils</a><a href="aide/index.html" target="_blank" rel="noopener">Aide</a></div>
     </div></div>`;
     document.getElementById('newP3').onclick = newProject;
     TSX.homeBlocks(CTX, document.getElementById('homeX'));
