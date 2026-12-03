@@ -56,9 +56,9 @@
 #tsTip{position:fixed;z-index:2147483000;max-width:300px;pointer-events:none;background:#2a2723;color:#fff;border-radius:7px;padding:6px 9px;font:12px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.22);opacity:0;transition:opacity .12s;text-align:left}
 #tsTip.on{opacity:1}
 #tsTip b{font-weight:600}
-#tsTip .k{margin-left:8px;white-space:nowrap}
+#tsTip .tst-k{margin-left:8px;white-space:nowrap}
 #tsTip kbd{display:inline-block;min-width:16px;padding:0 4px;border:1px solid rgba(255,255,255,.45);border-radius:4px;font:11px/16px ui-monospace,Consolas,monospace;text-align:center;background:none;color:inherit;box-shadow:none}
-#tsTip .d{display:block;margin-top:2px;opacity:.85}
+#tsTip .tst-d{display:block;margin-top:2px;opacity:.85;font:inherit;border:0;background:none;padding:0;color:inherit}
 @media (prefers-color-scheme: dark){#tsTip{background:#f2efe9;color:#2a2723}#tsTip kbd{border-color:rgba(0,0,0,.35)}}`;
     document.head.appendChild(css);
     tip = document.createElement('div'); tip.id = 'tsTip'; tip.setAttribute('role', 'tooltip'); tip.hidden = true; document.body.appendChild(tip);
@@ -77,7 +77,7 @@
   let cur = null, timer = 0, lastHide = 0, hideT = 0;
   function show(el, touch) {
     mount(); const p = parse(el); if (!p) { hide(); return; }
-    tip.innerHTML = `<b>${esc(p.name)}</b>${p.key && !touch ? `<span class="k">${kbdHTML(p.key)}</span>` : ''}${p.desc ? `<span class="d">${esc(p.desc)}</span>` : ''}`;
+    tip.innerHTML = `<b>${esc(p.name)}</b>${p.key && !touch ? `<span class="tst-k">${kbdHTML(p.key)}</span>` : ''}${p.desc ? `<span class="tst-d">${esc(p.desc)}</span>` : ''}`;
     tip.hidden = false; place(el); tip.classList.add('on'); cur = el; el.setAttribute('aria-describedby', 'tsTip');
   }
   function hide() { clearTimeout(timer); clearTimeout(hideT); timer = 0; if (cur) { cur.removeAttribute('aria-describedby'); lastHide = performance.now(); } cur = null; if (tip) { tip.classList.remove('on'); tip.hidden = true; } }
