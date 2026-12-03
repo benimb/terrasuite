@@ -1489,7 +1489,7 @@ function levelNum(t) { t = String(t || '').toLowerCase().replace(/\s/g, ''); if 
 
 </script>
 <script>
-const APP_VERSION = '0.37';
+const APP_VERSION = '0.38';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const NF2 = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 /* unités : la maquette est en mètres ; les longueurs s'affichent et se saisissent dans l'unité choisie (m, cm, mm) ; surfaces en m², volumes en m³ */
@@ -2980,7 +2980,7 @@ const HELP = `<h3>Unités</h3><table>
 <tr><td>Sélection</td><td>Outil par défaut : après chaque action (rectangle, pousser, déplacer…), TerraModel revient à la sélection ; une cote tapée juste après corrige encore l'action. Peindre et Gommer restent actifs pour enchaîner les clics.</td></tr>
 <tr><td>Formes qui se chevauchent</td><td>Un rectangle, un cercle ou un polygone tracé à cheval sur une autre forme du même plan la coupe : chaque zone devient une face (la partie commune aussi), qu'on peut tirer, peindre ou effacer séparément. Pour des formes déjà tracées : sélectionnez-les puis « Intersecter ».</td></tr>
 <tr><td>Espace · E</td><td>Sélection : clic, ou fenêtre en glissant (vers la droite : ce qui est entièrement dedans ; vers la gauche : ce qui touche le cadre) ; au doigt, appui long puis glisser. Gomme. Suppr : effacer la sélection.</td></tr>
-<tr><td>Panneaux</td><td>Sur grand écran, à droite : la barre d'icônes ouvre et ferme les panneaux (plusieurs à la fois). Clic sur la barre de titre d'un panneau : le replier ou le déplier ; glisser la barre de titre : changer l'ordre ; glisser le bord gauche de la colonne : sa largeur (double-clic : largeur d'origine).</td></tr>
+<tr><td>Panneaux</td><td>Sur grand écran, à droite : la barre d'icônes ouvre et ferme les panneaux (plusieurs à la fois). Clic sur la barre de titre d'un panneau : le replier ou le déplier ; glisser la barre de titre : changer l'ordre ; glisser le bord gauche de la colonne : sa largeur (double-clic : largeur d'origine). Bouton « Disposit. » en tête de la barre : dispositions toutes faites (Esquisse, Faisabilité, Présentation) ou la vôtre, enregistrée.</td></tr>
 <tr><td>Infobulles</td><td>Survolez un bouton ou une icône (au doigt : appui long) : nom de la fonction, raccourci clavier et ce qu'elle fait.</td></tr>
 <tr><td>Ctrl+Z · Ctrl+Y</td><td>Annuler, rétablir. Ctrl+S : enregistrer le fichier.</td></tr>
 <tr><td>Faces</td><td>Face avant claire, face arrière bleutée (comme SketchUp). Une maquette par projet TerraSuite, gardée dans ce navigateur et synchronisée entre les appareils de l'agence.</td></tr></table>`;
@@ -6783,7 +6783,51 @@ function dockOthers(cb) { if (!dockOn()) document.querySelectorAll('aside.vpanel
   /* la colonne remet en tête un panneau qui s'ouvre : seulement s'il n'a pas de place enregistrée */
   new MutationObserver(L => { for (const m of L) { const t = m.target; if (t.parentNode === dock && !t.hidden && m.oldValue !== null && order.includes(t.id)) { applyOrder(); t.scrollIntoView({ block: 'nearest' }); } } })
     .observe(dock, { subtree: true, attributes: true, attributeFilter: ['hidden'], attributeOldValue: true });
-  window.TM37 = { fold, setW, applyOrder, folded, order };
+  const setOrder = ids => { const rest = order.filter(x => !ids.includes(x)); order.splice(0, order.length, ...ids, ...rest); sv(KO, order); applyOrder(); };
+  window.TM37 = { fold, setW, applyOrder, setOrder, folded, order };
+})();
+
+/* ================= TerraModel 0.38 : dispositions toutes faites =================
+   Bouton en tête de la barre des panneaux : Esquisse, Faisabilité, Présentation ouvrent chacune un jeu de panneaux, dans un ordre donné ;
+   « Ma disposition » rouvre celle que l'on a enregistrée ; « Tout fermer » vide la colonne. Écran large seulement. */
+(function init38() {
+  const rail = $('#rail'); if (!rail || !dockOn() || !window.TM37) return;
+  const KM = 'terramodel-disposition-perso';
+  const PRESETS = [
+    ['esq', 'Esquisse', 'Dessiner les volumes : matériaux, niveaux et surfaces, calques, vues', ['matP', 'nivP', 'calP', 'vpanel']],
+    ['fais', 'Faisabilité', 'Enveloppe du PLU, variantes, programme, niveaux, ensoleillement', ['envP', 'varP', 'progP', 'nivP', 'ensP']],
+    ['pres', 'Présentation', 'Vues et caméras, ombres, rendu réaliste, mise en page', ['vpanel', 'sunP', 'renP', 'mepP']]
+  ];
+  const openIds = () => [...rail.querySelectorAll('button[data-p].on')].map(b => b.dataset.p);
+  const click = id => { const b = rail.querySelector(`button[data-p="${id}"]`); if (b) b.click(); };
+  async function apply(ids) {
+    for (const id of openIds()) if (!ids.includes(id)) click(id);
+    await new Promise(r => setTimeout(r, 60));
+    for (const id of ids) { if (TM37.folded.has(id)) TM37.fold(document.getElementById(id), false); if (!openIds().includes(id)) { click(id); await new Promise(r => setTimeout(r, 40)); } }
+    TM37.setOrder(ids); const d = $('#dock'); if (d) d.scrollTop = 0; cv.focus();
+  }
+  const wrap = document.createElement('div'); wrap.className = 'dd'; wrap.style.cssText = 'position:relative;width:100%;display:flex;justify-content:center';
+  wrap.innerHTML = `<button id="bLay" aria-haspopup="true" title="Dispositions : Esquisse, Faisabilité, Présentation, ou la vôtre"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="7" rx="1"/><rect x="13" y="4" width="8" height="7" rx="1"/><rect x="3" y="13" width="8" height="7" rx="1"/><rect x="13" y="13" width="8" height="7" rx="1"/></svg><span>Disposit.</span></button>
+    <div class="menu r" id="mLay" hidden style="position:fixed;min-width:280px;z-index:200"></div>`;
+  rail.prepend(wrap); const sep = document.createElement('div'); sep.className = 'sep'; wrap.after(sep);
+  const menu = wrap.querySelector('#mLay');
+  function draw() {
+    const mine = (() => { try { return JSON.parse(localStorage.getItem(KM) || 'null'); } catch (e) { return null; } })();
+    menu.innerHTML = PRESETS.map(([k, n, d]) => `<button data-lay="${k}">${n}<span class="k">${d}</span></button>`).join('')
+      + `<hr><button data-lay="mine"${mine && mine.length ? '' : ' disabled'}>Ma disposition<span class="k">${mine && mine.length ? mine.length + ' panneau(x)' : 'pas encore enregistrée'}</span></button>`
+      + `<button data-lay="save">Enregistrer la disposition actuelle<span class="k">panneaux ouverts et leur ordre</span></button><button data-lay="none">Tout fermer</button>`;
+  }
+  wrap.querySelector('#bLay').onclick = e => { e.stopPropagation(); const was = menu.hidden; $$('.menu').forEach(m => m.hidden = true); if (was) { draw(); menu.hidden = false; const r = e.currentTarget.getBoundingClientRect(); menu.style.top = r.top + 'px'; menu.style.left = 'auto'; menu.style.right = (innerWidth - r.left + 6) + 'px'; } };
+  document.addEventListener('click', e => { if (!wrap.contains(e.target)) menu.hidden = true; });
+  menu.addEventListener('click', e => {
+    const b = e.target.closest('button[data-lay]'); if (!b || b.disabled) return; const k = b.dataset.lay; menu.hidden = true;
+    const pr = PRESETS.find(x => x[0] === k);
+    if (pr) { apply(pr[3]); setStatus('Disposition « ' + pr[1] + ' »', 'ok'); }
+    else if (k === 'mine') { try { apply(JSON.parse(localStorage.getItem(KM)) || []); setStatus('Ma disposition', 'ok'); } catch (err) {} }
+    else if (k === 'save') { const ids = [...document.querySelectorAll('#dock > aside.vpanel')].filter(a => !a.hidden).map(a => a.id); try { localStorage.setItem(KM, JSON.stringify(ids)); } catch (err) {} setStatus('Disposition enregistrée : ' + ids.length + ' panneau(x)', 'ok'); }
+    else if (k === 'none') apply([]);
+  });
+  window.TM38 = { apply, PRESETS };
 })();
 
 /* ================= TerraModel 0.36 : infobulles =================

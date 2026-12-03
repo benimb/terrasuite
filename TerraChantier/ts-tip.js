@@ -8,7 +8,7 @@
 (function () {
   if (window.TSTip) return;
   const CFG = { byId: {}, keys: {}, custom: [] };
-  const KEY_RE = /^(?:(?:Ctrl|Maj|Alt|Cmd)\s*\+\s*)*(?:[A-Z0-9/]|Espace|Suppr|Échap|Entrée|Tab|F\d{1,2})$/;
+  const KEY_RE = /^(?:(?:Ctrl|Maj|Alt|Cmd)\s*\+\s*)*(?:[A-Z0-9/←→↑↓]|Espace|Suppr|Échap|Entrée|Tab|F\d{1,2}|molette|[Ff]lèches?(?: (?:haut|bas|gauche|droite))?|Page (?:suivante|précédente))$/;
   const isKey = s => KEY_RE.test(String(s).trim());
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const clean = t => String(t || '').replace(/\s+/g, ' ').replace(/[▾…]+\s*$/, '').trim();
@@ -33,10 +33,11 @@
     let c = null; for (const f of CFG.custom) { try { c = f(el); } catch (e) { c = null; } if (c) break; }
     if (c) [name, key = '', desc = ''] = c;
     else if (t) {
-      const m = /^(.+?)\s*\(([^()]{1,24})\)\s*[;:,·]?\s*(.*)$/.exec(t);
+      const m = /^(.+?)\s*\(([^()]{1,40})\)\s*[;:,·]?\s*(.*)$/.exec(t), k1 = m && m[2].split(/\s*;\s*/);
       if (m && isKey(m[2])) { name = m[1]; key = m[2]; desc = m[3]; }
+      else if (m && k1.length > 1 && isKey(k1[0])) { name = m[1]; key = k1[0]; desc = [k1.slice(1).join(' ; '), m[3]].filter(Boolean).join(' ; '); }
       else if (isKey(t)) { name = vis || aria; key = t; }
-      else { const i = t.indexOf(' : '); if (i > 0 && i < 48) { name = t.slice(0, i); desc = t.slice(i + 3); } else if (vis && clean(t) !== vis) { name = vis; desc = t; } else name = t; }
+      else { let i = -1, d = 0; for (let j = 0; j < t.length; j++) { const c = t[j]; if (c === '(') d++; else if (c === ')') d--; else if (!d && t.startsWith(' : ', j)) { i = j; break; } } if (i > 0 && i < 48) { name = t.slice(0, i); desc = t.slice(i + 3); } else if (vis && clean(t) !== vis) { name = vis; desc = t; } else name = t; }
     }
     if (CFG.byId[id]) { const [n, k, d] = CFG.byId[id]; name = n || name; key = key || k || ''; desc = d || desc; }
     const tool = el.dataset.tool; if (tool && !key && CFG.keys[tool]) key = CFG.keys[tool];
