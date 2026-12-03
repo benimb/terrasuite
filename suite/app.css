@@ -378,3 +378,14 @@ tfoot td{border-top:2px solid var(--line)}
 }
 /* 0.10.3 : sous les boutons d'Android (barre de navigation), le module s'arrête au-dessus */
 @media (max-width:899px){ .ts.inapp .ts-main,.ts.immersive .ts-main{padding-bottom:var(--safe-b)} }
+
+/* aide courte de la rubrique (bouton ⓘ de l'en-tête) */
+.pintro{display:flex;align-items:center;gap:10px;margin:8px 12px 10px;padding:9px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--c,#b5532f);font-size:13.5px;line-height:1.45}
+.pintro[hidden]{display:none}
+.pintro .ic{color:var(--c,#b5532f);flex:none;display:grid}
+.pintro .tx{flex:1}
+#pInfo.on{background:var(--accent-soft,#f6e9e3)}
+.mnav .minfo{flex:none;width:44px;height:44px}
+.mnav:has(.minfo){flex-wrap:nowrap}
+.mnav:has(.minfo) .phsel{flex:1 1 0;min-width:0}
+#pInfo2.on{background:var(--accent-soft,#f6e9e3)}

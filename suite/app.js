@@ -3,7 +3,7 @@
    plus le planning et la fiche, transversaux. Les modules existants (TerraGeo, TerraEstim, TerraPlanning, TerraChantier,
    TerraDocs, TerraContacts, TerraModel) s'ouvrent dans l'onglet, sur le projet ; leurs données sont synchronisées par ts-link.js et sync.js.
    Les bibliothèques communes à tous les projets (catalogue des produits, base de prix, articles de CCTP, contacts, veille AO) sont à part. */
-const TS_VERSION = '0.10.31';
+const TS_VERSION = '0.10.32';
 const TSApp = (() => {
   const SVG = {
     back: '<path d="M15 18l-6-6 6-6"/>', plus: '<path d="M12 5v14M5 12h14"/>', cam: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
@@ -49,6 +49,37 @@ const TSApp = (() => {
     gpa: ['Désordres signalés', "Réclamations du maître d'ouvrage pendant l'année de parfait achèvement, suivi des interventions des entreprises."],
     fingpa: ['Fin de GPA', 'Courrier de fin de garantie de parfait achèvement, libération des retenues de garantie.']
   };
+  /* aide courte de chaque rubrique : affichée à la première visite, puis par le bouton ⓘ de l'en-tête */
+  const ICO_INFO = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>';
+  const HELPS = {
+    prog: "Locaux et surfaces utiles par bâtiment et niveau, saisis ou importés d'une analyse ; comparés en direct à la maquette 3D.",
+    site: "Étude de la parcelle (TerraGeo) : cadastre, PLU, servitudes, risques, vue 3D. La parcelle choisie sert à l'enveloppe du PLU, au bandeau du projet et à l'indice de prix du lieu.",
+    plu: "« Récupérer le règlement » lit le règlement de la zone du projet ; les règles retenues (hauteur, emprise, reculs, pleine terre) alimentent l'enveloppe constructible de la maquette 3D.",
+    secu: "Classement du bâtiment (habitation, ERP, IGH, lieu de travail) et exigences incendie et accessibilité, contrôlées sur la maquette 3D.",
+    m3d: "Maquette 3D (TerraModel) : volumes, enveloppe du PLU, variantes, ensoleillement ; ses surfaces par niveau sont reprises par l'estimation. Le bouton plein écran l'ouvre en grand.",
+    esq: "Estimation sommaire de l'esquisse (TerraEstim) : surfaces de la maquette, ratios de la base de prix, indice du lieu.",
+    estimA: "Estimation de l'avant-projet (TerraEstim) : lignes par lot tirées de la base de prix et des métrés de la maquette.",
+    auto: "Permis de construire, déclarations préalables et modificatifs : numéros, dates de dépôt et de délivrance, délais d'instruction et de recours.",
+    estim: "Estimation PRO / DCE (TerraEstim) : estimatif détaillé par lot du marché, DPGF vierges pour les entreprises.",
+    desc: "Descriptif : articles de CCTP reliés aux lignes de l'estimation et aux produits prescrits ; CCTP Word par lot du marché.",
+    produits: "Produits prescrits pour ce projet (TerraDocs) : fiches techniques, DoP, FDES, avis techniques, classés par lot.",
+    offres: "Devis d'entreprises : DPGF reçues, importées et comparées à l'estimation ; entreprise retenue par lot.",
+    chantier: "Visites et comptes-rendus (TerraChantier) : photos localisées sur les plans, CR numérotés par type de réunion, questions suivies d'un CR à l'autre.",
+    opr: "Réserves (TerraChantier) : relevées par lot sur les plans, avec photos ; reprises dans le PV d'OPR et dans la levée des réserves.",
+    planning: "Planning du projet (TerraPlanning) : études et chantier, entreprises par lot reprises des lots du marché ; export MS Project.",
+    fiche: "Fiche du projet : code, adresse, maître d'ouvrage, intervenants, lots du marché et entreprises retenues, repris par toutes les rubriques."
+  };
+  const helpOf = sub => HELPS[sub[0]] || (SOON[sub[0]] && SOON[sub[0]][1]) || '';
+  function introBar(sub, tab) {
+    const bar = document.getElementById('pIntro'), btns = ['pInfo', 'pInfo2'].map(i => document.getElementById(i)).filter(Boolean), txt = helpOf(sub); if (!bar) return;
+    if (!txt) { btns.forEach(b => b.hidden = true); return; }
+    bar.style.setProperty('--c', tab.c);
+    bar.innerHTML = `<span class="ic">${ICO_INFO}</span><span class="tx"><b>${E(sub[1])}</b> · ${E(txt)}</span><button class="btn sm" id="pIntroX" aria-label="Masquer l'aide">Compris</button>`;
+    const set = on => { bar.hidden = !on; btns.forEach(b => { b.setAttribute('aria-expanded', String(on)); b.classList.toggle('on', on); }); };
+    const k = 'ts-aide-vue-' + sub[0]; set(!LS.get(k, false)); LS.set(k, true);
+    document.getElementById('pIntroX').onclick = () => set(false);
+    btns.forEach(b => b.onclick = () => set(bar.hidden));
+  }
   const PH2TAB = { 'Faisabilité': 'esq', ESQ: 'esq', APS: 'avp', APD: 'avp', PC: 'avp', PRO: 'pro', DCE: 'pro', ACT: 'act', VISA: 'chantier', DET: 'chantier', AOR: 'opr', GPA: 'gpa' };
   const GRP = { esq: 'Études', avp: 'Études', pro: 'Études', act: 'Études', chantier: 'Chantier', opr: 'Chantier', recep: 'Chantier', gpa: 'Chantier', planning: 'Projet', projet: 'Projet' };
   const FULL = { esq: 'Esquisse', avp: 'Avant-projet, permis de construire', pro: 'Projet, dossier de consultation des entreprises', act: 'Assistance aux contrats de travaux', opr: 'Opérations préalables à la réception', gpa: 'Garantie de parfait achèvement' };
@@ -246,10 +277,11 @@ const TSApp = (() => {
     const ov = tab.id === 'apercu';
     const crumb = ov ? '' : `<span class="crumb"><span class="sep">›</span>${E(tab.nom)}${tab.subs.length > 1 ? `<span class="sep">›</span>${E(sub[1])}` : ''}</span>`;
     $m().innerHTML = `<div class="phead${ov ? '' : ' slim'}" style="--c:${tab.c}"><div class="t"><a class="btn icon back" href="#/projets" aria-label="Projets">${ico('back')}</a><div class="ttl">${ov ? `<div class="k">Projet${statut ? ' · ' + E(statut) : ''}${p.phase ? ' · phase ' + E(p.phase) : ''}</div>` : ''}<h1><span class="pn"><span class="cd">${E(p.code || '—')}</span><span class="nm"> · ${E(p.nom || 'Projet sans nom')}</span></span>${crumb}</h1>${ov ? `<div class="w">${E([p.adresse, [p.cp, p.ville].filter(Boolean).join(' ')].filter(Boolean).join(', ') || 'Adresse à renseigner dans la fiche')}</div>` : ''}</div>
-        <div class="acts">${url ? `<a class="btn icon wide" href="${E(url)}" target="_blank" rel="noopener" title="Ouvrir en plein écran, dans un nouvel onglet" aria-label="Plein écran">${ico('ext')}</a><button class="btn icon wide" id="reF" title="Recharger" aria-label="Recharger">${ico('reload')}</button>` : ''}${PHASE_ORDER.indexOf(curTab) >= PHASE_ORDER.indexOf('chantier') ? `<a class="btn visit" href="#/p/${p.id}/chantier/chantier" title="Visite de chantier">${ico('cam')}<span class="wide">Visite de chantier</span></a>` : ''}</div></div>
-      <div class="mnav"><label class="phsel" style="--c:${tab.c}"><span class="dot" style="background:${tab.c}"></span><select id="phSel" aria-label="Rubrique du projet">${og}</select></label></div></div><div class="body" id="pbody"></div>`;
+        <div class="acts">${ov ? '' : `<button class="btn icon" id="pInfo" title="À quoi sert cette rubrique ?" aria-label="À quoi sert cette rubrique ?" aria-expanded="false">${ICO_INFO}</button>`}${url ? `<a class="btn icon wide" href="${E(url)}" target="_blank" rel="noopener" title="Ouvrir en plein écran, dans un nouvel onglet" aria-label="Plein écran">${ico('ext')}</a><button class="btn icon wide" id="reF" title="Recharger" aria-label="Recharger">${ico('reload')}</button>` : ''}${PHASE_ORDER.indexOf(curTab) >= PHASE_ORDER.indexOf('chantier') ? `<a class="btn visit" href="#/p/${p.id}/chantier/chantier" title="Visite de chantier">${ico('cam')}<span class="wide">Visite de chantier</span></a>` : ''}</div></div>
+      <div class="mnav"><label class="phsel" style="--c:${tab.c}"><span class="dot" style="background:${tab.c}"></span><select id="phSel" aria-label="Rubrique du projet">${og}</select></label>${ov ? '' : `<button class="btn icon minfo" id="pInfo2" aria-label="À quoi sert cette rubrique ?" aria-expanded="false">${ICO_INFO}</button>`}</div></div><div class="pintro" id="pIntro" hidden></div><div class="body" id="pbody"></div>`;
     document.getElementById('phSel').onchange = e => go(`#/p/${p.id}/${e.target.value}`);
     const body = document.getElementById('pbody');
+    introBar(sub, tab);
     st.imm = IMMERSIVE.has(sub[0]); setImm(false);
     if (sub[2] === 'frame') { body.className = 'body frame'; mountFrame(body, url, sub[4]); const rf = document.getElementById('reF'); if (rf) rf.onclick = () => { st.frames.delete(url); mountFrame(body, url, sub[4], true); }; return; }
     if (sub[2] === 'soon') { const s = SOON[sub[0]] || [sub[1], '']; body.innerHTML = `<div class="card soonbox"><div class="hint">Prévu dans une prochaine version</div><h2 style="margin-top:4px">${E(s[0])}</h2><p class="muted">${E(s[1])}</p></div>`; return; }

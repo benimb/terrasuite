@@ -1489,7 +1489,7 @@ function levelNum(t) { t = String(t || '').toLowerCase().replace(/\s/g, ''); if 
 
 </script>
 <script>
-const APP_VERSION = '0.38';
+const APP_VERSION = '0.39';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const NF2 = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 /* unités : la maquette est en mètres ; les longueurs s'affichent et se saisissent dans l'unité choisie (m, cm, mm) ; surfaces en m², volumes en m³ */
@@ -6828,6 +6828,42 @@ function dockOthers(cb) { if (!dockOn()) document.querySelectorAll('aside.vpanel
     else if (k === 'none') apply([]);
   });
   window.TM38 = { apply, PRESETS };
+})();
+
+/* ================= TerraModel 0.39 : aide courte en tête des panneaux =================
+   Les panneaux qui n'expliquaient pas à quoi ils servent reçoivent une ligne sous leur titre (remise après chaque mise à jour du panneau).
+   Options › « Aides courtes dans les panneaux » les masque. Barre des panneaux : « Fond » ouvre le panneau même sans image. */
+(function init39() {
+  const KH = 'terramodel-aides-panneaux';
+  const INTRO = {
+    structP: "Arborescence de la maquette (géométrie libre, groupes, composants) et propriétés de l'objet sélectionné : nom, calque, type IFC. Isoler ou inverser la sélection.",
+    calP: "Les calques rangent les groupes (Existant, Projet, Tracé…) : visibilité, couleur, verrouillage. Le calque actif reçoit les nouveaux groupes.",
+    libP: "Composants de l'agence (fenêtres, mobilier, détails types) réutilisables d'une maquette à l'autre : ajoutez un groupe sélectionné, placez-le d'un clic.",
+    dynP: "Éléments recalculés quand on change leurs cotes : choisissez un type, réglez les dimensions, puis « Placer » et cliquez dans la maquette.",
+    vpanel: "Points de vue enregistrés (onglets au-dessus de la vue) et caméras posées sur le plan, au format de l'étude de site ; animation et vidéo entre les vues.",
+    dispP: "Style d'affichage, calques, objets masqués, guides, coupes, arêtes et arrière-plan : ce qui se voit dans la vue, sans modifier la maquette.",
+    sunP: "Ombres du soleil au lieu du projet, à la date et à l'heure choisies ; « Journée » les fait défiler. Raccourcis équinoxe et solstices.",
+    ensP: "Heures de soleil sur les façades et au sol, en carte de couleurs, aux trois dates de référence ; avec et sans le projet pour les voisins.",
+    renP: "Image photoréaliste de la vue actuelle par lancer de rayons (soleil, ciel, reflets, verre) : choisissez la qualité, lancez, enregistrez en PNG.",
+    progP: "Locaux du programme comparés aux surfaces de la maquette ; « Répartir » les place étage par étage en blocs colorés, avec les noyaux.",
+    scrP: "Pour aller vite sur des opérations répétitives : un petit programme en JavaScript modifie la maquette (un seul pas d'annulation par exécution).",
+    imgP: "Image PNG de la vue actuelle, à la taille de l'écran ou en haute définition, fond transparent au choix."
+  };
+  const css = document.createElement('style'); css.textContent = `.pintro0{font-size:12px;line-height:1.4;color:var(--muted);margin:2px 0 8px;padding:6px 8px;border-left:3px solid var(--accent);background:var(--sunk);border-radius:0 6px 6px 0}
+body.noaides .pintro0{display:none}`;
+  document.head.appendChild(css);
+  const on = () => { try { return localStorage.getItem(KH) !== '0'; } catch (e) { return true; } };
+  document.body.classList.toggle('noaides', !on());
+  const deco = a => { const t = INTRO[a.id]; if (!t || a.hidden || a.querySelector(':scope > .pintro0')) return; const h = a.querySelector(':scope > .vhead'); if (!h) return; const d = document.createElement('div'); d.className = 'pintro0'; d.textContent = t; h.after(d); };
+  const all = () => document.querySelectorAll('aside.vpanel').forEach(deco);
+  new MutationObserver(all).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
+  all();
+  /* option dans le menu Options */
+  const keys = $('#oKeys'); if (keys) { const lab = document.createElement('label'); lab.title = 'Une ligne sous le titre des panneaux pour dire à quoi ils servent'; lab.innerHTML = `<input type="checkbox" id="oAides"${on() ? ' checked' : ''}> Aides courtes dans les panneaux`; keys.closest('label').after(lab);
+    lab.querySelector('input').onchange = e => { try { localStorage.setItem(KH, e.target.checked ? '1' : '0'); } catch (err) {} document.body.classList.toggle('noaides', !e.target.checked); }; }
+  /* « Fond » de la barre des panneaux : le panneau s'ouvre même sans image (bouton « + Image » dedans) */
+  const fb = document.querySelector('#rail button[data-p="bgP"]');
+  if (fb) fb.addEventListener('click', e => { const el = $('#bgP'); if (el && el.hidden && !Object.keys(rootM().img || {}).length) { e.stopImmediatePropagation(); el.hidden = false; bgPanel(); } }, true);
 })();
 
 /* ================= TerraModel 0.36 : infobulles =================
