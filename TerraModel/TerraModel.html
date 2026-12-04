@@ -2050,7 +2050,7 @@ TOOLS.select = {
   label: 'Mesures',
   move(sx, sy) { hover(pickEdgeOrFace(sx, sy)); },
   down(sx, sy, ev) {
-    const h = pickEdgeOrFace(sx, sy), add = ev.shiftKey || ev.ctrlKey || ev.metaKey; if (!add) { ST.sel.f.clear(); ST.sel.e.clear(); ST.sel.g.clear(); }
+    const h = pickEdgeOrFace(sx, sy), add = ev.shiftKey || ev.ctrlKey || ev.metaKey; if (!add) { ST.sel.f.clear(); ST.sel.e.clear(); ST.sel.g.clear(); ST.selWin = false; }
     if (h) { const gr = isG(h.fid), set = gr ? ST.sel.g : h.fid ? ST.sel.f : ST.sel.e, k = gr ? h.fid.slice(2) : h.fid || h.e.k, ks = !gr && h.fid ? [...smoothGroup(M, h.fid)] : [k]; if (add && set.has(k)) ks.forEach(x => set.delete(x)); else ks.forEach(x => set.add(x)); }
     drawSel(); info(); selBar();
   },
@@ -2070,7 +2070,7 @@ function winSelect(x0, y0, x1, y1, add) {
   if (!isoOn()) for (const k in M.l) { const [a, b] = M.l[k], A = sp(a), Bp = sp(b); if (cross ? segHit(A, Bp) : inR(A) && inR(Bp)) ST.sel.e.add(ekey(a, b)); }
   for (const gid in M.G || {}) { if (!gVis3(M, gid)) continue; const w = gWorld(M.G[gid]), Q = {}, q = id => (id in Q ? Q[id] : (Q[id] = toScreen(w.v[id]))), E = modelEdges(w);
     if (cross ? E.some(([a, b]) => segHit(q(a), q(b))) : Object.keys(w.v).every(id => inR(q(id)))) ST.sel.g.add(gid); }
-  drawSel(); info(); selBar(); const n = ST.sel.f.size + ST.sel.e.size + ST.sel.g.size; setStatus(n ? `${cross ? 'Capture' : 'Fenêtre'} : ${ST.sel.f.size} face(s)${ST.sel.e.size ? ', ' + ST.sel.e.size + ' trait(s)' : ''}${ST.sel.g.size ? ', ' + ST.sel.g.size + ' groupe(s)' : ''}` : '');
+  ST.selWin = true; drawSel(); info(); selBar(); const n = ST.sel.f.size + ST.sel.e.size + ST.sel.g.size; setStatus(n ? `${cross ? 'Capture' : 'Fenêtre'} : ${ST.sel.f.size} face(s)${ST.sel.e.size ? ', ' + ST.sel.e.size + ' trait(s)' : ''}${ST.sel.g.size ? ', ' + ST.sel.g.size + ' groupe(s)' : ''}` : '');
 }
 function pickEdgeOrFace(sx, sy) {
   const hit = pickFace(sx, sy), r = setRay(sx, sy); let best = null, bd = 6;
@@ -2082,11 +2082,13 @@ function guideAt(sx, sy) { let best = null, bd = 7; const r = setRay(sx, sy);
   for (const k in M.gd || {}) { const g = M.gd[k]; let p = g.p; if (g.d) p = vadd(g.p, vmul(g.d, lineRay(g.p, g.d, r.o, r.d))); const s = toScreen(p); if (!s) continue; const d = Math.hypot(s[0] - sx, s[1] - sy); if (d < bd) { bd = d; best = k; } }
   return best; }
 TOOLS.erase = {
-  hint: () => 'Clic sur une arête : elle disparaît (deux faces coplanaires de part et d\'autre se réunissent) · clic sur une face : la face disparaît, ses arêtes restent',
+  hint: () => 'Clic sur une arête : elle disparaît (deux faces coplanaires de part et d\'autre se réunissent) · clic sur une face : la face et ses arêtes libres disparaissent (Ctrl : garder les arêtes) · glisser vers la droite : efface ce qui est entièrement dedans, vers la gauche : ce qui touche le cadre',
   label: 'Mesures',
   move(sx, sy) { hover(pickEdgeOrFace(sx, sy)); },
-  down(sx, sy) { const gd = guideAt(sx, sy); if (gd) { doOp(m => { delete m.gd[gd]; }); return; } const h = pickEdgeOrFace(sx, sy); if (!h) return; if (isG(h.fid)) { const gid = h.fid.slice(2); doOp(m => { delete m.G[gid]; }); return; } if (h.e) doOp(m => deleteEdge(m, h.e.a, h.e.b)); else doOp(m => { deleteFace(m, h.fid); cleanup(m); }); }
+  down(sx, sy, ev) { const gd = guideAt(sx, sy); if (gd) { doOp(m => { delete m.gd[gd]; }); return; } const h = pickEdgeOrFace(sx, sy); if (!h) return; if (isG(h.fid)) { const gid = h.fid.slice(2); doOp(m => { delete m.G[gid]; }); return; } if (h.e) doOp(m => deleteEdge(m, h.e.a, h.e.b)); else { const fs = [...smoothGroup(M, h.fid)], keep = ev && (ev.ctrlKey || ev.metaKey); doOp(m => { const n0 = m.n; for (const f of fs) deleteFace(m, f); if (!keep) dropNewLines(m, n0); cleanup(m); }); } }
 };
+/* traits créés depuis n0 (arêtes d'une face effacée restées sans face) : retirés */
+function dropNewLines(m, n0) { for (const k in m.l) if (+k >= n0) delete m.l[k]; }
 /* ---- ligne ---- */
 TOOLS.line = {
   s: null,
@@ -2313,7 +2315,8 @@ cv.addEventListener('pointerdown', ev => {
   if (ptr.size === 2) { cancelTool(); drag = { mode: 'pinch', ...pinchState() }; return; }
   if (ev.pointerType === 'touch' && ST.tool === 'select') { const d = drag = { mode: 'orbit', pending: true, x: sx, y: sy, x0: sx, y0: sy, pivot: pointUnder(sx, sy), ev };
     d.lp = setTimeout(() => { if (drag === d && d.pending) { d.pending = false; d.mode = 'win'; selBox(d, sx + 1, sy + 1); try { navigator.vibrate && navigator.vibrate(15); } catch (e) {} } }, 450); return; } // un doigt : tourner ; appui long puis glisser : fenêtre
-  if (ev.pointerType !== 'touch' && ev.button === 0 && ST.tool === 'select' && !TOOLS.select.busy) { drag = { mode: 'win', pending: true, x0: sx, y0: sy, ev }; return; } // souris : clic, ou glisser pour une fenêtre // un doigt : tourner ; toucher : sélectionner
+  if (ev.pointerType !== 'touch' && ev.button === 0 && ST.tool === 'select' && !TOOLS.select.busy) { drag = { mode: 'win', pending: true, x0: sx, y0: sy, ev }; return; }
+  if (ev.pointerType !== 'touch' && ev.button === 0 && ST.tool === 'erase') { drag = { mode: 'win', pending: true, x0: sx, y0: sy, ev, erase: true }; return; } // gomme : clic, ou glisser pour effacer une fenêtre // souris : clic, ou glisser pour une fenêtre // un doigt : tourner ; toucher : sélectionner
   const navMode = ev.button === 1 ? (ev.shiftKey ? 'pan' : 'orbit') : ev.button === 2 ? 'pan' : TOOLS[ST.tool].nav;
   if (navMode) {
     if (ev.button === 1) { const now = performance.now(); if (now - lastMid < 350) { recenterOn(pointUnder(sx, sy)); lastMid = 0; return; } lastMid = now; }
@@ -2334,7 +2337,9 @@ cv.addEventListener('pointermove', ev => {
 });
 function endPtr(ev) {
   const [sx, sy] = loc(ev); ptr.delete(ev.pointerId);
-  if (drag && drag.mode === 'win') { const d0 = drag; drag = null; selBox(null); if (d0.pending) TOOLS.select.down(d0.x0, d0.y0, d0.ev); else winSelect(d0.x0, d0.y0, sx, sy, d0.ev.shiftKey || d0.ev.ctrlKey || d0.ev.metaKey); return; }
+  if (drag && drag.mode === 'win') { const d0 = drag; drag = null; selBox(null);
+    if (d0.erase) { if (d0.pending) TOOLS.erase.down(d0.x0, d0.y0, d0.ev); else { winSelect(d0.x0, d0.y0, sx, sy, false); delSel(); hover(null); } return; }
+    if (d0.pending) TOOLS.select.down(d0.x0, d0.y0, d0.ev); else winSelect(d0.x0, d0.y0, sx, sy, d0.ev.shiftKey || d0.ev.ctrlKey || d0.ev.metaKey); return; }
   if (drag && drag.pending) { const d0 = drag; drag = null; clearTimeout(d0.lp); TOOLS.select.down(d0.x0, d0.y0, d0.ev); return; }
   if (drag) { if (drag.mode === 'pinch') { if (ptr.size < 2) drag = null; return; } drag = null; cv.style.cursor = ST.tool === 'orbit' || ST.tool === 'pan' || ST.tool === 'look' || ST.tool === 'walk' ? 'grab' : ST.tool === 'select' ? 'default' : 'crosshair'; save(); return; }
   // tracé par glisser-relâcher (souris ou doigt) : le relâchement vaut second clic
@@ -2385,7 +2390,8 @@ document.addEventListener('keydown', ev => {
 });
 function delSel() {
   if (!ST.sel.f.size && !ST.sel.e.size && !ST.sel.g.size) return; const fs = [...ST.sel.f], es = [...ST.sel.e].map(k => k.split('|').map(Number)), gs = [...ST.sel.g];
-  doOp(m => { for (const g of gs) if (m.G) delete m.G[g]; for (const f of fs) deleteFace(m, f); for (const [a, b] of es) if (m.v[a] && m.v[b]) deleteEdge(m, a, b); cleanup(m); }); clearSel();
+  const win = !!ST.selWin;
+  doOp(m => { const n0 = m.n; for (const g of gs) if (m.G) delete m.G[g]; for (const f of fs) deleteFace(m, f); if (win) dropNewLines(m, n0); for (const [a, b] of es) if (m.v[a] && m.v[b]) deleteEdge(m, a, b); cleanup(m); }); clearSel(); ST.selWin = false;
 }
 
 /* ================= Guides, cotations, textes, coupe, niveaux, calques =================
@@ -2427,6 +2433,9 @@ function buildAnno() {
 /* maquette sans les groupes masqués (calques, masquer) */
 /* le terrain (groupes marqués terrain, ou calque « Terrain ») ne compte ni dans les surfaces, ni dans les niveaux, ni dans l'emprise */
 const isTerrain = g => !!(g && (g.terrain || g.relief || g.plu || g.tag === 'Terrain'));
+/* maquette vide : géométrie, groupes (sauf terrain), volumes générés, cotes, textes, guides, coupes et images de fond retirés ; réglages gardés */
+function wipeModel(m) { const G = {}; for (const g in m.G || {}) if (isTerrain(m.G[g])) G[g] = m.G[g]; m.v = {}; m.f = {}; m.l = {}; m.G = G; for (const k of ['an', 'gd', 'cut', 'cuts', 'es', 'img', 'bat', 'chain']) delete m[k]; if (m.vars) delete m.vars.ret; }
+function hasDrawing(m) { return Object.keys(m.f).length + Object.keys(m.l).length + Object.keys(m.an || {}).length + Object.keys(m.gd || {}).length + Object.keys(m.img || {}).length + Object.keys(m.G || {}).filter(g => !isTerrain(m.G[g])).length > 0; }
 function sansTerrain(m) { if (!m.G) return m; const r = { ...m, G: {} }; for (const g in m.G) if (!isTerrain(m.G[g])) r.G[g] = m.G[g]; return r; }
 function visModel(m) { if (!m.G) return m; const r = { ...m, G: {} }; for (const g in m.G) if (gVis(m, g)) r.G[g] = m.G[g]; return r; }
 /* étiquettes HTML des cotations et textes, replacées à chaque image */
@@ -2981,7 +2990,7 @@ const HELP = `<h3>Unités</h3><table>
 <h3>Divers</h3><table>
 <tr><td>Sélection</td><td>Outil par défaut : après chaque action (rectangle, pousser, déplacer…), TerraModel revient à la sélection ; une cote tapée juste après corrige encore l'action. Peindre et Gommer restent actifs pour enchaîner les clics.</td></tr>
 <tr><td>Formes qui se chevauchent</td><td>Un rectangle, un cercle ou un polygone tracé à cheval sur une autre forme du même plan la coupe : chaque zone devient une face (la partie commune aussi), qu'on peut tirer, peindre ou effacer séparément. Pour des formes déjà tracées : sélectionnez-les puis « Intersecter ».</td></tr>
-<tr><td>Espace · E</td><td>Sélection : clic, ou fenêtre en glissant (vers la droite : ce qui est entièrement dedans ; vers la gauche : ce qui touche le cadre) ; au doigt, appui long puis glisser. Gomme. Suppr : effacer la sélection.</td></tr>
+<tr><td>Espace · E</td><td>Sélection : clic, ou fenêtre en glissant (vers la droite : ce qui est entièrement dedans ; vers la gauche : ce qui touche le cadre) ; au doigt, appui long puis glisser. Gomme : clic sur une arête ou une face (la face part avec ses arêtes libres, Ctrl : garder les arêtes ; une surface courbe part en entier), ou glisser comme la sélection pour effacer une fenêtre ou une capture. Suppr : effacer la sélection (après une fenêtre, les arêtes des faces effacées partent aussi). Nouvelle maquette : vide tout, sauf le terrain.</td></tr>
 <tr><td>Panneaux</td><td>Sur grand écran, à droite : la barre d'icônes ouvre et ferme les panneaux (plusieurs à la fois). Clic sur la barre de titre d'un panneau : le replier ou le déplier ; glisser la barre de titre : changer l'ordre ; glisser le bord gauche de la colonne : sa largeur (double-clic : largeur d'origine). Bouton « Disposit. » en tête de la barre : dispositions toutes faites (Esquisse, Faisabilité, Présentation) ou la vôtre, enregistrée.</td></tr>
 <tr><td>Infobulles</td><td>Survolez un bouton ou une icône (au doigt : appui long) : nom de la fonction, raccourci clavier et ce qu'elle fait.</td></tr>
 <tr><td>Ctrl+Z · Ctrl+Y</td><td>Annuler, rétablir. Ctrl+S : enregistrer le fichier.</td></tr>
@@ -3324,7 +3333,7 @@ async function showHome(on) {
     lead: 'Maquette 3D de volumes, comme SketchUp : tracer au sol, pousser/tirer, déplacer. Une maquette par projet, surfaces reprises pour l\'estimation.',
     reprendre: last ? { t: last.nom || 'Maquette', s: [surfTxt(last), last.maj ? 'modifiée le ' + fmtDate(last.maj) : ''].filter(Boolean).join(' · '), go: () => go(last.id) } : null,
     actions: [
-      { ic: 'plus', pri: true, t: 'Nouvelle maquette', s: 'Maquette sans projet, sur un sol vide.', go: () => { go(LIBRE); if (Object.keys(M.f).length + Object.keys(M.l).length && confirm('La maquette sans projet contient déjà des volumes. Les effacer pour repartir de zéro ? (Ctrl+Z pour revenir)')) { doOp(m => { m.v = {}; m.f = {}; m.l = {}; }); clearSel(); } } },
+      { ic: 'plus', pri: true, t: 'Nouvelle maquette', s: 'Maquette sans projet, sur un sol vide.', go: () => { go(LIBRE); if (ST.ctx) exitGroup(true); if (hasDrawing(M) && confirm('La maquette sans projet contient déjà des volumes. Les effacer pour repartir de zéro ? (Ctrl+Z pour revenir)')) { doOp(wipeModel); clearSel(); } } },
       ...(projets.length ? [{ ic: 'proj', t: 'Maquette d\'un projet', s: 'Choisir le projet dans la liste ci-dessous.', go: () => { const b = el.querySelector('.ori-pj button'); if (b) b.focus(); } }] : []),
       { ic: 'open', t: 'Ouvrir un fichier', s: 'Maquette TerraModel enregistrée (.json).', go: () => { go(PR.rid); $('#fileIn').click(); } },
       { ic: 'doc', t: 'Prise en main', s: 'Outils, raccourcis et cotes au clavier.', go: () => { go(PR.rid); const h = $('#help'); h.hidden = false; $('#bHelp').classList.add('on'); } }
@@ -3382,7 +3391,7 @@ async function showHome(on) {
   $('#bDxf').onclick = () => { exportDXF2D(); cv.focus(); }; $('#bPaste').onclick = () => { startPaste(getClip()); cv.focus(); }; $('#bPasteH').onclick = () => { pasteInPlace(); cv.focus(); }; pasteBtns();
   window.addEventListener('storage', e => { if (e.key === CLIP_KEY) { CLIP = null; pasteBtns(); } });
   $('#bUndo').onclick = undo; $('#bRedo').onclick = redo;
-  $('#bNew').onclick = () => { if (Object.keys(M.f).length + Object.keys(M.l).length && !confirm('Effacer la maquette en cours ? (Ctrl+Z permet de revenir en arrière)')) return; doOp(m => { m.v = {}; m.f = {}; m.l = {}; }); clearSel(); };
+  $('#bNew').onclick = () => { if (ST.ctx) exitGroup(true); if (hasDrawing(M) && !confirm('Effacer la maquette en cours ? (Ctrl+Z permet de revenir en arrière)')) return; doOp(wipeModel); clearSel(); };
   $('#bDisp').onclick = () => toggle('dispP', dispPanel); $('#bBg').onclick = () => { if (!Object.keys(rootM().img || {}).length) { bgImport(); return; } toggle('bgP', bgPanel); }; $('#bBgM').onclick = () => $('#bBg').click(); $('#bStruct').onclick = () => toggle('structP', structPanel); $('#bZPrev').onclick = zoomPrev; $('#bNiv').onclick = () => toggle('nivP', nivPanel);
   $('#bCut').onclick = () => { if (M.cut) doOp(m => { m.cut.on = !m.cut.on; }); };
   $('#annot').addEventListener('click', e => { const l = e.target.closest('[data-an]'); if (!l) return; const id = l.dataset.an; if (ST.tool === 'erase') doOp(m => { delete m.an[id]; }); else if (ST.tool === 'text') { const a = M.an[id]; if (a.k === 'rad') { doOp(m => { m.an[id].dia = !m.an[id].dia; }); return; } const t = prompt(a.k === 'dim' ? 'Texte de la cote (vide : longueur mesurée)' : 'Texte (vide : aire de la face)', a.t || ''); if (t !== null) doOp(m => { m.an[id].t = t.trim(); }); } });
