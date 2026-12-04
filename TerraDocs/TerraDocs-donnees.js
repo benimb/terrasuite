@@ -1,8 +1,8 @@
 window.TD_DONNEES = {
  "app": "TerraDocs",
  "format": 1,
- "stamp": "base-publique-2026-12-02",
- "label": "base publique : Fundermax (bardage Max Compact Exterior, eclip's, m.look A2, garde-corps, compacts intérieurs, Max HPL, Star Favorit, Alucompact)",
+ "stamp": "base-publique-2026-12-04",
+ "label": "base publique : sols souples Dalsouple, Gerflor (Mipolam, GTI Max, Tarasafe, Gerflex), Wattelez, Lock-Tile (Lock-Mat)",
  "lots": [
   {
    "id": "L00",
@@ -171,7 +171,8 @@ window.TD_DONNEES = {
     "Préparation des supports (primaires, ragréages, chapes)",
     "Sols coulés résine",
     "Chapes et ragréages",
-    "Sols stratifiés et design"
+    "Sols stratifiés et design",
+    "Sous-couches acoustiques"
    ]
   },
   {
@@ -43094,6 +43095,482 @@ window.TD_DONNEES = {
      "titre": "Téléchargements Fundermax (certificats, DoP, avis techniques)"
     }
    ]
+  },
+  {
+   "id": "dalsouple-dalles-caoutchouc",
+   "lot": "L12",
+   "sous": "Sols caoutchouc",
+   "fabricant": "Dalsouple",
+   "nom": "Dalles et plaques caoutchouc Dalsouple (Uni lisse, Reliefs, Micro-reliefs)",
+   "reference": "Uni (2, 2,5 et 3 mm), Reliefs (17 modèles : Alpha, Delta, Marina, Omega, Hêta…, 2,5 ou 3,5 mm), Micro-reliefs (6 modèles)",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "caoutchouc",
+    "dalle",
+    "relief",
+    "antidérapant",
+    "fabriqué en France"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.batiproduits.com/fiche/produits/dalles-ou-plaques-lisses-dans-un-nombre-infini-de-p68921413.html",
+     "titre": "Uni, dalles ou plaques lisses (fiche)"
+    },
+    {
+     "type": "site",
+     "url": "https://www.batiproduits.com/fiche/produits/dalles-a-relief-en-17-modeles-p68921433.html",
+     "titre": "Reliefs, 17 modèles (fiche)"
+    },
+    {
+     "type": "site",
+     "url": "https://www.batiproduits.com/fiche/produits/plaques-caoutchouc-en-six-modeles-micro-relief-p68921423.html",
+     "titre": "Micro-reliefs, 6 modèles (fiche)"
+    },
+    {
+     "type": "cat",
+     "url": "https://pdf.archiexpo.com/pdf/dalsouple/unismooth/89958-437668.html",
+     "titre": "Catalogues Dalsouple (Uni, Reliefs, Micro-reliefs, Dallastic, nuancier)"
+    }
+   ],
+   "perf": "Caoutchouc synthétique renforcé de silice, teinté dans la masse, traité anti-UV",
+   "projets": "",
+   "notes": "Fabricant français (Bouchemaine, 49). 80 teintes standard, teintes Pantone sur commande. Le classement feu cité sur Batiproduits (M2, PV LNE ancien) est à faire actualiser en euroclasse (Bfl-s1 attendu en ERP) avant prescription.",
+   "verifie": "2026-12-04",
+   "cree": "2026-12-04",
+   "maj": "2026-12-04"
+  },
+  {
+   "id": "dalsouple-dalsport",
+   "lot": "L12",
+   "sous": "Sols caoutchouc",
+   "fabricant": "Dalsouple",
+   "nom": "Dalles caoutchouc à embrèvement Dalsouple Dalsport (salles de sport)",
+   "reference": "Dalsport 60 x 60 cm, 7 ou 10 mm, lisse ou granité",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "caoutchouc",
+    "sport",
+    "dalle",
+    "embrèvement"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.batiproduits.com/fiche/produits/dalles-a-embrevement-dalsport-p68921448.html",
+     "titre": "Dalsport (fiche)"
+    }
+   ],
+   "perf": "Garantie 10 ans",
+   "projets": "",
+   "notes": "",
+   "verifie": "2026-12-04",
+   "cree": "2026-12-04",
+   "maj": "2026-12-04"
+  },
+  {
+   "id": "dalsouple-pmr",
+   "lot": "L12",
+   "sous": "Sols caoutchouc",
+   "fabricant": "Dalsouple",
+   "nom": "Dalles caoutchouc d'accessibilité Dalsouple (Euprosodos rampes, Praxis pastillée, Agora éveil de vigilance)",
+   "reference": "Euprosodos, Praxis, Agora",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "caoutchouc",
+    "PMR",
+    "podotactile",
+    "rampe",
+    "extérieur"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.batiproduits.com/fiche/produits/dalles-caoutchouc-pour-rampes-handicapees-eupro-p68921468.html",
+     "titre": "Euprosodos, rampes (fiche)"
+    },
+    {
+     "type": "site",
+     "url": "https://www.batiproduits.com/fiche/produits/dalle-caoutchouc-a-surface-pastillee-praxis-p68921453.html",
+     "titre": "Praxis, surface pastillée (fiche)"
+    },
+    {
+     "type": "site",
+     "url": "https://www.batiproduits.com/fiche/produits/dalle-caoutchouc-pour-prevention-des-obstacles-p68921458.html",
+     "titre": "Agora, prévention des obstacles (fiche)"
+    }
+   ],
+   "perf": "",
+   "projets": "",
+   "notes": "Pose collée, intérieur ou extérieur. Pour les bandes d'éveil de vigilance, vérifier la conformité à la NF P98-351 sur la fiche du modèle retenu.",
+   "verifie": "2026-12-04",
+   "cree": "2026-12-04",
+   "maj": "2026-12-04"
+  },
+  {
+   "id": "gerflor-mipolam",
+   "lot": "L12",
+   "sous": "Sols PVC",
+   "fabricant": "Gerflor",
+   "nom": "Sols PVC homogènes Gerflor Mipolam (Affinity, Accord, Elegance, Symbioz, Biocontrol, EL conducteurs)",
+   "reference": "Mipolam Affinity, Accord, Elegance, Cosmo, Troplan, Symbioz, Biocontrol Performance, Technic EL5, Accord EL7",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "sol PVC",
+    "homogène",
+    "santé",
+    "enseignement",
+    "Mipolam",
+    "conducteur"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.gerflor.fr/produits/mipolam-affinity-4426-baltic-86804426",
+     "titre": "Mipolam Affinity (exemple de coloris, documents techniques)"
+    },
+    {
+     "type": "site",
+     "url": "https://www.batiproduits.com/fiche/produits/revetements-de-sol-en-pvc-homogene-mipolam-p68904183.html",
+     "titre": "Gamme Mipolam (UPEC, fiche)"
+    },
+    {
+     "type": "site",
+     "url": "https://www.batiproduits.com/fiche/produits/revetement-de-sol-pvc-avec-plastifiant-vegetal-p68903913.html",
+     "titre": "Mipolam Symbioz, plastifiant végétal"
+    },
+    {
+     "type": "site",
+     "url": "https://www.batiproduits.com/fiche/produits/revetements-de-sol-en-pvc-homogene-conducteur-ou-p68904178.html",
+     "titre": "Mipolam EL, conducteurs et dissipateurs"
+    },
+    {
+     "type": "site",
+     "url": "https://www.batiproduits.com/fiche/produits/sol-pvc-hautes-performances-pour-salles-propres-p166986005.html",
+     "titre": "Mipolam Biocontrol Performance, salles propres"
+    }
+   ],
+   "perf": "Affinity : 2 mm, groupe T, Bfl-s1, R9 (R10 disponible), classes 23/34/43, ΔLw 5 dB ; UPEC U4P3E2/3C2",
+   "projets": "",
+   "notes": "Marque historique de Gerflor (premier sol vinylique homogène). Traitement Evercare, sans métallisation. Rouleaux de 2 m, dalles sur quantité.",
+   "verifie": "2026-12-04",
+   "cree": "2026-12-04",
+   "maj": "2026-12-04"
+  },
+  {
+   "id": "gerflor-gti-max",
+   "lot": "L12",
+   "sous": "Sols PVC",
+   "fabricant": "Gerflor",
+   "nom": "Dalles PVC plombantes Gerflor GTI Max (Connect à queues d'aronde, Cleantech soudées)",
+   "reference": "GTI Max Connect, GTI Max Cleantech",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "dalle PVC",
+    "plombante",
+    "industriel",
+    "fort trafic",
+    "rénovation en site occupé",
+    "amiante"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.gerflor.fr/produits/gti-max-connect",
+     "titre": "GTI Max Connect"
+    },
+    {
+     "type": "site",
+     "url": "https://www.gerflor.fr/produits/gti-max-cleantech",
+     "titre": "GTI Max Cleantech"
+    },
+    {
+     "type": "site",
+     "url": "https://www.batiproduits.com/fiche/produits/dalle-vinyle-amovible-resistant-au-trafic-intense-p134965915.html",
+     "titre": "GTI Max (fiche, brochure, avis technique)"
+    }
+   ],
+   "perf": "6 mm, groupe T, Bfl-s1, R10, UPEC U4P4S E2C2",
+   "projets": "",
+   "notes": "Pose libre sans colle sur supports existants, y compris amiantés ou humides. Avis technique cité par Batiproduits : 12/14-1673, validité à contrôler sur evaluation.cstb.fr. Voir aussi la GTI EL5 citée au CCTP CTN.",
+   "verifie": "2026-12-04",
+   "cree": "2026-12-04",
+   "maj": "2026-12-04"
+  },
+  {
+   "id": "gerflor-tarasafe",
+   "lot": "L12",
+   "sous": "Sols PVC",
+   "fabricant": "Gerflor",
+   "nom": "Sols PVC de sécurité Gerflor Tarasafe (Standard, Plus spécial cuisines)",
+   "reference": "Tarasafe Standard, Tarasafe Plus",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "sol PVC",
+    "antidérapant",
+    "R10",
+    "cuisine",
+    "douche"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.gerflor.fr/zones/cuisine-collective.html",
+     "titre": "Tarasafe Plus, cuisines collectives (sous avis technique)"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.gerflor.co.uk/media/tarasafe-standard-carte-uk.pdf",
+     "titre": "Tarasafe Standard, carte coloris (édition UK)"
+    }
+   ],
+   "perf": "R10, Bfl-s1, UPEC U4P3E2/3C2, classes 34/43 ; Plus : 2,5 mm sur envers textile",
+   "projets": "",
+   "notes": "Particules antidérapantes dans la masse, sans carborundum. Complète la fiche Taralay (Taralay Sécurité Compact).",
+   "verifie": "2026-12-04",
+   "cree": "2026-12-04",
+   "maj": "2026-12-04"
+  },
+  {
+   "id": "gerflor-gerflex",
+   "lot": "L12",
+   "sous": "Sols PVC",
+   "fabricant": "Gerflor",
+   "nom": "Dalles PVC auto-adhésives Gerflor Gerflex (marque historique)",
+   "reference": "Gerflex",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "dalle PVC",
+    "auto-adhésif",
+    "Gerflex",
+    "résidentiel"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.batiproduits.com/fiche/fabricant/gerflor-60253/offre-ct13818.html",
+     "titre": "Gerflor, historique des marques (Mipolam, Taraflex, Gerflex)"
+    }
+   ],
+   "perf": "",
+   "projets": "",
+   "notes": "Dalles auto-adhésives lancées par Gerflor en 1985 sous la marque Gerflex. Les dalles auto-adhésives actuelles de Gerflor sont diffusées en négoce grand public sous d'autres noms : vérifier la gamme en vigueur avant prescription (usage résidentiel, U2S).",
+   "verifie": "2026-12-04",
+   "cree": "2026-12-04",
+   "maj": "2026-12-04"
+  },
+  {
+   "id": "wattelez-sols-amortissants",
+   "lot": "L12",
+   "sous": "Sols caoutchouc",
+   "fabricant": "Wattelez",
+   "nom": "Sols amortissants Wattelez pour aires de jeux (dalles Dallochut et Garochut, sol coulé Garochut)",
+   "reference": "Dallochut 500 x 500 mm (30, 40, 70 mm), Garochut 250 x 250 x 40 mm à cavaliers, Garochut coulé",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "caoutchouc recyclé",
+    "aire de jeux",
+    "amortissant",
+    "HIC",
+    "extérieur"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://wattelez.com/categorie-produit/collectivite/protection_des_personnes_3/sol_amortissant_et_aire_de_jeu/dalles_amortissantes/",
+     "titre": "Dalles amortissantes (site du fabricant)"
+    },
+    {
+     "type": "site",
+     "url": "https://wattelez.com/categorie-produit/collectivite/protection_des_personnes_3/sol_amortissant_et_aire_de_jeu/sol_amortissant_coule/",
+     "titre": "Sol amortissant coulé (site du fabricant)"
+    },
+    {
+     "type": "site",
+     "url": "https://www.batiproduits.com/fiche/produits/dalle-amortissante-dallochut-wattelez-p487618375.html",
+     "titre": "Dallochut (fiche)"
+    },
+    {
+     "type": "site",
+     "url": "https://www.batiproduits.com/fiche/produits/sol-coule-anti-derapant-et-amortissant-pour-aire-p487171747.html",
+     "titre": "Garochut coulé (fiche)"
+    }
+   ],
+   "perf": "Épaisseur adaptée à la hauteur de chute critique : HIC 1000 jusqu'à 2,10 m (Dallochut 70 mm)",
+   "projets": "",
+   "notes": "Caoutchouc recyclé. Hauteur de chute à justifier selon NF EN 1177 pour chaque équipement.",
+   "verifie": "2026-12-04",
+   "cree": "2026-12-04",
+   "maj": "2026-12-04"
+  },
+  {
+   "id": "wattelez-resiliant",
+   "lot": "L12",
+   "sous": "Sous-couches acoustiques",
+   "fabricant": "Wattelez",
+   "nom": "Matelas acoustique et antivibratoire Wattelez Résiliant (sous chape, sous carrelage)",
+   "reference": "Résiliant acoustique 3, 5, 8 mm ; antivibratoire 10 à 25 mm ; Résiliant Fenix",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "sous-couche",
+    "acoustique",
+    "antivibratoire",
+    "caoutchouc recyclé",
+    "chape flottante"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://wattelez.com/categorie-produit/industrie-et-batiment/antivibratoire_et_desolidarisation/desolidarisation_de_la_structure_1/sous_chape/",
+     "titre": "Sous chape (site du fabricant)"
+    },
+    {
+     "type": "site",
+     "url": "https://wattelez.com/categorie-produit/industrie-et-batiment/antivibratoire_et_desolidarisation/isolation_phonique/",
+     "titre": "Isolation phonique (site du fabricant)"
+    },
+    {
+     "type": "site",
+     "url": "https://www.archiexpo.com/prod/wattelez/product-2948-1203481.html",
+     "titre": "Résiliant Fenix"
+    }
+   ],
+   "perf": "",
+   "projets": "",
+   "notes": "Granulats de caoutchouc vulcanisé liés par résine. Fiche Batiproduits signalée « plus commercialisé » : vérifier la référence en cours et demander le PV ΔLw sous chape (NF DTU 52.10).",
+   "verifie": "2026-12-04",
+   "cree": "2026-12-04",
+   "maj": "2026-12-04"
+  },
+  {
+   "id": "wattelez-solclip",
+   "lot": "L12",
+   "sous": "Sols PVC",
+   "fabricant": "Wattelez",
+   "nom": "Dalles anti-fatigue emboîtables Wattelez Solclip (postes de travail debout)",
+   "reference": "Solclip 18, Solclip Evolution 500 x 500 x 18 mm",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "anti-fatigue",
+    "dalle",
+    "queue d'aronde",
+    "industriel",
+    "atelier"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://wattelez.com/categorie-produit/industrie-et-batiment/ergonomie_du_poste_de_travail_1/tapis_antifatigue/",
+     "titre": "Tapis anti-fatigue (site du fabricant)"
+    },
+    {
+     "type": "site",
+     "url": "https://www.batiproduits.com/fiche/produits/dalle-solclip-evolution-500mm-x-500mm-ep-18mm-noir-p487309716.html",
+     "titre": "Solclip Evolution (fiche)"
+    }
+   ],
+   "perf": "",
+   "projets": "",
+   "notes": "Assemblage par queues d'aronde au maillet, bords droits et d'angle. Ateliers, locaux techniques.",
+   "verifie": "2026-12-04",
+   "cree": "2026-12-04",
+   "maj": "2026-12-04"
+  },
+  {
+   "id": "locktile-lock-mat",
+   "lot": "L12",
+   "sous": "Sols PVC",
+   "fabricant": "Lock-Tile",
+   "nom": "Dalles caillebotis PVC emboîtables Lock-Mat (Comfort, Open drainante)",
+   "reference": "Lock-Mat Comfort, Lock-Mat Open, 500 x 500 mm, 14 ou 17 mm",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "dalle PVC",
+    "caillebotis",
+    "emboîtable",
+    "anti-fatigue",
+    "drainant",
+    "Lock-Mat"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.batiproduits.com/fiche/produits/dalles-caillebotis-en-pvc-a-assemblage-par-emboi-p69092283.html",
+     "titre": "Lock-Mat (fiche)"
+    },
+    {
+     "type": "ft",
+     "url": "https://pdf.directindustry.com/pdf/ecoloc-pvc-interlocking-floor-tiles/ecoloc-comfort/26189-1086357.html",
+     "titre": "Lock-Mat Comfort 14, fiche de spécification"
+    },
+    {
+     "type": "ft",
+     "url": "https://pdf.directindustry.com/pdf/ecoloc-pvc-interlocking-floor-tiles/ecoloc-open/26189-1086358.html",
+     "titre": "Lock-Mat Open 14, fiche de spécification"
+    },
+    {
+     "type": "ft",
+     "url": "https://pdf.directindustry.com/pdf/ecoloc/lock-mat-fact-sheet/26189-225501.html",
+     "titre": "Lock-Mat, fiche produit (dimensions, dureté)"
+    }
+   ],
+   "perf": "Open 14 mm env. 8,5 kg/m² ; Comfort 17 mm env. 9 kg/m² ; 87 à 96 Shore A",
+   "projets": "",
+   "notes": "Pose libre sans colle, Comfort et Open combinables. Marque Lock-Tile (groupe Ecoloc / Unicorn).",
+   "verifie": "2026-12-04",
+   "cree": "2026-12-04",
+   "maj": "2026-12-04"
+  },
+  {
+   "id": "locktile-lock-tile",
+   "lot": "L12",
+   "sous": "Sols PVC",
+   "fabricant": "Lock-Tile",
+   "nom": "Dalles PVC emboîtables Lock-Tile (Color, Constat ESD, Pictotile)",
+   "reference": "Lock-Tile 50 x 50 cm env. 7 mm, Constat (conducteur), Pictotile (signalétique photoluminescente), Multi-Tile",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "dalle PVC",
+    "clipsable",
+    "industriel",
+    "ESD",
+    "rénovation"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.batiweb.com/fabricant/lock-tile-france-802",
+     "titre": "Lock-Tile France (Batiweb)"
+    },
+    {
+     "type": "site",
+     "url": "https://www.batiproduits.com/fiche/produits/dalle-pvc-pour-sol-antistatique-et-conducteur-perm-p69092273.html",
+     "titre": "Lock-Tile Constat, antistatique et conducteur"
+    },
+    {
+     "type": "site",
+     "url": "https://www.batiproduits.com/fiche/produits/dalles-antiderapantes-pvc-a-assemblage-par-embo-p69092278.html",
+     "titre": "Lock-Tile / Pictotile (fiche)"
+    }
+   ],
+   "perf": "Env. 8 kg/m² ; Constat conforme EN 61340-5-1",
+   "projets": "",
+   "notes": "Queues d'aronde, pose libre sans préparation du support. Lock-Tile France, Bidart (64).",
+   "verifie": "2026-12-04",
+   "cree": "2026-12-04",
+   "maj": "2026-12-04"
   }
  ],
  "complements": [
@@ -44280,6 +44757,16 @@ window.TD_DONNEES = {
     "url": "https://www.fundermax.com/fr/Commande%20d%27%C3%A9chantillons"
    },
    "notes": "Fundermax France, 29 rue Maurice Flandrin, 69003 Lyon (adresse de la FDES 2026 ; ancienne adresse 3 cours Albert Thomas). Assistance technique : support@fundermax.biz. Fabrication en Autriche (Wiener Neudorf, St. Veit an der Glan)."
+  },
+  "dalsouple": {
+   "notes": "Dalsouple SN, Bouchemaine (49). Sols caoutchouc fabriqués en France depuis 1966. contactfrance@dalsouple.fr"
+  },
+  "wattelez": {
+   "site": "wattelez.com",
+   "notes": "Caoutchouc recyclé : sols amortissants, sous-couches antivibratoires et acoustiques, anti-fatigue. Tél. 01 30 74 02 07."
+  },
+  "lock-tile": {
+   "notes": "Lock-Tile France, 617 avenue de Bayonne, 64210 Bidart. Dalles PVC emboîtables Lock-Tile et Lock-Mat."
   }
  },
  "liensRemplaces": {
