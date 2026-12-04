@@ -1693,7 +1693,7 @@ function drawSel() {
   const VE = new Set((G.E || []).map(e => e.k)); for (const k of ST.sel.f) if (M.f[k]) for (const L of loopsOf(M.f[k])) for (let i = 0; i < L.length; i++) if (VE.has(ekey(L[i], L[(i + 1) % L.length]))) es.push([L[i], L[(i + 1) % L.length]]);
   g.add(new THREE.LineSegments(linesGeo(M, es), mat.selEdge)); g.renderOrder = 3; selObj = g; scene.add(g); req();
 }
-const clearSel = () => { ST.sel.f.clear(); ST.sel.e.clear(); ST.sel.g.clear(); drawSel(); info(); selBar(); };
+const clearSel = () => { ST.sel.f.clear(); ST.sel.e.clear(); ST.sel.g.clear(); ST.selAn = null; drawSel(); info(); selBar(); };
 /* tracé provisoire : polyligne, ligne d'inférence pointillée */
 let rubberObj = null, guideObj = null;
 function rubber(pts, closed, color) {
@@ -2050,7 +2050,7 @@ TOOLS.select = {
   label: 'Mesures',
   move(sx, sy) { hover(pickEdgeOrFace(sx, sy)); },
   down(sx, sy, ev) {
-    const h = pickEdgeOrFace(sx, sy), add = ev.shiftKey || ev.ctrlKey || ev.metaKey; if (!add) { ST.sel.f.clear(); ST.sel.e.clear(); ST.sel.g.clear(); ST.selWin = false; }
+    const h = pickEdgeOrFace(sx, sy), add = ev.shiftKey || ev.ctrlKey || ev.metaKey; if (!add) { ST.sel.f.clear(); ST.sel.e.clear(); ST.sel.g.clear(); ST.selWin = false; ST.selAn = null; }
     if (h) { const gr = isG(h.fid), set = gr ? ST.sel.g : h.fid ? ST.sel.f : ST.sel.e, k = gr ? h.fid.slice(2) : h.fid || h.e.k, ks = !gr && h.fid ? [...smoothGroup(M, h.fid)] : [k]; if (add && set.has(k)) ks.forEach(x => set.delete(x)); else ks.forEach(x => set.add(x)); }
     drawSel(); info(); selBar();
   },
@@ -2070,13 +2070,28 @@ function winSelect(x0, y0, x1, y1, add) {
   if (!isoOn()) for (const k in M.l) { const [a, b] = M.l[k], A = sp(a), Bp = sp(b); if (cross ? segHit(A, Bp) : inR(A) && inR(Bp)) ST.sel.e.add(ekey(a, b)); }
   for (const gid in M.G || {}) { if (!gVis3(M, gid)) continue; const w = gWorld(M.G[gid]), Q = {}, q = id => (id in Q ? Q[id] : (Q[id] = toScreen(w.v[id]))), E = modelEdges(w);
     if (cross ? E.some(([a, b]) => segHit(q(a), q(b))) : Object.keys(w.v).every(id => inR(q(id)))) ST.sel.g.add(gid); }
-  ST.selWin = true; drawSel(); info(); selBar(); const n = ST.sel.f.size + ST.sel.e.size + ST.sel.g.size; setStatus(n ? `${cross ? 'Capture' : 'Fenêtre'} : ${ST.sel.f.size} face(s)${ST.sel.e.size ? ', ' + ST.sel.e.size + ' trait(s)' : ''}${ST.sel.g.size ? ', ' + ST.sel.g.size + ' groupe(s)' : ''}` : '');
+  // cotations, textes et points de construction pris dans la fenêtre (effacés avec la sélection)
+  const an = add && ST.selAn ? ST.selAn : { an: new Set(), gd: new Set() };
+  if (!isoOn()) { const segs = Q => { const out = []; for (let i = 0; i < Q.length - 1; i += 2) out.push([toScreen(Q[i]), toScreen(Q[i + 1])]); return out; },
+    hitA = Q => { const S = segs(Q); return cross ? S.some(([a, b]) => segHit(a, b)) : S.every(([a, b]) => inR(a) && inR(b)); };
+    for (const k in M.an || {}) { const a = M.an[k]; let Q;
+      if (a.k === 'dim') { const A2 = vadd(a.a, a.o), B2 = vadd(a.b, a.o); Q = [a.a, A2, a.b, B2, A2, B2]; }
+      else if (a.k === 'rad') Q = [a.c || a.a, a.a, a.a, a.q]; else Q = [a.a, a.q || a.a];
+      if (Q.every(Boolean) && hitA(Q)) an.an.add(k); }
+    for (const k in M.gd || {}) { const g = M.gd[k]; if (!g.d && inR(toScreen(g.p))) an.gd.add(k); } }
+  ST.selAn = an.an.size || an.gd.size ? an : null; const nA = an.an.size + an.gd.size;
+  ST.selWin = true; drawSel(); info(); selBar(); const n = ST.sel.f.size + ST.sel.e.size + ST.sel.g.size + nA; setStatus(n ? `${cross ? 'Capture' : 'Fenêtre'} : ${ST.sel.f.size} face(s)${ST.sel.e.size ? ', ' + ST.sel.e.size + ' trait(s)' : ''}${ST.sel.g.size ? ', ' + ST.sel.g.size + ' groupe(s)' : ''}${an.an.size ? ', ' + an.an.size + ' cote(s) ou texte(s)' : ''}${an.gd.size ? ', ' + an.gd.size + ' point(s) de construction' : ''}` : '');
 }
 function pickEdgeOrFace(sx, sy) {
   const hit = pickFace(sx, sy), r = setRay(sx, sy); let best = null, bd = 6;
   for (const e of G.E) { const u = vsub(e.pb, e.pa), L = vlen(u); if (L < 1e-9) continue; const un = vmul(u, 1 / L), s = Math.max(0, Math.min(L, lineRay(e.pa, un, r.o, r.d))), p = vadd(e.pa, vmul(un, s)), sp = toScreen(p); if (!sp) continue; const d = Math.hypot(sp[0] - sx, sp[1] - sy); if (d < bd && (!hit || vdot(vsub(p, r.o), r.d) <= hit.dist * 1.003 + 0.01)) { bd = d; best = { e }; } }
   return best || (hit ? { fid: hit.fid } : null);
 }
+/* cotation ou texte dont un trait passe sous le curseur (à 5 px), pour la gomme */
+function anAt(sx, sy) { let best = null, bd = 5; const dSeg = (a, b) => { if (!a || !b) return 1e9; const dx = b[0] - a[0], dy = b[1] - a[1], l2 = dx * dx + dy * dy, t = l2 ? Math.max(0, Math.min(1, ((sx - a[0]) * dx + (sy - a[1]) * dy) / l2)) : 0; return Math.hypot(a[0] + t * dx - sx, a[1] + t * dy - sy); };
+  for (const k in M.an || {}) { const a = M.an[k]; let Q; if (a.k === 'dim') { const A2 = vadd(a.a, a.o), B2 = vadd(a.b, a.o); Q = [a.a, A2, a.b, B2, A2, B2]; } else if (a.k === 'rad') Q = [a.c || a.a, a.a, a.a, a.q]; else if (a.q && vdist(a.a, a.q) > 1e-6) Q = [a.a, a.q]; else continue;
+    if (!Q.every(Boolean)) continue; for (let i = 0; i < Q.length - 1; i += 2) { const d = dSeg(toScreen(Q[i]), toScreen(Q[i + 1])); if (d < bd) { bd = d; best = k; } } }
+  return best; }
 /* guide sous le curseur (ligne ou point), pour la gomme */
 function guideAt(sx, sy) { let best = null, bd = 7; const r = setRay(sx, sy);
   for (const k in M.gd || {}) { const g = M.gd[k]; let p = g.p; if (g.d) p = vadd(g.p, vmul(g.d, lineRay(g.p, g.d, r.o, r.d))); const s = toScreen(p); if (!s) continue; const d = Math.hypot(s[0] - sx, s[1] - sy); if (d < bd) { bd = d; best = k; } }
@@ -2085,7 +2100,7 @@ TOOLS.erase = {
   hint: () => 'Clic sur une arête : elle disparaît (deux faces coplanaires de part et d\'autre se réunissent) · clic sur une face : la face et ses arêtes libres disparaissent (Ctrl : garder les arêtes) · glisser vers la droite : efface ce qui est entièrement dedans, vers la gauche : ce qui touche le cadre',
   label: 'Mesures',
   move(sx, sy) { hover(pickEdgeOrFace(sx, sy)); },
-  down(sx, sy, ev) { const gd = guideAt(sx, sy); if (gd) { doOp(m => { delete m.gd[gd]; }); return; } const h = pickEdgeOrFace(sx, sy); if (!h) return; if (isG(h.fid)) { const gid = h.fid.slice(2); doOp(m => { delete m.G[gid]; }); return; } if (h.e) doOp(m => deleteEdge(m, h.e.a, h.e.b)); else { const fs = [...smoothGroup(M, h.fid)], keep = ev && (ev.ctrlKey || ev.metaKey); doOp(m => { const n0 = m.n; for (const f of fs) deleteFace(m, f); if (!keep) dropNewLines(m, n0); cleanup(m); }); } }
+  down(sx, sy, ev) { const gd = guideAt(sx, sy); if (gd) { doOp(m => { delete m.gd[gd]; }); return; } const ak = anAt(sx, sy); if (ak) { doOp(m => { delete m.an[ak]; }); return; } const h = pickEdgeOrFace(sx, sy); if (!h) return; if (isG(h.fid)) { const gid = h.fid.slice(2); doOp(m => { delete m.G[gid]; }); return; } if (h.e) doOp(m => deleteEdge(m, h.e.a, h.e.b)); else { const fs = [...smoothGroup(M, h.fid)], keep = ev && (ev.ctrlKey || ev.metaKey); doOp(m => { const n0 = m.n; for (const f of fs) deleteFace(m, f); if (!keep) dropNewLines(m, n0); cleanup(m); }); } }
 };
 /* traits créés depuis n0 (arêtes d'une face effacée restées sans face) : retirés */
 function dropNewLines(m, n0) { for (const k in m.l) if (+k >= n0) delete m.l[k]; }
@@ -2389,9 +2404,9 @@ document.addEventListener('keydown', ev => {
   if (t && !ev.shiftKey) { ev.preventDefault(); setTool(t); }
 });
 function delSel() {
-  if (!ST.sel.f.size && !ST.sel.e.size && !ST.sel.g.size) return; const fs = [...ST.sel.f], es = [...ST.sel.e].map(k => k.split('|').map(Number)), gs = [...ST.sel.g];
+  const SA = ST.selAn; if (!ST.sel.f.size && !ST.sel.e.size && !ST.sel.g.size && !SA) return; const fs = [...ST.sel.f], es = [...ST.sel.e].map(k => k.split('|').map(Number)), gs = [...ST.sel.g];
   const win = !!ST.selWin;
-  doOp(m => { const n0 = m.n; for (const g of gs) if (m.G) delete m.G[g]; for (const f of fs) deleteFace(m, f); if (win) dropNewLines(m, n0); for (const [a, b] of es) if (m.v[a] && m.v[b]) deleteEdge(m, a, b); cleanup(m); }); clearSel(); ST.selWin = false;
+  doOp(m => { const n0 = m.n; if (SA) { for (const k of SA.an) if (m.an) delete m.an[k]; for (const k of SA.gd) if (m.gd) delete m.gd[k]; } for (const g of gs) if (m.G) delete m.G[g]; for (const f of fs) deleteFace(m, f); if (win) dropNewLines(m, n0); for (const [a, b] of es) if (m.v[a] && m.v[b]) deleteEdge(m, a, b); cleanup(m); }); clearSel(); ST.selWin = false;
 }
 
 /* ================= Guides, cotations, textes, coupe, niveaux, calques =================
@@ -2847,7 +2862,8 @@ function info() {
     const FM = nG ? flatModel(sansTerrain(M)) : M; let up = 0, vert = 0, tot = 0; for (const k in FM.f) { const f = FM.f[k], a = faceArea(FM, f), n = faceN(FM, f); tot += a; if (n[2] > 0.999) up += a; else if (Math.abs(n[2]) < 1e-3) vert += a; }
     const vol = closedVolume(FM);
     s += `<div>${nG ? nG + ' groupe' + (nG > 1 ? 's' : '') + ', ' : ''}${nF} face${nF > 1 ? 's' : ''}${nL ? ', ' + nL + ' trait' + (nL > 1 ? 's' : '') + ' libre' + (nL > 1 ? 's' : '') : ''} · surfaces <span class="mono">${fmtA(tot)}</span>, dont horizontales vers le haut <span class="mono">${fmtA(up)}</span>, verticales <span class="mono">${fmtA(vert)}</span>${vol != null ? ' · volume fermé <span class="mono">' + fmtV(vol) + '</span>' : ''}</div>`;
-  } else s = '<div>Maquette vide. Tracez un rectangle (R) sur le sol, puis tirez-le avec Pousser/tirer (P).</div>';
+  } else if (Object.keys(M.an || {}).length || Object.keys(M.gd || {}).length) s = `<div>Aucun volume · ${Object.keys(M.an || {}).length} cote(s) ou texte(s), ${Object.keys(M.gd || {}).length} guide(s) : gomme dessus, ou fenêtre avec la gomme, pour les effacer</div>`;
+  else s = '<div>Maquette vide. Tracez un rectangle (R) sur le sol, puis tirez-le avec Pousser/tirer (P).</div>';
   s += `<div class="unit">Longueurs en ${UN().nom}, surfaces en m², volumes en m³ · grille de 1 m · X est, Y nord, Z hauteur</div>`;
   el.innerHTML = s;
 }
