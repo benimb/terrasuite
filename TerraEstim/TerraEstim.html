@@ -384,7 +384,7 @@ function migrateLots(D) {
 }
 /* index par défaut de chaque lot (modifiable dans Indices et réglages) */
 const LOT_INDEX = Object.fromEntries(NOMENCLATURE.map(([c, , i]) => [c, i]));
-const APP_VERSION = '0.29.1';
+const APP_VERSION = '0.30';
 const LOTS_DEFAULT = NOMENCLATURE.map(([code, nom]) => ({ code, nom, indice: '' }));
 const SETTINGS_DEFAULT = { lots: LOTS_DEFAULT, stat: 'median', partFixe: 0, retenuesOnly: false, defIndex: 'BT01', tva: 20, aleas: 5, locNorm: true };
 
@@ -496,6 +496,18 @@ const Store = {
     for (const [pid, b] of Object.entries(D.prixBase || {})) {
       const p = st.data.prestations.get(pid); if (!p || !b || !isFinite(b.pu)) continue;
       if (p.puBase !== b.pu || p.moisBase !== b.mois || p.baseSrc !== b.src) { p.puBase = b.pu; p.moisBase = b.mois; p.baseSrc = b.src || 'dpgf'; n++; }
+    }
+    /* doublons de la base publique (même lot, même unité, même désignation) : réunis sur une seule prestation ;
+       lignes de DPGF et d'estimation, article et prix saisi suivent */
+    for (const [from, to] of Object.entries(D.fusions || {})) {
+      const a = st.data.prestations.get(from), b = st.data.prestations.get(to); if (!a || !b || from === to) continue;
+      for (const x of st.data.sources.values()) (x.lignes || []).forEach(l => { if (l.pid === from) l.pid = to; });
+      for (const x of st.data.estimations.values()) (x.lignes || []).forEach(l => { if (l.pid === from) l.pid = to; });
+      if (!b.description && a.description) b.description = a.description;
+      if (!b.article && a.article) b.article = a.article;
+      if (a.arts) b.arts = { ...a.arts, ...(b.arts || {}) };
+      if ((a.puRef ?? '') !== '' && (b.puRef ?? '') === '') { b.puRef = a.puRef; b.moisRef = a.moisRef; b.refMode = a.refMode; }
+      st.data.prestations.delete(from); st.obsCache = null; st.tokCache = new Map(); n++;
     }
     let nl = 0;
     for (const [aid, list] of Object.entries(D.liensDocs || {})) {
