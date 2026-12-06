@@ -90,7 +90,7 @@ page(f'''<div class="cover"><div class="clogo">{LOGO}</div><div class="cwm">Terr
 <div class="ctag">Le projet d'architecture, de l'esquisse à la garantie de parfait achèvement</div>
 <div class="ctit">Guide utilisateur</div><div class="cver">Version {VERSION} (bêta) · {DATE}</div>
 <div class="capps">{''.join(f'<span style="--c:{a[2]}">{a[0]}</span>' for a in APPS if a[0] != 'Premiers pas')}</div>
-<div class="curl">benimb.github.io/terrasuite</div></div>''', 'pcover')
+<div class="curl">suite.terraform.archi</div></div>''', 'pcover')
 
 # --- présentation
 page('<h1>Présentation</h1>' + md(section(r'1\. Présentation', 2)), titre='Présentation')

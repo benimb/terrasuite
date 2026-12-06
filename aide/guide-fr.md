@@ -4,7 +4,7 @@
 
 TerraSuite réunit dans une seule application web tout le suivi d'un projet d'architecture, de l'esquisse à la fin de la garantie de parfait achèvement. Le projet est au centre : on le crée une fois, puis chaque phase reprend ses données (adresse, maître d'ouvrage, lots, entreprises).
 
-Adresse : [benimb.github.io/terrasuite](https://benimb.github.io/terrasuite/). Version décrite : TerraSuite 0.10.35 (bêta), décembre 2026.
+Adresse : [suite.terraform.archi](https://suite.terraform.archi/). Version décrite : TerraSuite 0.10.35 (bêta), décembre 2026.
 
 **Ce que contient la suite**
 
@@ -27,7 +27,7 @@ Cinq minutes suffisent pour créer son compte et son agence, puis essayer la sui
 
 **Créer son compte et son agence**
 
-1. Ouvrez [benimb.github.io/terrasuite](https://benimb.github.io/terrasuite/) sur ordinateur.
+1. Ouvrez [suite.terraform.archi](https://suite.terraform.archi/) sur ordinateur.
 2. Cliquez sur « Se connecter » en bas de l'accueil (ou « Compte et appareils »).
 3. Saisissez votre e-mail, choisissez un mot de passe, puis « Créer mon compte ».
 4. Cliquez sur le lien de confirmation reçu par e-mail, puis revenez vous connecter.
