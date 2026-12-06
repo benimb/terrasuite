@@ -34,7 +34,9 @@ function sheet(title, body, foot = '', { wide } = {}) {
   const bg = document.createElement('div'); bg.className = 'sheet-bg';
   bg.innerHTML = `<div class="sheet"${wide ? ' style="max-width:1100px"' : ''} role="dialog" aria-modal="true"><header><h2>${esc(title)}</h2><button class="icon-btn" data-close aria-label="Fermer">${ICON.x}</button></header><div class="body">${body}</div>${foot ? `<footer>${foot}</footer>` : ''}</div>`;
   document.body.appendChild(bg); document.body.style.overflow = 'hidden';
-  const close = () => { bg.remove(); if (!$('.sheet-bg')) document.body.style.overflow = ''; bg.dispatchEvent(new Event('closed')); };
+  const onKey = e => { if (e.key !== 'Escape' || !bg.isConnected) return; const all = document.querySelectorAll('.sheet-bg'); if (all[all.length - 1] === bg) { e.preventDefault(); close(); } };
+  const close = () => { document.removeEventListener('keydown', onKey); bg.remove(); if (!$('.sheet-bg')) document.body.style.overflow = ''; bg.dispatchEvent(new Event('closed')); };
+  document.addEventListener('keydown', onKey); /* Échap ferme la fenêtre du dessus */
   bg.addEventListener('click', e => { if (e.target === bg || e.target.closest('[data-close]')) close(); });
   return { el: bg.querySelector('.sheet'), bg, close };
 }

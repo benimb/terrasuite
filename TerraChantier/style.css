@@ -138,3 +138,19 @@ label.f.adr{position:relative}
 .in-proj main>.bar>.btn.sm,.in-proj main>.bar>h2{display:none}
 .in-proj main>.bar{justify-content:flex-end}
 .in-proj main>.bar .btn.danger{font-size:13px;padding:6px 12px}
+/* présences : cibles tactiles d'au moins 44 px (gants, échafaudage) */
+.prest .prc{width:1%;white-space:nowrap}.prest .cvc{width:90px;text-align:center}
+.pres{gap:6px}
+.pres button{width:40px;height:40px;font-size:14px}
+@media (pointer:coarse),(max-width:700px){.pres button{width:46px;height:46px;font-size:16px;border-radius:8px}.prest .cvc input{width:26px!important;height:26px!important}}
+@media (max-width:600px){.prest thead{display:none}.prest tr{display:grid;grid-template-columns:1fr auto;gap:6px 10px;padding:8px 0;border-bottom:1px solid var(--line)}.prest td{border:0;padding:0}.prest td[colspan]{grid-column:1/-1}.prest .prc{grid-column:1/2;width:auto}.prest .cvc{width:auto;align-self:center}.prest .cvc::before{content:"Convoqué";font-size:12px;color:var(--muted);margin-right:6px;vertical-align:middle}}
+/* choix du type de réunion */
+.ctpick[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+/* en-tête de réunion repliable */
+.crinfo{margin-top:4px}
+.crinfo>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);min-height:44px}
+.crinfo>summary::-webkit-details-marker{display:none}
+.crinfo>summary::after{content:"▾";color:var(--muted);transition:transform .15s}
+.crinfo[open]>summary{margin-bottom:10px}.crinfo[open]>summary::after{transform:rotate(180deg)}
+@media (max-width:600px){#bObsTop .lbl{display:none}#bObsTop{min-width:40px;font-size:18px}}
+.prest td{border-bottom:0!important}.prest tr{border-bottom:1px solid var(--line)}

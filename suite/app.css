@@ -305,6 +305,7 @@ tfoot td{border-top:2px solid var(--line)}
 .steps a{font-weight:600;color:var(--accent-deep)}
 .choice.off{cursor:default;opacity:.62}
 .choice.off:hover{border-color:var(--line);box-shadow:none}
+.choice.pri{border:2px solid var(--accent);background:var(--accent-soft)}
 @media (max-width:899px){
   /* sous-rubriques : toutes visibles, sur une ou deux lignes, au lieu d'un ruban qui défile */
   .mnav{flex-wrap:wrap;overflow:visible}
@@ -391,3 +392,12 @@ tfoot td{border-top:2px solid var(--line)}
 #pInfo2.on{background:var(--accent-soft,#f6e9e3)}
 .side-f .sf-r{display:flex;gap:12px;align-items:center}
 .lnk{border:0;background:none;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
+
+/* erreurs de formulaire sur place */
+.ferr{color:var(--warn);font-weight:600;margin:10px 0 0;font-size:14px}
+[aria-invalid=true]{border-color:var(--warn)!important;box-shadow:0 0 0 2px rgba(194,65,12,.18)}
+.pcard .v.none{color:var(--muted);font-weight:500;font-style:italic}
+/* pied de la colonne : l'état d'enregistrement passe à la ligne plutôt que d'être coupé */
+.side-f{flex-wrap:wrap;row-gap:6px}.side-f .sync span{white-space:normal;overflow:visible}
+.pintro .pacts{display:flex;gap:6px;flex-wrap:wrap;flex:none}
+@media (max-width:700px){.pintro{flex-wrap:wrap}.pintro .tx{flex:1 1 calc(100% - 40px)}.pintro .pacts{flex:1 1 100%;justify-content:flex-end}}

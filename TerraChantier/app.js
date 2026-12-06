@@ -1,5 +1,5 @@
 /* TerraChantier : comptes-rendus de chantier, OPR et photos localisées sur plan */
-const APP_VERSION = '0.14.1';
+const APP_VERSION = '0.15';
 /* outils communs ($, esc, dates, ICON, ROLES, sheet, toast…) : common.js ; carnet de contacts : carnet.js */
 const intervenants = () => ((S.ch && S.ch.entreprises) || []).map(e => (e.role ? e : Object.assign(e, { role: 'ENT' }))).slice().sort((a, b) => roleRank(a.role) - roleRank(b.role) || (a.nom || '').localeCompare(b.nom || ''));
 /* mode terrain (téléphone) : prise de vues, CR, réserves ; la préparation (chantiers, plans, intervenants, lots) se fait dans la version complète */
@@ -379,9 +379,15 @@ async function injectPrev(v) {
 async function visiteDuJour(create = true) { const d = S.visites.filter(x => x.date === today()), v = (S._lastV && d.find(x => x.id === S._lastV)) || d.find(x => vType(x) === 'C') || d[0]; return v || !create ? v : newVisite('C', today(), new Date().toTimeString().slice(0, 5)); }
 /* choix du type à la création d'un CR, avec le prochain numéro de chaque type */
 function pickCrType() {
-  return new Promise(res => { const sh = sheet('Type de réunion', `<div class="list">${Object.entries(CR_TYPES).map(([k, [t]]) => { const n = k + pad2(nextNumero(k)), last = S.visites.filter(x => vType(x) === k).sort((a, b) => b.numero - a.numero)[0];
-      return `<button class="card ch" style="text-align:left;cursor:pointer" data-ct="${k}"><span class="ico">${k}</span><span class="grow"><b>${esc(t)}</b><div class="small muted">Nouveau : ${n}${last ? ` · dernier : ${crName(last)} du ${fmtD(last.date)}` : ''}</div></span></button>`; }).join('')}</div>`);
-    let t = null; $$('[data-ct]', sh.el).forEach(b => b.onclick = () => { t = b.dataset.ct; sh.close(); }); sh.bg.addEventListener('closed', () => res(t)); });
+  /* on choisit le type, puis on confirme : un clic de trop ne laisse plus de compte-rendu vide */
+  return new Promise(res => { const sh = sheet('Nouveau compte-rendu', `<div class="hint" style="margin-bottom:8px">Choisissez le type de réunion, puis « Créer ».</div><div class="list">${Object.entries(CR_TYPES).map(([k, [t]]) => { const n = k + pad2(nextNumero(k)), last = S.visites.filter(x => vType(x) === k).sort((a, b) => b.numero - a.numero)[0];
+      return `<button type="button" class="card ch ctpick" style="text-align:left;cursor:pointer" data-ct="${k}" aria-pressed="false"><span class="ico">${k}</span><span class="grow"><b>${esc(t)}</b><div class="small muted">Nouveau : ${n}${last ? ` · dernier : ${crName(last)} du ${fmtD(last.date)}` : ''}</div></span></button>`; }).join('')}</div>`,
+      '<button class="btn" data-close>Annuler</button><button class="btn pri" id="ctOk" disabled>Créer</button>');
+    let t = null, ok = false; const go = $('#ctOk', sh.el);
+    $$('[data-ct]', sh.el).forEach(b => { b.onclick = () => { t = b.dataset.ct; $$('[data-ct]', sh.el).forEach(x => x.setAttribute('aria-pressed', String(x === b))); go.disabled = false; go.textContent = 'Créer le ' + t + pad2(nextNumero(t)); };
+      b.ondblclick = () => { t = b.dataset.ct; ok = true; sh.close(); }; });
+    go.onclick = () => { if (!t) return; ok = true; sh.close(); };
+    sh.bg.addEventListener('closed', () => res(ok ? t : null)); });
 }
 /* changement de type d'un CR : nouveau numéro dans le type choisi ; refusé si ses questions ont déjà été reprises dans un autre CR */
 async function changeCrType(v, t) {
@@ -413,19 +419,26 @@ async function viewVisite(app, id) {
     return [qs.length, h]; };
   const used = new Set(v.observations.flatMap(o => o.photoIds || [])), dayPh = S.photos.filter(p => dayOf(p.date) === v.date && !used.has(p.id));
   const presRow = e => `<tr><td><b>${esc(e.nom || '(sans nom)')}</b><div class="small muted">${esc([e.role === 'ENT' ? lotsOf().filter(l => l.entrepriseId === e.id).map(l => 'lot ' + l.code).join(', ') : '', e.contact ? e.contact + (e.fonction ? ' (' + e.fonction + ')' : '') : ''].filter(Boolean).join(' · '))}</div></td>
-    <td style="width:150px"><div class="pres" data-e="${e.id}">${Object.entries(PRES).map(([k, t]) => `<button type="button" data-v="${k}" class="${presOf(v, e.id) === k ? 'on' : ''}" title="${t}">${k}</button>`).join('')}</div></td>
-    <td style="width:90px;text-align:center"><input type="checkbox" data-conv="${e.id}"${convNext(v, e) ? ' checked' : ''} aria-label="Convoqué à la prochaine réunion" style="width:20px;height:20px"></td></tr>`;
+    <td class="prc"><div class="pres" data-e="${e.id}">${Object.entries(PRES).map(([k, t]) => `<button type="button" data-v="${k}" class="${presOf(v, e.id) === k ? 'on' : ''}" title="${t}">${k}</button>`).join('')}</div></td>
+    <td class="cvc"><input type="checkbox" data-conv="${e.id}"${convNext(v, e) ? ' checked' : ''} aria-label="Convoqué à la prochaine réunion" style="width:20px;height:20px"></td></tr>`;
   const S3 = Q_SECT.map(([k, t]) => [k, t, ...sect(k)]);
-  app.innerHTML = topBar(`${crName(v)} · ${esc(CR_TYPES[vType(v)][0])}`, S.ch.nom, { back: `#/c/${S.ch.id}/visites`, extra: '<button class="btn pri sm" id="bPdf">PDF</button>' }) + `<main>
+  /* en-tête de réunion replié dès que les présences sont notées : on arrive directement sur les questions */
+  const nPres = Object.values(v.presents || {}).filter(x => PRES[PRES_OLD[x] || x] && (PRES_OLD[x] || x) !== 'N').length;
+  S._crInfo = S._crInfo || {}; const infoOpen = S._crInfo[v.id] ?? !Object.keys(v.presents || {}).length;
+  const infoSum = [fmtD(v.date), v.heure, nPres ? nPres + ' présent' + (nPres > 1 ? 's' : '') : 'présences à noter', v.prochaine ? 'prochaine : ' + v.prochaine : ''].filter(Boolean).join(' · ');
+  const nextPh = (() => { const d = new Date((v.date || today()) + 'T12:00'); d.setDate(d.getDate() + 7); const t = d.toLocaleDateString('fr-FR', { weekday: 'long', day: '2-digit', month: '2-digit' }); return t.charAt(0).toUpperCase() + t.slice(1) + ' à ' + (v.heure ? v.heure.replace(':', ' h ') : '9 h 30') + ' sur site'; })();
+  app.innerHTML = topBar(`${crName(v)} · ${esc(CR_TYPES[vType(v)][0])}`, S.ch.nom, { back: `#/c/${S.ch.id}/visites`, extra: '<button class="btn sm" id="bObsTop" title="Ajouter une question du jour" aria-label="Ajouter une question du jour">+<span class="lbl"> Question</span></button><button class="btn pri sm" id="bPdf">PDF</button>' }) + `<main>
+    <details class="crinfo" id="crInfo"${infoOpen ? ' open' : ''}><summary><span class="grow"><b>Réunion, approbation, présences</b><span class="small muted"> · ${esc(infoSum)}</span></span></summary>
     <div class="card"><div class="grid2"><label class="f">Type de réunion<select id="vType">${Object.entries(CR_TYPES).map(([k, [t]]) => `<option value="${k}"${vType(v) === k ? ' selected' : ''}>${k} · ${esc(t)}</option>`).join('')}</select></label><span></span><label class="f">Date<input type="date" data-k="date" value="${v.date}"></label><label class="f">Heure<input type="time" data-k="heure" value="${esc(v.heure)}"></label>
       <label class="f">Météo<input type="text" data-k="meteo" value="${esc(v.meteo)}" placeholder="Beau temps, 14 °C"></label><label class="f">Rédacteur<input type="text" data-k="redacteur" value="${esc(v.redacteur)}"></label>
-      <label class="f">Prochaine réunion<input type="text" data-k="prochaine" value="${esc(v.prochaine)}" placeholder="Mardi 27/10 à 9 h 30 sur site"></label></div></div>
+      <label class="f">Prochaine réunion<input type="text" data-k="prochaine" value="${esc(v.prochaine)}" placeholder="${esc(nextPh)}"></label></div></div>
     <h3 style="margin:18px 0 6px;font-size:16px">Approbation du compte-rendu précédent</h3>
     <div class="card">${[['ok', approbText({ ...v, approb: 'ok' })], ['rem', approbText({ ...v, approb: 'rem' }).replace(/ :$/, '')], ['none', 'Ne rien afficher (premier compte-rendu de la série)']].map(([k, t]) => `<label class="row" style="gap:8px;align-items:flex-start;margin:4px 0;cursor:pointer"><input type="radio" name="approb" value="${k}"${approbOf(v) === k ? ' checked' : ''} style="width:18px;height:18px;margin-top:2px;flex:none"><span>${esc(t)}</span></label>`).join('')}
       ${approbOf(v) === 'rem' ? `<label class="f" style="margin-top:6px">Observations sur le compte-rendu précédent<textarea data-k="approbTxt" rows="4" placeholder="Entreprise X : au point C03.04, lire « … » au lieu de « … »">${esc(v.approbTxt || '')}</textarea></label>` : ''}</div>
     <h3 style="margin:18px 0 6px;font-size:16px">Présences et convocations</h3>
-    <div class="card">${ents.length ? `<div class="hint" style="margin-bottom:4px">O présent · N absent · R en retard · E excusé</div><table class="t"><thead><tr><th>Intervenant</th><th>Présence</th><th style="text-align:center">Convoqué prochaine réunion</th></tr></thead><tbody>${ents.map((e, i) => `${i === 0 || roleCat(ents[i - 1].role) !== roleCat(e.role) ? `<tr><td colspan="3" class="small" style="color:var(--accent);font-weight:700;padding-top:12px">${esc(catName(roleCat(e.role)))}</td></tr>` : ''}${presRow(e)}`).join('')}</tbody></table>` : '<div class="hint">Ajoutez les intervenants (onglet « Intervenants et lots », version complète) pour noter les présences.</div>'}
+    <div class="card">${ents.length ? `<div class="hint" style="margin-bottom:4px">O présent · N absent · R en retard · E excusé</div><table class="t prest"><thead><tr><th>Intervenant</th><th>Présence</th><th style="text-align:center">Convoqué prochaine réunion</th></tr></thead><tbody>${ents.map((e, i) => `${i === 0 || roleCat(ents[i - 1].role) !== roleCat(e.role) ? `<tr><td colspan="3" class="small" style="color:var(--accent);font-weight:700;padding-top:12px">${esc(catName(roleCat(e.role)))}</td></tr>` : ''}${presRow(e)}`).join('')}</tbody></table>` : '<div class="hint">Ajoutez les intervenants (onglet « Intervenants et lots », version complète) pour noter les présences.</div>'}
       <label class="f" style="margin-top:8px">Autres participants<textarea data-k="autres" rows="2" placeholder="MOA : Mme X ; BET structure : M. Y">${esc(v.autres)}</textarea></label></div>
+    </details>
     ${dayPh.length ? `<h3 style="margin:18px 0 6px;font-size:16px">Photos du ${fmtD(v.date)} non rattachées (${dayPh.length})</h3><div class="hint" style="margin-bottom:6px">Touchez une photo pour poser une question du jour à partir de son texte.</div><div class="thumbs" id="dayPh">${await thumbsHTML(dayPh)}</div>` : ''}
     <div class="bar" style="margin-top:18px"><h3 style="font-size:16px;flex:1 1 100%">Questions</h3><button class="btn" id="bPrev">Reprendre les questions en cours du CR précédent</button><button class="btn pri" id="bObs">+ Question du jour</button></div>
     ${S3.map(([k, t, n, h]) => `<div class="qsect" data-s="${k}"><h4>${t}</h4>${h || `<div class="hint">${k === 'jour' ? 'Aucune question posée à cette réunion.' : k === 'encours' ? 'Aucune question en cours.' : 'Aucune question réglée à cette réunion.'}</div>`}</div>`).join('')}
@@ -453,6 +466,8 @@ async function viewVisite(app, id) {
     el.querySelector('[data-act=del]').onclick = async () => { if (!confirm(`Supprimer la question ${qNum(o)} de ce compte-rendu ?`)) return; v.observations = v.observations.filter(x => x !== o); if (!posedHere(v, o)) v.retires = [...(v.retires || []), o.qid || qNum(o)]; await save('visites', v); render(); };
     el.querySelector('[data-act=res]').onclick = async () => { const p = photoById((o.photoIds || [])[0]), r = await newReserve({ lotId: qLot(o), description: [o.titre, o.texte].filter(Boolean).join(' : '), localisation: (p && p.localisation) || o.localisation || '', photoIds: [...(o.photoIds || [])] }); if (p && p.planId) Object.assign(r, { planId: p.planId, x: p.x, y: p.y }); await save('reserves', r); toast(`Réserve n° ${r.numero} créée`); };
   });
+  { const det = $('#crInfo', app); if (det) det.addEventListener('toggle', () => { S._crInfo[v.id] = det.open; }); }
+  $('#bObsTop').onclick = () => $('#bObs').click();
   $('#bObs').onclick = async () => { const o = newObs(v, ''); v.observations.push(o); await save('visites', v); await render(); const t = $(`[data-o="${o.id}"] [data-ok=titre]`, app); if (t) { t.focus(); t.scrollIntoView({ block: 'center' }); } };
   $('#bPrev').onclick = async () => { const prev = prevVisite(v); if (!prev) return toast('Pas de compte-rendu précédent');
     const have = new Set(v.observations.map(o => o.qid || qNum(o))), add = (prev.observations || []).filter(o => o.statut !== 'fait' && !have.has(o.qid || qNum(o))).map(o => carry(o, prev));

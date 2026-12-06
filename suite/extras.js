@@ -111,7 +111,7 @@ const TSX = (() => {
     const p0 = projets.find(p => p.code !== 'EXEMPLE') || projets[0], ph = p0 ? `#/p/${p0.id}` : '';
     return [
       [!!ag, "Renseigner le profil de l'agence", 'Logo, adresse, architectes : en tête des CR et des PV.', '#/agence'],
-      [projets.length > 0, 'Créer un projet', 'Code, nom, phase ; le reste se complète au fil des phases.', '#/projets'],
+      [projets.length > 0, 'Créer un projet', 'Code, nom, phase ; le reste se complète au fil des phases.', '#/nouveau'],
       [geo, 'Situer la parcelle', 'ESQ › Site : cadastre, PLU, servitudes, vue 3D.', ph ? ph + '/esq/site' : ''],
       [est, 'Faire une première estimation', 'ESQ ou AVP › Estimation, à partir de la base de prix.', ph ? ph + '/avp/estimA' : ''],
       [vis, 'Faire une visite de chantier', 'Chantier › Visites et CR : photos sur plans, compte-rendu.', ph ? ph + '/chantier/chantier' : '']
@@ -125,35 +125,92 @@ const TSX = (() => {
     if (P.length) h += `<div class="card wkcard"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Cette semaine</h2><a class="btn sm" href="#/semaine">Tout voir${I.length > 5 ? ' (' + I.length + ')' : ''}</a></div><div class="list">${I.length ? itemsHTML(I, 5) : '<p class="empty" style="margin:6px 0 0">Rien d\'urgent cette semaine.</p>'}</div></div>`;
     if (done < S.length && !hide) h += `<div class="card pem"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Prise en main <span class="hint">${done} / ${S.length}</span></h2><button class="btn sm" id="pemHide">Masquer</button></div>
       <ol class="pemL">${S.map(([ok, t, d, href]) => `<li class="${ok ? 'ok' : ''}"><span class="ck" aria-hidden="true">${ok ? '✓' : ''}</span><div>${href && !ok ? `<a href="${href}">${E(t)}</a>` : `<b>${E(t)}</b>`}<div class="m">${E(d)}</div></div></li>`).join('')}</ol>
-      ${P.some(p => p.code === 'EXEMPLE') ? '' : `<div class="row" style="margin-top:10px;gap:10px;flex-wrap:wrap"><button class="btn" id="pemEx">Ouvrir un projet exemple</button><span class="hint">Un projet de maison de ville déjà rempli (lots, entreprises, marchés, offres, chantier, réserves) pour tout essayer, à supprimer ensuite.</span></div>`}</div>`;
+      </div>`;
     el.innerHTML = h;
     const hb = document.getElementById('pemHide'); if (hb) hb.onclick = () => { try { localStorage.setItem('ts-pem-masque', 'true'); } catch (e) {} homeBlocks(ctx, el); };
-    const ex = document.getElementById('pemEx'); if (ex) ex.onclick = async () => { ex.disabled = true; ex.textContent = 'Création…'; const p = await sample(); await ctx.reload(); ctx.go('#/p/' + p.id); };
   }
 
-  /* ---------- projet exemple ---------- */
+  /* ---------- projet exemple ----------
+     Maison de ville en chantier (phase DET), cohérente d'une rubrique à l'autre : lots du marché et entreprises, intervenants,
+     autorisations, estimation PRO, offres reçues ligne à ligne pour chaque lot, marchés, planning des travaux, OS, situation,
+     deux comptes-rendus de chantier (questions reprises et réglées), réserves. Les phases ESQ à ACT sont passées : seules
+     leurs pièces utiles au chantier sont saisies. */
   async function sample() {
-    const u = () => DB.uid(), d0 = today(), ent = (nom, contact, tel) => ({ cid: '', nom, contact, tel, email: '' });
-    const lots = [['01', 'Démolition, gros œuvre', ent('Bâtir Est', 'M. Lefèvre', '01 48 00 00 01')], ['02', 'Charpente, couverture', ent('Toits de France', 'Mme Roux', '01 48 00 00 02')], ['03', 'Menuiseries extérieures', ent('Fenêtres Martin', 'M. Martin', '01 48 00 00 03')], ['04', 'Plâtrerie, peinture', null], ['05', 'Plomberie, chauffage', ent('Thermo Services', 'M. Diallo', '01 48 00 00 05')]].map(([num, nom, e]) => ({ id: u(), num, nom, ...(e ? { ent: e } : {}), comp: [] }));
-    const p = await TSP.create({ code: 'EXEMPLE', nom: 'Maison de ville (exemple)', phase: 'DET', ville: 'Montreuil', cp: '93100', adresse: "12 rue de l'Exemple", moa: 'M. et Mme Martin', surface: '180', typeOuvrage: 'Logement individuel', nature: 'Réhabilitation lourde', notes: "Projet d'exemple créé pour la prise en main : modifiez-le ou supprimez-le (Fiche et intervenants › Supprimer le projet).", lots,
-      autorisations: [{ type: 'Permis de construire', num: 'PC 093 048 26 X0001', depot: addD(d0, -150), decision: addD(d0, -60), etat: 'Accordé', notes: '' }, { type: 'Permis de construire modificatif', num: 'PC 093 048 26 X0001 M01', depot: addD(d0, -20), decision: '', etat: 'En instruction', notes: 'Modification de la façade sur jardin' }] });
+    const u = () => DB.uid(), d0 = today(), mois = n => addD(d0, n).slice(0, 7), ent = (nom, contact, tel) => ({ cid: '', nom, contact, tel, email: '' });
+    const ADR = 'Rue de Paris', CP = '93100', VILLE = 'Montreuil';
+    /* lots du marché : entreprise retenue, lots de la nomenclature qui les composent */
+    const LOTS = [['01', 'Démolition, gros œuvre', ent('Bâtir Est', 'M. Lefèvre', '01 48 00 00 01'), ['01', '02']], ['02', 'Charpente, couverture', ent('Toits de France', 'Mme Roux', '01 48 00 00 02'), ['03', '04']],
+      ['03', 'Menuiseries extérieures', ent('Fenêtres Martin', 'M. Martin', '01 48 00 00 03'), ['07']], ['04', 'Plâtrerie, peinture', ent('Plâtres Durand', 'M. Durand', '01 48 00 00 04'), ['09', '13']],
+      ['05', 'Plomberie, chauffage', ent('Thermo Services', 'M. Diallo', '01 48 00 00 05'), ['14', '15']]];
+    const lots = LOTS.map(([num, nom, e, comp]) => ({ id: u(), num, nom, ent: e, comp: comp.map(c => 'L:' + c) }));
+    /* ouvrages de l'estimation PRO, par lot de la nomenclature : désignation, unité, quantité, prix unitaire estimé */
+    const OUV = { '01': [['Curage intérieur complet', 'ens', 1, 9500], ['Démolition de cloisons', 'm²', 140, 38]],
+      '02': [['Reprise en sous-œuvre du mur mitoyen', 'ml', 12, 1450], ['Ouverture dans mur porteur, linteau acier', 'u', 2, 4800], ['Dallage béton du rez-de-chaussée', 'm²', 70, 115]],
+      '03': [['Renfort de charpente bois', 'ens', 1, 6800]], '04': [['Couverture en tuiles mécaniques', 'm²', 95, 165], ['Zinguerie, gouttières et descentes', 'ml', 40, 85]],
+      '07': [['Fenêtres bois double vitrage', 'u', 9, 1650], ['Portes-fenêtres bois', 'u', 3, 2900]],
+      '09': [['Doublages isolants', 'm²', 210, 58], ['Cloisons 72/48', 'm²', 120, 52], ['Faux plafonds en plaques', 'm²', 140, 45]], '13': [['Peinture des murs et plafonds', 'm²', 520, 18]],
+      '14': [['Appareils sanitaires', 'ens', 1, 7800], ['Réseaux eau froide, eau chaude', 'ens', 1, 4200]], '15': [['Pompe à chaleur air / eau', 'u', 1, 13500], ['Radiateurs', 'u', 10, 620]] };
+    const p = await TSP.create({ code: 'EXEMPLE', nom: 'Maison de ville (exemple)', phase: 'DET', ville: VILLE, cp: CP, adresse: ADR, moa: 'M. et Mme Martin', surface: '180', budget: '260000', typeOuvrage: 'Logement individuel', nature: 'Réhabilitation lourde',
+      notes: "Projet d'exemple créé pour la prise en main : modifiez-le ou supprimez-le (Fiche et intervenants › Supprimer le projet).", lots,
+      intervenants: [{ role: 'MOA', cid: '', nom: 'M. et Mme Martin', contact: 'M. Martin', tel: '06 00 00 00 01', email: '' }, { role: 'BET', cid: '', nom: 'Structures Est', contact: 'Mme Benali, ingénieure structure', tel: '01 48 00 00 10', email: '' }, { role: 'CSPS', cid: '', nom: 'Prévention 93', contact: 'M. Girard', tel: '01 48 00 00 11', email: '' }],
+      etudes: addD(d0, -330), dce: addD(d0, -110), travaux: addD(d0, -35), reception: addD(d0, 150),
+      autorisations: [{ type: 'Permis de construire', num: 'PC 093 048 26 X0001', depot: addD(d0, -240), decision: addD(d0, -150), etat: 'Accordé', notes: '' }, { type: 'Permis de construire modificatif', num: 'PC 093 048 26 X0001 M01', depot: addD(d0, -20), decision: '', etat: 'En instruction', notes: 'Modification de la façade sur jardin' }] });
+    const doc = (app, coll, rid, data) => DB.put('docs', { id: TSLink.docId(app, coll, rid), app, coll, rid, projetId: p.id, chantierId: null, data, h: '', deleted: false });
+    const key = 'ex-' + p.id.slice(0, 8);
+    /* estimation PRO (TerraEstim) */
+    const lig = Object.entries(OUV).flatMap(([lot, L]) => L.map(([des, unit, qte, pu], i) => ({ id: `${key}-e${lot}${i}`, lot, pid: '', des, unit, qte, pu })));
+    await doc('estim', 'estimations', key + '-pro', { title: 'Estimation PRO', operation: p.nom, moa: p.moa, phase: 'PRO', mois: mois(-130), surface: 180, surfLabel: 'SDP', aleas: 5, tva: 10, lots: [], lignes: lig, created: Date.now() - 130 * 864e5, projet: p.id });
+    /* offres reçues (DPGF remplies) : deux ou trois par lot du marché, ligne à ligne ; la retenue fait le marché */
+    const OFF = { '01': [['Bâtir Est', 1.04], ['Maçonnerie Duval', 1.11], ['BTP Rénov', 1.19]], '02': [['Toits de France', 0.97], ['Couvertures Lemaire', 1.09]], '03': [['Fenêtres Martin', 1.02], ['Menuiserie du Parc', 1.14]],
+      '04': [['Plâtres Durand', 0.99], ['Second Œuvre 93', 1.07]], '05': [['Thermo Services', 1.05], ['Clim Confort', 1.12]] };
+    const mt = {}, recue = addD(d0, -88);
+    for (const l of lots) {
+      const codes = l.comp.map(c => c.slice(2));
+      for (const [k, [entreprise, f]] of OFF[l.num].entries()) {
+        let n = 0; const lignes = [];
+        for (const c of codes) { lignes.push({ kind: 'chap', num: String(++n), des: (DEFAULT_LOTS.find(x => x[0] === c) || [, c])[1], lot: c });
+          OUV[c].forEach(([des, unit, qte, pu], i) => lignes.push({ kind: 'item', num: `${n}.${i + 1}`, des, chap: '', unit, qte, pu: Math.round(pu * f * (1 + ((i * 7 + k * 3) % 5 - 2) / 100) * 100) / 100, pid: '', lot: c })); }
+        const montant = Math.round(lignes.reduce((a, x) => a + (x.kind === 'item' ? x.qte * x.pu : 0), 0));
+        if (k === 0) mt[l.num] = montant;
+        await doc('estim', 'sources', `${key}-${l.num}-${k + 1}`, { projet: p.id, lot: codes[0], lots: codes.length > 1 ? codes : undefined, entreprise, montant, retenue: k === 0, rang: k + 1, operation: p.nom, moa: p.moa, mois: recue.slice(0, 7), dateRecue: recue, lignes });
+      }
+    }
     const S = TSMod.SD;
-    const mt = { '01': 98000, '02': 42000, '03': 36500, '05': 31000 };
-    for (const l of lots) if (mt[l.num]) await S.put('marches', p.id, { lotId: l.id, montant: String(mt[l.num]), signe: addD(d0, -45), notifie: addD(d0, -40), delai: '8', notes: '' });
+    for (const l of lots) await S.put('marches', p.id, { lotId: l.id, montant: String(mt[l.num]), signe: addD(d0, -50), notifie: addD(d0, -45), delai: '8', notes: '' });
     await S.put('os', p.id, { num: '1', date: addD(d0, -35), type: 'Démarrage des travaux', lot: 'Tous lots', objet: 'Démarrage du chantier', montant: '', delai: '', signe: true, ordre: '001' });
-    await S.put('os', p.id, { num: '2', date: addD(d0, -3), type: 'Travaux modificatifs', lot: '01 Démolition, gros œuvre · Bâtir Est', objet: 'Reprise en sous-œuvre du mur mitoyen', montant: '6400', delai: '10', signe: false, ordre: '002' });
-    await S.put('situations', p.id, { num: '1', mois: d0.slice(0, 7), lot: '01 Démolition, gros œuvre · Bâtir Est', marche: '98000', cumul: '27500', visa: '', notes: '', ordre: '001' });
-    for (const [i, e, m, r] of [[1, 'Bâtir Est', 98000, true], [2, 'Maçonnerie Duval', 104500, false], [3, 'BTP Rénov', 112300, false]])
-      await DB.put('docs', { id: TSLink.docId('estim', 'sources', 'ex-' + p.id.slice(0, 8) + '-' + i), app: 'estim', coll: 'sources', rid: 'ex-' + p.id.slice(0, 8) + '-' + i, projetId: p.id, chantierId: null, data: { projet: p.id, lot: '01', entreprise: e, montant: m, retenue: r, operation: p.nom, mois: addD(d0, -70).slice(0, 7) }, h: '', deleted: false });
-    /* chantier, un compte-rendu, des réserves */
-    const ag = typeof Carnet !== 'undefined' && Carnet.agence ? Carnet.agence() : null;
-    const ents = [{ id: u(), role: 'MOA', nom: 'M. et Mme Martin', contact: '', fonction: '', tel: '', email: '', convoque: true }, { id: u(), role: 'MOE', nom: ag ? ag.nom : 'Agence', contact: '', fonction: '', tel: '', email: '', convoque: true }];
-    const cl = lots.map(l => { let eid = ''; if (l.ent) { const e = { id: u(), role: 'ENT', nom: l.ent.nom, contact: l.ent.contact, fonction: '', tel: l.ent.tel, email: '', convoque: true }; ents.push(e); eid = e.id; } return { id: u(), code: l.num, nom: l.nom, entrepriseId: eid }; });
-    const ch = { id: u(), nom: p.nom, code: p.code, adresse: "12 rue de l'Exemple, 93100 Montreuil", moa: p.moa, moe: ag ? ag.nom : '', projetId: p.id, lots: cl, entreprises: ents, emetteurId: ents[1].id };
+    await S.put('os', p.id, { num: '2', date: addD(d0, -3), type: 'Travaux modificatifs', lot: '01 Démolition, gros œuvre · Bâtir Est', objet: 'Reprise en sous-œuvre complémentaire du mur mitoyen', montant: '6400', delai: '10', signe: false, ordre: '002' });
+    await S.put('situations', p.id, { num: '1', mois: mois(-5), lot: '01 Démolition, gros œuvre · Bâtir Est', marche: String(mt['01']), cumul: String(Math.round(mt['01'] * 0.3)), visa: '', notes: '', ordre: '001' });
+    /* planning des travaux (TerraPlanning) */
+    const D = (v, uu) => ({ v, u: uu, e: false }), FS = (...ids) => ids.map(x => ({ uid: x, type: 'FS', lag: D(0, 'd') }));
+    const T = [[1, 'Préparation', null, []], [2, 'Notification des marchés', D(0, 'd'), []], [2, 'Période de préparation', D(4, 'w'), FS(2)], [1, 'Travaux', null, []],
+      [2, '01 Démolition, gros œuvre', D(8, 'w'), FS(3)], [2, '02 Charpente, couverture', D(4, 'w'), FS(5)], [2, '03 Menuiseries extérieures', D(3, 'w'), FS(6)],
+      [2, '05 Plomberie, chauffage', D(5, 'w'), FS(6)], [2, '04 Plâtrerie, peinture', D(6, 'w'), FS(7)], [2, 'Réception', D(0, 'd'), FS(8, 9)]];
+    const tasks = T.map(([level, name, dur, preds], i) => ({ uid: i + 1, name, level, dur: dur || D(0, 'd'), ms: !!dur && dur.v === 0, preds, pct: i === 1 || i === 2 ? 100 : i === 4 ? 40 : 0 }));
+    const P = { title: p.nom, start: addD(d0, -63) + 'T09:00', statusDate: null, hoursPerDay: 7, tasks, meta: { operation: p.nom, document: 'Planning prévisionnel des travaux' }, projet: p.id };
+    await doc('planning', 'plannings', key + '-travaux', { name: p.nom, updatedAt: Date.now(), rev: 1, project: P });
+    /* chantier : intervenants, deux comptes-rendus, réserves */
+    const ag = typeof Carnet !== 'undefined' && Carnet.agence ? Carnet.agence() : null, arch = ag && Carnet.architecte ? Carnet.architecte() : null;
+    const ents = [{ id: u(), role: 'MOA', nom: 'M. et Mme Martin', contact: 'M. Martin', fonction: '', tel: '', email: '', convoque: true }, { id: u(), role: 'MOE', nom: ag ? ag.nom : 'Agence', contact: arch ? [arch.prenom, arch.nom].filter(Boolean).join(' ') : '', fonction: 'Architecte', tel: '', email: '', convoque: true },
+      { id: u(), role: 'BET', nom: 'Structures Est', contact: 'Mme Benali', fonction: 'Ingénieure structure', tel: '', email: '', convoque: false }];
+    const cl = lots.map(l => { const e = { id: u(), role: 'ENT', nom: l.ent.nom, contact: l.ent.contact, fonction: '', tel: l.ent.tel, email: '', convoque: true }; ents.push(e); return { id: u(), code: l.num, nom: l.nom, entrepriseId: e.id }; });
+    const ch = { id: u(), nom: p.nom, code: p.code, adresse: `${ADR}, ${CP} ${VILLE}`, moa: p.moa, moe: ag ? ag.nom : '', projetId: p.id, lots: cl, entreprises: ents, emetteurId: ents[1].id };
     ch.chantierId = ch.id; await DB.put('chantiers', ch);
-    await DB.put('visites', { id: u(), chantierId: ch.id, type: 'C', numero: 1, date: addD(d0, -6), heure: '09:30', meteo: 'Couvert', redacteur: '', presents: {}, convoques: {}, autres: '', observations: [], prochaine: 'Mardi à 9 h 30 sur site', diffusion: '' });
-    const R = [['Fissure en pied du mur mitoyen, à reprendre', 'Séjour, RDC', cl[0].id, addD(d0, -2)], ['Solin de cheminée non étanche', 'Toiture', cl[1].id, addD(d0, 4)], ['Jeu en partie haute de la porte-fenêtre', 'Chambre 1, R+1', cl[2].id, addD(d0, 6)]];
-    let n = 0; for (const [description, localisation, lotId, echeance] of R) await DB.put('reserves', { id: u(), chantierId: ch.id, numero: ++n, lotId, description, localisation, planId: null, x: null, y: null, photoIds: [], statut: 'ouverte', phase: 'OPR', dateConstat: addD(d0, -6), dateLevee: '', echeance, commentaire: '' });
+    const E0 = ents.filter(e => e.role === 'ENT'), entOf = i => E0[i].id, moe = ents[1].id;
+    const q = (cr, seq, li, titre, texte, extra = {}) => ({ id: u(), qid: u(), cr, crt: 'C', seq, lotId: li < 0 ? '' : cl[li].id, localisation: '', titre, texte, emetteurId: moe, destinataires: li < 0 ? ['TOUS'] : [entOf(li)], destAuto: true, statut: 'afaire', echeance: '', photoIds: [], origine: null, ...extra });
+    const jour = d => { const s = new Date(d + 'T12:00').toLocaleDateString('fr-FR', { weekday: 'long', day: '2-digit', month: '2-digit' }); return s.charAt(0).toUpperCase() + s.slice(1); };
+    const dC1 = addD(d0, -13), dC2 = addD(d0, -6), pres = v => Object.fromEntries(ents.map((e, i) => [e.id, v[i]]).filter(x => x[1]));
+    const Q1 = [q(1, 1, 0, 'Plans d\'exécution', 'Transmettre les plans d\'exécution de la reprise en sous-œuvre, visés par le BET structure.', { echeance: addD(dC1, 5) }),
+      q(1, 2, 1, 'Tuiles', 'Fournir la fiche technique des tuiles et le calepinage de la couverture pour validation.', { echeance: addD(dC1, 10) }),
+      q(1, 3, 2, 'Cotes des baies', 'Relever les cotes des baies sur site avant fabrication ; aucune fabrication sans bon pour exécution de la maîtrise d\'œuvre.'),
+      q(1, 4, -1, 'Installation de chantier', 'Compléter le panneau de chantier (numéro du permis, intervenants) et la signalétique d\'accès.', { statut: 'fait', regleeAu: 'C01' })];
+    await DB.put('visites', { id: u(), chantierId: ch.id, type: 'C', numero: 1, date: dC1, heure: '09:30', meteo: 'Beau temps, 12 °C', redacteur: ents[1].contact, presents: pres(['O', 'O', 'E', 'O', 'O', 'R', 'N', 'O']), convoques: {}, approb: 'none', autres: '', observations: Q1, prochaine: jour(dC2) + ' à 9 h 30 sur site', diffusion: '', qMax: 4 });
+    const carry = o => ({ ...o, id: u(), origine: 'C01' });
+    const Q2 = [{ ...carry(Q1[0]), statut: 'fait', regleeAu: 'C02', texte: Q1[0].texte + '\nPlans reçus et visés le ' + new Date(addD(dC1, 4) + 'T12:00').toLocaleDateString('fr-FR') + '.' }, carry(Q1[1]), carry(Q1[2]),
+      q(2, 1, 0, 'Fissure du mur mitoyen', 'Fissure en pied du mur mitoyen, côté séjour : reprise à prévoir avant le doublage.', { echeance: addD(dC2, 4) }),
+      q(2, 2, 4, 'Réservations', 'Prévoir les réservations pour l\'évacuation de la salle d\'eau du R+1 avant le coulage de la dalle.', { echeance: addD(dC2, 3) })];
+    await DB.put('visites', { id: u(), chantierId: ch.id, type: 'C', numero: 2, date: dC2, heure: '09:30', meteo: 'Couvert, 9 °C', redacteur: ents[1].contact, presents: pres(['O', 'O', '', 'O', 'O', 'O', 'E', 'O']), convoques: {}, approb: 'ok', autres: '', observations: Q2, prochaine: jour(addD(dC2, 7)) + ' à 9 h 30 sur site', diffusion: '', qMax: 2 });
+    const R = [['Fissure en pied du mur mitoyen, à reprendre (question C02.01)', 'Séjour, RDC', cl[0].id, addD(d0, -2)], ['Solin de cheminée non étanche', 'Toiture', cl[1].id, addD(d0, 4)], ['Jeu en partie haute de la porte-fenêtre', 'Chambre 1, R+1', cl[2].id, addD(d0, 6)]];
+    let n = 0; for (const [description, localisation, lotId, echeance] of R) await DB.put('reserves', { id: u(), chantierId: ch.id, numero: ++n, lotId, description, localisation, planId: null, x: null, y: null, photoIds: [], statut: 'ouverte', phase: 'chantier', dateConstat: dC2, dateLevee: '', echeance, commentaire: '' });
     if (typeof Sync !== 'undefined') Sync.soon();
     return p;
   }

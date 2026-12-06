@@ -3,7 +3,7 @@
    plus le planning et la fiche, transversaux. Les modules existants (TerraGeo, TerraEstim, TerraPlanning, TerraChantier,
    TerraDocs, TerraContacts, TerraModel) s'ouvrent dans l'onglet, sur le projet ; leurs données sont synchronisées par ts-link.js et sync.js.
    Les bibliothèques communes à tous les projets (catalogue des produits, base de prix, articles de CCTP, contacts, veille AO) sont à part. */
-const TS_VERSION = '0.10.39';
+const TS_VERSION = '0.11.0';
 const TSApp = (() => {
   const SVG = {
     back: '<path d="M15 18l-6-6 6-6"/>', plus: '<path d="M12 5v14M5 12h14"/>', cam: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
@@ -76,10 +76,11 @@ const TSApp = (() => {
     const bar = document.getElementById('pIntro'), btns = ['pInfo', 'pInfo2'].map(i => document.getElementById(i)).filter(Boolean), txt = helpOf(sub); if (!bar) return;
     if (!txt) { btns.forEach(b => b.hidden = true); return; }
     bar.style.setProperty('--c', tab.c);
-    bar.innerHTML = `<span class="ic">${ICO_INFO}</span><span class="tx"><b>${E(sub[1])}</b> · ${E(txt)}</span><a class="btn sm" href="aide/index.html#${GUIDE[sub[0]] || '3-le-projet'}" target="_blank" rel="noopener" title="Section du guide utilisateur">Guide</a><button class="btn sm" id="pIntroX" aria-label="Masquer l'aide">Compris</button>`;
+    bar.innerHTML = `<span class="ic">${ICO_INFO}</span><span class="tx"><b>${E(sub[1])}</b> · ${E(txt)}</span><span class="pacts"><a class="btn sm" href="aide/index.html#${GUIDE[sub[0]] || '3-le-projet'}" target="_blank" rel="noopener" title="Section du guide utilisateur">Guide</a><button class="btn sm" id="pIntroX" aria-label="Masquer l'aide">Compris</button><button class="btn sm" id="pIntroAll" title="Les bandeaux d'aide ne s'ouvriront plus d'eux-mêmes ; le bouton (i) les rouvre à la demande">Masquer toute l'aide</button></span>`;
     const set = on => { bar.hidden = !on; btns.forEach(b => { b.setAttribute('aria-expanded', String(on)); b.classList.toggle('on', on); }); };
-    const k = 'ts-aide-vue-' + sub[0]; set(!LS.get(k, false)); LS.set(k, true);
+    const k = 'ts-aide-vue-' + sub[0]; set(!LS.get(k, false) && !LS.get('ts-aide-off', false)); LS.set(k, true);
     document.getElementById('pIntroX').onclick = () => set(false);
+    document.getElementById('pIntroAll').onclick = () => { LS.set('ts-aide-off', true); set(false); toast("Aide masquée : le bouton (i) l'affiche à la demande"); };
     btns.forEach(b => b.onclick = () => set(bar.hidden));
   }
   const PH2TAB = { 'Faisabilité': 'esq', ESQ: 'esq', APS: 'avp', APD: 'avp', PC: 'avp', PRO: 'pro', DCE: 'pro', ACT: 'act', VISA: 'chantier', DET: 'chantier', AOR: 'opr', GPA: 'gpa' };
@@ -105,6 +106,7 @@ const TSApp = (() => {
     { id: 'estimation', nom: 'Estimation', d: 'Estimatif, DPGF, CCTP (TerraEstim)', c: '#2f8f5b', url: 'TerraEstim/TerraEstim.html' },
     { id: 'visites', nom: 'Visites et comptes-rendus', d: 'Photos, CR, réserves (TerraChantier)', c: '#a16207', url: 'TerraChantier/index.html' }
   ];
+  const PIN_ICO = '<svg class="house" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 50 L24 42 L40 50 L56 42 L56 14 L40 22 L24 14 L8 22 Z" fill="none" stroke="#b5532f" stroke-width="3" stroke-linejoin="round"/><path d="M32 12c-6 0-10 4.5-10 10 0 7.5 10 18 10 18s10-10.5 10-18c0-5.5-4-10-10-10z" fill="#b5532f"/><circle cx="32" cy="22" r="3.6" fill="#fff"/></svg>';
   const APPS_ICO = '<svg class="house" viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="10" width="19" height="19" rx="4" fill="#b5532f"/><rect x="35" y="10" width="19" height="19" rx="4" fill="none" stroke="#b5532f" stroke-width="3"/><rect x="10" y="35" width="19" height="19" rx="4" fill="none" stroke="#b5532f" stroke-width="3"/><rect x="35" y="35" width="19" height="19" rx="4" fill="#b5532f"/></svg>';
 
   /* ---------- état ---------- */
@@ -220,14 +222,19 @@ const TSApp = (() => {
       <div class="suite-id"><img src="suite/logo.svg" alt="" width="64" height="64"><div><div class="wm">Terra<span>Suite</span></div><div class="tag">Le projet d'architecture, de l'esquisse à la garantie de parfait achèvement</div></div></div>
       <div class="hhead"><span id="agLogoH" class="hlogo"></span><div>${ag && ag.nom ? `<div class="k">${E(ag.nom)}</div>` : ''}<h1>${E(hello)}</h1></div></div>
       <div class="choices">
-        ${act.length ? `<a class="choice" href="#/projets"><span class="ci">${HOUSE(false)}</span><span class="ct">Travailler sur un projet</span><span class="cd">${act.length} projet${act.length > 1 ? 's' : ''} en cours</span></a>` : `<div class="choice off" aria-disabled="true"><span class="ci">${HOUSE(false)}</span><span class="ct">Travailler sur un projet</span><span class="cd">Aucun projet pour l'instant : créez le premier à côté.</span></div>`}
+        ${act.length ? `<a class="choice" href="#/projets"><span class="ci">${HOUSE(false)}</span><span class="ct">Travailler sur un projet</span><span class="cd">${act.length} projet${act.length > 1 ? 's' : ''} en cours</span></a>
         <button class="choice" id="newP3"><span class="ci">${HOUSE(true)}</span><span class="ct">Créer un projet</span><span class="cd">Code, nom, phase : le reste se complète au fil des phases</span></button>
-        <a class="choice" href="#/a"><span class="ci">${APPS_ICO}</span><span class="ct">Utiliser une application</span><span class="cd">Sans projet : maquette 3D, étude de parcelle, planning, estimation, visites</span></a>
+        <a class="choice" href="#/a"><span class="ci">${APPS_ICO}</span><span class="ct">Utiliser une application</span><span class="cd">Sans projet : maquette 3D, étude de parcelle, planning, estimation, visites</span></a>`
+        : `<button class="choice pri" id="exP"><span class="ci">${HOUSE(false)}</span><span class="ct">Explorer le projet exemple</span><span class="cd">Une maison de ville en chantier, remplie de l'esquisse aux réserves : tout s'essaie, rien n'engage.</span></button>
+        <a class="choice" href="#/a/site"><span class="ci">${PIN_ICO}</span><span class="ct">Étudier une parcelle</span><span class="cd">Une adresse suffit : cadastre, PLU, servitudes, risques, vue 3D.</span></a>
+        <button class="choice" id="newP3"><span class="ci">${HOUSE(true)}</span><span class="ct">Créer un projet</span><span class="cd">Code, nom, phase : le reste se complète au fil des phases</span></button>`}
       </div>
       ${act.length ? '' : '<div id="homeX" class="homex" style="margin-top:22px"></div>'}
-      <div class="hlinks">${act.length ? '<a href="#/semaine">Cette semaine</a>' : ''}${!et.pret ? '<a href="#/compte" title="Sans compte, les projets restent sur cet appareil">Se connecter</a>' : ''}<a href="#/agence">${ag ? "Profil de l'agence" : "Renseigner le profil de l'agence"}</a><a href="#/b">Bibliothèques</a><a href="#/compte">Compte et appareils</a><a href="aide/index.html" target="_blank" rel="noopener">Aide</a></div>
+      <div class="hlinks">${act.length ? '<a href="#/semaine">Cette semaine</a>' : '<a href="#/a">Toutes les applications seules</a>'}${!et.pret ? '<a href="#/compte" title="Sans compte, les projets restent sur cet appareil">Se connecter</a>' : ''}<a href="#/agence">${ag ? "Profil de l'agence" : "Renseigner le profil de l'agence"}</a><a href="#/b">Bibliothèques</a><a href="#/compte">Compte et appareils</a><a href="aide/index.html" target="_blank" rel="noopener">Aide</a></div>
     </div></div>`;
     document.getElementById('newP3').onclick = newProject;
+    const exP = document.getElementById('exP');
+    if (exP) exP.onclick = async () => { exP.disabled = true; exP.querySelector('.cd').textContent = 'Préparation du projet exemple…'; const p = await TSX.sample(); await loadProjets(); go('#/p/' + p.id); };
     TSX.homeBlocks(CTX, document.getElementById('homeX'));
     const later = document.getElementById('agLater'); if (later) later.onclick = () => { LS.set('ts-agence-plus-tard', true); drawAccueil(); };
     if (ag && ag.logoId && typeof BlobURL === 'function') BlobURL(ag.logoId).then(u => { const el = document.getElementById('agLogoH'); if (u && el) el.innerHTML = `<img src="${u}" alt="Logo de l'agence">`; });
@@ -326,6 +333,7 @@ const TSApp = (() => {
 
   /* résumé de la maquette 3D : surfaces horizontales (planchers, toitures), verticales (façades), volume */
   const NFm = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 });
+  const numA = v => { const x = parseFloat(String(v ?? '').replace(/\s/g, '').replace(',', '.')); return isFinite(x) ? x : 0; }, eurA = v => NFm.format(v) + ' € HT';
   function modTxt(m) {
     const s = m && m.surf; if (!s || !s.total) return '';
     const N = Array.isArray(s.niveaux) ? s.niveaux.filter(x => x && +x.surface > 0) : [], sdp = N.reduce((a, x) => a + +x.surface, 0);
@@ -382,25 +390,32 @@ const TSApp = (() => {
     const lastAuto = auto.slice().sort((a, b) => String(b.depot || '').localeCompare(String(a.depot || '')))[0];
     const resO = D.res.filter(r => !r.deleted && r.statut !== 'levee' && !r.levee).length, resL = D.res.length - resO;
     const n = (x, s, pl) => x ? `${x} ${x > 1 ? pl : s}` : '';
+    const nInt = (p.intervenants || []).length + (p.lots || []).filter(l => l.ent && l.ent.nom).length;
+    /* [ce qui est saisi, ce que contient la rubrique, sous-rubrique ouverte, données présentes dans TerraSuite] */
     const C = {
-      esq: [D.geo.size ? n(D.geo.size, 'étude de site', 'études de site') : 'Site à étudier', modTxt(D.mod) || 'site, maquette 3D, estimation sommaire', 'site'],
-      avp: [lastAuto ? `${lastAuto.type || 'Dossier'} : ${lastAuto.etat || '—'}` : (D.est.size ? n(D.est.size, 'estimation', 'estimations') : 'Plans, estimation, PC'), 'plans, estimation, PC, DP et modificatifs', lastAuto ? 'auto' : 'estimA'],
-      pro: [D.est.size ? n(D.est.size, 'estimation', 'estimations') : 'Estimation à faire', [n(D.prods.size, 'produit prescrit', 'produits prescrits'), 'CCTP, DCE'].filter(Boolean).join(' · '), 'estim'],
-      act: [D.src.size ? n(D.src.size, 'offre reçue', 'offres reçues') : 'Aucune offre', 'DPGF des entreprises, marchés', 'offres'],
-      chantier: [D.vis.length ? n(D.vis.length, 'visite', 'visites') : (D.chs.length ? 'Chantier ouvert' : 'Pas de chantier'), D.vis[0] ? 'dernière : ' + (fmtD(D.vis[0].date || D.vis[0].updatedAt) || '') : 'visites, CR, photos sur plans', 'chantier'],
-      opr: [D.res.length ? `${resO} ouverte(s), ${resL} levée(s)` : 'Aucune réserve', 'réserves localisées sur les plans', 'opr'],
-      recep: [D.recep ? 'Réception le ' + fmtD(D.recep.date) : (D.pvs.length ? D.pvs.length + ' PV' : 'Pas encore'), 'PV de réception, levée des réserves, DOE', 'pv'],
-      gpa: [D.gpaO ? D.gpaO + ' désordre(s) en cours' : (D.recep ? 'Aucun désordre en cours' : 'Après la réception'), 'désordres, fin de garantie', D.gpaO ? 'gpa' : 'fingpa'],
-      planning: [D.plan.size ? n(D.plan.size, 'planning', 'plannings') : 'Pas de planning', 'études et travaux', 'planning'],
-      projet: [n((p.intervenants || []).length, 'intervenant', 'intervenants') || 'Intervenants à saisir', [p.moa, n((p.lots || []).length, 'lot du marché', 'lots du marché')].filter(Boolean).join(' · ') || 'MOA, lots, entreprises', 'fiche']
+      esq: [D.geo.size ? n(D.geo.size, 'étude de site', 'études de site') : 'Site à étudier', modTxt(D.mod) || 'site, maquette 3D, estimation sommaire', 'site', !!(D.geo.size || D.mod)],
+      avp: [lastAuto ? `${lastAuto.type || 'Dossier'} : ${lastAuto.etat || '—'}` : (D.est.size ? n(D.est.size, 'estimation', 'estimations') : 'Plans, estimation, PC'), 'plans, estimation, PC, DP et modificatifs', lastAuto ? 'auto' : 'estimA', !!(lastAuto || D.est.size)],
+      pro: [D.est.size ? n(D.est.size, 'estimation', 'estimations') : 'Estimation à faire', [n(D.prods.size, 'produit prescrit', 'produits prescrits'), 'CCTP, DCE'].filter(Boolean).join(' · '), 'estim', !!(D.est.size || D.prods.size)],
+      act: [D.src.size ? n(D.src.size, 'offre reçue', 'offres reçues') : 'Aucune offre', 'DPGF des entreprises, marchés', 'offres', !!D.src.size],
+      chantier: [D.vis.length ? n(D.vis.length, 'visite', 'visites') : (D.chs.length ? 'Chantier ouvert' : 'Pas de chantier'), D.vis[0] ? 'dernière : ' + (fmtD(D.vis[0].date || D.vis[0].updatedAt) || '') : 'visites, CR, photos sur plans', 'chantier', !!(D.vis.length || D.chs.length)],
+      opr: [D.res.length ? `${resO} ouverte(s), ${resL} levée(s)` : 'Aucune réserve', 'réserves localisées sur les plans', 'opr', !!D.res.length],
+      recep: [D.recep ? 'Réception le ' + fmtD(D.recep.date) : (D.pvs.length ? D.pvs.length + ' PV' : 'Pas encore'), 'PV de réception, levée des réserves, DOE', 'pv', !!(D.recep || D.pvs.length)],
+      gpa: [D.gpaO ? D.gpaO + ' désordre(s) en cours' : (D.recep ? 'Aucun désordre en cours' : 'Après la réception'), 'désordres, fin de garantie', D.gpaO ? 'gpa' : 'fingpa', !!D.gpaO],
+      planning: [D.plan.size ? n(D.plan.size, 'planning', 'plannings') : 'Pas de planning', 'études et travaux', 'planning', !!D.plan.size],
+      projet: [n(nInt, 'intervenant', 'intervenants') || 'Intervenants à saisir', [p.moa, n((p.lots || []).length, 'lot du marché', 'lots du marché')].filter(Boolean).join(' · ') || 'MOA, lots, entreprises', 'fiche', nInt > 0]
     };
     const LBL = { 'geo|fiches': 'Étude de site', 'planning|plannings': 'Planning', 'estim|estimations': 'Estimation', 'estim|sources': 'Offre (DPGF)', 'estim|articles': 'Article de CCTP', 'docs|produits': 'Produit', 'terramodel|maquettes': 'Maquette 3D' };
-    const act = [...D.recent.map(d => ({ t: d.updatedAt, s: (LBL[d.app + '|' + d.coll] || 'Donnée') + ' : ' + (d.data && (d.data.title || d.data.nom || (d.data.project && d.data.project.name) || d.data.titre) || ''), c: (tabOf(d.app === 'geo' || d.app === 'terramodel' ? 'esq' : d.app === 'planning' ? 'planning' : d.coll === 'sources' ? 'act' : 'pro') || TABS[0]).c })),
+    const what = d => { const x = d.data || {}; if (d.coll === 'sources') return [x.entreprise, x.lot ? 'lot ' + x.lot : '', numA(x.montant) ? eurA(numA(x.montant)) : ''].filter(Boolean).join(', ');
+      return x.title || x.nom || x.name || (x.project && (x.project.title || (x.project.meta && x.project.meta.operation))) || x.titre || x.operation || ''; };
+    const act = [...D.recent.map(d => ({ t: (d.data && (d.data.dateRecue || d.data.date)) || d.updatedAt, s: [LBL[d.app + '|' + d.coll] || 'Donnée', what(d)].filter(Boolean).join(' : '), c: (tabOf(d.app === 'geo' || d.app === 'terramodel' ? 'esq' : d.app === 'planning' ? 'planning' : d.coll === 'sources' ? 'act' : 'pro') || TABS[0]).c })),
       ...D.vis.slice(0, 5).map(v => ({ t: v.date || v.updatedAt, s: `Visite de chantier${v.num ? ' n° ' + v.num : ''}`, c: '#7a4fb0' }))].sort((a, b) => String(b.t).localeCompare(String(a.t))).slice(0, 8);
     body.innerHTML = `<div class="wrap"><div id="siteBand"></div>
       <div class="grid">${TABS.filter(t => t.id !== 'apercu').map(t => { const c = C[t.id]; const i = PHASE_ORDER.indexOf(t.id), ci = PHASE_ORDER.indexOf(curTab);
-        const etat = i < 0 ? '' : ci < 0 ? '' : i < ci ? 'fait' : i === ci ? 'en cours' : '';
-        return `<a class="card pcard${etat === 'en cours' ? ' cur' : etat === 'fait' ? ' done' : ''}" style="--c:${t.c}" href="#/p/${p.id}/${t.id}/${c[2]}"><span class="h"><span class="dot" style="background:${t.c}"></span>${E(t.nom)}${etat ? `<span class="badge${etat === 'en cours' ? ' cur' : ''}" style="margin-left:auto">${etat}</span>` : ''}</span><span class="v">${E(c[0])}</span><span class="d">${E(c[1])}</span></a>`; }).join('')}</div>
+        /* deux informations distinctes : l'avancement de la mission (badge) et ce qui est saisi dans TerraSuite (valeur) */
+        const etat = i < 0 ? '' : ci < 0 ? '' : i < ci ? 'passée' : i === ci ? 'en cours' : '';
+        const vide = etat === 'passée' && !c[3];
+        return `<a class="card pcard${etat === 'en cours' ? ' cur' : etat === 'passée' ? ' done' : ''}" style="--c:${t.c}" href="#/p/${p.id}/${t.id}/${c[2]}"><span class="h"><span class="dot" style="background:${t.c}"></span>${E(t.nom)}${etat ? `<span class="badge${etat === 'en cours' ? ' cur' : ''}" style="margin-left:auto" title="Avancement de la mission">${etat}</span>` : ''}</span><span class="v${vide ? ' none' : ''}">${vide ? 'Rien de saisi ici' : E(c[0])}</span><span class="d">${E(c[1])}</span></a>`; }).join('')}</div>
+      <p class="hint" style="margin:8px 2px 0">Le badge indique l'avancement de la mission ; la ligne en gras, ce qui est saisi dans TerraSuite.</p>
       <div class="grid3" style="margin-top:14px">
         <div class="card"><h2>Activité récente</h2>${act.length ? `<div class="list">${act.map(a => `<div class="li"><span class="dot" style="background:${a.c};margin-top:7px"></span><div><div>${E(a.s)}</div><div class="m">${E(fmtD(a.t) || '')}</div></div></div>`).join('')}</div>` : '<p class="empty">Rien encore sur cet appareil.</p>'}</div>
         <div class="card"><h2>Projet</h2><div class="list">
@@ -503,11 +518,18 @@ const TSApp = (() => {
   /* ---------- nouveau projet ---------- */
   function newProject() {
     const sh = sheet('Nouveau projet', `<div class="grid2"><label class="f">Code<input id="npC" placeholder="ex. CTN" autocomplete="off"></label><label class="f">Nom du projet<input id="npN" autocomplete="off"></label>
-      <label class="f">Phase en cours<select id="npP">${TSP.phaseOptions('ESQ')}</select></label><label class="f">Commune<input id="npV" autocomplete="off"></label></div>`,
+      <label class="f">Phase en cours<select id="npP">${TSP.phaseOptions('ESQ')}</select></label><label class="f">Commune<input id="npV" autocomplete="off"></label></div><p class="ferr" id="npErr" role="alert" hidden></p>`,
       `<button class="btn" data-close>Annuler</button><button class="btn pri" id="npOk">Créer</button>`);
     setTimeout(() => sh.el.querySelector('#npC').focus(), 50);
+    sh.el.querySelectorAll('input').forEach(i => i.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); sh.el.querySelector('#npOk').click(); } }));
     sh.el.querySelector('#npOk').onclick = async () => {
-      const code = sh.el.querySelector('#npC').value.trim(), nom = sh.el.querySelector('#npN').value.trim(); if (!code && !nom) return toast('Donnez au moins un code ou un nom');
+      const code = sh.el.querySelector('#npC').value.trim(), nom = sh.el.querySelector('#npN').value.trim();
+      if (!code && !nom) { /* erreur signalée sur place, au champ concerné */
+        const er = sh.el.querySelector('#npErr'), ins = ['#npC', '#npN'].map(q => sh.el.querySelector(q));
+        er.textContent = 'Donnez au moins un code ou un nom de projet.'; er.hidden = false;
+        ins.forEach(i => { i.setAttribute('aria-invalid', 'true'); i.oninput = () => { ins.forEach(x => x.removeAttribute('aria-invalid')); er.hidden = true; }; });
+        ins[0].focus(); return;
+      }
       const p = await TSP.create({ code, nom, phase: sh.el.querySelector('#npP').value, ville: sh.el.querySelector('#npV').value.trim() });
       sh.close(); await loadProjets(); go('#/p/' + p.id + '/projet/fiche');
     };
@@ -538,6 +560,7 @@ const TSApp = (() => {
     if (r[0] === 'compte') return drawCompte();
     if (r[0] === 'agence') return drawAgence();
     if (r[0] === 'projets') return drawHome();
+    if (r[0] === 'nouveau') { history.replaceState(null, '', '#/projets'); st.route = ['projets']; drawSide(); drawHome(); return newProject(); }
     return drawAccueil();
   }
 
