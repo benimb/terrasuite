@@ -39,6 +39,31 @@ const TSA = (() => {
   const etat = () => { const c = cfg(), p = LS.get('ts-profil', null); return { serveur: !!(c.url && c.key), connecte: !!p, profil: p, pret: !!(p && p.agence && p.cgu) }; };
   async function signIn(email, pw) { const c = await client(); if (!c) throw new Error('serveur TerraSuite non renseigné'); const { error } = await c.auth.signInWithPassword({ email, password: pw }); if (error) throw error; const p = await profil(true); emit(); return p; }
   async function signUp(email, pw) { const c = await client(); if (!c) throw new Error('serveur TerraSuite non renseigné'); const { data, error } = await c.auth.signUp({ email, password: pw }); if (error) throw error; if (!data.session) return { confirmer: true }; const p = await profil(true); emit(); return p; }
+  /* suppression du compte (RGPD art. 17) : photos et plans de l'agence d'abord (droits de la personne), puis fiches, agence, profil et compte côté serveur */
+  async function supprimerCompte(tout, note = () => {}) {
+    const c = await client(), ses = await session(); if (!c || !ses) throw new Error('non connecté');
+    const p = LS.get('ts-profil', null), ag = p && p.agence && p.agence.id;
+    if (tout && ag) {
+      const { data: mb, error: e1 } = await c.from('ts_profils').select('user_id').eq('agence_id', ag); if (e1) throw e1;
+      if ((mb || []).length > 1) throw new Error("L'agence a d'autres membres : décochez la suppression des données de l'agence, ou demandez-leur de quitter l'agence d'abord.");
+      let n = 0;
+      for (;;) {
+        const { data: L, error } = await c.storage.from('tc-blobs').list('', { limit: 100, offset: 0 }); if (error) throw error;
+        const names = (L || []).map(x => x.name).filter(Boolean); if (!names.length) break;
+        const { error: e2 } = await c.storage.from('tc-blobs').remove(names); if (e2) throw e2; n += names.length; note(`Photos et plans supprimés : ${n}…`);
+        if (names.length < 100) break;
+      }
+    }
+    note('Suppression du compte…');
+    const { data, error } = await c.rpc('ts_supprimer_compte', { p_agence: !!tout }); if (error) throw new Error(error.message || 'suppression impossible');
+    try { await c.auth.signOut(); } catch (e) {}
+    LS.set('ts-profil', null); emit(); return data;
+  }
+  async function effacerAppareil() {
+    try { const L = indexedDB.databases ? await indexedDB.databases() : [{ name: 'terrachantier' }, { name: 'terraestim' }]; await Promise.all(L.map(d => d && d.name && new Promise(ok => { const r = indexedDB.deleteDatabase(d.name); r.onsuccess = r.onerror = r.onblocked = () => ok(); }))); } catch (e) {}
+    try { localStorage.clear(); sessionStorage.clear(); } catch (e) {}
+    try { if (window.caches) for (const k of await caches.keys()) await caches.delete(k); } catch (e) {}
+  }
   async function signOut() { const c = await client(); if (c) await c.auth.signOut(); LS.set('ts-profil', null); emit(); }
   async function creerAgence(nom, nomUser) { const c = await client(); const { error } = await c.rpc('ts_creer_agence', { p_nom: nom, p_user: nomUser }); if (error) throw error; const p = await profil(true); emit(); Contrib.soon(2000); return p; }
   async function rejoindre(code, nomUser) { const c = await client(); const { error } = await c.rpc('ts_rejoindre_agence', { p_code: code.trim(), p_user: nomUser }); if (error) throw error; const p = await profil(true); emit(); Contrib.soon(2000); return p; }
@@ -215,7 +240,15 @@ const TSA = (() => {
       <div class="hint">Bibliothèque de l'agence : projets, contacts et chantiers, partagés entre ses membres. Base commune : tout ce que vous saisissez y contribue, anonymisé.</div>
       <div class="hint" id="tsContrib">${L && L.at ? `Dernier envoi à la base commune : ${new Date(L.at).toLocaleString('fr-FR')} (${L.n} élément(s) nouveaux ou modifiés sur ${L.total})` : 'Premier envoi à la base commune en préparation.'}${L && L.err ? ` · <span style="color:var(--warn,#c2410c)">dernier essai interrompu : ${E(L.err)}</span>` : ''}</div>
       <div class="hint" id="tsStats"></div>
-      <div class="row" style="flex-wrap:wrap"><button class="btn" id="tsNow">Envoyer maintenant</button><button class="btn" id="tsSee">Voir ce qui est envoyé</button><button class="btn" id="tsOut">Se déconnecter</button></div><pre id="tsPrev" hidden style="max-height:320px;overflow:auto;font-size:11.5px;white-space:pre-wrap;background:var(--soft,#f4f4f4);padding:8px;border-radius:8px"></pre></div>`;
+      <div class="row" style="flex-wrap:wrap"><button class="btn" id="tsNow">Envoyer maintenant</button><button class="btn" id="tsSee">Voir ce qui est envoyé</button><button class="btn" id="tsOut">Se déconnecter</button></div><pre id="tsPrev" hidden style="max-height:320px;overflow:auto;font-size:11.5px;white-space:pre-wrap;background:var(--soft,#f4f4f4);padding:8px;border-radius:8px"></pre>
+      <details style="margin-top:6px"><summary class="small" style="cursor:pointer;color:var(--warn,#c2410c)">Supprimer mon compte…</summary>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
+          <div class="hint">Votre compte de connexion et votre profil sont supprimés définitivement. Vos contributions à la base commune, déjà anonymes, ne sont plus rattachées à vous.</div>
+          <label class="row small" style="gap:8px;align-items:flex-start;flex-wrap:nowrap"><input type="checkbox" id="tsDelAg" style="margin-top:3px;flex:none"><span style="flex:1 1 0;min-width:0">Supprimer aussi toutes les données de l'agence « ${E(p.agence.nom)} » sur le serveur : projets, contacts, chantiers, photos, plans et contributions à la base commune (possible seulement si vous en êtes le seul membre).</span></label>
+          <label class="row small" style="gap:8px;align-items:flex-start;flex-wrap:nowrap"><input type="checkbox" id="tsDelLoc" style="margin-top:3px;flex:none"><span style="flex:1 1 0;min-width:0">Effacer aussi les données enregistrées sur cet appareil.</span></label>
+          <label class="f">Pour confirmer, tapez votre adresse e-mail<input type="email" id="tsDelMail" autocomplete="off" placeholder="${E(p.email)}"></label>
+          <div class="row"><button class="btn danger" id="tsDel">Supprimer définitivement</button></div>
+        </div></details></div>`;
     el.innerHTML = h + '<div class="hint" id="tsMsg" style="margin-top:6px"></div>';
     const q = id => el.querySelector('#' + id), note = m => { const x = q('tsMsg'); if (x) x.textContent = m; }, re = () => panel(el, opt);
     const run = (b, fn) => b && (b.onclick = async () => { b.disabled = true; try { await fn(); } catch (e) { note(e.message || String(e)); } finally { b.disabled = false; } });
@@ -226,6 +259,15 @@ const TSA = (() => {
     const cgu = () => { if (!q('tsCgu').checked) throw new Error('Cochez l\'acceptation des conditions de la base commune.'); if (!q('tsNom').value.trim()) throw new Error('Indiquez votre nom.'); };
     run(q('tsCreer'), async () => { cgu(); if (!q('tsAg').value.trim()) throw new Error("Indiquez le nom de l'agence."); await creerAgence(q('tsAg').value.trim(), q('tsNom').value.trim()); re(); });
     run(q('tsJoin'), async () => { cgu(); if (!q('tsCode').value.trim()) throw new Error("Indiquez le code d'invitation."); await rejoindre(q('tsCode').value, q('tsNom').value.trim()); re(); });
+    run(q('tsDel'), async () => {
+      if ((q('tsDelMail').value || '').trim().toLowerCase() !== String(p.email || '').toLowerCase()) throw new Error("Tapez votre adresse e-mail exacte pour confirmer la suppression.");
+      const tout = q('tsDelAg').checked, loc = q('tsDelLoc').checked;
+      if (!confirm(tout ? "Supprimer votre compte ET toutes les données de l'agence sur le serveur ? Cette opération est définitive." : 'Supprimer votre compte ? Cette opération est définitive.')) return;
+      const r = await supprimerCompte(tout, m => note(m));
+      if (loc) { note('Effacement des données de cet appareil…'); await effacerAppareil(); }
+      alert('Compte supprimé' + (r && r.agence ? ", avec les données de l'agence" : '') + (loc ? ' ; données de cet appareil effacées.' : '.'));
+      location.reload();
+    });
     run(q('tsNow'), async () => { note('Envoi en cours…'); await Contrib.run(); re(); });
     run(q('tsSee'), async () => { const it = await Contrib.collect(), pr = q('tsPrev'); const by = {}; it.forEach(x => { by[x.genre] = (by[x.genre] || 0) + 1; });
       pr.textContent = Object.entries(by).map(([g, n]) => `${n} ${genres[g] || g}`).join(' · ') + '\n\nExemple (premier élément de chaque genre) :\n\n' + Object.keys(by).map(g => JSON.stringify(it.find(x => x.genre === g), null, 1).slice(0, 1800)).join('\n\n'); pr.hidden = false; });

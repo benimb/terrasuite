@@ -316,6 +316,8 @@ Pour ce qu'un programme ne voit pas (résultat faux, fonction qui manque, libell
 
 **Un collègue voit-il mes projets ?** Oui s'il a rejoint votre agence avec le code d'invitation ; non s'il a créé sa propre agence.
 
+**Comment supprimer mon compte ?** Compte et appareils › Compte TerraSuite › « Supprimer mon compte ». Vous pouvez y effacer aussi les données de l'agence sur le serveur (si vous en êtes le seul membre) et celles de l'appareil. La suppression est définitive. Mentions légales et confidentialité : lien en bas de l'accueil.
+
 **Puis-je travailler sans réseau, sur le chantier ?** Oui. Tout est enregistré sur l'appareil et envoyé au retour du réseau.
 
 **J'ai fait une estimation sans projet. Comment la rattacher ?** Depuis l'application elle-même, en choisissant le projet ; elle apparaît ensuite dans l'onglet de la phase.
