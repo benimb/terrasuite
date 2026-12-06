@@ -144,12 +144,13 @@ const TSX = (() => {
       ['05', 'Plomberie, chauffage', ent('Thermo Services', 'M. Diallo', '01 48 00 00 05'), ['14', '15']]];
     const lots = LOTS.map(([num, nom, e, comp]) => ({ id: u(), num, nom, ent: e, comp: comp.map(c => 'L:' + c) }));
     /* ouvrages de l'estimation PRO, par lot de la nomenclature : désignation, unité, quantité, prix unitaire estimé */
-    const OUV = { '01': [['Curage intérieur complet', 'ens', 1, 9500], ['Démolition de cloisons', 'm²', 140, 38]],
+    const OUV = { '01': [['Curage intérieur complet', 'ens', 1, 9500], ['Dépose de cloisons', 'm²', 140, 14, 'unpmh2c2vtqa']],
       '02': [['Reprise en sous-œuvre du mur mitoyen', 'ml', 12, 1450], ['Ouverture dans mur porteur, linteau acier', 'u', 2, 4800], ['Dallage béton du rez-de-chaussée', 'm²', 70, 115]],
-      '03': [['Renfort de charpente bois', 'ens', 1, 6800]], '04': [['Couverture en tuiles mécaniques', 'm²', 95, 165], ['Zinguerie, gouttières et descentes', 'ml', 40, 85]],
+      '03': [['Renfort de charpente bois', 'ens', 1, 6800]], '04': [['Couverture en tuiles mécaniques', 'm²', 95, 165], ['Descentes d’eaux pluviales en acier', 'ml', 40, 37, 'unwrqver9y09']],
       '07': [['Fenêtres bois double vitrage', 'u', 9, 1650], ['Portes-fenêtres bois', 'u', 3, 2900]],
-      '09': [['Doublages isolants', 'm²', 210, 58], ['Cloisons 72/48', 'm²', 120, 52], ['Faux plafonds en plaques', 'm²', 140, 45]], '13': [['Peinture des murs et plafonds', 'm²', 520, 18]],
-      '14': [['Appareils sanitaires', 'ens', 1, 7800], ['Réseaux eau froide, eau chaude', 'ens', 1, 4200]], '15': [['Pompe à chaleur air / eau', 'u', 1, 13500], ['Radiateurs', 'u', 10, 620]] };
+      '09': [['Doublage isolant collé ou sur ossature, plaque de plâtre', 'm²', 210, 58, 'web4'], ['Cloisons à parement en plaque de plâtre : Type 72/48 mm', 'm²', 120, 52, 'unzwaj65jh3w'], ['Faux-plafond BA13', 'm²', 140, 52, 'c9t2xrgifl12']], '13': [['Peinture sur murs et plafonds', 'm²', 520, 18, 'unzwb5cjeeln']],
+      '14': [['WC suspendu complet (bâti-support, cuvette, plaque)', 'u', 2, 980, 'web5'], ['Lavabo avec robinetterie', 'u', 3, 690, 'web6'], ['Réseaux eau froide, eau chaude', 'ens', 1, 4200]], '15': [['Pompe à chaleur air / eau', 'u', 1, 13500], ['Radiateurs', 'u', 10, 620]] };
+    /* les lignes portant un identifiant sont rattachées aux prestations de la base de prix (fichier de données TerraEstim) */
     const p = await TSP.create({ code: 'EXEMPLE', nom: 'Maison de ville (exemple)', phase: 'DET', ville: VILLE, cp: CP, adresse: ADR, moa: 'M. et Mme Martin', surface: '180', budget: '260000', typeOuvrage: 'Logement individuel', nature: 'Réhabilitation lourde',
       notes: "Projet d'exemple créé pour la prise en main : modifiez-le ou supprimez-le (Fiche et intervenants › Supprimer le projet).", lots,
       intervenants: [{ role: 'MOA', cid: '', nom: 'M. et Mme Martin', contact: 'M. Martin', tel: '06 00 00 00 01', email: '' }, { role: 'BET', cid: '', nom: 'Structures Est', contact: 'Mme Benali, ingénieure structure', tel: '01 48 00 00 10', email: '' }, { role: 'CSPS', cid: '', nom: 'Prévention 93', contact: 'M. Girard', tel: '01 48 00 00 11', email: '' }],
@@ -158,7 +159,7 @@ const TSX = (() => {
     const doc = (app, coll, rid, data) => DB.put('docs', { id: TSLink.docId(app, coll, rid), app, coll, rid, projetId: p.id, chantierId: null, data, h: '', deleted: false });
     const key = 'ex-' + p.id.slice(0, 8);
     /* estimation PRO (TerraEstim) */
-    const lig = Object.entries(OUV).flatMap(([lot, L]) => L.map(([des, unit, qte, pu], i) => ({ id: `${key}-e${lot}${i}`, lot, pid: '', des, unit, qte, pu })));
+    const lig = Object.entries(OUV).flatMap(([lot, L]) => L.map(([des, unit, qte, pu, pid], i) => ({ id: `${key}-e${lot}${i}`, lot, pid: pid || '', des, unit, qte, pu })));
     await doc('estim', 'estimations', key + '-pro', { title: 'Estimation PRO', operation: p.nom, moa: p.moa, phase: 'PRO', mois: mois(-130), surface: 180, surfLabel: 'SDP', aleas: 5, tva: 10, lots: [], lignes: lig, created: Date.now() - 130 * 864e5, projet: p.id });
     /* offres reçues (DPGF remplies) : deux ou trois par lot du marché, ligne à ligne ; la retenue fait le marché */
     const OFF = { '01': [['Bâtir Est', 1.04], ['Maçonnerie Duval', 1.11], ['BTP Rénov', 1.19]], '02': [['Toits de France', 0.97], ['Couvertures Lemaire', 1.09]], '03': [['Fenêtres Martin', 1.02], ['Menuiserie du Parc', 1.14]],
@@ -169,10 +170,10 @@ const TSX = (() => {
       for (const [k, [entreprise, f]] of OFF[l.num].entries()) {
         let n = 0; const lignes = [];
         for (const c of codes) { lignes.push({ kind: 'chap', num: String(++n), des: (DEFAULT_LOTS.find(x => x[0] === c) || [, c])[1], lot: c });
-          OUV[c].forEach(([des, unit, qte, pu], i) => lignes.push({ kind: 'item', num: `${n}.${i + 1}`, des, chap: '', unit, qte, pu: Math.round(pu * f * (1 + ((i * 7 + k * 3) % 5 - 2) / 100) * 100) / 100, pid: '', lot: c })); }
+          OUV[c].forEach(([des, unit, qte, pu, pid], i) => lignes.push({ kind: 'item', num: `${n}.${i + 1}`, des, chap: '', unit, qte, pu: Math.round(pu * f * (1 + ((i * 7 + k * 3) % 5 - 2) / 100) * 100) / 100, pid: pid || '', lot: c })); }
         const montant = Math.round(lignes.reduce((a, x) => a + (x.kind === 'item' ? x.qte * x.pu : 0), 0));
         if (k === 0) mt[l.num] = montant;
-        await doc('estim', 'sources', `${key}-${l.num}-${k + 1}`, { projet: p.id, lot: codes[0], lots: codes.length > 1 ? codes : undefined, entreprise, montant, retenue: k === 0, rang: k + 1, operation: p.nom, moa: p.moa, mois: recue.slice(0, 7), dateRecue: recue, lignes });
+        await doc('estim', 'sources', `${key}-${l.num}-${k + 1}`, { projet: p.id, lot: codes[0], lots: codes.length > 1 ? codes : undefined, entreprise, montant, retenue: k === 0, rang: k + 1, demo: true, operation: p.nom, moa: p.moa, mois: recue.slice(0, 7), dateRecue: recue, lignes });
       }
     }
     const S = TSMod.SD;

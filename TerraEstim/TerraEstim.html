@@ -384,7 +384,7 @@ function migrateLots(D) {
 }
 /* index par défaut de chaque lot (modifiable dans Indices et réglages) */
 const LOT_INDEX = Object.fromEntries(NOMENCLATURE.map(([c, , i]) => [c, i]));
-const APP_VERSION = '0.29';
+const APP_VERSION = '0.29.1';
 const LOTS_DEFAULT = NOMENCLATURE.map(([code, nom]) => ({ code, nom, indice: '' }));
 const SETTINGS_DEFAULT = { lots: LOTS_DEFAULT, stat: 'median', partFixe: 0, retenuesOnly: false, defIndex: 'BT01', tva: 20, aleas: 5, locNorm: true };
 
@@ -639,6 +639,7 @@ function observations() {
   if (st.obsCache) return st.obsCache;
   const m = new Map();
   for (const [sid, s] of st.data.sources) {
+    if (s.demo) continue; // offres du projet exemple : elles n'alimentent pas la base de prix
     for (const l of s.lignes || []) {
       if (!l.pid || !isFinite(l.pu) || l.pu === null) continue;
       if (!m.has(l.pid)) m.set(l.pid, []);

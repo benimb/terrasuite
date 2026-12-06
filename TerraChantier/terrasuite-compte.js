@@ -98,7 +98,10 @@ const TSA = (() => {
     async function collect() {
       const out = [];
       const TP = typeof TSP !== 'undefined' ? TSP : null;
-      const projets = (await idbAll('terrachantier', 'projets')).filter(p => !p.deleted);
+      const tous = (await idbAll('terrachantier', 'projets')).filter(p => !p.deleted);
+      /* le projet exemple (code EXEMPLE) et tout ce qui s'y rattache ne vont jamais dans la base commune */
+      const exIds = new Set(tous.filter(p => p.code === 'EXEMPLE').map(p => p.id)), isEx = id => !!id && exIds.has(id);
+      const projets = tous.filter(p => !exIds.has(p.id));
       const contacts = (await idbAll('terrachantier', 'contacts')).filter(c => !c.deleted);
       const pById = new Map(projets.map(p => [p.id, p]));
       const deptP = p => TP && p ? TP.dept(p) : (p && p.cp ? String(p.cp).slice(0, 2) : '');
@@ -124,14 +127,14 @@ const TSA = (() => {
       /* TerraEstim : DPGF, estimations, CCTP de projet */
       const sources = await teCol('sources'), ests = await teCol('estimations'), arts = await teCol('articles'), sets = await teCol('settings'), prest = await teCol('prestations');
       for (const [id, s] of Object.entries(sources || {})) {
-        if (!s || !Array.isArray(s.lignes)) continue; const p = projOfId(s.projet);
+        if (!s || !Array.isArray(s.lignes) || s.demo || isEx(s.projet)) continue; const p = projOfId(s.projet);
         const sc = scrubKeep(scrubber([...terms, [s.entreprise, '[entreprise]'], [s.moa, "[maître d'ouvrage]"], [s.operation, '[opération]']]));
         const dept = String(s.dept || '').trim() || (p ? deptP(p) : '');
         out.push({ id: cid('dpgf', id), genre: 'dpgf', ...meta(p), dept, loc: TP && TP.LOC[dept] ? TP.LOC[dept][1] : (p ? locP(p) : null), phase: 'Offre', mois: s.mois || '', surface: p ? num(p.surface) : null,
           data: { lot: s.lot || '', lots: s.lots || [], retenue: !!s.retenue, rang: s.rang || '', montant: num(s.montant), lignes: s.lignes.map(l => ({ ...pick(l, ['kind', 'num', 'unit', 'lot']), des: sc(l.des || ''), ...(num(l.qte) !== null ? { qte: num(l.qte) } : {}), ...(num(l.pu) !== null ? { pu: num(l.pu) } : {}) })) } });
       }
       for (const [id, e] of Object.entries(ests || {})) {
-        if (!e || !Array.isArray(e.lignes)) continue; const p = projOfId(e.projet);
+        if (!e || !Array.isArray(e.lignes) || isEx(e.projet)) continue; const p = projOfId(e.projet);
         const sc = scrubKeep(scrubber([...terms, [e.operation, '[opération]'], [e.moa, "[maître d'ouvrage]"]]));
         const lignes = e.lignes.filter(l => l && (l.des || l.pid)).map(l => ({ lot: l.lot || '', des: sc(l.des || (prest[l.pid] ? prest[l.pid].designation : '')), unit: l.unit || (prest[l.pid] ? prest[l.pid].unite : ''), ...(num(l.qte) !== null ? { qte: num(l.qte) } : {}), ...(num(l.pu) !== null ? { pu: num(l.pu) } : {}) }));
         out.push({ id: cid('estimation', id), genre: 'estimation', ...meta(p), phase: e.phase || (p && p.phase) || '', mois: e.mois || '', surface: num(e.surface) ?? (p ? num(p.surface) : null), loc: num(e.loc) ?? (p ? locP(p) : null),
@@ -147,14 +150,14 @@ const TSA = (() => {
       }
       /* TerraPlanning */
       for (const [id, v] of Object.entries(LS.get('tf-plannings', {}) || {})) {
-        const P = v && v.project; if (!P || !Array.isArray(P.tasks)) continue; const p = projOfId(P.projet || (P.meta || {}).projet);
+        const P = v && v.project; if (!P || !Array.isArray(P.tasks) || isEx(P.projet || (P.meta || {}).projet)) continue; const p = projOfId(P.projet || (P.meta || {}).projet);
         const sc = scrubKeep(scrubber([...terms, [P.title, '[opération]'], [(P.meta || {}).operation, '[opération]'], [(P.meta || {}).moa, "[maître d'ouvrage]"]]));
         out.push({ id: cid('planning', id), genre: 'planning', ...meta(p), mois: P.start ? String(P.start).slice(0, 7) : '', data: { kind: P.kind || '', document: sc((P.meta || {}).document || ''), hoursPerDay: P.hoursPerDay, workdays: P.calendar ? P.calendar.workdays : null,
           tasks: P.tasks.filter(t => !t.blank).map(t => ({ uid: t.uid, level: t.level, name: sc(t.name || ''), ...(t.dur ? { dur: t.dur } : {}), ...(t.ms ? { ms: true } : {}), ...(t.preds && t.preds.length ? { preds: t.preds.map(x => pick(x, ['uid', 'type', 'lag'])) } : {}), ...(t.lot ? { lot: t.lot } : {}) })) } });
       }
       /* TerraGeo : études de faisabilité */
       for (const f of LS.get('tg-fiches', []) || []) {
-        if (!f || !f.id || !(f.parcelles || []).length) continue; const p = projOfId(f.projet);
+        if (!f || !f.id || !(f.parcelles || []).length || isEx(f.projet)) continue; const p = projOfId(f.projet);
         const dept = f.insee ? (/^97/.test(f.insee) ? f.insee.slice(0, 3) : f.insee.slice(0, 2)) : (p ? deptP(p) : '');
         const res = f.res || {}, zon = (res.zonage || res.zones || res.gpu || []);
         out.push({ id: cid('faisa', f.id), genre: 'faisa', ...meta(p), dept, loc: TP && TP.LOC[dept] ? TP.LOC[dept][1] : null, mois: f.updated ? new Date(f.updated).toISOString().slice(0, 7) : '',
