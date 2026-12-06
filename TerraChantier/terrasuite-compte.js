@@ -7,6 +7,7 @@
    Fichier autonome, chargé par chaque application depuis ../TerraChantier/terrasuite-compte.js (même dossier que projets-api.js). */
 const TSA = (() => {
   const SRC = (document.currentScript && document.currentScript.src) || '';
+  const LEGAL = (() => { try { return new URL('../aide/legal.html', SRC || location.href).href; } catch (e) { return 'aide/legal.html'; } })();
   const BASE = SRC.replace(/[^/]*$/, '');
   /* serveur central TerraSuite (Supabase) : adresse et clé publique, à renseigner une fois (ou dans le compte) */
   const DEF = { url: 'https://jkfxoapwpsbvporsfwho.supabase.co', key: 'sb_publishable_i70WIqsYN_40tk9N7OJbjA_2q6Fcaic' };
@@ -204,7 +205,7 @@ const TSA = (() => {
     if (p && !p.agence) h += `<div class="card" style="display:flex;flex-direction:column;gap:8px"><b>Votre agence</b><div class="hint">Connecté : ${E(p.email)}. Rattachez votre compte à une agence : créez-la, ou rejoignez-la avec le code d'invitation donné par un de ses membres.</div>
       ${f('tsNom', 'Votre nom', 'text', p.nom || '')}
       <div class="grid2">${f('tsAg', "Nom de l'agence (création)")}${f('tsCode', "Code d'invitation (rejoindre)")}</div>
-      <label class="row small" style="gap:8px;align-items:flex-start"><input type="checkbox" id="tsCgu" style="margin-top:3px"><span>${E(CGU)}</span></label>
+      <label class="row small" style="gap:8px;align-items:flex-start"><input type="checkbox" id="tsCgu" style="margin-top:3px"><span>${E(CGU)} <a href="${E(LEGAL)}#confidentialite" target="_blank" rel="noopener">Politique de confidentialité</a></span></label>
       <div class="row" style="flex-wrap:wrap"><button class="btn pri" id="tsCreer">Créer l'agence</button><button class="btn" id="tsJoin">Rejoindre l'agence</button><button class="btn" id="tsOut">Se déconnecter</button></div></div>`;
     if (p && p.agence) h += `<div class="card" style="display:flex;flex-direction:column;gap:8px"><b>Compte TerraSuite</b>
       <div>${E(p.nom || p.email)} · <span class="muted">${E(p.email)}</span></div><div>Agence : <b>${E(p.agence.nom)}</b>${p.agence.code ? ` · code d'invitation pour vos collègues : <code>${E(p.agence.code)}</code>` : ''}</div>

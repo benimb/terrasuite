@@ -8,7 +8,7 @@ create extension if not exists pgcrypto;
 create table if not exists public.ts_agences (
   id uuid primary key default gen_random_uuid(),
   nom text not null,
-  code_invit text unique not null default upper(substr(md5(gen_random_uuid()::text), 1, 8)),
+  code_invit text unique not null default upper(substr(md5(gen_random_uuid()::text), 1, 12)),
   created_at timestamptz not null default now());
 create table if not exists public.ts_profils (
   user_id uuid primary key references auth.users on delete cascade,
@@ -132,6 +132,14 @@ $$ select coalesce(jsonb_object_agg(genre, n), '{}'::jsonb) from (select genre, 
 
 revoke execute on function public.ts_contribuer(jsonb), public.ts_commun_stats(), public.ts_creer_agence(text, text), public.ts_rejoindre_agence(text, text), public.ts_renommer_agence(text) from anon, public;
 grant execute on function public.ts_contribuer(jsonb), public.ts_commun_stats(), public.ts_creer_agence(text, text), public.ts_rejoindre_agence(text, text), public.ts_renommer_agence(text), public.ts_mon_agence() to authenticated;
+
+-- verrous (audit du 04/12/2026) : un membre ne modifie que son nom ; aucune écriture directe sur les tables gérées par des fonctions
+alter table public.ts_agences alter column code_invit set default upper(substr(md5(gen_random_uuid()::text), 1, 12));
+revoke update on public.ts_profils from anon, authenticated;
+grant update (nom) on public.ts_profils to authenticated;
+revoke insert, update, delete on public.ts_agences, public.ts_commun from anon, authenticated;
+revoke all on public.ts_agences, public.ts_profils, public.ts_commun, public.tc_items from anon;
+revoke execute on function public.ts_mon_agence() from anon;
 
 -- code d'invitation de l'agence des données existantes, le cas échéant
 select nom, code_invit from public.ts_agences where nom = 'Agence (données existantes)';

@@ -7,11 +7,12 @@
    Plus un bouton « Signaler un problème » (TSIncidents.report()), pour ce qu'un programme ne peut pas voir.
    Chaque problème a une signature (application, nature, message ramené à sa forme générale, fichier et ligne) : il n'est compté
    qu'une fois par appareil et par jour, envoyé au serveur central (table ts_incidents, sans donnée personnelle : pas d'e-mail,
-   pas de nom, pas de contenu de projet), puis, côté serveur, transformé en ticket GitHub (benimb/terrasuite, étiquette « incident »)
+   pas de nom, pas de contenu de projet, chemin de la page sans l'identifiant du projet), puis, côté serveur, transformé en ticket GitHub PUBLIC (benimb/terrasuite, étiquette « incident »)
    la première fois qu'il apparaît. Les tickets alimentent la liste des choses à faire. Hors connexion, la file attend sur l'appareil. */
 (function () {
   if (window.TSIncidents) return;
   const SRV = { url: 'https://jkfxoapwpsbvporsfwho.supabase.co', key: 'sb_publishable_i70WIqsYN_40tk9N7OJbjA_2q6Fcaic' };
+  const LEGAL = (() => { try { return new URL('../aide/legal.html', (document.currentScript && document.currentScript.src) || location.href).href; } catch (e) { return 'aide/legal.html'; } })();
   const KL = 'ts-incidents', KQ = 'ts-incidents-file', MAX = 120;
   const ls = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
   const app = () => { const p = location.pathname; const m = /\/(Terra\w+)\//.exec(p) || /\/(Terra\w+)\.html/.exec(p); return m ? m[1] + (/contacts\.html/.test(p) ? '/TerraContacts' : '') : 'TerraSuite'; };
@@ -91,6 +92,7 @@
     const last = ls.get(KL, []).slice(0, 5);
     d.innerHTML = `<form method="dialog"><h3 style="margin:0 0 6px;font-size:17px">Signaler un problème</h3>
       <p style="margin:0 0 10px;color:#666">Ce qui ne marche pas, ce qui est faux ou ce qui manque. Le message arrive sur la liste des choses à faire de TerraSuite, sans votre nom ni le contenu de vos projets.</p>
+      <p style="margin:0 0 10px;color:#8a3a1c"><b>Le message est publié</b> dans la liste publique des problèmes de TerraSuite (GitHub) : n'y mettez ni nom, ni adresse, ni donnée de projet. <a href="${LEGAL}#confidentialite" target="_blank" rel="noopener" style="color:inherit">En savoir plus</a></p>
       <textarea name="t" rows="5" required style="width:100%;box-sizing:border-box;font:inherit;padding:8px;border:1px solid #bbb;border-radius:8px" placeholder="Ex. : dans TerraDocs, le lien « Fiche technique » du produit X ne mène nulle part"></textarea>
       ${last.length ? `<label style="display:flex;gap:6px;margin:8px 0;color:#555"><input type="checkbox" name="j" checked> Joindre les ${last.length} derniers problèmes relevés sur cet appareil</label>` : ''}
       <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px"><button value="non" type="button" data-x style="padding:7px 14px;border-radius:8px;border:1px solid #bbb;background:#fff;cursor:pointer">Annuler</button><button value="ok" style="padding:7px 14px;border-radius:8px;border:0;background:#b5532f;color:#fff;cursor:pointer">Envoyer</button></div></form>`;

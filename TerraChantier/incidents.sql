@@ -39,13 +39,13 @@ alter table public.ts_incident_groupes enable row level security; -- aucune lect
 
 create or replace function public.ts_incident_ticket(g public.ts_incident_groupes, extra text, page text, ua text)
 returns void language plpgsql security definer set search_path = public, extensions as $$
-declare tok text; recent int;
+declare tok text; h int; j int;
 begin
   select decrypted_secret into tok from vault.decrypted_secrets where name = 'github_token' limit 1;
   if tok is null then return; end if;
-  -- garde-fou : 30 tickets au plus par heure (une boucle d'erreurs ne doit pas inonder la liste)
-  select count(*) into recent from public.ts_incident_groupes where ticket_envoye and premier > now() - interval '1 hour';
-  if recent >= 30 then return; end if;
+  select count(*) filter (where premier > now() - interval '1 hour'), count(*) filter (where premier > now() - interval '1 day')
+    into h, j from public.ts_incident_groupes where ticket_envoye;
+  if h >= 15 or j >= 60 then return; end if;
   perform net.http_post(
     url := 'https://api.github.com/repos/benimb/terrasuite/issues',
     headers := jsonb_build_object('Authorization', 'Bearer ' || tok, 'Accept', 'application/vnd.github+json', 'User-Agent', 'terrasuite-incidents'),
@@ -83,5 +83,19 @@ end $$;
 drop trigger if exists ts_incidents_regroupe on public.ts_incidents;
 create trigger ts_incidents_regroupe after insert on public.ts_incidents for each row execute function public.ts_incident_regroupe();
 
--- ménage : les envois bruts de plus de 90 jours (les groupes restent)
+-- verrous : les fonctions internes ne s'appellent pas de l'extérieur ; plafond de 600 envois par heure
+revoke execute on function public.ts_incident_ticket(public.ts_incident_groupes, text, text, text) from public, anon, authenticated;
+revoke execute on function public.ts_incident_regroupe() from public, anon, authenticated;
+revoke all on public.ts_incident_groupes from anon, authenticated;
+revoke select, update, delete on public.ts_incidents from anon, authenticated;
+create or replace function public.ts_incident_plafond() returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  if (select count(*) from public.ts_incidents where cree > now() - interval '1 hour') >= 600 then return null; end if;
+  return new;
+end $$;
+revoke execute on function public.ts_incident_plafond() from public, anon, authenticated;
+drop trigger if exists ts_incidents_plafond on public.ts_incidents;
+create trigger ts_incidents_plafond before insert on public.ts_incidents for each row execute function public.ts_incident_plafond();
+
+-- ménage : les envois bruts de plus de 90 jours (les groupes restent) ; voir securite.sql (pg_cron)
 -- select cron.schedule('ts-incidents-menage', '0 4 * * *', $$delete from public.ts_incidents where cree < now() - interval '90 days'$$);

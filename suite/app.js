@@ -3,7 +3,7 @@
    plus le planning et la fiche, transversaux. Les modules existants (TerraGeo, TerraEstim, TerraPlanning, TerraChantier,
    TerraDocs, TerraContacts, TerraModel) s'ouvrent dans l'onglet, sur le projet ; leurs données sont synchronisées par ts-link.js et sync.js.
    Les bibliothèques communes à tous les projets (catalogue des produits, base de prix, articles de CCTP, contacts, veille AO) sont à part. */
-const TS_VERSION = '0.11.0';
+const TS_VERSION = '0.11.1';
 const TSApp = (() => {
   const SVG = {
     back: '<path d="M15 18l-6-6 6-6"/>', plus: '<path d="M12 5v14M5 12h14"/>', cam: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
@@ -230,7 +230,7 @@ const TSApp = (() => {
         <button class="choice" id="newP3"><span class="ci">${HOUSE(true)}</span><span class="ct">Créer un projet</span><span class="cd">Code, nom, phase : le reste se complète au fil des phases</span></button>`}
       </div>
       ${act.length ? '' : '<div id="homeX" class="homex" style="margin-top:22px"></div>'}
-      <div class="hlinks">${act.length ? '<a href="#/semaine">Cette semaine</a>' : '<a href="#/a">Toutes les applications seules</a>'}${!et.pret ? '<a href="#/compte" title="Sans compte, les projets restent sur cet appareil">Se connecter</a>' : ''}<a href="#/agence">${ag ? "Profil de l'agence" : "Renseigner le profil de l'agence"}</a><a href="#/b">Bibliothèques</a><a href="#/compte">Compte et appareils</a><a href="aide/index.html" target="_blank" rel="noopener">Aide</a></div>
+      <div class="hlinks">${act.length ? '<a href="#/semaine">Cette semaine</a>' : '<a href="#/a">Toutes les applications seules</a>'}${!et.pret ? '<a href="#/compte" title="Sans compte, les projets restent sur cet appareil">Se connecter</a>' : ''}<a href="#/agence">${ag ? "Profil de l'agence" : "Renseigner le profil de l'agence"}</a><a href="#/b">Bibliothèques</a><a href="#/compte">Compte et appareils</a><a href="aide/index.html" target="_blank" rel="noopener">Aide</a><a href="aide/legal.html" target="_blank" rel="noopener">Mentions légales et confidentialité</a></div>
     </div></div>`;
     document.getElementById('newP3').onclick = newProject;
     const exP = document.getElementById('exP');
@@ -501,7 +501,8 @@ const TSApp = (() => {
       <div class="body"><div class="wrap" style="max-width:860px;display:flex;flex-direction:column;gap:14px">
         <div class="card note"><div><b>Profil de l'agence</b><div class="muted">Nom, adresse, logo, architectes : en tête des CR, des PV et des documents.</div></div><a class="btn" href="#/agence">Compléter ou corriger</a></div>
         <div id="tsaBox"></div>
-        <div class="card"><h2>Problèmes relevés</h2><p class="muted" style="margin:0 0 10px">Les erreurs du logiciel, les fichiers ou services qui ne répondent pas et les liens morts sont relevés d'eux-mêmes et envoyés, sans donnée personnelle, sur la liste des choses à faire de TerraSuite. Pour ce qu'un programme ne voit pas, signalez-le.</p><div id="incList"></div><div class="row" style="margin-top:10px"><button class="btn pri" data-report>Signaler un problème</button></div></div>
+        <div class="card"><h2>Problèmes relevés</h2><p class="muted" style="margin:0 0 10px">Les erreurs du logiciel, les fichiers ou services qui ne répondent pas et les liens morts sont relevés d'eux-mêmes et envoyés, sans donnée personnelle, sur la liste publique des problèmes de TerraSuite (<a href="aide/legal.html#confidentialite" target="_blank" rel="noopener">confidentialité</a>). Pour ce qu'un programme ne voit pas, signalez-le.</p><div id="incList"></div><div class="row" style="margin-top:10px"><button class="btn pri" data-report>Signaler un problème</button></div></div>
+        <div class="card note"><div><b>Bandeaux d'aide</b><div class="muted" id="aideSt">${LS.get('ts-aide-off', false) ? "Masqués : le bouton (i) de chaque rubrique les ouvre à la demande." : "Ils s'ouvrent à la première visite de chaque rubrique."}</div></div><button class="btn" id="aideRe">Réafficher toute l'aide</button></div>
         <div class="card"><h2>Synchronisation</h2><p class="muted" style="margin:0 0 10px" id="syMsg"></p><div class="row"><button class="btn pri" id="syNow">Synchroniser maintenant</button></div>
           <p class="hint" style="margin:10px 0 0">Projets, estimations, DPGF, CCTP, plannings, études de site, produits, contacts, chantiers et photos sont enregistrés sur cet appareil et sur le serveur de l'agence. Hors réseau, tout reste utilisable ; l'envoi reprend au retour du réseau.</p></div>
         <div class="card"><h2>Installer TerraSuite sur cet appareil</h2><p class="muted" style="margin:0 0 10px">Une seule application pour le PC, la tablette et le téléphone, à la même adresse : ${E(location.origin + location.pathname)}</p>
@@ -509,6 +510,7 @@ const TSApp = (() => {
       </div></div>`;
     try { TSA.panel(document.getElementById('tsaBox')); } catch (e) { document.getElementById('tsaBox').innerHTML = '<div class="card">Compte indisponible : ' + E(e.message) + '</div>'; }
     const m = () => { const s = Sync.state(); const el = document.getElementById('syMsg'); if (el) el.textContent = s.msg; }; m();
+    document.getElementById('aideRe').onclick = () => { try { Object.keys(localStorage).filter(k => k.startsWith('ts-aide-vue-')).forEach(k => localStorage.removeItem(k)); } catch (e) {} LS.set('ts-aide-off', false); document.getElementById('aideSt').textContent = "Ils s'ouvrent à nouveau à la première visite de chaque rubrique."; toast('Aide réaffichée'); };
     document.getElementById('syNow').onclick = async () => { await Sync.run(); m(); paintSync(); };
     { const il = document.getElementById('incList'), L = typeof TSIncidents !== 'undefined' ? TSIncidents.list() : [], NAT = { erreur: 'Erreur du logiciel', fichier: 'Fichier manquant', service: 'Service injoignable', lien: 'Lien mort', signalement: 'Signalé' };
       if (il) il.innerHTML = L.length ? `<div class="tscroll"><table class="t"><thead><tr><th>Nature</th><th>Application</th><th>Problème</th><th style="text-align:right">Fois</th></tr></thead><tbody>${L.slice(0, 20).map(x => `<tr><td>${E(NAT[x.kind] || x.kind)}</td><td>${E(x.app)}</td><td>${E(x.message)}</td><td style="text-align:right">${x.n}</td></tr>`).join('')}</tbody></table></div>` : '<p class="hint" style="margin:0">Aucun problème relevé sur cet appareil.</p>'; }
