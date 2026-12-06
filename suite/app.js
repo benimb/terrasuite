@@ -3,7 +3,7 @@
    plus le planning et la fiche, transversaux. Les modules existants (TerraGeo, TerraEstim, TerraPlanning, TerraChantier,
    TerraDocs, TerraContacts, TerraModel) s'ouvrent dans l'onglet, sur le projet ; leurs données sont synchronisées par ts-link.js et sync.js.
    Les bibliothèques communes à tous les projets (catalogue des produits, base de prix, articles de CCTP, contacts, veille AO) sont à part. */
-const TS_VERSION = '0.12.0';
+const TS_VERSION = '0.12.1';
 const TSApp = (() => {
   const SVG = {
     back: '<path d="M15 18l-6-6 6-6"/>', plus: '<path d="M12 5v14M5 12h14"/>', cam: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
@@ -288,7 +288,7 @@ const TSApp = (() => {
     const crumb = ov ? '' : `<span class="crumb"><span class="sep">›</span>${E(tab.nom)}${tab.subs.length > 1 ? `<span class="sep">›</span>${E(sub[1])}` : ''}</span>`;
     $m().innerHTML = `<div class="phead${ov ? '' : ' slim'}" style="--c:${tab.c}"><div class="t"><a class="btn icon back" href="#/projets" aria-label="Projets">${ico('back')}</a><div class="ttl">${ov ? `<div class="k">Projet${statut ? ' · ' + E(statut) : ''}${p.phase ? ' · phase ' + E(p.phase) : ''}</div>` : ''}<h1><span class="pn"><span class="cd">${E(p.code || '—')}</span><span class="nm"> · ${E(p.nom || 'Projet sans nom')}</span></span>${crumb}</h1>${ov ? `<div class="w">${E([p.adresse, [p.cp, p.ville].filter(Boolean).join(' ')].filter(Boolean).join(', ') || 'Adresse à renseigner dans la fiche')}</div>` : ''}</div>
         <div class="acts">${url ? '<span class="fundo" id="fTools"></span>' : ''}${ov ? '' : `<button class="btn icon" id="pInfo" title="À quoi sert cette rubrique ?" aria-label="À quoi sert cette rubrique ?" aria-expanded="false">${ICO_INFO}</button>`}${url ? `<a class="btn icon wide" href="${E(url)}" target="_blank" rel="noopener" title="Ouvrir en plein écran, dans un nouvel onglet" aria-label="Plein écran">${ico('ext')}</a><button class="btn icon wide" id="reF" title="Recharger" aria-label="Recharger">${ico('reload')}</button>` : ''}${PHASE_ORDER.indexOf(curTab) >= PHASE_ORDER.indexOf('chantier') ? `<a class="btn visit" href="#/p/${p.id}/chantier/chantier" title="Visite de chantier">${ico('cam')}<span class="wide">Visite de chantier</span></a>` : ''}</div></div>
-      <div class="mnav"><label class="phsel" style="--c:${tab.c}"><span class="dot" style="background:${tab.c}"></span><select id="phSel" aria-label="Rubrique du projet">${og}</select></label>${ov ? '' : `<button class="btn icon minfo" id="pInfo2" aria-label="À quoi sert cette rubrique ?" aria-expanded="false">${ICO_INFO}</button>`}</div></div><div class="pintro" id="pIntro" hidden></div><div class="body" id="pbody"></div>`;
+      <div class="mnav"><label class="phsel" style="--c:${tab.c}"><span class="dot" style="background:${tab.c}"></span><select id="phSel" aria-label="Rubrique du projet">${og}</select></label>${url ? '<span class="fundo"></span>' : ''}${ov ? '' : `<button class="btn icon minfo" id="pInfo2" aria-label="À quoi sert cette rubrique ?" aria-expanded="false">${ICO_INFO}</button>`}</div></div><div class="pintro" id="pIntro" hidden></div><div class="body" id="pbody"></div>`;
     document.getElementById('phSel').onchange = e => go(`#/p/${p.id}/${e.target.value}`);
     const body = document.getElementById('pbody');
     introBar(sub, tab);
@@ -336,22 +336,34 @@ const TSApp = (() => {
      (le module, de même origine, garde son historique ; ses propres boutons ne s'affichent pas dans la suite) */
   window.TS_SUITE = true;
   function frameTools(f) {
-    const box = document.getElementById('fTools'); if (!box || !f) return;
+    if (!f || !document.querySelector('.fundo')) return;
     const hook = () => {
-      if (!box.isConnected) return; let w = null; try { w = f.contentWindow; } catch (e) {}
+      const boxes = [...document.querySelectorAll('.fundo')]; if (!boxes.length) return; let w = null; try { w = f.contentWindow; } catch (e) {}
+      if (!f.isConnected) return;
       const U = w && w.TSUndo, set = w && typeof w.tsSettings === 'function';
-      box.innerHTML = (U ? `<button class="btn icon" data-fu="u" aria-label="Annuler">↶</button><button class="btn icon" data-fu="r" aria-label="Rétablir">↷</button>` : '') + (set ? `<button class="btn icon" data-fu="s" title="Réglages du module" aria-label="Réglages">${ICO_GEAR}</button>` : '');
-      const bu = box.querySelector('[data-fu=u]'), br = box.querySelector('[data-fu=r]'), bs = box.querySelector('[data-fu=s]');
-      if (bs) bs.onclick = () => w.tsSettings();
-      if (!U) return;
-      bu.onclick = () => U.undo(); br.onclick = () => U.redo();
-      const paint = () => { if (!bu.isConnected) return; const n = U.size; bu.disabled = !n; bu.title = n ? `Annuler (Ctrl+Z) · ${n} opération(s) en mémoire` : 'Rien à annuler'; br.disabled = !U.rsize; br.title = U.rsize ? 'Rétablir (Ctrl+Y)' : 'Rien à rétablir'; };
+      const btns = [];
+      for (const box of boxes) {
+        box.innerHTML = (U ? `<button class="btn icon" data-fu="u" aria-label="Annuler">↶</button><button class="btn icon" data-fu="r" aria-label="Rétablir">↷</button>` : '') + (set ? `<button class="btn icon" data-fu="s" title="Réglages du module" aria-label="Réglages">${ICO_GEAR}</button>` : '');
+        const bs = box.querySelector('[data-fu=s]'); if (bs) bs.onclick = () => w.tsSettings();
+        if (U) { const bu = box.querySelector('[data-fu=u]'), br = box.querySelector('[data-fu=r]'); bu.onclick = () => U.undo(); br.onclick = () => U.redo(); btns.push([bu, br]); }
+      }
+      if (!U) { st.fPaint = null; st.fUndo = null; return; }
+      const paint = () => btns.forEach(([bu, br]) => { const n = U.size; bu.disabled = !n; bu.title = n ? `Annuler (Ctrl+Z) · ${n} opération(s) en mémoire` : 'Rien à annuler'; br.disabled = !U.rsize; br.title = U.rsize ? 'Rétablir (Ctrl+Y)' : 'Rien à rétablir'; });
       if (!f._tsSub) { f._tsSub = true; U.onChange(() => { if (st.fPaint) st.fPaint(); }); }
-      st.fPaint = paint; paint();
+      st.fPaint = paint; st.fUndo = U; paint();
     };
     let ready = false; try { ready = f.contentDocument && f.contentDocument.readyState === 'complete' && f.contentWindow.location.href !== 'about:blank'; } catch (e) {}
     if (ready) hook(); f.addEventListener('load', hook);
   }
+  /* Ctrl+Z, Ctrl+Y hors du cadre (en-tête, colonne) : annulent dans le module ouvert */
+  document.addEventListener('keydown', ev => {
+    const U = st.fUndo; if (!U || !(ev.ctrlKey || ev.metaKey) || ev.altKey) return; const t = ev.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    if (!document.querySelector('.fundo button')) return;
+    const k = ev.key.toLowerCase();
+    if (k === 'z' && !ev.shiftKey) { ev.preventDefault(); U.undo(); } else if (k === 'y' || (k === 'z' && ev.shiftKey)) { ev.preventDefault(); U.redo(); }
+  });
+
 
   /* résumé de la maquette 3D : surfaces horizontales (planchers, toitures), verticales (façades), volume */
   const NFm = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 });
