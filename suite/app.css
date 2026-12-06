@@ -401,3 +401,4 @@ tfoot td{border-top:2px solid var(--line)}
 .side-f{flex-wrap:wrap;row-gap:6px}.side-f .sync span{white-space:normal;overflow:visible}
 .pintro .pacts{display:flex;gap:6px;flex-wrap:wrap;flex:none}
 @media (max-width:700px){.pintro{flex-wrap:wrap}.pintro .tx{flex:1 1 calc(100% - 40px)}.pintro .pacts{flex:1 1 100%;justify-content:flex-end}}
+.fundo{display:inline-flex;gap:4px;align-items:center}.fundo:empty{display:none}.fundo .btn{font-size:17px}.fundo .btn:disabled{opacity:.35;cursor:default}

@@ -35,7 +35,9 @@ const TSUndo = (() => {
   const field = t => t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
   /* boutons ↶ ↷ placés dans el (avant before) */
   function buttons(el, { cls = 'btn', before = null } = {}) {
-    if (!el) return; if (!document.getElementById('ts-undo-css')) { const c = document.createElement('style'); c.id = 'ts-undo-css'; c.textContent = '.ts-undo button{font-size:17px;line-height:1}.ts-undo button:disabled{opacity:.35;cursor:default}'; document.head.appendChild(c); }
+    if (!el) return;
+    /* ouvert dans TerraSuite : les boutons sont dans l'en-tête de la suite, une seule barre par écran */
+    try { if (window.self !== window.top && window.parent.TS_SUITE) return null; } catch (e) {} if (!document.getElementById('ts-undo-css')) { const c = document.createElement('style'); c.id = 'ts-undo-css'; c.textContent = '.ts-undo button{font-size:17px;line-height:1}.ts-undo button:disabled{opacity:.35;cursor:default}'; document.head.appendChild(c); }
     const w = document.createElement('span'); w.className = 'ts-undo'; w.style.cssText = 'display:inline-flex;gap:4px;align-items:center';
     w.innerHTML = `<button type="button" class="${cls}" data-u="u" aria-label="Annuler">↶</button><button type="button" class="${cls}" data-u="r" aria-label="Rétablir">↷</button>`;
     el.insertBefore(w, before); const [bu, br] = w.querySelectorAll('button');
@@ -51,6 +53,6 @@ const TSUndo = (() => {
       if (k === 'z' && !ev.shiftKey) { ev.preventDefault(); undo(); } else if (k === 'y' || (k === 'z' && ev.shiftKey)) { ev.preventDefault(); redo(); }
     });
   }
-  return { init, record, undo, redo, buttons, onChange: f => subs.push(f), get busy() { return busy; }, get size() { return U.length; }, LIMIT };
+  return { init, record, undo, redo, buttons, onChange: f => subs.push(f), get busy() { return busy; }, get size() { return U.length; }, get rsize() { return R.length; }, LIMIT };
 })();
 if (typeof window !== 'undefined') window.TSUndo = TSUndo;

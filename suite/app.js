@@ -3,7 +3,7 @@
    plus le planning et la fiche, transversaux. Les modules existants (TerraGeo, TerraEstim, TerraPlanning, TerraChantier,
    TerraDocs, TerraContacts, TerraModel) s'ouvrent dans l'onglet, sur le projet ; leurs données sont synchronisées par ts-link.js et sync.js.
    Les bibliothèques communes à tous les projets (catalogue des produits, base de prix, articles de CCTP, contacts, veille AO) sont à part. */
-const TS_VERSION = '0.11.5';
+const TS_VERSION = '0.12.0';
 const TSApp = (() => {
   const SVG = {
     back: '<path d="M15 18l-6-6 6-6"/>', plus: '<path d="M12 5v14M5 12h14"/>', cam: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
@@ -50,6 +50,7 @@ const TSApp = (() => {
     fingpa: ['Fin de GPA', 'Courrier de fin de garantie de parfait achèvement, libération des retenues de garantie.']
   };
   /* aide courte de chaque rubrique : affichée à la première visite, puis par le bouton ⓘ de l'en-tête */
+  const ICO_GEAR = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
   const ICO_INFO = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>';
   const HELPS = {
     prog: "Locaux et surfaces utiles par bâtiment et niveau, saisis ou importés d'une analyse ; comparés en direct à la maquette 3D.",
@@ -286,13 +287,13 @@ const TSApp = (() => {
     const ov = tab.id === 'apercu';
     const crumb = ov ? '' : `<span class="crumb"><span class="sep">›</span>${E(tab.nom)}${tab.subs.length > 1 ? `<span class="sep">›</span>${E(sub[1])}` : ''}</span>`;
     $m().innerHTML = `<div class="phead${ov ? '' : ' slim'}" style="--c:${tab.c}"><div class="t"><a class="btn icon back" href="#/projets" aria-label="Projets">${ico('back')}</a><div class="ttl">${ov ? `<div class="k">Projet${statut ? ' · ' + E(statut) : ''}${p.phase ? ' · phase ' + E(p.phase) : ''}</div>` : ''}<h1><span class="pn"><span class="cd">${E(p.code || '—')}</span><span class="nm"> · ${E(p.nom || 'Projet sans nom')}</span></span>${crumb}</h1>${ov ? `<div class="w">${E([p.adresse, [p.cp, p.ville].filter(Boolean).join(' ')].filter(Boolean).join(', ') || 'Adresse à renseigner dans la fiche')}</div>` : ''}</div>
-        <div class="acts">${ov ? '' : `<button class="btn icon" id="pInfo" title="À quoi sert cette rubrique ?" aria-label="À quoi sert cette rubrique ?" aria-expanded="false">${ICO_INFO}</button>`}${url ? `<a class="btn icon wide" href="${E(url)}" target="_blank" rel="noopener" title="Ouvrir en plein écran, dans un nouvel onglet" aria-label="Plein écran">${ico('ext')}</a><button class="btn icon wide" id="reF" title="Recharger" aria-label="Recharger">${ico('reload')}</button>` : ''}${PHASE_ORDER.indexOf(curTab) >= PHASE_ORDER.indexOf('chantier') ? `<a class="btn visit" href="#/p/${p.id}/chantier/chantier" title="Visite de chantier">${ico('cam')}<span class="wide">Visite de chantier</span></a>` : ''}</div></div>
+        <div class="acts">${url ? '<span class="fundo" id="fTools"></span>' : ''}${ov ? '' : `<button class="btn icon" id="pInfo" title="À quoi sert cette rubrique ?" aria-label="À quoi sert cette rubrique ?" aria-expanded="false">${ICO_INFO}</button>`}${url ? `<a class="btn icon wide" href="${E(url)}" target="_blank" rel="noopener" title="Ouvrir en plein écran, dans un nouvel onglet" aria-label="Plein écran">${ico('ext')}</a><button class="btn icon wide" id="reF" title="Recharger" aria-label="Recharger">${ico('reload')}</button>` : ''}${PHASE_ORDER.indexOf(curTab) >= PHASE_ORDER.indexOf('chantier') ? `<a class="btn visit" href="#/p/${p.id}/chantier/chantier" title="Visite de chantier">${ico('cam')}<span class="wide">Visite de chantier</span></a>` : ''}</div></div>
       <div class="mnav"><label class="phsel" style="--c:${tab.c}"><span class="dot" style="background:${tab.c}"></span><select id="phSel" aria-label="Rubrique du projet">${og}</select></label>${ov ? '' : `<button class="btn icon minfo" id="pInfo2" aria-label="À quoi sert cette rubrique ?" aria-expanded="false">${ICO_INFO}</button>`}</div></div><div class="pintro" id="pIntro" hidden></div><div class="body" id="pbody"></div>`;
     document.getElementById('phSel').onchange = e => go(`#/p/${p.id}/${e.target.value}`);
     const body = document.getElementById('pbody');
     introBar(sub, tab);
     st.imm = IMMERSIVE.has(sub[0]); setImm(false);
-    if (sub[2] === 'frame') { body.className = 'body frame'; mountFrame(body, url, sub[4]); const rf = document.getElementById('reF'); if (rf) rf.onclick = () => { st.frames.delete(url); mountFrame(body, url, sub[4], true); }; return; }
+    if (sub[2] === 'frame') { body.className = 'body frame'; frameTools(mountFrame(body, url, sub[4])); const rf = document.getElementById('reF'); if (rf) rf.onclick = () => { st.frames.delete(url); frameTools(mountFrame(body, url, sub[4], true)); }; return; }
     if (sub[2] === 'soon') { const s = SOON[sub[0]] || [sub[1], '']; body.innerHTML = `<div class="card soonbox"><div class="hint">Prévu dans une prochaine version</div><h2 style="margin-top:4px">${E(s[0])}</h2><p class="muted">${E(s[1])}</p></div>`; return; }
     if (typeof TSMod !== 'undefined' && TSMod.MODS[sub[0]]) return TSMod.MODS[sub[0]](p, body);
     if (sub[0] === 'apercu') return drawOverview(p, body, curTab);
@@ -329,6 +330,27 @@ const TSApp = (() => {
       while (st.frames.size > 4) { const k = st.frames.keys().next().value; st.frames.get(k).remove(); st.frames.delete(k); }
     } else { st.frames.delete(url); st.frames.set(url, f); if (click) clickIn(f, click); }
     body.appendChild(f);
+    return f;
+  }
+  /* une seule barre par écran : annuler, rétablir et réglages du module affichés dans l'en-tête de la suite
+     (le module, de même origine, garde son historique ; ses propres boutons ne s'affichent pas dans la suite) */
+  window.TS_SUITE = true;
+  function frameTools(f) {
+    const box = document.getElementById('fTools'); if (!box || !f) return;
+    const hook = () => {
+      if (!box.isConnected) return; let w = null; try { w = f.contentWindow; } catch (e) {}
+      const U = w && w.TSUndo, set = w && typeof w.tsSettings === 'function';
+      box.innerHTML = (U ? `<button class="btn icon" data-fu="u" aria-label="Annuler">↶</button><button class="btn icon" data-fu="r" aria-label="Rétablir">↷</button>` : '') + (set ? `<button class="btn icon" data-fu="s" title="Réglages du module" aria-label="Réglages">${ICO_GEAR}</button>` : '');
+      const bu = box.querySelector('[data-fu=u]'), br = box.querySelector('[data-fu=r]'), bs = box.querySelector('[data-fu=s]');
+      if (bs) bs.onclick = () => w.tsSettings();
+      if (!U) return;
+      bu.onclick = () => U.undo(); br.onclick = () => U.redo();
+      const paint = () => { if (!bu.isConnected) return; const n = U.size; bu.disabled = !n; bu.title = n ? `Annuler (Ctrl+Z) · ${n} opération(s) en mémoire` : 'Rien à annuler'; br.disabled = !U.rsize; br.title = U.rsize ? 'Rétablir (Ctrl+Y)' : 'Rien à rétablir'; };
+      if (!f._tsSub) { f._tsSub = true; U.onChange(() => { if (st.fPaint) st.fPaint(); }); }
+      st.fPaint = paint; paint();
+    };
+    let ready = false; try { ready = f.contentDocument && f.contentDocument.readyState === 'complete' && f.contentWindow.location.href !== 'about:blank'; } catch (e) {}
+    if (ready) hook(); f.addEventListener('load', hook);
   }
 
   /* résumé de la maquette 3D : surfaces horizontales (planchers, toitures), verticales (façades), volume */

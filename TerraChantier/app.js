@@ -1,5 +1,5 @@
 /* TerraChantier : comptes-rendus de chantier, OPR et photos localisées sur plan */
-const APP_VERSION = '0.15.2';
+const APP_VERSION = '0.16';
 /* outils communs ($, esc, dates, ICON, ROLES, sheet, toast…) : common.js ; carnet de contacts : carnet.js */
 const intervenants = () => ((S.ch && S.ch.entreprises) || []).map(e => (e.role ? e : Object.assign(e, { role: 'ENT' }))).slice().sort((a, b) => roleRank(a.role) - roleRank(b.role) || (a.nom || '').localeCompare(b.nom || ''));
 /* mode terrain (téléphone) : prise de vues, CR, réserves ; la préparation (chantiers, plans, intervenants, lots) se fait dans la version complète */
@@ -54,6 +54,7 @@ async function render() {
   }
   S.ch = null; S._fresh = false; await viewHome(app);
   if (r[0] === 'projet' && r[1]) { const sub = ['photos', 'visites', 'reserves', 'plans', 'fiche'].includes(r[2]) ? r[2] : '';
+    window.__tsGrp = sub === 'reserves' ? 'opr' : 'chantier';
     const ch = (await DB.all('chantiers')).filter(c => c.projetId === r[1]).sort((a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || ''))[0]; if (ch) { location.replace('#/c/' + ch.id + (sub ? '/' + sub : '')); return; }
     /* dans TerraSuite : le chantier fait partie du projet ; il est créé d'office, sans étape, avec le nom, l'adresse, le maître d'ouvrage et les lots du projet */
     if (window.self !== window.top) { editChantier(null, r[1], { auto: true, tab: sub || 'plans' }); return; }
@@ -61,8 +62,9 @@ async function render() {
   if (r[0] === 'nouveau') { const pid = r[1] || ''; history.replaceState(null, '', '#/'); editChantier(null, pid); }
 }
 window.addEventListener('hashchange', render);
-const topBar = (title, sub, { back, extra = '' } = {}) => `<div class="top">${back ? `<a class="icon-btn" href="${back}" aria-label="Retour">${ICON.back}</a>` : suiteBtn()}<h1>${title}${sub ? `<small>${esc(sub)}</small>` : ''}</h1>${extra}<span class="sync" id="syncSt" title="Synchronisation"><i></i></span><button class="icon-btn" id="bSet" aria-label="Réglages">${ICON.gear}</button></div>`;
-function bindTop(app) { const b = $('#bSet', app); if (b) b.onclick = settingsSheet; const t = $('.top', app); if (t && typeof TSUndo !== 'undefined' && !t.querySelector('.ts-undo')) TSUndo.buttons(t, { cls: 'icon-btn', before: $('#syncSt', app) }); Sync.paint(); }
+const topBar = (title, sub, { back, extra = '' } = {}) => `<div class="top">${back ? `<a class="icon-btn" href="${back}" aria-label="Retour">${ICON.back}</a>` : suiteBtn()}<h1>${title}${sub ? `<small>${esc(sub)}</small>` : ''}</h1>${extra}${window.self !== window.top ? '' : `<span class="sync" id="syncSt" title="Synchronisation"><i></i></span><button class="icon-btn" id="bSet" aria-label="Réglages">${ICON.gear}</button>`}</div>`;
+function bindTop(app) { const b = $('#bSet', app); if (b) b.onclick = settingsSheet; const t = $('.top', app); if (t && window.self === window.top && typeof TSUndo !== 'undefined' && !t.querySelector('.ts-undo')) TSUndo.buttons(t, { cls: 'icon-btn', before: $('#syncSt', app) }); Sync.paint(); }
+window.tsSettings = () => settingsSheet(); // réglages ouverts depuis l'en-tête de TerraSuite
 
 /* ================= Accueil : chantiers ================= */
 async function viewHome(app) {
@@ -143,8 +145,13 @@ async function editChantier(c, projetId = '', opt = {}) {
 /* ================= Chantier ================= */
 function viewChantier(app, tab) {
   const c = S.ch, nP = S.photos.filter(p => !p.planId || phTodo(p)).length, nR = S.reserves.filter(r => r.statut === 'ouverte').length;
-  app.innerHTML = (window.self !== window.top ? topBar('', '', {}) : topBar(esc(c.nom), [c.adresse, c.moa].filter(Boolean).join(' · '), { back: '#/' })) +
-    `<nav class="tabs">${[['photos', 'Photos' + (nP ? ` (${nP} à compléter)` : '')], ['visites', 'Comptes-rendus'], ['reserves', 'Réserves' + (nR ? ` (${nR})` : '')], ['plans', 'Plans'], ['fiche', isField() ? 'Intervenants' : 'Intervenants et lots']].map(([k, t]) => `<a href="#/c/${c.id}/${k}" class="${k === tab ? 'on' : ''}">${t}</a>`).join('')}</nav><main id="main"></main>
+  /* dans TerraSuite : pas de barre propre (annuler, rétablir et réglages sont dans l'en-tête de la suite) et seuls les onglets de la rubrique :
+     Chantier (comptes-rendus, photos, plans, intervenants) ou OPR (réserves, plans) ; les réserves n'ont qu'un chemin */
+  const emb = window.self !== window.top, grp = window.__tsGrp || (tab === 'reserves' ? 'opr' : 'chantier');
+  const T = [['visites', 'Comptes-rendus'], ['photos', 'Photos' + (nP ? ` (${nP} à compléter)` : '')], ['reserves', 'Réserves' + (nR ? ` (${nR})` : '')], ['plans', 'Plans'], ['fiche', isField() ? 'Intervenants' : 'Intervenants et lots']]
+    .filter(([k]) => !emb || (grp === 'opr' ? ['reserves', 'plans'] : ['visites', 'photos', 'plans', 'fiche']).includes(k) || k === tab);
+  app.innerHTML = (emb ? '' : topBar(esc(c.nom), [c.adresse, c.moa].filter(Boolean).join(' · '), { back: '#/' })) +
+    `<nav class="tabs">${T.map(([k, t]) => `<a href="#/c/${c.id}/${k}" class="${k === tab ? 'on' : ''}">${t}</a>`).join('')}</nav><main id="main"></main>
     <button class="fab" id="fab" aria-label="Prendre une photo">${ICON.cam}</button>`;
   bindTop(app); $('#fab').onclick = () => takePhoto({});
   const m = $('#main');

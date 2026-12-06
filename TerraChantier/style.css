@@ -154,3 +154,4 @@ label.f.adr{position:relative}
 .crinfo[open]>summary{margin-bottom:10px}.crinfo[open]>summary::after{transform:rotate(180deg)}
 @media (max-width:600px){#bObsTop .lbl{display:none}#bObsTop{min-width:40px;font-size:18px}}
 .prest td{border-bottom:0!important}.prest tr{border-bottom:1px solid var(--line)}
+#app>.tabs:first-child{top:var(--safe-t)}
