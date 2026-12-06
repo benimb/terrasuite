@@ -166,7 +166,7 @@ Rassemble les informations géographiques et urbanistiques d'une parcelle dans u
 
 ### 4.3 TerraEstim : estimation, DPGF, CCTP
 
-Estimation par lot, DPGF pour les entreprises et CCTP reliés aux lignes. Les prix viennent des devis (DPGF) d'entreprises que vous importez : chacun alimente la base de prix de l'agence, revalorisé à la date choisie et ramené au lieu du projet. Une base neuve contient les prestations types, sans prix ; un prix peut aussi être saisi à la main.
+Estimation par lot, DPGF pour les entreprises et CCTP reliés aux lignes. Les prix viennent des devis (DPGF) d'entreprises que vous importez : chacun alimente la base de prix de l'agence, revalorisé à la date choisie et ramené au lieu du projet. Une base neuve contient les prestations types avec des prix de référence TerraSuite (médianes de DPGF réelles, sans nom ni projet, marquées « réf. »), remplacés par vos propres devis dès que vous les importez ; un prix peut aussi être saisi à la main.
 
 | Onglet | Contenu |
 | --- | --- |
