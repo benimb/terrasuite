@@ -179,7 +179,7 @@ figcaption{font-size:8.3pt;color:var(--m);margin-top:1.5mm;line-height:1.35}
 '''
 doc = f'''<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TerraSuite : guide utilisateur (pages en vis-à-vis)</title><link rel="icon" href="../suite/logo-petit.svg" type="image/svg+xml">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../fonts/terrasuite.css">
 <style>{CSS}</style></head><body>
 <div class="bar"><b>Terra<span>Suite</span></b> Guide utilisateur, pages en vis-à-vis<span class="sp"></span><a href="index.html">Version à défiler</a><a href="#" onclick="print();return false">Imprimer</a><a href="../index.html">Retour à TerraSuite</a></div>
 {''.join(corps)}

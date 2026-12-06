@@ -21,7 +21,7 @@ page = f'''<!doctype html>
 <title>{html.escape(titre)}</title>
 <meta name="theme-color" content="#b5532f">
 <link rel="icon" href="../suite/logo-petit.svg" type="image/svg+xml">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../fonts/terrasuite.css">
 <style>
 :root{{--a:#b5532f;--t:#1f1d1a;--m:#6b665e;--l:#e7e2da;--bg:#faf8f5}}
 *{{box-sizing:border-box}}
