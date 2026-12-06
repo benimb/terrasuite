@@ -3,7 +3,7 @@
    plus le planning et la fiche, transversaux. Les modules existants (TerraGeo, TerraEstim, TerraPlanning, TerraChantier,
    TerraDocs, TerraContacts, TerraModel) s'ouvrent dans l'onglet, sur le projet ; leurs données sont synchronisées par ts-link.js et sync.js.
    Les bibliothèques communes à tous les projets (catalogue des produits, base de prix, articles de CCTP, contacts, veille AO) sont à part. */
-const TS_VERSION = '0.11.1';
+const TS_VERSION = '0.11.2';
 const TSApp = (() => {
   const SVG = {
     back: '<path d="M15 18l-6-6 6-6"/>', plus: '<path d="M12 5v14M5 12h14"/>', cam: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
@@ -36,7 +36,7 @@ const TSApp = (() => {
   ];
   const SOON = {
     m3d: ['Maquette 3D', "Modeleur de volumes posé sur la parcelle du site : niveaux, toitures, ouvertures. Ses surfaces alimenteront l'estimation sommaire et ses niveaux les plans du chantier."],
-    esq: ['Estimation sommaire', "Surfaces de la maquette 3D × ratios de la base de prix × indice du lieu du site, comparées aux projets semblables de la base commune. En attendant, l'estimation détaillée est dans AVP et PRO / DCE."],
+    esq: ['Estimation sommaire', "Surfaces de la maquette 3D × ratios au m² × indice du lieu du site, comparées aux projets semblables de la base commune. En attendant, l'estimation détaillée est dans AVP et PRO / DCE."],
     plans: ['Plans et notice', "Dépôt des plans et de la notice de l'avant-projet (PDF), avec indice et date ; repris dans le dossier de PC."],
     dce: ['Dossier DCE', 'Assemblage du dossier de consultation : CCTP par pièce, DPGF vierges par lot, plans, planning, règlement de consultation.'],
     rapport: ["Rapport d'analyse des offres", "Comparaison ligne à ligne des DPGF avec l'estimation, notation, proposition d'attribution par lot. Les offres reçues sont dans le sous-onglet voisin."],
@@ -57,8 +57,8 @@ const TSApp = (() => {
     plu: "« Récupérer le règlement » lit le règlement de la zone du projet ; les règles retenues (hauteur, emprise, reculs, pleine terre) alimentent l'enveloppe constructible de la maquette 3D.",
     secu: "Classement du bâtiment (habitation, ERP, IGH, lieu de travail) et exigences incendie et accessibilité, contrôlées sur la maquette 3D.",
     m3d: "Maquette 3D (TerraModel) : volumes, enveloppe du PLU, variantes, ensoleillement ; ses surfaces par niveau sont reprises par l'estimation. Le bouton plein écran l'ouvre en grand.",
-    esq: "Estimation sommaire de l'esquisse (TerraEstim) : surfaces de la maquette, ratios de la base de prix, indice du lieu.",
-    estimA: "Estimation de l'avant-projet (TerraEstim) : lignes par lot tirées de la base de prix et des métrés de la maquette.",
+    esq: "Estimation sommaire de l'esquisse (TerraEstim) : surfaces de la maquette, ratios au m², indice du lieu.",
+    estimA: "Estimation de l'avant-projet (TerraEstim) : lignes par lot, quantités tirées des métrés de la maquette, prix saisis ou repris de vos devis (DPGF) importés.",
     auto: "Permis de construire, déclarations préalables et modificatifs : numéros, dates de dépôt et de délivrance, délais d'instruction et de recours.",
     estim: "Estimation PRO / DCE (TerraEstim) : estimatif détaillé par lot du marché, DPGF vierges pour les entreprises.",
     desc: "Descriptif : articles de CCTP reliés aux lignes de l'estimation et aux produits prescrits ; CCTP Word par lot du marché.",

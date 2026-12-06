@@ -166,7 +166,7 @@ Rassemble les informations géographiques et urbanistiques d'une parcelle dans u
 
 ### 4.3 TerraEstim : estimation, DPGF, CCTP
 
-Estimation par lot à partir de la base de prix, DPGF pour les entreprises et CCTP reliés aux lignes.
+Estimation par lot, DPGF pour les entreprises et CCTP reliés aux lignes. Les prix viennent des devis (DPGF) d'entreprises que vous importez : chacun alimente la base de prix de l'agence, revalorisé à la date choisie et ramené au lieu du projet. Une base neuve contient les prestations types, sans prix ; un prix peut aussi être saisi à la main.
 
 | Onglet | Contenu |
 | --- | --- |
@@ -177,7 +177,7 @@ Estimation par lot à partir de la base de prix, DPGF pour les entreprises et CC
 | Devis d'entreprises | DPGF reçues, comparées ligne à ligne à l'estimation |
 | Indices et réglages | Indice du lieu (1 = médiane des départements), revalorisation INSEE |
 
-- **Faire une estimation** : « Nouvelle estimation », puis ajoutez des prestations tirées de la base de prix. Les métrés de la maquette 3D se mettent à jour d'eux-mêmes ; une quantité saisie à la main est gardée.
+- **Faire une estimation** : « Nouvelle estimation », puis ajoutez des prestations tirées de la base de prix (prix de vos DPGF importées, ou saisis). Les métrés de la maquette 3D se mettent à jour d'eux-mêmes ; une quantité saisie à la main est gardée.
 - **Lieu du projet** : un indice de prix selon l'adresse s'applique aux prix de référence (environ 1,3 à Paris). Les prix saisis à la ligne ne changent pas.
 - **Lots du marché** : l'estimation suit la nomenclature commune (lots 00 à 20) ; les lots et sous-lots se regroupent ensuite en lots du marché pour obtenir le découpage réel du chantier.
 - **CCTP** : chaque ligne renvoie à un article de CCTP (plusieurs lignes peuvent partager un article). Le CCTP ne donne jamais de quantités, qui relèvent de la DPGF.

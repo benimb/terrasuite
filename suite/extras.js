@@ -113,7 +113,7 @@ const TSX = (() => {
       [!!ag, "Renseigner le profil de l'agence", 'Logo, adresse, architectes : en tête des CR et des PV.', '#/agence'],
       [projets.length > 0, 'Créer un projet', 'Code, nom, phase ; le reste se complète au fil des phases.', '#/nouveau'],
       [geo, 'Situer la parcelle', 'ESQ › Site : cadastre, PLU, servitudes, vue 3D.', ph ? ph + '/esq/site' : ''],
-      [est, 'Faire une première estimation', 'ESQ ou AVP › Estimation, à partir de la base de prix.', ph ? ph + '/avp/estimA' : ''],
+      [est, 'Faire une première estimation', 'ESQ ou AVP › Estimation : lignes par lot, avec vos prix ou ceux de vos devis (DPGF) importés.', ph ? ph + '/avp/estimA' : ''],
       [vis, 'Faire une visite de chantier', 'Chantier › Visites et CR : photos sur plans, compte-rendu.', ph ? ph + '/chantier/chantier' : '']
     ];
   }
