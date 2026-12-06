@@ -7,7 +7,7 @@ import markdown
 
 ICI = pathlib.Path(__file__).parent
 MD = (ICI / 'guide-fr.md').read_text(encoding='utf-8')
-VERSION = '0.10.35'
+VERSION = '0.12.2'
 DATE = 'décembre 2026'
 
 
@@ -31,11 +31,11 @@ def md(t):
 # applications : titre, couleur, section du guide, captures (fichier, légende) ; la première capture est la grande
 APPS = [
     ('Premiers pas', 'Compte, agence, accueil', '#b5532f', ('## ', r'2\. Premiers pas', 2), [
-        ('suite-accueil', "Accueil : travailler sur un projet, en créer un, ou utiliser une application seule ; la prise en main en cinq étapes."),
+        ('suite-accueil', "Accueil sans projet : explorer le projet exemple, étudier une parcelle ou créer un projet ; la prise en main en cinq étapes."),
         ('suite-agence', "Profil de l'agence : coordonnées, logo, architectes, repris en tête des CR et des PV."),
         ('suite-applications', 'Utiliser une application sans projet : maquette, parcelle, planning, estimation, visites.')]),
     ('TerraSuite', 'Le projet au centre', '#b5532f', ('## ', r'3\. Le projet', 2), [
-        ('suite-projet', "Vue d'ensemble d'un projet : une carte par phase, l'activité récente et la fiche du projet."),
+        ('suite-projet', "Vue d'ensemble d'un projet : une carte par phase (badge : avancement de la mission ; ligne en gras : ce qui est saisi)."),
         ('suite-permis', 'AVP › PC, DP, modificatifs : dates, délais et état de chaque autorisation.'),
         ('suite-os', 'Chantier › Ordres de service : numérotation, nature, lot, montant et délai.')]),
     ('TerraModel', 'Maquette 3D', '#7c3aed', ('### ', r'4\.1 ', 3), [
@@ -48,15 +48,15 @@ APPS = [
     ('TerraEstim', 'Estimation, DPGF, CCTP', '#2f8f5b', ('### ', r'4\.3 ', 3), [
         ('estim-estimation', 'Estimation PRO par lot du marché : chaque ligne est reliée à un article de CCTP et à ses produits.'),
         ('estim-cctp', 'Articles de CCTP types, avec les prestations et les produits rattachés.'),
-        ('estim-offres', 'Devis d\'entreprises importés, rapprochés du projet et des lots.')]),
+        ('estim-offres', 'Devis d\'entreprises importés, rattachés au projet et aux lots, lignes rapprochées de la base de prix.')]),
     ('TerraPlanning', 'Planning', '#be123c', ('### ', r'4\.4 ', 3), [
         ('planning-consultation', 'Consultation : le Gantt du chantier complet, tâches, liens et jalons.'),
         ('planning-saisie', 'Saisie : tâches, durées, dates et liens, avec le Gantt à côté.'),
         ('planning-mise-en-page', 'Mise en page : format, colonnes, cartouche, puis export PDF.')]),
     ('TerraChantier', 'Visites, comptes-rendus, réserves', '#a16207', ('### ', r'4\.5 ', 3), [
-        ('chantier-cr', 'Compte-rendu de réunion de chantier : présences, convocations, observations par lot.'),
-        ('chantier-comptes-rendus', 'Comptes-rendus numérotés du projet.'),
-        ('chantier-reserves', 'Réserves par lot, filtrées par état et par phase ; export Excel et PDF.')]),
+        ('chantier-cr', 'Compte-rendu : réunion, approbation et présences repliables, boutons de présence larges pour le chantier.'),
+        ('chantier-comptes-rendus', 'Chantier › Visites et CR : comptes-rendus numérotés, photos, plans, intervenants ; annuler, rétablir et réglages dans l\'en-tête.'),
+        ('chantier-reserves', 'OPR › Réserves : par lot, filtrées par état et par phase ; export Excel et PDF.')]),
     ('TerraDocs', 'Produits et fiches techniques', '#4338ca', ('### ', r'4\.6 ', 3), [
         ('docs-explorer', 'Explorer : cliquer une partie de la maison pour trouver les produits du lot.'),
         ('docs-produits', 'Produits classés par lot, avec leurs documents (fiches techniques, DoP, FDES, avis techniques).')]),

@@ -61,7 +61,7 @@ mark{{background:#ffe7a8}}
 <a class="b" href="TerraSuite-guide-utilisateur.pdf" download>PDF</a>
 <a class="b" href="../index.html">Retour à TerraSuite</a></header>
 <div class="w"><nav class="toc" aria-label="Sommaire">{toc}</nav>
-<main><h1>{html.escape(titre)}</h1><p class="sub">Version 0.10.35 (bêta) · décembre 2026</p>
+<main><h1>{html.escape(titre)}</h1><p class="sub">Version 0.12.2 (bêta) · décembre 2026</p>
 {h}
 </main></div>
 <script>
