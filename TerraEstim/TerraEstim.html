@@ -384,7 +384,7 @@ function migrateLots(D) {
 }
 /* index par défaut de chaque lot (modifiable dans Indices et réglages) */
 const LOT_INDEX = Object.fromEntries(NOMENCLATURE.map(([c, , i]) => [c, i]));
-const APP_VERSION = '0.28.1';
+const APP_VERSION = '0.29';
 const LOTS_DEFAULT = NOMENCLATURE.map(([code, nom]) => ({ code, nom, indice: '' }));
 const SETTINGS_DEFAULT = { lots: LOTS_DEFAULT, stat: 'median', partFixe: 0, retenuesOnly: false, defIndex: 'BT01', tva: 20, aleas: 5, locNorm: true };
 
@@ -492,6 +492,10 @@ const Store = {
     for (const c of COLS) for (const [id, v] of Object.entries(D[c] || {})) {
       const cur = st.data[c].get(id);
       if (!cur || (v.updated || 0) > (cur.updated || 0)) { st.data[c].set(id, fixUnits(c, v)); n++; }
+    }
+    for (const [pid, b] of Object.entries(D.prixBase || {})) {
+      const p = st.data.prestations.get(pid); if (!p || !b || !isFinite(b.pu)) continue;
+      if (p.puBase !== b.pu || p.moisBase !== b.mois || p.baseSrc !== b.src) { p.puBase = b.pu; p.moisBase = b.mois; p.baseSrc = b.src || 'dpgf'; n++; }
     }
     let nl = 0;
     for (const [aid, list] of Object.entries(D.liensDocs || {})) {
@@ -677,13 +681,17 @@ function refPrice(pid, T = st.T, L = 1) {
   const manual = isFinite(p.puRef) && p.puRef !== null && p.puRef !== '' ? (() => { const c = coef(code, p.moisRef, T); return { pu: +p.puRef, rev: +p.puRef * c.k, k: c.k, ok: c.ok, note: c.note, m0: p.moisRef }; })() : null;
   const vals = obs.map(o => o.rev);
   const stats = vals.length ? { n: vals.length, min: Math.min(...vals), max: Math.max(...vals), med: quantile(vals, .5), mean: vals.reduce((a, b) => a + b, 0) / vals.length, q1: quantile(vals, .25), q3: quantile(vals, .75) } : null;
+  /* prix de référence TerraSuite (médianes de DPGF réelles, ou prix indicatif) : niveau national, revalorisé puis porté au lieu ;
+     ne sert qu'à défaut de vos DPGF et de prix saisi */
+  const base = isFinite(p.puBase) && p.puBase !== null && p.puBase !== '' ? (() => { const c = coef(code, p.moisBase, T); return { pu: +p.puBase, rev: +p.puBase * c.k * L, k: c.k, ok: c.ok, note: c.note, m0: p.moisBase, src: p.baseSrc || '' }; })() : null;
   let pu = null, mode = '';
   if (manual && (p.refMode === 'manuel' || !stats)) { pu = manual.rev; mode = 'manuel'; }
   else if (stats) { pu = set.stat === 'mean' ? stats.mean : set.stat === 'min' ? stats.min : stats.med; mode = set.stat; }
-  const warn = obs.some(o => !o.ok || o.note) || (manual && mode === 'manuel' && (!manual.ok || manual.note));
-  return { pu, mode, stats, obs: all, used: obs, manual, code, warn };
+  else if (base) { pu = base.rev; mode = 'base'; }
+  const warn = obs.some(o => !o.ok || o.note) || (manual && mode === 'manuel' && (!manual.ok || manual.note)) || (mode === 'base' && (!base.ok || base.note));
+  return { pu, mode, stats, obs: all, used: obs, manual, base, code, warn };
 }
-const STATNAME = { median: 'médiane', mean: 'moyenne', min: 'minimum', manuel: 'prix saisi' };
+const STATNAME = { median: 'médiane', mean: 'moyenne', min: 'minimum', manuel: 'prix saisi', base: 'prix de référence TerraSuite' };
 
 /* ---------- Rapprochement des libellés ---------- */
 function ptoks(id) { let t = st.tokCache.get(id); if (!t) { const p = P(id); t = toks(p ? p.designation : ''); st.tokCache.set(id, t); } return t; }
@@ -938,11 +946,11 @@ function renderLib() {
     rows.push(`<tr class="row${st.libSel === id ? ' sel' : ''}" data-id="${id}">
       <td class="mono muted">${esc(p.code)}</td><td>${esc(p.designation)}</td><td class="mono">${esc(p.unite)}</td>
       <td class="num muted">${r && r.obs.length ? r.obs.length : ''}</td>
-      <td class="num">${r && r.pu !== null ? `<b>${eur(r.pu)}</b>${r.warn ? '<span class="flag" title="Indice incomplet : revalorisation approchée"> *</span>' : ''}${r.mode === 'manuel' ? ' <span class="tag mut">saisi</span>' : ''}` : '<span class="muted">—</span>'}</td>
+      <td class="num">${r && r.pu !== null ? `<b>${eur(r.pu)}</b>${r.warn ? '<span class="flag" title="Indice incomplet : revalorisation approchée"> *</span>' : ''}${r.mode === 'manuel' ? ' <span class="tag mut">saisi</span>' : r.mode === 'base' ? ` <span class="tag mut" title="${r.base && r.base.src === 'indicatif' ? 'Prix indicatif TerraSuite' : 'Médiane de DPGF réelles de la base TerraSuite'}, remplacé dès que vous importez vos devis">réf.</span>` : ''}` : '<span class="muted">—</span>'}</td>
       <td class="num range hide-sm">${s && s.n > 1 ? `${eur0(s.min)} – ${eur0(s.max)}` : ''}</td>
       <td class="num muted hide-sm">${lastObs ? mFmt(lastObs) : ''}</td></tr>`);
   }
-  const noPx = !st.data.sources.size ? `<div class="note-px" style="margin:8px 12px;padding:10px 12px;border-radius:10px;background:var(--accent-soft,#f6e9e3);font-size:14px"><b>Pas encore de prix.</b> La base contient les ${NFq.format(st.data.prestations.size)} prestations types, sans prix : les prix viennent des devis (DPGF) d'entreprises que vous importez. Chaque prix relevé est ensuite revalorisé à la date choisie et ramené au lieu du projet. <button class="btn sm" id="noPxImp" style="margin-left:6px">Importer un devis</button></div>` : '';
+  const noPx = !st.data.sources.size ? `<div class="note-px" style="margin:8px 12px;padding:10px 12px;border-radius:10px;background:var(--accent-soft,#f6e9e3);font-size:14px"><b>Prix de référence TerraSuite.</b> Tant que vous n'avez pas importé de devis, les prix affichés (marqués « réf. ») sont les médianes de DPGF réelles de la base TerraSuite, sans nom ni projet, ou à défaut des prix indicatifs ; ils sont revalorisés à la date choisie et portés au lieu du projet. Vos devis (DPGF) importés les remplacent prestation par prestation. <button class="btn sm" id="noPxImp" style="margin-left:6px">Importer un devis</button></div>` : '';
   v.innerHTML = tb + noPx + `<div class="work"><div class="scroller"><table class="t"><thead><tr><th>Code</th><th>Désignation</th><th>U</th><th class="num">Prix</th><th class="num">PU réf. €HT</th><th class="num hide-sm">Fourchette</th><th class="num hide-sm">Dernier</th></tr></thead><tbody>${rows.join('') || '<tr><td colspan="7" class="muted">Aucune prestation ne correspond.</td></tr>'}</tbody></table></div>
     <aside class="side" id="libSide">${libSide()}</aside></div>`;
   bindLibTb();
@@ -979,7 +987,7 @@ function libSide() {
     <section class="card" style="gap:8px">
       <h3>Prix de référence en ${mFmtL(st.T)}</h3>
       <div class="big">${r.pu !== null ? eur(r.pu) + ' <small>€ HT / ' + esc(p.unite || 'u') + '</small>' : '<small>Aucun prix</small>'}</div>
-      <p class="hint">${r.pu === null ? 'Rapprochez des lignes de DPGF ou saisissez un prix ci-dessous.' : r.mode === 'manuel' ? 'Prix saisi, revalorisé par l\'indice ' + esc(r.code) + '.' : `${STATNAME[r.mode]} de ${s.n} prix${S().retenuesOnly && r.used.length < r.obs.length ? ' d\'offres retenues' : ''}, revalorisés par l'indice ${esc(r.code)}${S().locNorm !== false ? ', ramenés à la médiane nationale selon le département de chaque DPGF' : ''}.`}</p>
+      <p class="hint">${r.pu === null ? 'Rapprochez des lignes de DPGF ou saisissez un prix ci-dessous.' : r.mode === 'manuel' ? 'Prix saisi, revalorisé par l\'indice ' + esc(r.code) + '.' : r.mode === 'base' ? (r.base.src === 'indicatif' ? 'Prix indicatif TerraSuite' : 'Prix de référence TerraSuite : médiane de DPGF réelles, sans nom ni projet') + ', revalorisé par l\'indice ' + esc(r.code) + ' et porté au lieu. Il cède la place à vos DPGF dès que vous en rapprochez une, ou à un prix saisi ci-dessous.' : `${STATNAME[r.mode]} de ${s.n} prix${S().retenuesOnly && r.used.length < r.obs.length ? ' d\'offres retenues' : ''}, revalorisés par l'indice ${esc(r.code)}${S().locNorm !== false ? ', ramenés à la médiane nationale selon le département de chaque DPGF' : ''}.`}</p>
       ${s && s.n > 1 ? `<dl class="kv"><dt>Minimum</dt><dd>${eur(s.min)}</dd><dt>1er quartile</dt><dd>${eur(s.q1)}</dd><dt>Médiane</dt><dd>${eur(s.med)}</dd><dt>Moyenne</dt><dd>${eur(s.mean)}</dd><dt>3e quartile</dt><dd>${eur(s.q3)}</dd><dt>Maximum</dt><dd>${eur(s.max)}</dd></dl>` : ''}
       ${priceChart(r)}
     </section>
