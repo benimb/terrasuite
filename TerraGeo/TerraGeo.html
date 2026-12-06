@@ -225,7 +225,7 @@ body.wide3d .work{grid-template-columns:1fr} body.wide3d .side{display:none}
 <style>.ts-embed #homeLink,.ts-embed #back,.ts-embed .suite-btn{display:none!important}</style>
 <script src="../TerraChantier/terrasuite-compte.js" onerror="this.remove()"></script>
 <script>
-const APP_VERSION = '0.28.2';
+const APP_VERSION = '0.29';
 /* ================= Outils ================= */
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -1561,6 +1561,32 @@ async function osmBuildings(bb) {
   } catch (e) { last = e; } }
   throw last || new Error('OpenStreetMap injoignable');
 }
+/* arbres OpenStreetMap (natural=tree) : hauteur et diamètre de houppier saisis, sinon 10 m et 6 m ; en Lambert-93 */
+async function osmTrees(bb) {
+  const c = [L93.inv(bb[0], bb[1]), L93.inv(bb[2], bb[3])], S = Math.min(c[0][1], c[1][1]), N = Math.max(c[0][1], c[1][1]), W = Math.min(c[0][0], c[1][0]), Ea = Math.max(c[0][0], c[1][0]);
+  const q = 'data=' + encodeURIComponent(`[out:json][timeout:25];node["natural"="tree"](${S},${W},${N},${Ea});out;`); let last = null;
+  const num = v => { const x = parseFloat(String(v || '').replace(',', '.')); return x > 0 ? x : null; };
+  for (const u of API.overpass) { try { const r = await fetch(u, { method: 'POST', body: q, headers: { 'Content-Type': 'application/x-www-form-urlencoded' } }); if (!r.ok) throw new Error('HTTP ' + r.status); const j = await r.json();
+    return (j.elements || []).filter(e => isFinite(e.lat)).map(e => { const t = e.tags || {}, [x, y] = L93.fwd(e.lon, e.lat), h = Math.min(40, num(t.height) || 10); return { x, y, h, d: Math.min(25, num(t.diameter_crown) || Math.max(3, h * .6)), con: t.leaf_type === 'needleleaved' }; }); }
+    catch (e) { last = e; } }
+  throw last || new Error('OpenStreetMap injoignable');
+}
+/* arbres dans la vue 3D : tronc et houppier en instances (deux objets pour tous les arbres) */
+function addTrees(D) {
+  if (!v3.scene || !D || D !== v3.data || !Array.isArray(D.trees)) return;
+  for (const m of D.treeMeshes || []) { v3.scene.remove(m); m.geometry.dispose(); } D.treeMeshes = [];
+  const T = D.trees.filter(t => Math.abs(t.x - D.o[0]) <= D.R && Math.abs(t.y - D.o[1]) <= D.R); if (!T.length) return;
+  const trunk = new THREE.CylinderGeometry(.18, .25, 1, 6); trunk.rotateX(Math.PI / 2); trunk.translate(0, 0, .5);
+  const crown = new THREE.IcosahedronGeometry(.5, 1);
+  const mT = new THREE.InstancedMesh(trunk, new THREE.MeshLambertMaterial({ color: 0x7a5a3a }), T.length), mC = new THREE.InstancedMesh(crown, new THREE.MeshLambertMaterial({ color: 0x5f8f4e }), T.length);
+  const M = new THREE.Matrix4(), q = new THREE.Quaternion(), P = new THREE.Vector3(), Sv = new THREE.Vector3();
+  T.forEach((t, i) => { const z = groundAt(D, t.x, t.y) - (D.zb || 0), x = t.x - D.o[0], y = t.y - D.o[1], ht = t.h * .4, hc = t.h - ht * .8;
+    mT.setMatrixAt(i, M.compose(P.set(x, y, z), q, Sv.set(1 + t.d / 20, 1 + t.d / 20, ht)));
+    mC.setMatrixAt(i, M.compose(P.set(x, y, z + ht * .8 + hc / 2), q, Sv.set(t.d, t.d, hc))); });
+  mT.userData.arbres = mC.userData.arbres = true; mT.name = 'Arbres (troncs)'; mC.name = 'Arbres (houppiers)';
+  v3.scene.add(mT, mC); D.treeMeshes = [mT, mC];
+  setTimeout(() => { const el = $('#info3'); if (el && !el.querySelector('.arb')) el.insertAdjacentHTML('beforeend', ` <span class="arb">${T.length} arbre(s) d'OpenStreetMap.</span>`); }, 0);
+}
 const drawnParcels = f => ({ features: f.parcelles.filter(p => p.geometry).map(p => ({ type: 'Feature', properties: { idu: p.idu }, geometry: { type: 'Polygon', coordinates: ringsOf(p.geometry)[0].map(r => r.map(c => L93.fwd(c[0], c[1]))) } })) });
 async function load3d() { if ($('#fac3')) $('#fac3').hidden = true;
   const f = F(); if (!f || !f.center) { $('#info3').textContent = 'Ouvrez d\'abord une fiche (adresse ou parcelle).'; return; }
@@ -1580,6 +1606,7 @@ async function load3d() { if ($('#fac3')) $('#fac3').hidden = true;
   const [bat, par, alt, mns, ortho, pano] = await Promise.allSettled([abroad ? osmBuildings(bb) : getJSON(wfsUrl('BDTOPO_V3:batiment', bb), { timeout: 40000 }), abroad ? Promise.resolve(drawnParcels(f)) : getJSON(wfsUrl('CADASTRALPARCELS.PARCELLAIRE_EXPRESS:parcelle', bb), { timeout: 40000 }), v3.terrain && !abroad ? altiGrid(o, R, n) : Promise.resolve(null), mnsJob, orthoJob, panoJob]);
   v3.data = { forId: f.id, forC: String(f.center), R, o, n, bat: bat.status === 'fulfilled' ? bat.value.features || [] : [], par: par.status === 'fulfilled' ? par.value.features || [] : [], alt: alt.status === 'fulfilled' ? alt.value : null, mns: mns.status === 'fulfilled' ? mns.value : null, mnsErr: mns.status === 'rejected' ? mns.reason.message : '', errs: [bat, par, alt].filter(x => x.status === 'rejected').map(x => x.reason.message), sel: f.parcelles.map(p => p.idu) };
   v3.data.pano = pano.status === 'fulfilled' && pano.value ? pano.value.map(p => ({ ...p, x: L93.fwd(p.lon, p.lat)[0] - o[0], y: L93.fwd(p.lon, p.lat)[1] - o[1] })) : null; v3.data.panoErr = pano.status === 'rejected' ? pano.reason.message : '';
+  { const D0 = v3.data; osmTrees(bb).then(t => { D0.trees = t; addTrees(D0); }, e => { D0.trees = []; D0.treeErr = e.message; }); }
   v3.data.ortho = ortho.status === 'fulfilled' ? ortho.value : null; v3.data.orthoErr = ortho.status === 'rejected' ? ortho.reason.message : '';
   if (v3.plu) { try { v3.data.pluTex = await loadPluGround(bb, v3.data.ortho); } catch (e) { v3.data.pluErr = e.message; } }
   if (v3.data.mns && v3.simple) { try { await loadClipLib(); } catch (e) { console.warn(e); } }
@@ -1591,7 +1618,21 @@ function heightOf(p) {
   const h = +p.hauteur; if (h > 0) return { h, src: 'hauteur' };
   const d = (+p.altitude_maximale_toit) - (+p.altitude_minimale_sol); if (d > 0) return { h: d, src: 'altitudes' };
   const e = +p.nombre_d_etages; if (e > 0) return { h: e * 3 + 1, src: 'étages' };
+  if (p._hEst > 0) return { h: p._hEst, src: 'estimée' };
   return { h: 6, src: 'défaut' };
+}
+/* bâtiments sans hauteur connue (ni hauteur, ni altitudes, ni étages) : médiane des hauteurs connues des bâtiments voisins
+   (dans 150 m s'il y en a au moins 5, sinon dans 400 m, sinon de toute la zone) ; annexes de moins de 20 m² : 3 m */
+function estimateHeights(D) {
+  const known = [], todo = [], med = a => { const s = a.slice().sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+  for (const ft of D.bat || []) { const p = ft.properties || (ft.properties = {}); const rg = ringsOf(ft.geometry)[0], r = rg && rg[0]; if (!r || r.length < 4) continue;
+    let ar = 0, cx = 0, cy = 0; for (let k = 0; k < r.length - 1; k++) { ar += r[k][0] * r[k + 1][1] - r[k + 1][0] * r[k][1]; cx += r[k][0]; cy += r[k][1]; } ar = Math.abs(ar) / 2; cx /= r.length - 1; cy /= r.length - 1;
+    delete p._hEst; const { h, src } = heightOf(p); if (src === 'défaut') todo.push({ p, cx, cy, ar }); else known.push({ h, cx, cy }); }
+  if (!todo.length) return 0; const all = known.length ? med(known.map(k => k.h)) : 6;
+  for (const t of todo) { if (t.ar < 20) { t.p._hEst = 3; continue; }
+    let v = null; for (const R of [150, 400]) { const near = known.filter(k => Math.hypot(k.cx - t.cx, k.cy - t.cy) <= R); if (near.length >= 5) { v = med(near.map(k => k.h)); break; } }
+    t.p._hEst = Math.round((v ?? all) * 10) / 10; }
+  return todo.length;
 }
 function groundAt(D, x, y) {
   if (!D.alt) return D.z0 || 0; const { R, o, n } = D; const fx = (x - o[0] + R) / (2 * R) * (n - 1), fy = (y - o[1] + R) / (2 * R) * (n - 1);
@@ -1637,6 +1678,7 @@ function build3d() {
   // bâtiments : toiture LiDAR si disponible, sinon volume extrudé à la hauteur BD TOPO
   const mat = new THREE.MeshLambertMaterial({ color: 0xf2efe9, side: THREE.DoubleSide }), edges = new THREE.LineBasicMaterial({ color: 0x6b655c });
   const roofMat = tex ? new THREE.MeshLambertMaterial({ map: tex, side: THREE.DoubleSide }) : mat, bMats = [roofMat, mat];
+  estimateHeights(D);
   let nb = 0, nDef = 0, nRoof = 0, nSimple = 0, nSplit = 0, nFlatPart = 0; D.meshes = []; D.zb = zb; const rPos = [], rIdx = [], wIdx = [], rLin = []; D.walls = []; const sPos = [], sCol = [], sIdx = [];
   // couleur de la photo aérienne en un point (toitures simplifiées : teinte unie par pan)
   let img = null; if (tex && tex.image && D.mns && v3.simple) { try { const im = tex.image, cv0 = document.createElement('canvas'); cv0.width = im.width; cv0.height = im.height; const cx0 = cv0.getContext('2d', { willReadFrequently: true }); cx0.drawImage(im, 0, 0); const px = cx0.getImageData(0, 0, im.width, im.height).data, IW = im.width, IH = im.height;
@@ -1659,7 +1701,7 @@ function build3d() {
           addWalls(outerW, outer); nSimple++; nSplit++; nRoof++; nb++; continue; } }
       let rb = null; if (D.mns) { try { rb = roofBuilding(D, D.mns, poly, gAbs, h); } catch (e) { console.warn('toiture', e); } }
       if (rb) { const b0 = rPos.length / 3; for (const v of rb.pos) rPos.push(v); rb.idx.forEach((k, i) => (i < rb.wallStart ? rIdx : wIdx).push(k + b0)); addWalls(rb.walls, outer); for (const v of rb.lines) rLin.push(v); nRoof++; nb++; continue; }
-      if (src === 'défaut') nDef++;
+      if (src === 'défaut' || src === 'estimée') nDef++;
       const shape = new THREE.Shape(outer.map(c => new THREE.Vector2(c[0] - o[0], c[1] - o[1])));
       for (const hole of poly.slice(1)) shape.holes.push(new THREE.Path(hole.map(c => new THREE.Vector2(c[0] - o[0], c[1] - o[1]))));
       const g = new THREE.ExtrudeGeometry(shape, { depth: h, bevelEnabled: false }); g.translate(0, 0, gAbs - zb);
@@ -1678,11 +1720,11 @@ function build3d() {
     sc.add(new THREE.Mesh(g, new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }))); D.meshes.push({ g, p: {} }); }
   addProjectModel(D, sc, zb); batTraces(D, sc); batMark(D, sc);
   D.nSimple = nSimple;
-  v3.scene = sc; D.zb = zb; if (!$('#cams3').hidden) renderCams();
+  v3.scene = sc; D.zb = zb; addTrees(D); if (!$('#cams3').hidden) renderCams();
   if (D.pano && D.pano.length) applyFacades(D, sc);
   if (G3.on && G3.forData !== D) { gOverlay(); gMsg(); }
   if (!v3._placed || v3._R !== R) { v3.camera.position.set(-R * 1.1, -R * 1.5, R * 1.1); v3.camera.up.set(0, 0, 1); v3.controls.target.set(0, 0, D.alt ? D.z0 - zb : 0); v3.controls.update(); v3._placed = true; v3._R = R; }
-  $('#info3').innerHTML = `${D.pluTex ? 'Au sol : ' + esc(D.pluTex.names.join(', ')) + ' (Géoportail de l\'urbanisme)' + (D.pluTex.errs.length ? ' <span style="color:#9a5b00">' + esc(D.pluTex.errs.join(' ; ')) + '</span>' : '') + '. ' : v3.plu && D.pluErr ? '<span style="color:#9a5b00">PLU au sol : ' + esc(D.pluErr) + '.</span> ' : ''}${D.ortho ? 'Photo aérienne IGN. ' : v3.ortho && D.orthoErr ? '<span style="color:#9a5b00">Sans photo aérienne : ' + esc(D.orthoErr) + '.</span> ' : ''}${nb} bâtiments (BD TOPO IGN)${D.mns ? `, dont ${nRoof} avec toiture LiDAR (${esc(D.mns.src)})${v3.simple ? `, ${nSimple} en toiture simplifiée${nSplit ? ` (dont ${nSplit} découpé${nSplit > 1 ? 's' : ''} par parcelle ou en morceaux${nFlatPart ? `, ${nFlatPart} morceau${nFlatPart > 1 ? 'x' : ''} en terrasse` : ''})` : ''}${nRoof - nSimple ? `, ${nRoof - nSimple} en relevé brut` : ''}` : ''}` : (v3.roofs && D.mnsErr ? ` <span style="color:#9a5b00">sans toitures : ${esc(D.mnsErr.slice(0, 220))}</span>` : '')}, ${D.par.length} parcelles${D.alt ? ', relief RGE ALTI' : ''}. ${nDef ? nDef + ' bâtiment(s) sans hauteur connue, figurés à 6 m. ' : ''}${!D.mns && v3.roofs ? `<br>Dalles MNS LiDAR HD à charger pour ce rayon : <b>${tilesFor([D.o[0] - D.R, D.o[1] - D.R, D.o[0] + D.R, D.o[1] + D.R]).join(', ')}</b> (fichiers « LHD_FXX_xxxx_yyyy_MNS_… .tif »). ` : ''}${D.errs.length ? '<span style="color:#b3261e">Erreurs : ' + esc(D.errs.join(' ; ')) + '</span>' : ''}<br><span style="color:#666">Clic gauche : tourner · clic droit : déplacer · molette : zoom. Coordonnées Lambert-93, origine ${o[0].toFixed(1)} / ${o[1].toFixed(1)}, altitude de base ${zb.toFixed(1)} m NGF.</span>`;
+  $('#info3').innerHTML = `${D.pluTex ? 'Au sol : ' + esc(D.pluTex.names.join(', ')) + ' (Géoportail de l\'urbanisme)' + (D.pluTex.errs.length ? ' <span style="color:#9a5b00">' + esc(D.pluTex.errs.join(' ; ')) + '</span>' : '') + '. ' : v3.plu && D.pluErr ? '<span style="color:#9a5b00">PLU au sol : ' + esc(D.pluErr) + '.</span> ' : ''}${D.ortho ? 'Photo aérienne IGN. ' : v3.ortho && D.orthoErr ? '<span style="color:#9a5b00">Sans photo aérienne : ' + esc(D.orthoErr) + '.</span> ' : ''}${nb} bâtiments (BD TOPO IGN)${D.mns ? `, dont ${nRoof} avec toiture LiDAR (${esc(D.mns.src)})${v3.simple ? `, ${nSimple} en toiture simplifiée${nSplit ? ` (dont ${nSplit} découpé${nSplit > 1 ? 's' : ''} par parcelle ou en morceaux${nFlatPart ? `, ${nFlatPart} morceau${nFlatPart > 1 ? 'x' : ''} en terrasse` : ''})` : ''}${nRoof - nSimple ? `, ${nRoof - nSimple} en relevé brut` : ''}` : ''}` : (v3.roofs && D.mnsErr ? ` <span style="color:#9a5b00">sans toitures : ${esc(D.mnsErr.slice(0, 220))}</span>` : '')}, ${D.par.length} parcelles${D.alt ? ', relief RGE ALTI' : ''}. ${nDef ? nDef + ' bâtiment(s) sans hauteur connue, hauteur estimée d\'après les bâtiments voisins (médiane ; annexes de moins de 20 m² : 3 m). ' : ''}${!D.mns && v3.roofs ? `<br>Dalles MNS LiDAR HD à charger pour ce rayon : <b>${tilesFor([D.o[0] - D.R, D.o[1] - D.R, D.o[0] + D.R, D.o[1] + D.R]).join(', ')}</b> (fichiers « LHD_FXX_xxxx_yyyy_MNS_… .tif »). ` : ''}${D.errs.length ? '<span style="color:#b3261e">Erreurs : ' + esc(D.errs.join(' ; ')) + '</span>' : ''}<br><span style="color:#666">Clic gauche : tourner · clic droit : déplacer · molette : zoom. Coordonnées Lambert-93, origine ${o[0].toFixed(1)} / ${o[1].toFixed(1)}, altitude de base ${zb.toFixed(1)} m NGF.</span>`;
 }
 /* ================= Vue Google 3D (Photorealistic 3D, affichage seul) =================
    Conditions Google : visualisation uniquement, pas d'extraction ni d'export de la géométrie, logo et mentions visibles.
