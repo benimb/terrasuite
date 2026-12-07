@@ -1490,7 +1490,7 @@ function levelNum(t) { t = String(t || '').toLowerCase().replace(/\s/g, ''); if 
 
 </script>
 <script>
-const APP_VERSION = '0.40';
+const APP_VERSION = '0.40.1';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const NF2 = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 /* unités : la maquette est en mètres ; les longueurs s'affichent et se saisissent dans l'unité choisie (m, cm, mm) ; surfaces en m², volumes en m³ */
@@ -3905,6 +3905,7 @@ async function envPrepare() {
   else if (f && (f.parcelles || []).some(p => p.geometry)) { const X = geoXf(f), polys = []; for (const p of f.parcelles) for (const R of ringsOf(p.geometry)) polys.push(R.map(c => X.toM(...L93.fwd(c[0], c[1]))));
     ENVS.P = unionPoly(polys); ENVS.z = 0; ENVS.parc = (f.parcelles || []).map(p => p.idu ? p.idu.slice(-6).replace(/^0+/, '').replace(/^(\D+)0*/, '$1 ') : '').filter(Boolean).join(', ') || 'parcelles de l\'étude de site';
     try { ENVS.voisines = await voisines(f, X); } catch (e) { ENVS.note = 'Cadastre voisin injoignable : indiquez les côtés sur voie.'; } }
+  else envFromModel(); // pas d'étude de site placée : parcelle gardée dans la maquette (groupe « Parcelle » d'une enveloppe déjà dessinée, projet exemple)
   ENVS.plu = pluValues(await pluRecord());
   if (!ENVS.P) return false;
   const e = env(), n = ENVS.P.length; let kinds = Array.isArray(e.kinds) && e.kinds.length === n ? e.kinds : ENVS.voisines ? edgeKinds(ENVS.P, ENVS.voisines) : ENVS.P.map(() => 'limite');
