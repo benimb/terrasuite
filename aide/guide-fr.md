@@ -53,7 +53,7 @@ Sous les choix : « Cette semaine » (réunions, réserves et échéances de tou
 
 **Essayer avec le projet exemple**
 
-Tant qu'aucun projet n'existe, l'accueil propose d'abord « Explorer le projet exemple », puis « Étudier une parcelle » et « Créer un projet », avec une liste « Prise en main » en cinq étapes. Le projet exemple est une maison de ville en chantier, remplie de façon cohérente : intervenants, lots et entreprises, permis, estimation PRO, offres reçues ligne à ligne, marchés, planning des travaux, deux comptes-rendus de chantier, réserves. C'est le moyen le plus rapide de tout parcourir.
+Tant qu'aucun projet n'existe, l'accueil propose d'abord « Explorer le projet exemple », puis « Étudier une parcelle » et « Créer un projet », avec une liste « Prise en main » en cinq étapes. Le projet exemple est une maison de ville en chantier, remplie de façon cohérente : intervenants, lots et entreprises, permis, maquette 3D de la maison (ESQ › Maquette 3D : maison R+1 et combles, extension sur jardin, surfaces par niveau), estimation PRO, offres reçues ligne à ligne, marchés, planning des travaux, deux comptes-rendus de chantier, réserves. C'est le moyen le plus rapide de tout parcourir.
 
 Dans la vue d'ensemble, le badge de chaque carte indique l'avancement de la mission (passée, en cours) ; la ligne en gras indique ce qui est saisi dans TerraSuite.
 

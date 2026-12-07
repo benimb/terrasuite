@@ -132,7 +132,7 @@ const TSX = (() => {
 
   /* ---------- projet exemple ----------
      Maison de ville en chantier (phase DET), cohérente d'une rubrique à l'autre : lots du marché et entreprises, intervenants,
-     autorisations, estimation PRO, offres reçues ligne à ligne pour chaque lot, marchés, planning des travaux, OS, situation,
+     autorisations, maquette 3D (volume de la maison et de son extension), estimation PRO, offres reçues ligne à ligne pour chaque lot, marchés, planning des travaux, OS, situation,
      deux comptes-rendus de chantier (questions reprises et réglées), réserves. Les phases ESQ à ACT sont passées : seules
      leurs pièces utiles au chantier sont saisies. */
   async function sample() {
@@ -189,6 +189,12 @@ const TSX = (() => {
     const tasks = T.map(([level, name, dur, preds], i) => ({ uid: i + 1, name, level, dur: dur || D(0, 'd'), ms: !!dur && dur.v === 0, preds, pct: i === 1 || i === 2 ? 100 : i === 4 ? 40 : 0 }));
     const P = { title: p.nom, start: addD(d0, -63) + 'T09:00', statusDate: null, hoursPerDay: 7, tasks, meta: { operation: p.nom, document: 'Planning prévisionnel des travaux' }, projet: p.id };
     await doc('planning', 'plannings', key + '-travaux', { name: p.nom, updatedAt: Date.now(), rev: 1, project: P });
+    /* maquette 3D de l'ESQ (TerraModel) : maison existante de 6,50 × 10 m, R+1 et combles (égout 6,20 m, faîtage 9 m), extension sur jardin de 4,50 × 3,50 m ;
+       deux groupes, niveaux RDC, R+1, Combles ; surfaces calculées comme dans TerraModel (sections, 1,80 m sous les combles). Gardée aussi dans ce navigateur pour la vue d'ensemble. */
+    const MAQ = {"v":{},"f":{},"l":{},"n":3,"G":{"g1":{"nom":"Maison existante (R+1 et combles)","t":[0,-10,0],"m":{"v":{"1":[0,10,0],"2":[6.5,10,0],"3":[6.5,10,6.2],"4":[3.25,10,9],"5":[0,10,6.2],"7":[0,20,6.2],"8":[3.25,20,9],"9":[6.5,20,6.2],"10":[6.5,20,0],"11":[0,20,0]},"f":{"6":{"o":[1,2,3,4,5],"h":[],"m":"enduit"},"12":{"o":[7,8,9,10,11],"h":[],"m":"enduit"},"13":{"o":[5,4,8,7],"h":[],"m":"tuile"},"14":{"o":[4,3,9,8],"h":[],"m":"tuile"},"15":{"o":[3,2,10,9],"h":[],"m":"enduit"},"16":{"o":[2,1,11,10],"h":[]},"17":{"o":[1,5,7,11],"h":[],"m":"enduit"}},"l":{},"n":18}},"g2":{"nom":"Extension sur jardin","t":[2,10,0],"m":{"v":{"1":[0,0,0],"2":[4.5,0,0],"3":[4.5,3.5,0],"4":[0,3.5,0],"6":[0,0,2.9],"7":[4.5,0,2.9],"8":[4.5,3.5,2.9],"9":[0,3.5,2.9]},"f":{"5":{"o":[4,3,2,1],"h":[]},"10":{"o":[6,7,8,9],"h":[],"m":"zinc"},"11":{"o":[1,2,7,6],"h":[],"m":"bois"},"12":{"o":[2,3,8,7],"h":[],"m":"bois"},"13":{"o":[3,4,9,8],"h":[],"m":"bois"},"14":{"o":[4,1,6,9],"h":[],"m":"bois"}},"l":{},"n":15}}},"niv":[{"nom":"RDC","z":0},{"nom":"R+1","z":3},{"nom":"Combles","z":6.2}]}, MAQN = [{"nom":"RDC","z":0,"surface":80.75,"brute":80.75},{"nom":"R+1","z":3,"surface":65,"brute":65},{"nom":"Combles","z":6.2,"surface":23.21,"brute":63.84}];
+    const maq = { id: p.id, projetId: p.id, nom: TSP.label ? TSP.label(p) : p.nom, version: '0.40', maj: new Date().toISOString(), model: MAQ, segs: { circle: 24, poly: 6, arc: 12 }, units: 'm', scenes: [], style: 'mat', surf: { niveaux: MAQN, emprise: 80.75 } };
+    await doc('terramodel', 'maquettes', p.id, maq);
+    try { const L = JSON.parse(localStorage.getItem('terramodel-maquettes') || '{}') || {}; if (!L[p.id]) { L[p.id] = maq; localStorage.setItem('terramodel-maquettes', JSON.stringify(L)); } } catch (e) {}
     /* chantier : intervenants, deux comptes-rendus, réserves */
     const ag = typeof Carnet !== 'undefined' && Carnet.agence ? Carnet.agence() : null, arch = ag && Carnet.architecte ? Carnet.architecte() : null;
     const ents = [{ id: u(), role: 'MOA', nom: 'M. et Mme Martin', contact: 'M. Martin', fonction: '', tel: '', email: '', convoque: true }, { id: u(), role: 'MOE', nom: ag ? ag.nom : 'Agence', contact: arch ? [arch.prenom, arch.nom].filter(Boolean).join(' ') : '', fonction: 'Architecte', tel: '', email: '', convoque: true },
