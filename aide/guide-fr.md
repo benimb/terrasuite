@@ -53,7 +53,7 @@ Sous les choix : « Cette semaine » (réunions, réserves et échéances de tou
 
 **Essayer avec le projet exemple**
 
-Tant qu'aucun projet n'existe, l'accueil propose d'abord « Explorer le projet exemple », puis « Étudier une parcelle » et « Créer un projet », avec une liste « Prise en main » en cinq étapes. Le projet exemple est une maison de ville en chantier, remplie de façon cohérente : intervenants, lots et entreprises, permis, règles du PLU de la zone UC91Jb2 (ESQ › Règles du PLU), maquette 3D sur la parcelle BH 83 (ESQ › Maquette 3D : maison R+1 et combles, extension sur jardin, gabarit théorique du PLU sur le calque PLU, surfaces par niveau), estimation PRO, offres reçues ligne à ligne, marchés, planning des travaux, deux comptes-rendus de chantier, réserves. C'est le moyen le plus rapide de tout parcourir.
+Tant qu'aucun projet n'existe, l'accueil propose d'abord « Explorer le projet exemple », puis « Étudier une parcelle » et « Créer un projet », avec une liste « Prise en main » en cinq étapes. Le projet exemple est une maison de ville en chantier, remplie de façon cohérente : intervenants, lots et entreprises, permis, règles du PLU de la zone UC91Jb2 (ESQ › Règles du PLU), maquette 3D sur la parcelle BH 83 (ESQ › Maquette 3D : maison R+1 et combles, extension sur jardin, gabarit théorique du PLU sur le calque PLU : bande principale de 18 m à 19,5 m, bande secondaire à 13,5 m ; surfaces par niveau), placée d'elle-même dans la vue 3D de TerraGeo (ESQ › Site), estimation PRO, offres reçues ligne à ligne, marchés, planning des travaux, deux comptes-rendus de chantier, réserves. C'est le moyen le plus rapide de tout parcourir.
 
 Dans la vue d'ensemble, le badge de chaque carte indique l'avancement de la mission (passée, en cours) ; la ligne en gras indique ce qui est saisi dans TerraSuite.
 
@@ -159,6 +159,7 @@ Rassemble les informations géographiques et urbanistiques d'une parcelle dans u
 - **Parcelle** : cliquer sur la carte sélectionne la parcelle cadastrale ; Maj + clic ou « + Ajouter des parcelles » en sélectionne plusieurs. Hors de France ou sans cadastre : dessiner le contour du terrain.
 - **Calques** : cartes du PLU (zonage, prescriptions, servitudes) du Géoportail de l'urbanisme, couches IGN, photo aérienne IGN ou Esri (monde entier), OpenStreetMap.
 - **Vue 3D du site** : bâtiments BD TOPO, relief IGN, toitures LiDAR HD, photo aérienne plaquée ; vue 3D photoréaliste Google (affichage seul).
+- **Repère de la parcelle** : dans la vue 3D, la parcelle étudiée est teintée en orange, entourée d'une clôture orange et signalée par une étiquette à son nom, toujours visible au-dessus des toits ; les bâtiments de la parcelle sont soulignés en orange. La vue s'ouvre cadrée sur la parcelle ; « ⌖ Parcelle » y revient. Le repère se masque dans Options. Une maquette TerraModel qui porte sa position (projet exemple) se place d'elle-même, avec le gabarit du PLU en violet translucide.
 - **Vue piéton** : marcher dans la rue avec les flèches du clavier ; photos de rue Panoramax ou Google Street View.
 - **Projet dans le site** : masquer des bâtiments existants et placer la maquette TerraModel ; caméras avant / après.
 - **Environnement** : équipements et services OpenStreetMap dans un rayon de 500 m.

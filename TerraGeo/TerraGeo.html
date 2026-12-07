@@ -199,8 +199,8 @@ body.wide3d .work{grid-template-columns:1fr} body.wide3d .side{display:none}
       </div>
       <div class="lpanel" id="lpanel" hidden></div>
       <div id="v3d" hidden>
-        <div class="bar3"><button class="btn sm" id="b3close">← Carte</button><div class="seg3" role="group" aria-label="Mode de vue"><button class="btn sm on" id="b3m" title="Maquette de l'existant (bâtiments BD TOPO, relief IGN) : caméras, planches et exports">Maquette IGN</button><button class="btn sm" id="b3g" title="Vue 3D photoréaliste de Google : affichage seul, rien n'est extrait ni exporté">Google 3D</button><button class="btn sm" id="b3ped" title="À hauteur d'œil dans la 3D Google : placez-vous dans la rue et avancez (flèches du clavier ou boutons)">Piéton</button><button class="btn sm" id="b3sv" title="Photos Google Street View prises depuis la rue, au point de vue de la caméra sélectionnée (ou de la vue actuelle), avec sa focale">Photos de rue</button></div><span class="grow"></span><button class="btn sm" id="b3proj" title="Masquer des bâtiments existants et placer la maquette 3D du projet (TerraModel)">Projet</button><button class="btn sm" id="b3cams">Caméras</button><button class="btn sm" id="b3exp" aria-haspopup="true">Exporter ▾</button><button class="btn sm" id="b3opt" aria-haspopup="true">Options ▾</button><button class="btn sm" id="b3full" title="Plein écran (Échap pour sortir)" aria-label="Plein écran">⛶</button></div>
-        <div class="lpanel" id="opt3" hidden style="left:auto;right:10px;width:300px"><h4>Maquette IGN</h4><label class="btn sm opt" style="display:flex;gap:5px;align-items:center">Rayon <select id="r3d"><option value="100">100 m</option><option value="200" selected>200 m</option><option value="400">400 m</option></select></label><button class="btn sm opt on" id="b3terrain">Relief</button><button class="btn sm opt" id="b3roof" title="Formes de toiture tirées du modèle numérique de surface LiDAR HD de l'IGN">Toitures LiDAR</button><button class="btn sm opt" id="b3simple" title="Toitures LiDAR simplifiées en pans plans (deux pans, croupes, terrasses…), teinte unie par pan ; sinon relevé brut">Toitures simplifiées</button><button class="btn sm opt" id="b3ortho" title="Photo aérienne de l'IGN plaquée sur le sol et les toitures">Photo aérienne</button><button class="btn sm opt" id="b3plu" title="Plaque au sol les cartes du PLU cochées dans « Calques » (zonage, prescriptions, servitudes…)">PLU au sol</button><button class="btn sm opt" id="b3fac" title="Photos de rue Panoramax (libres, CC-BY-SA) projetées sur les façades proches de la parcelle">Photos sur les façades</button><button class="btn sm opt" id="b3tif" title="Utiliser des dalles MNS LiDAR HD (GeoTIFF) téléchargées sur le site de l'IGN">Charger un MNS…</button><input type="file" id="tifIn" accept=".tif,.tiff" multiple hidden><button class="btn sm opt" id="b3reload">Recharger</button><h4>Google</h4><button class="btn sm opt" id="b3inv" title="Inverse les couleurs des photos de rue et de la vue piéton">Couleurs inversées (vues de rue)</button><button class="btn sm opt" id="b3flat" hidden title="Masque bâtiments et arbres Google sur les parcelles sélectionnées (pour y imaginer un projet)">Aplanir la parcelle</button><button class="btn sm opt" id="b3gk" title="Clé Google Maps Platform">Clé Google Maps…</button></div>
+        <div class="bar3"><button class="btn sm" id="b3close">← Carte</button><div class="seg3" role="group" aria-label="Mode de vue"><button class="btn sm on" id="b3m" title="Maquette de l'existant (bâtiments BD TOPO, relief IGN) : caméras, planches et exports">Maquette IGN</button><button class="btn sm" id="b3g" title="Vue 3D photoréaliste de Google : affichage seul, rien n'est extrait ni exporté">Google 3D</button><button class="btn sm" id="b3ped" title="À hauteur d'œil dans la 3D Google : placez-vous dans la rue et avancez (flèches du clavier ou boutons)">Piéton</button><button class="btn sm" id="b3sv" title="Photos Google Street View prises depuis la rue, au point de vue de la caméra sélectionnée (ou de la vue actuelle), avec sa focale">Photos de rue</button></div><span class="grow"></span><button class="btn sm" id="b3here" title="Recadrer la vue sur la parcelle étudiée">⌖ Parcelle</button><button class="btn sm" id="b3proj" title="Masquer des bâtiments existants et placer la maquette 3D du projet (TerraModel)">Projet</button><button class="btn sm" id="b3cams">Caméras</button><button class="btn sm" id="b3exp" aria-haspopup="true">Exporter ▾</button><button class="btn sm" id="b3opt" aria-haspopup="true">Options ▾</button><button class="btn sm" id="b3full" title="Plein écran (Échap pour sortir)" aria-label="Plein écran">⛶</button></div>
+        <div class="lpanel" id="opt3" hidden style="left:auto;right:10px;width:300px"><h4>Maquette IGN</h4><label class="btn sm opt" style="display:flex;gap:5px;align-items:center">Rayon <select id="r3d"><option value="100">100 m</option><option value="200" selected>200 m</option><option value="400">400 m</option></select></label><button class="btn sm opt on" id="b3terrain">Relief</button><button class="btn sm opt on" id="b3mark" title="Sol teinté, clôture orange et étiquette sur la parcelle étudiée ; contour orange des bâtiments de la parcelle">Repère de la parcelle</button><button class="btn sm opt" id="b3roof" title="Formes de toiture tirées du modèle numérique de surface LiDAR HD de l'IGN">Toitures LiDAR</button><button class="btn sm opt" id="b3simple" title="Toitures LiDAR simplifiées en pans plans (deux pans, croupes, terrasses…), teinte unie par pan ; sinon relevé brut">Toitures simplifiées</button><button class="btn sm opt" id="b3ortho" title="Photo aérienne de l'IGN plaquée sur le sol et les toitures">Photo aérienne</button><button class="btn sm opt" id="b3plu" title="Plaque au sol les cartes du PLU cochées dans « Calques » (zonage, prescriptions, servitudes…)">PLU au sol</button><button class="btn sm opt" id="b3fac" title="Photos de rue Panoramax (libres, CC-BY-SA) projetées sur les façades proches de la parcelle">Photos sur les façades</button><button class="btn sm opt" id="b3tif" title="Utiliser des dalles MNS LiDAR HD (GeoTIFF) téléchargées sur le site de l'IGN">Charger un MNS…</button><input type="file" id="tifIn" accept=".tif,.tiff" multiple hidden><button class="btn sm opt" id="b3reload">Recharger</button><h4>Google</h4><button class="btn sm opt" id="b3inv" title="Inverse les couleurs des photos de rue et de la vue piéton">Couleurs inversées (vues de rue)</button><button class="btn sm opt" id="b3flat" hidden title="Masque bâtiments et arbres Google sur les parcelles sélectionnées (pour y imaginer un projet)">Aplanir la parcelle</button><button class="btn sm opt" id="b3gk" title="Clé Google Maps Platform">Clé Google Maps…</button></div>
         <div class="lpanel" id="exp3" hidden style="left:auto;right:10px;width:300px"><button class="btn" id="b3dxf">DXF 3D (AutoCAD, ArchiCAD, Revit, SketchUp Pro)</button><button class="btn" id="b3glb">glTF .glb (Blender, Twinmotion, SketchUp 2024+)</button><button class="btn" id="b3dae">COLLADA .dae (SketchUp, toutes versions)</button><button class="btn" id="b3obj">OBJ (repère local)</button><button class="btn" id="b3png">Image de la vue</button><span class="hint">DXF : coordonnées Lambert-93, altitudes NGF, calques BATIMENTS, TERRAIN, ARBRES, PARCELLES. glTF, COLLADA et OBJ : repère local en mètres, origine notée dans le fichier ou le nom.</span></div>
         <div class="campanel" id="cams3" hidden><div class="camhead"><b>Caméras</b><button class="btn sm" id="camClose" aria-label="Fermer le panneau des caméras">Fermer ×</button></div><div class="hint">Toucher une caméra (son point ou son champ) la sélectionne : glissez-la pour la déplacer, la poignée blanche pour la tourner, Suppr ou « Supprimer » pour l'effacer. Glisser depuis un endroit libre pose une nouvelle caméra ; un simple toucher dans le vide désélectionne.</div><canvas id="plan3" width="1000" height="1000"></canvas><div id="camList"></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm" id="camCur">+ Vue actuelle</button><button class="btn sm pri" id="camAll">Imprimer les planches</button><button class="btn sm" id="camAA" title="Chaque caméra deux fois : site existant, puis avec le projet">Planches avant / après</button><button class="btn sm" id="camTM" hidden title="Ajoute les caméras de la maquette TerraModel, placées sur le site selon le point d'insertion et la rotation du projet">Caméras de la maquette</button></div><div class="hint" id="camTMh" hidden></div></div>
         <div class="lpanel" id="gkey" hidden style="left:auto;right:10px;width:340px"><h4>Clé Google Maps</h4><input type="text" id="gkeyIn" placeholder="AIza…" autocomplete="off" spellcheck="false"><div style="display:flex;gap:6px"><button class="btn sm pri" id="gkeyOk">Enregistrer</button><button class="btn sm" id="gkeyDel">Effacer</button></div><span class="hint">Clé Google Maps Platform (la clé de démonstration gratuite suffit). Elle reste dans ce navigateur, elle n'est jamais écrite dans le fichier. Après un changement de clé, rechargez la page.</span></div>
@@ -225,7 +225,7 @@ body.wide3d .work{grid-template-columns:1fr} body.wide3d .side{display:none}
 <style>.ts-embed #homeLink,.ts-embed #back,.ts-embed .suite-btn{display:none!important}</style>
 <script src="../TerraChantier/terrasuite-compte.js" onerror="this.remove()"></script>
 <script>
-const APP_VERSION = '0.29.2';
+const APP_VERSION = '0.30';
 /* ================= Outils ================= */
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -1426,7 +1426,7 @@ const batKey = ft => String(ft.id || (ft.properties || {}).cleabs || centroid(ft
 const tmRecs = () => { try { return JSON.parse(localStorage.getItem('terramodel-maquettes') || '{}') || {}; } catch (e) { return {}; } };
 /* maquette TerraModel à plat : faces des groupes (TerraModel 0.5) placées à leur position ; tracés 2D importés laissés de côté */
 function tmFlat(Mo) { const r = { v: { ...Mo.v }, f: { ...Mo.f }, l: { ...(Mo.l || {}) } }; let n = 1e9;
-  for (const gid in Mo.G || {}) { const g = Mo.G[gid], map = {}; if (!Object.keys(g.m.f || {}).length || g.hid || (g.tag && Mo.tags && Mo.tags[g.tag] && Mo.tags[g.tag].vis === false)) continue; // objets masqués et balises éteintes dans TerraModel
+  for (const gid in Mo.G || {}) { const g = Mo.G[gid], map = {}; if (!Object.keys(g.m.f || {}).length || g.hid || g.plu || (g.tag && Mo.tags && Mo.tags[g.tag] && Mo.tags[g.tag].vis === false)) continue; // objets masqués et balises éteintes dans TerraModel
     for (const k in g.m.v) { const id = n++; r.v[id] = [g.m.v[k][0] + g.t[0], g.m.v[k][1] + g.t[1], g.m.v[k][2] + g.t[2]]; map[k] = id; }
     for (const k in g.m.f) { const f = g.m.f[k]; r.f[n++] = { o: f.o.map(i => map[i]), h: (f.h || []).map(L => L.map(i => map[i])), m: f.m || g.mat }; } }
   return r; }
@@ -1453,7 +1453,7 @@ function addProjectModel(D, sc) {
   const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute(lin, 3)); const ls = new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ color: 0x8a5a12 })); ls.userData.projetL = true; sc.add(ls);
   // repère Oxyz de la maquette au point d'insertion
   const ax = new THREE.Group(); ax.userData.projetL = true; [[1, 0, 0, 0xd02020], [0, 1, 0, 0x1e9a2e], [0, 0, 1, 0x2040d0]].forEach(([x, y, z, c]) => { const gg = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, 0), new THREE.Vector3(x * 3, y * 3, z * 3)]); const l = new THREE.Line(gg, new THREE.LineBasicMaterial({ color: c, depthTest: false })); l.renderOrder = 8; ax.add(l); }); sc.add(ax);
-  D.mqObjs = [mesh, ls, ax]; mqPlace(D);
+  D.mqObjs = [mesh, ls, ax]; const envO = envMesh(T.r.model); if (envO) { sc.add(envO); D.mqObjs.push(envO); } mqPlace(D);
   D.meshes.push({ g, p: {}, obj: mesh, tag: 'PROJET' }); D.mq = { nom: T.r.nom || 'maquette', n: Object.keys(Mo.f).length };
 }
 function mqPlace(D) { const q = site().mq; if (!q || !D.mqObjs) return; const z = mqZ(D, q); for (const o of D.mqObjs) { o.position.set(q.x - D.o[0], q.y - D.o[1], z + .01); o.rotation.set(0, 0, (q.rot || 0) * Math.PI / 180); o.updateMatrixWorld(true); } }
@@ -1485,6 +1485,63 @@ function batPick(hit, ev) {
 function batMark(D, sc) { if (D._mark) { sc.remove(D._mark); D._mark.geometry.dispose(); D._mark = null; } const sel = new Set(D.selBats || []); if (!sel.size) return; const pts = [];
   for (const ft of D.bat) if (sel.has(batKey(ft))) { const { h } = heightOf(ft.properties || {}); for (const poly of ringsOf(ft.geometry)) { const r = poly[0]; for (let k = 0; k < r.length - 1; k++) for (const c of [r[k], r[k + 1]]) pts.push(c[0] - D.o[0], c[1] - D.o[1], groundAt(D, c[0], c[1]) - D.zb + h + .3); } }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3)); D._mark = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0xc2410c, depthTest: false })); D._mark.renderOrder = 9; sc.add(D._mark); }
+/* gabarit du PLU de la maquette (groupes « Enveloppe du PLU » de TerraModel) : volume translucent violet et ses arêtes */
+function envMesh(Mo) {
+  const G = Object.values(Mo.G || {}).filter(g => g.plu && g.m && Object.keys(g.m.f || {}).length && !g.hid && !(Mo.tags && Mo.tags.PLU && Mo.tags.PLU.vis === false)); if (!G.length) return null;
+  const grp = new THREE.Group(); grp.userData.projetL = true; const pos = [], lin = [];
+  for (const g of G) { const m = { v: {}, f: g.m.f }; for (const k in g.m.v) m.v[k] = [g.m.v[k][0] + g.t[0], g.m.v[k][1] + g.t[1], g.m.v[k][2] + g.t[2]];
+    for (const k in m.f) { for (const t of tmTris(m, m.f[k])) for (const id of t) pos.push(...m.v[id]); const L = m.f[k].o; for (let i = 0; i < L.length; i++) lin.push(...m.v[L[i]], ...m.v[L[(i + 1) % L.length]]); } }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals();
+  const me = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: 0x8e6bd8, transparent: true, opacity: .22, side: THREE.DoubleSide, depthWrite: false })); me.renderOrder = 5; grp.add(me);
+  const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute(lin, 3)); grp.add(new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ color: 0x6d4fc2, transparent: true, opacity: .8 })));
+  return grp;
+}
+/* maquette géoréférencée (TerraModel : model.geo = { x, y Lambert-93 de l'origine, rot, masquer: 'parcelle' }) : placée d'office une fois par étude,
+   bâtiments existants de la parcelle masqués si demandé (la maquette les remplace) ; retirer la maquette ensuite n'est pas annulé */
+function mqAuto(D) {
+  const f = F(), S = site(); if (!f || S.mq || S.geoAuto) return; const T = tmRec(), g = T && T.r.model && T.r.model.geo; if (!g || !isFinite(+g.x) || !isFinite(+g.y)) return;
+  S.mq = { rid: T.rid, x: +g.x, y: +g.y, z: null, rot: +g.rot || 0, on: true }; S.etat = 'projet'; S.geoAuto = true;
+  if (g.masquer === 'parcelle') { const R = parcRings(D); for (const ft of D.bat) { const c = centroid(ft.geometry); if (R.some(r => pip(c[0], c[1], r)) && !S.hide.includes(batKey(ft))) S.hide.push(batKey(ft)); } }
+  save(); setStatus('Maquette du projet placée sur la parcelle (repère de la maquette)', 'ok');
+}
+/* contours des parcelles étudiées, en Lambert-93 */
+function parcRings(D) { const sel = new Set(D.sel || []), out = []; for (const ft of D.par || []) if (sel.has((ft.properties || {}).idu || '') || (ft.properties || {}).dessin) for (const poly of ringsOf(ft.geometry)) if (poly[0] && poly[0].length > 3) out.push(poly[0]); return out; }
+/* repère de la parcelle dans la vue 3D : sol teinté, clôture orange, épingle avec son nom au-dessus des toits, contour des bâtiments de la parcelle */
+function parcelMark(D, sc) {
+  if (D._parc) { sc.remove(D._parc); D._parc = null; } if (v3.noMark) return; const R = parcRings(D); if (!R.length) return;
+  const grp = new THREE.Group(), o = D.o, zb = D.zb, gz = (x, y) => groundAt(D, x, y) - zb, OR = 0xea580c; let top = 0, cx = 0, cy = 0, nP = 0;
+  for (const r of R) {
+    const ring = r.slice(0, -1), v2 = ring.map(c => new THREE.Vector2(c[0] - o[0], c[1] - o[1])); let tris = []; try { tris = THREE.ShapeUtils.triangulateShape(v2, []); } catch (e) {}
+    const fp = []; for (const t of tris) for (const k of t) { const c = ring[k]; fp.push(c[0] - o[0], c[1] - o[1], gz(c[0], c[1]) + .3); }
+    const fg = new THREE.BufferGeometry(); fg.setAttribute('position', new THREE.Float32BufferAttribute(fp, 3));
+    const fill = new THREE.Mesh(fg, new THREE.MeshBasicMaterial({ color: 0xf97316, transparent: true, opacity: .38, side: THREE.DoubleSide, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 })); fill.renderOrder = 4; grp.add(fill);
+    const wp = [], tl = []; for (let k = 0; k < r.length - 1; k++) { const a = r[k], b = r[k + 1], za = gz(a[0], a[1]), zbb = gz(b[0], b[1]), A = [a[0] - o[0], a[1] - o[1]], B = [b[0] - o[0], b[1] - o[1]];
+      wp.push(A[0], A[1], za, B[0], B[1], zbb, B[0], B[1], zbb + 2, A[0], A[1], za, B[0], B[1], zbb + 2, A[0], A[1], za + 2); tl.push(A[0], A[1], za + 2, B[0], B[1], zbb + 2); cx += a[0]; cy += a[1]; nP++; }
+    const wg = new THREE.BufferGeometry(); wg.setAttribute('position', new THREE.Float32BufferAttribute(wp, 3));
+    const wall = new THREE.Mesh(wg, new THREE.MeshBasicMaterial({ color: OR, transparent: true, opacity: .45, side: THREE.DoubleSide, depthWrite: false })); wall.renderOrder = 4; grp.add(wall);
+    const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute(tl, 3)); grp.add(new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ color: OR })));
+  }
+  cx /= nP; cy /= nP;
+  // bâtiments existants de la parcelle : contour orange au niveau du toit
+  const HB = new Set(batHidden()), bl = [];
+  for (const ft of D.bat) { if (HB.has(batKey(ft))) continue; const c = centroid(ft.geometry); if (!R.some(r => pip(c[0], c[1], r))) continue; const { h } = heightOf(ft.properties || {});
+    for (const poly of ringsOf(ft.geometry)) { const r = poly[0], z0 = Math.min(...r.map(q => gz(q[0], q[1]))); top = Math.max(top, z0 + h); for (let k = 0; k < r.length - 1; k++) bl.push(r[k][0] - o[0], r[k][1] - o[1], z0 + h + .25, r[k + 1][0] - o[0], r[k + 1][1] - o[1], z0 + h + .25); } }
+  if (bl.length) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(bl, 3)); grp.add(new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: OR }))); }
+  // épingle : mât jusqu'au-dessus des toits voisins et étiquette toujours lisible (taille fixe à l'écran, jamais cachée)
+  const z0 = gz(cx, cy); let near = 0; for (const ft of D.bat) { const c = centroid(ft.geometry); if (Math.hypot(c[0] - cx, c[1] - cy) < 40) near = Math.max(near, heightOf(ft.properties || {}).h); }
+  const zt = z0 + Math.max(top - z0, near, 12) + 10, X = cx - o[0], Y = cy - o[1];
+  const mg = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(X, Y, z0), new THREE.Vector3(X, Y, zt)]), mast = new THREE.Line(mg, new THREE.LineBasicMaterial({ color: OR, depthTest: false, transparent: true, opacity: .9 })); mast.renderOrder = 9; grp.add(mast);
+  const f = F(), lab = f && f.parcelles && f.parcelles.length ? (f.parcelles.length > 1 ? 'Parcelles ' : 'Parcelle ') + f.parcelles.map(p => (p.section || '') + ' ' + (+p.numero || p.numero || '')).join(', ') : 'Parcelle étudiée';
+  const cv = document.createElement('canvas'), cx2 = cv.getContext('2d'), fs = 44; cx2.font = `600 ${fs}px system-ui, sans-serif`; const w = Math.ceil(cx2.measureText(lab).width) + 44; cv.width = w; cv.height = fs + 30;
+  cx2.fillStyle = '#ea580c'; const rr = 16; cx2.beginPath(); cx2.moveTo(rr, 0); cx2.arcTo(w, 0, w, cv.height, rr); cx2.arcTo(w, cv.height, 0, cv.height, rr); cx2.arcTo(0, cv.height, 0, 0, rr); cx2.arcTo(0, 0, w, 0, rr); cx2.fill();
+  cx2.fillStyle = '#fff'; cx2.font = `600 ${fs}px system-ui, sans-serif`; cx2.textBaseline = 'middle'; cx2.fillText(lab, 22, cv.height / 2 + 2);
+  const tx = new THREE.CanvasTexture(cv), sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tx, depthTest: false, sizeAttenuation: false, transparent: true }));
+  const hh = .05; sp.scale.set(hh * w / cv.height, hh, 1); sp.center.set(.5, 0); sp.position.set(X, Y, zt); sp.renderOrder = 10; grp.add(sp);
+  grp.userData.parc = true; D._parc = grp; D.parcC = [X, Y, z0]; D.parcS = Math.max(...R.flatMap(r => r.map(c => Math.hypot(c[0] - cx, c[1] - cy)))); sc.add(grp);
+}
+/* cadrer la vue sur la parcelle étudiée (vue plongeante depuis le sud-ouest) */
+function parcFrame() { const D = v3.data; if (!D || !D.parcC || !v3.camera) return false; const [x, y, z] = D.parcC, d = Math.max(45, D.parcS * 5);
+  v3.controls.target.set(x, y, z); v3.camera.position.set(x - d * .55, y - d * .8, z + d * .65); v3.camera.up.set(0, 0, 1); v3.controls.update(); return true; }
 /* masquer la sélection ; « remplacer » : masquer puis insérer la maquette (origine au centre de l'emprise, à recaler en cliquant le point d'insertion) */
 function batHideSel(place) {
   const D = v3.data, S = site(), sel = D.selBats || []; if (!sel.length) return; for (const k of sel) if (!S.hide.includes(k)) S.hide.push(k); S.etat = 'projet';
@@ -1651,7 +1708,7 @@ function build3d() {
     const loop = () => { v3.raf = requestAnimationFrame(loop); if (!$('#v3d').hidden && v3.scene) { resize3d(); v3.renderer.render(v3.scene, v3.camera); } };
     loop();
   }
-  D.zb = 0; const sc = new THREE.Scene(); sc.background = new THREE.Color(0xdfe6ea);
+  mqAuto(D); D.zb = 0; const sc = new THREE.Scene(); sc.background = new THREE.Color(0xdfe6ea);
   sc.add(new THREE.HemisphereLight(0xffffff, 0x8a8f94, .85)); const sun = new THREE.DirectionalLight(0xffffff, .65); sun.position.set(-300, -400, 600); sc.add(sun);
   const vals = (D.alt || []).filter(isFinite); D.z0 = vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : 0;
   const { R, o, n } = D; const sols = D.bat.map(f => +(f.properties || {}).altitude_minimale_sol).filter(v => isFinite(v) && v > -100).sort((a, b) => a - b);
@@ -1718,12 +1775,12 @@ function build3d() {
   if (sIdx.length) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(sPos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(sCol, 3)); g.setIndex(sIdx.length > 65535 ? new THREE.Uint32BufferAttribute(sIdx, 1) : sIdx); g.computeVertexNormals();
     if (!rIdx.length) { const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute(rLin, 3)); sc.add(new THREE.LineSegments(lg, edges)); }
     sc.add(new THREE.Mesh(g, new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }))); D.meshes.push({ g, p: {} }); }
-  addProjectModel(D, sc, zb); batTraces(D, sc); batMark(D, sc);
+  addProjectModel(D, sc, zb); batTraces(D, sc); batMark(D, sc); parcelMark(D, sc);
   D.nSimple = nSimple;
   v3.scene = sc; D.zb = zb; addTrees(D); if (!$('#cams3').hidden) renderCams();
   if (D.pano && D.pano.length) applyFacades(D, sc);
   if (G3.on && G3.forData !== D) { gOverlay(); gMsg(); }
-  if (!v3._placed || v3._R !== R) { v3.camera.position.set(-R * 1.1, -R * 1.5, R * 1.1); v3.camera.up.set(0, 0, 1); v3.controls.target.set(0, 0, D.alt ? D.z0 - zb : 0); v3.controls.update(); v3._placed = true; v3._R = R; }
+  if (!v3._placed || v3._R !== R || v3._for !== D.forId) { if (!parcFrame()) { v3.camera.position.set(-R * 1.1, -R * 1.5, R * 1.1); v3.camera.up.set(0, 0, 1); v3.controls.target.set(0, 0, D.alt ? D.z0 - zb : 0); v3.controls.update(); } v3._placed = true; v3._R = R; v3._for = D.forId; }
   $('#info3').innerHTML = `${D.pluTex ? 'Au sol : ' + esc(D.pluTex.names.join(', ')) + ' (Géoportail de l\'urbanisme)' + (D.pluTex.errs.length ? ' <span style="color:#9a5b00">' + esc(D.pluTex.errs.join(' ; ')) + '</span>' : '') + '. ' : v3.plu && D.pluErr ? '<span style="color:#9a5b00">PLU au sol : ' + esc(D.pluErr) + '.</span> ' : ''}${D.ortho ? 'Photo aérienne IGN. ' : v3.ortho && D.orthoErr ? '<span style="color:#9a5b00">Sans photo aérienne : ' + esc(D.orthoErr) + '.</span> ' : ''}${nb} bâtiments (BD TOPO IGN)${D.mns ? `, dont ${nRoof} avec toiture LiDAR (${esc(D.mns.src)})${v3.simple ? `, ${nSimple} en toiture simplifiée${nSplit ? ` (dont ${nSplit} découpé${nSplit > 1 ? 's' : ''} par parcelle ou en morceaux${nFlatPart ? `, ${nFlatPart} morceau${nFlatPart > 1 ? 'x' : ''} en terrasse` : ''})` : ''}${nRoof - nSimple ? `, ${nRoof - nSimple} en relevé brut` : ''}` : ''}` : (v3.roofs && D.mnsErr ? ` <span style="color:#9a5b00">sans toitures : ${esc(D.mnsErr.slice(0, 220))}</span>` : '')}, ${D.par.length} parcelles${D.alt ? ', relief RGE ALTI' : ''}. ${nDef ? nDef + ' bâtiment(s) sans hauteur connue, hauteur estimée d\'après les bâtiments voisins (médiane ; annexes de moins de 20 m² : 3 m). ' : ''}${!D.mns && v3.roofs ? `<br>Dalles MNS LiDAR HD à charger pour ce rayon : <b>${tilesFor([D.o[0] - D.R, D.o[1] - D.R, D.o[0] + D.R, D.o[1] + D.R]).join(', ')}</b> (fichiers « LHD_FXX_xxxx_yyyy_MNS_… .tif »). ` : ''}${D.errs.length ? '<span style="color:#b3261e">Erreurs : ' + esc(D.errs.join(' ; ')) + '</span>' : ''}<br><span style="color:#666">Clic gauche : tourner · clic droit : déplacer · molette : zoom. Coordonnées Lambert-93, origine ${o[0].toFixed(1)} / ${o[1].toFixed(1)}, altitude de base ${zb.toFixed(1)} m NGF.</span>`;
 }
 /* ================= Vue Google 3D (Photorealistic 3D, affichage seul) =================
@@ -2360,6 +2417,7 @@ function renderHomeGeo(side) {
   $('#b3close').onclick = close3d;
   $('#b3reload').onclick = () => load3d();
   $('#r3d').onchange = () => load3d();
+  $('#b3mark').onclick = e => { v3.noMark = !v3.noMark; e.target.classList.toggle('on', !v3.noMark); const D = v3.data; if (D && v3.scene) parcelMark(D, v3.scene); };
   $('#b3terrain').onclick = e => { v3.terrain = !v3.terrain; e.target.classList.toggle('on', v3.terrain); load3d(); };
   $('#b3ortho').classList.toggle('on', v3.ortho); $('#b3fac').classList.toggle('on', v3.facades);
   $('#b3fac').onclick = e => { v3.facades = !v3.facades; try { localStorage.setItem('tg-3d-fac', v3.facades ? '1' : '0'); } catch (x) {} e.target.classList.toggle('on', v3.facades); load3d(); };
@@ -2373,6 +2431,7 @@ function renderHomeGeo(side) {
   $('#b3obj').onclick = exportOBJ; $('#b3dae').onclick = exportDAE; $('#b3dxf').onclick = exportDXF; $('#b3png').onclick = exportPNG; $('#b3glb').onclick = exportGLB;
   $('#b3exp').onclick = () => { const p = $('#exp3'); p.hidden = !p.hidden; $('#opt3').hidden = true; $('#cams3').hidden = true; $('#b3cams').classList.remove('on'); };
   $('#exp3').addEventListener('click', e => { if (e.target.closest('.btn')) $('#exp3').hidden = true; });
+  $('#b3here').onclick = () => { if (!parcFrame()) setStatus('Pas de parcelle étudiée dans cette fiche', 'err'); };
   $('#b3proj').onclick = e => { const p = $('#bat3'); if (p.hidden) { batPanel(); e.target.classList.add('on'); } else { p.hidden = true; e.target.classList.remove('on'); } };
   $('#b3cams').onclick = e => { const p = $('#cams3'); p.hidden = !p.hidden; e.target.classList.toggle('on', !p.hidden); $('#exp3').hidden = true; if (!p.hidden) renderCams(); };
   $('#camClose').onclick = () => { $('#cams3').hidden = true; $('#b3cams').classList.remove('on'); };
