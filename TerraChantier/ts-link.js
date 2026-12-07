@@ -18,14 +18,14 @@ const TSLink = (() => {
       if (!self.indexedDB) return ko(new Error('base du navigateur indisponible'));
       const r = indexedDB.open(NAME);
       r.onupgradeneeded = () => upgrade(r.result);
-      r.onsuccess = () => { const d = r.result; if (STORES.every(s => d.objectStoreNames.contains(s)) && d.objectStoreNames.contains('meta')) { d.onversionchange = () => { d.close(); dbp = null; }; return ok(d); }
+      r.onsuccess = () => { const d = r.result; if (STORES.every(s => d.objectStoreNames.contains(s)) && d.objectStoreNames.contains('meta')) { d.onversionchange = () => { d.close(); dbp = null; }; d.onclose = () => { dbp = null; }; return ok(d); }
         const v = d.version + 1; d.close(); const r2 = indexedDB.open(NAME, v); r2.onupgradeneeded = () => upgrade(r2.result);
-        r2.onsuccess = () => { r2.result.onversionchange = () => { r2.result.close(); dbp = null; }; ok(r2.result); }; r2.onerror = () => ko(r2.error); r2.onblocked = () => ko(new Error('base occupée par une autre page')); };
+        r2.onsuccess = () => { r2.result.onversionchange = () => { r2.result.close(); dbp = null; }; r2.result.onclose = () => { dbp = null; }; ok(r2.result); }; r2.onerror = () => ko(r2.error); r2.onblocked = () => ko(new Error('base occupée par une autre page')); };
       r.onerror = () => ko(r.error);
     }).catch(e => { dbp = null; throw e; }));
   }
   const req = r => new Promise((ok, ko) => { r.onsuccess = () => ok(r.result); r.onerror = () => ko(r.error); });
-  async function tx(stores, mode, fn) { const d = await open(); return new Promise((ok, ko) => { const t = d.transaction(stores, mode); let out; Promise.resolve(fn(t)).then(v => { out = v; }); t.oncomplete = () => ok(out); t.onerror = () => ko(t.error); t.onabort = () => ko(t.error); }); }
+  async function tx(stores, mode, fn, again = true) { const d = await open(); let t; try { t = d.transaction(stores, mode); } catch (e) { if (again && e && e.name === 'InvalidStateError') { dbp = null; return tx(stores, mode, fn, false); } throw e; } return new Promise((ok, ko) => { let out; Promise.resolve(fn(t)).then(v => { out = v; }); t.oncomplete = () => ok(out); t.onerror = () => ko(t.error); t.onabort = () => ko(t.error); }); }
   const meta = async (k, v) => { if (v === undefined) { const r = await tx(['meta'], 'readonly', t => req(t.objectStore('meta').get(k))); return r ? r.v : undefined; } await tx(['meta'], 'readwrite', t => t.objectStore('meta').put({ k, v })); };
 
   /* écriture stable (clés triées) : le serveur range les clés autrement, l'empreinte ne doit pas en dépendre */

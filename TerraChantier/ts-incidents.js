@@ -60,20 +60,20 @@
   }, true);
   addEventListener('unhandledrejection', e => { const r = e.reason; const m = r && (r.message || String(r)); if (!m || /AbortError|NotAllowedError|The user aborted/i.test(m)) return; record('erreur', m, r && r.stack && (/(https?:[^\s)]+):(\d+)/.exec(r.stack) || [])[1], r && r.stack && +(/:(\d+):\d+\)?\s*$/m.exec(r.stack.split('\n')[1] || '') || [])[1]); });
 
-  /* appels qui échouent */
+  /* appels qui échouent ; un appel marqué { tsSecours: true } a un serveur de secours derrière lui : son échec n'est pas relevé (seul l'échec du dernier serveur l'est) */
   const origFetch = window.fetch.bind(window);
   window.fetch = async function (input, init) {
     const u = typeof input === 'string' ? input : (input && input.url) || '';
     try {
       const r = await origFetch(input, init);
-      if (!r.ok && r.type !== 'opaque' && u && !u.startsWith(SRV.url)) {
+      if (!r.ok && r.type !== 'opaque' && u && !u.startsWith(SRV.url) && !(init && init.tsSecours)) {
         const own = u.startsWith('/') || u.startsWith(location.origin) || !/^https?:/.test(u);
         if (own && r.status >= 400) record('fichier', 'Réponse ' + r.status + ' pour ' + file(new URL(u, location.href).href), u);
         else if (!own && r.status >= 500) record('service', 'Service ' + new URL(u, location.href).host + ' en erreur ' + r.status, u);
       }
       return r;
     } catch (err) {
-      if (navigator.onLine && u && !u.startsWith(SRV.url) && !(err && err.name === 'AbortError')) { try { record('service', 'Service injoignable : ' + new URL(u, location.href).host, u); } catch (e) {} }
+      if (navigator.onLine && u && !u.startsWith(SRV.url) && !(err && err.name === 'AbortError') && !(init && init.tsSecours)) { try { record('service', 'Service injoignable : ' + new URL(u, location.href).host, u); } catch (e) {} }
       throw err;
     }
   };

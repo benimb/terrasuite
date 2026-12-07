@@ -225,7 +225,7 @@ body.wide3d .work{grid-template-columns:1fr} body.wide3d .side{display:none}
 <style>.ts-embed #homeLink,.ts-embed #back,.ts-embed .suite-btn{display:none!important}</style>
 <script src="../TerraChantier/terrasuite-compte.js" onerror="this.remove()"></script>
 <script>
-const APP_VERSION = '0.29.1';
+const APP_VERSION = '0.29.2';
 /* ================= Outils ================= */
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -268,7 +268,7 @@ const API = {
   grSismique: (lon, lat) => `https://georisques.gouv.fr/api/v1/zonage_sismique?latlon=${lon},${lat}`,
   grRadon: insee => `https://georisques.gouv.fr/api/v1/radon?code_insee=${insee}`,
   grRga: (lon, lat) => `https://georisques.gouv.fr/api/v1/rga?latlon=${lon},${lat}`,
-  overpass: ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter'],
+  overpass: ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter'],
   grCatnat: insee => `https://georisques.gouv.fr/api/v1/gaspar/catnat?code_insee=${insee}&page=1&page_size=20`
 };
 const LINKS = f => {
@@ -621,7 +621,7 @@ async function overpass(lon, lat) {
   for (const u of API.overpass) {
     const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 45000);
     try {
-      const r = await fetch(u, { method: 'POST', body: q, headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, signal: ctl.signal });
+      const r = await fetch(u, { method: 'POST', body: q, headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, signal: ctl.signal, tsSecours: u !== API.overpass[API.overpass.length - 1] });
       if (!r.ok) throw new Error('HTTP ' + r.status + (r.status === 429 ? ' (serveur saturé)' : r.status === 504 ? ' (délai serveur)' : ''));
       return await r.json();
     } catch (e) { last = e.name === 'AbortError' ? new Error('délai dépassé') : e; }
@@ -1555,7 +1555,7 @@ function infoFac(D) { const el = $('#info3'); if (!el) return; let s = el.queryS
 async function osmBuildings(bb) {
   const c = [L93.inv(bb[0], bb[1]), L93.inv(bb[2], bb[3])], S = Math.min(c[0][1], c[1][1]), N = Math.max(c[0][1], c[1][1]), W = Math.min(c[0][0], c[1][0]), Ea = Math.max(c[0][0], c[1][0]);
   const q = 'data=' + encodeURIComponent(`[out:json][timeout:40];way["building"](${S},${W},${N},${Ea});out geom;`); let last = null;
-  for (const u of API.overpass) { try { const r = await fetch(u, { method: 'POST', body: q, headers: { 'Content-Type': 'application/x-www-form-urlencoded' } }); if (!r.ok) throw new Error('HTTP ' + r.status); const j = await r.json();
+  for (const u of API.overpass) { try { const r = await fetch(u, { method: 'POST', body: q, headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, tsSecours: u !== API.overpass[API.overpass.length - 1] }); if (!r.ok) throw new Error('HTTP ' + r.status); const j = await r.json();
     return { features: (j.elements || []).filter(e => e.geometry && e.geometry.length > 3).map(e => { const t = e.tags || {}, h = parseFloat(String(t.height || '').replace(',', '.')), lv = parseInt(t['building:levels'], 10);
       return { id: 'osm' + e.id, type: 'Feature', properties: { cleabs: 'osm' + e.id, hauteur: h > 0 ? h : null, nombre_d_etages: lv > 0 ? lv : null, usage_1: t.building !== 'yes' ? t.building : '' }, geometry: { type: 'Polygon', coordinates: [e.geometry.map(g => L93.fwd(g.lon, g.lat))] } }; }) };
   } catch (e) { last = e; } }
@@ -1566,7 +1566,7 @@ async function osmTrees(bb) {
   const c = [L93.inv(bb[0], bb[1]), L93.inv(bb[2], bb[3])], S = Math.min(c[0][1], c[1][1]), N = Math.max(c[0][1], c[1][1]), W = Math.min(c[0][0], c[1][0]), Ea = Math.max(c[0][0], c[1][0]);
   const q = 'data=' + encodeURIComponent(`[out:json][timeout:25];node["natural"="tree"](${S},${W},${N},${Ea});out;`); let last = null;
   const num = v => { const x = parseFloat(String(v || '').replace(',', '.')); return x > 0 ? x : null; };
-  for (const u of API.overpass) { try { const r = await fetch(u, { method: 'POST', body: q, headers: { 'Content-Type': 'application/x-www-form-urlencoded' } }); if (!r.ok) throw new Error('HTTP ' + r.status); const j = await r.json();
+  for (const u of API.overpass) { try { const r = await fetch(u, { method: 'POST', body: q, headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, tsSecours: u !== API.overpass[API.overpass.length - 1] }); if (!r.ok) throw new Error('HTTP ' + r.status); const j = await r.json();
     return (j.elements || []).filter(e => isFinite(e.lat)).map(e => { const t = e.tags || {}, [x, y] = L93.fwd(e.lon, e.lat), h = Math.min(40, num(t.height) || 10); return { x, y, h, d: Math.min(25, num(t.diameter_crown) || Math.max(3, h * .6)), con: t.leaf_type === 'needleleaved' }; }); }
     catch (e) { last = e; } }
   throw last || new Error('OpenStreetMap injoignable');
