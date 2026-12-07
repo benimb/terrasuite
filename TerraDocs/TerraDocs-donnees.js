@@ -1,8 +1,8 @@
 window.TD_DONNEES = {
  "app": "TerraDocs",
  "format": 1,
- "stamp": "base-publique-2026-12-07",
- "label": "base publique : Ceramiche Piemme (29 collections de grès cérame, DoP, EPD, QB UPEC)",
+ "stamp": "base-publique-2026-12-07b",
+ "label": "base publique : Pfleiderer (Duropal HPL, compacts, XTerior, plans de travail) et Horizal (garde-corps, brise-vues, clôtures aluminium)",
  "lots": [
   {
    "id": "L00",
@@ -109,7 +109,8 @@ window.TD_DONNEES = {
    "sous": [
     "Grilles, clôtures, portails",
     "Portes et cloisons acier",
-    "Remplissages de garde-corps, brise-vue"
+    "Remplissages de garde-corps, brise-vue",
+    "Garde-corps, escaliers, passerelles"
    ]
   },
   {
@@ -45383,6 +45384,817 @@ window.TD_DONNEES = {
    "verifie": "",
    "cree": "2026-12-07",
    "maj": "2026-12-07"
+  },
+  {
+   "id": "pfleiderer-xterior-compact",
+   "lot": "L06",
+   "sous": "Bardages",
+   "nom": "Duropal XTerior compact, bardage et garde-corps HPL compact extérieur",
+   "fabricant": "Pfleiderer",
+   "reference": "Duropal XTerior compact, EN 438-6 EDS, 6 à 13 mm, laqué une ou deux faces, finition Exterior Matt (EM)",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "bardage",
+    "HPL",
+    "compact",
+    "extérieur",
+    "garde-corps"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.pfleiderer.com/panneaux-de-facade",
+     "titre": "Panneaux de façade Pfleiderer"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.pfleiderer.com/file_pim/Dokumente/fiche-technique-duropal-xterior-compact-laque-une-face-im0041812.pdf",
+     "titre": "Fiche technique Duropal XTerior compact, laqué une face (juin 2026)"
+    },
+    {
+     "type": "pose",
+     "url": "https://pfleiderer.com/file_pim/Dokumente/recommandations-d-installation-duropal-xterior-compact-durop...-im0034361.pdf",
+     "titre": "Guide de montage Duropal XTerior compact et compact F (façades ventilées)"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.pfleiderer.com/file_pim/Werbemittel/facade-compact-exterieur-pour-facades-im0038922.pdf",
+     "titre": "Brochure Façade, compact extérieur pour façades (collection, formats)"
+    },
+    {
+     "type": "pv",
+     "url": "https://www.pfleiderer.com/file_pim/Werbemittel/prevention-des-incendies-im0030213.pdf",
+     "titre": "Brochure Prévention des incendies : classements feu des panneaux Pfleiderer"
+    }
+   ],
+   "perf": "",
+   "projets": "",
+   "notes": "Bardage rapporté ventilé ou remplissage de garde-corps. Version normalement inflammable ; pour une exigence feu, voir Duropal XTerior compact F. Pas d'avis technique CSTB trouvé pour la France : à vérifier sur evaluation.cstb.fr avant prescription en bardage. Formats 2 800 × 2 070 mm.",
+   "verifie": "",
+   "cree": "2026-12-07",
+   "maj": "2026-12-07"
+  },
+  {
+   "id": "pfleiderer-xterior-compact-f",
+   "lot": "L06",
+   "sous": "Bardages",
+   "nom": "Duropal XTerior compact F, bardage HPL compact difficilement inflammable",
+   "fabricant": "Pfleiderer",
+   "reference": "Duropal XTerior compact F, 8 à 13 mm, EM/MP",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "bardage",
+    "HPL",
+    "compact",
+    "feu"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.pfleiderer.com/panneaux-de-facade",
+     "titre": "Panneaux de façade Pfleiderer"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.pfleiderer.com/file_pim/Dokumente/fiche-technique-duropal-xterior-compact-f-laque-une-face-im0028005.pdf",
+     "titre": "Fiche technique Duropal XTerior compact F, laqué une face (juin 2022)"
+    },
+    {
+     "type": "cert",
+     "url": "https://www.pfleiderer.com/file_pim/Dokumente/general-construction-technique-permit-xterior-compact-f-8mm-im0029665.pdf",
+     "titre": "Agrément allemand DIBt Z-10.3-905 (façade ventilée 8 mm, rivets sur ossature aluminium), en anglais"
+    },
+    {
+     "type": "pose",
+     "url": "https://pfleiderer.com/file_pim/Dokumente/recommandations-d-installation-duropal-xterior-compact-durop...-im0034361.pdf",
+     "titre": "Guide de montage Duropal XTerior compact et compact F"
+    },
+    {
+     "type": "pv",
+     "url": "https://www.pfleiderer.com/file_pim/Werbemittel/prevention-des-incendies-im0030213.pdf",
+     "titre": "Brochure Prévention des incendies : classements feu des panneaux Pfleiderer"
+    }
+   ],
+   "perf": "",
+   "projets": "",
+   "notes": "Classement de réaction au feu à relever sur la fiche technique et la brochure feu. L'agrément DIBt est allemand : il ne vaut pas avis technique en France (vérifier sur evaluation.cstb.fr).",
+   "verifie": "",
+   "cree": "2026-12-07",
+   "maj": "2026-12-07"
+  },
+  {
+   "id": "pfleiderer-duropal-hpl",
+   "lot": "L10",
+   "sous": "Panneaux décoratifs (stratifiés HPL, compacts, placages, métal)",
+   "nom": "Duropal HPL, stratifié décoratif haute pression",
+   "fabricant": "Pfleiderer",
+   "reference": "Duropal HPL, EN 438-3 HGP/VGP, 0,6 à 1,2 mm, collection Design (système DST)",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "HPL",
+    "stratifié",
+    "agencement",
+    "antimicrobien"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.pfleiderer.com/fr-fr/solutions/amenagement-interieur-et-ameublement/cuisines",
+     "titre": "Pfleiderer, aménagement intérieur"
+    },
+    {
+     "type": "ft",
+     "url": "https://medias.groupe-samse.fr/Fiche_technique/Fiche_technique_1779382.pdf",
+     "titre": "Fiche technique Duropal HPL (novembre 2024, copie distributeur Samse)"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.pfleiderer.com/file_pim/Dokumente/fiche-technique-duropal-hpl-esa-im0041046.pdf",
+     "titre": "Fiche technique Duropal HPL ESA, dissipant l'électricité statique (février 2026)"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.pfleiderer.com/file_pim/Werbemittel/workbook-programme-complet-panneaux-bruts-decoratifs-im0038913.pdf",
+     "titre": "Workbook, programme complet (décors, structures, produits)"
+    },
+    {
+     "type": "autre",
+     "url": "https://pfleiderer.com/file_pim/Dokumente/information-d-innocuite-duropal-stratifie-haute-pression-dur...-im0026784.pdf",
+     "titre": "Information d'innocuité Duropal HPL et compacts (renvoie à l'EPD des stratifiés décoratifs ICDLI)"
+    },
+    {
+     "type": "pv",
+     "url": "https://www.pfleiderer.com/file_pim/Werbemittel/prevention-des-incendies-im0030213.pdf",
+     "titre": "Brochure Prévention des incendies : classements feu des panneaux Pfleiderer"
+    }
+   ],
+   "perf": "",
+   "projets": "",
+   "notes": "Décors communs aux panneaux mélaminés DecoBoard, stratifiés et compacts (système DST). Surfaces antimicrobiennes en standard selon le fabricant. Label Ange bleu pour une grande partie de la gamme.",
+   "verifie": "",
+   "cree": "2026-12-07",
+   "maj": "2026-12-07"
+  },
+  {
+   "id": "pfleiderer-duropal-hpl-compact",
+   "lot": "L10",
+   "sous": "Panneaux décoratifs (stratifiés HPL, compacts, placages, métal)",
+   "nom": "Duropal HPL Compact, stratifié compact intérieur",
+   "fabricant": "Pfleiderer",
+   "reference": "Duropal HPL Compact, EN 438-4 CGS, âme noire, 2 à 20 mm",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "compact",
+    "HPL",
+    "sanitaires",
+    "cabines",
+    "paillasses"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.pfleiderer.com/fr-fr/solutions/amenagement-interieur-et-ameublement/medical-soins",
+     "titre": "Pfleiderer, médical et soins"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.pfleiderer.com/file_pim/Dokumente/fiche-technique-duropal-hpl-compact-ame-noire-im0040043.pdf",
+     "titre": "Fiche technique Duropal HPL Compact, âme noire (octobre 2025)"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.pfleiderer.com/file_pim/Werbemittel/workbook-programme-complet-panneaux-bruts-decoratifs-im0038913.pdf",
+     "titre": "Workbook, programme complet (décors, structures, produits)"
+    },
+    {
+     "type": "autre",
+     "url": "https://pfleiderer.com/file_pim/Dokumente/information-d-innocuite-duropal-stratifie-haute-pression-dur...-im0026784.pdf",
+     "titre": "Information d'innocuité Duropal HPL et compacts (renvoie à l'EPD des stratifiés décoratifs ICDLI)"
+    },
+    {
+     "type": "pv",
+     "url": "https://www.pfleiderer.com/file_pim/Werbemittel/prevention-des-incendies-im0030213.pdf",
+     "titre": "Brochure Prévention des incendies : classements feu des panneaux Pfleiderer"
+    }
+   ],
+   "perf": "",
+   "projets": "",
+   "notes": "Cabines sanitaires, habillages, plans de toilette, mobilier soumis à l'humidité. Effet antimicrobien selon ISO 22196.",
+   "verifie": "",
+   "cree": "2026-12-07",
+   "maj": "2026-12-07"
+  },
+  {
+   "id": "pfleiderer-xtreme",
+   "lot": "L10",
+   "sous": "Panneaux décoratifs (stratifiés HPL, compacts, placages, métal)",
+   "nom": "Duropal XTreme et Compact XTreme plus, stratifiés supermats anti-traces",
+   "fabricant": "Pfleiderer",
+   "reference": "Duropal XTreme, XTreme Touch, XTreme plus ; Duropal Compact XTreme plus (EN 438-9 BCS, âme grise, 6 à 12 mm) ; PrimeBoard XTreme",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "HPL",
+    "compact",
+    "supermat",
+    "anti-traces"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.pfleiderer.com/fr-fr/solutions/amenagement-interieur-et-ameublement/cuisines",
+     "titre": "Pfleiderer, cuisines"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.pfleiderer.com/file_pim/Dokumente/fiche-technique-duropal-compact-xtreme-plus-ame-gris-im0038736.pdf",
+     "titre": "Fiche technique Duropal Compact XTreme plus, âme grise (juillet 2025)"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.pfleiderer.com/file_pim/Werbemittel/magasins-salons-panneaux-decoratifs-derives-du-bois-im0038941.pdf",
+     "titre": "Brochure Magasins et salons (gamme XTreme, tableau des produits)"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.pfleiderer.com/file_pim/Werbemittel/workbook-programme-complet-panneaux-bruts-decoratifs-im0038913.pdf",
+     "titre": "Workbook, programme complet (décors, structures, produits)"
+    },
+    {
+     "type": "autre",
+     "url": "https://pfleiderer.com/file_pim/Dokumente/information-d-innocuite-duropal-stratifie-haute-pression-dur...-im0026784.pdf",
+     "titre": "Information d'innocuité Duropal HPL et compacts (renvoie à l'EPD des stratifiés décoratifs ICDLI)"
+    }
+   ],
+   "perf": "",
+   "projets": "",
+   "notes": "XTreme plus et Compact XTreme plus pour surfaces horizontales très sollicitées ; XTreme Touch : finition mate structurée pierre ou bois.",
+   "verifie": "",
+   "cree": "2026-12-07",
+   "maj": "2026-12-07"
+  },
+  {
+   "id": "pfleiderer-duropal-element",
+   "lot": "L10",
+   "sous": "Panneaux décoratifs (stratifiés HPL, compacts, placages, métal)",
+   "nom": "Duropal Élément, panneaux replaqués stratifiés",
+   "fabricant": "Pfleiderer",
+   "reference": "Duropal Élément MFP Hybrid, Organic Pure P2 (bois recyclé, colle biosourcée)",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "HPL",
+    "panneau replaqué",
+    "agencement",
+    "biosourcé"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.pfleiderer.com/fr-fr/solutions/amenagement-interieur-et-ameublement/hotels-restaurants",
+     "titre": "Pfleiderer, hôtels et restaurants"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.pfleiderer.com/file_pim/Dokumente/fiche-technique-duropal-element-mfp-hybrid-im0041015.pdf",
+     "titre": "Fiche technique Duropal Élément MFP Hybrid (janvier 2026)"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.pfleiderer.com/file_pim/Werbemittel/workbook-programme-complet-panneaux-bruts-decoratifs-im0038913.pdf",
+     "titre": "Workbook, programme complet (décors, structures, produits)"
+    },
+    {
+     "type": "autre",
+     "url": "https://pfleiderer.com/file_pim/Dokumente/information-d-innocuite-duropal-stratifie-haute-pression-dur...-im0026784.pdf",
+     "titre": "Information d'innocuité Duropal HPL et compacts (renvoie à l'EPD des stratifiés décoratifs ICDLI)"
+    },
+    {
+     "type": "pv",
+     "url": "https://www.pfleiderer.com/file_pim/Werbemittel/prevention-des-incendies-im0030213.pdf",
+     "titre": "Brochure Prévention des incendies : classements feu des panneaux Pfleiderer"
+    }
+   ],
+   "perf": "",
+   "projets": "",
+   "notes": "Stratifié HPL replaqué sur panneau support (MFP Hybrid, particules, MDF) ; tous les décors HPL de la collection Design en Élément Organic Pure P2.",
+   "verifie": "",
+   "cree": "2026-12-07",
+   "maj": "2026-12-07"
+  },
+  {
+   "id": "pfleiderer-plans-de-travail",
+   "lot": "L20",
+   "sous": "Cuisines",
+   "nom": "Duropal plans de travail stratifiés et compacts",
+   "fabricant": "Pfleiderer",
+   "reference": "Duropal Compact plan de travail 12 mm ; plans de travail stratifiés et crédences",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "plan de travail",
+    "compact",
+    "cuisine"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.pfleiderer.com/fr-fr/solutions/amenagement-interieur-et-ameublement/cuisines",
+     "titre": "Pfleiderer, cuisines"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.pfleiderer.com/file_pim/Werbemittel/le-compact-plans-de-travail-collection-2021-2024-im0025778.pdf",
+     "titre": "Brochure Le compact, plans de travail (collection 2021-2024)"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.pfleiderer.com/file_pim/Werbemittel/la-cuisine-panneaux-decoratifs-derives-du-bois-im0038947.pdf",
+     "titre": "Brochure La cuisine, panneaux décoratifs"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.pfleiderer.com/file_pim/Werbemittel/workbook-programme-complet-panneaux-bruts-decoratifs-im0038913.pdf",
+     "titre": "Workbook, programme complet (décors, structures, produits)"
+    }
+   ],
+   "perf": "",
+   "projets": "",
+   "notes": "Fiche technique des plans de travail à relever dans le sélecteur de produits (productfinder.pfleiderer.com).",
+   "verifie": "",
+   "cree": "2026-12-07",
+   "maj": "2026-12-07"
+  },
+  {
+   "id": "horizal-gc-remplissage",
+   "lot": "L08",
+   "sous": "Garde-corps, escaliers, passerelles",
+   "nom": "Garde-corps aluminium à remplissage (gammes FERIA et INITIAL)",
+   "fabricant": "Horizal",
+   "reference": "FERIA remplissage axe sur dalle, devant dalle, effet filant, Pure line ; INITIAL Areal, Athys, Modal, Antares… ; remplissages verre, tôle perforée, Vanceva",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "garde-corps",
+    "aluminium",
+    "verre",
+    "tôle perforée"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.horizal.com/garde-corps-aluminium/garde-corps-alu-remplissage",
+     "titre": "Garde-corps aluminium à remplissage"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.horizal.com/data/medias/1791/style/default/FERIA_-_Remplissage_axe_sur_dalle0.pdf",
+     "titre": "FERIA, remplissage axe sur dalle"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.horizal.com/data/medias/1792/style/default/FERIA_-_Remplissage_devant_dalle0.pdf",
+     "titre": "FERIA, remplissage devant dalle"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.horizal.com/data/medias/1790/style/default/FERIA_-_Pure_line1.pdf",
+     "titre": "FERIA, Pure line"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.horizal.com/data/medias/2430/style/default/Plaquette_remplissage_-_18_MAI_2026-Light.pdf",
+     "titre": "Plaquette des remplissages (mai 2026)"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.horizal.com/data/medias/2447/style/default/PLAQUETTE_GENERALE_2027-compresse.pdf",
+     "titre": "Catalogue général garde-corps aluminium"
+    },
+    {
+     "type": "pose",
+     "url": "https://www.horizal.com/data/medias/2424/style/default/ED_09-25_CAHIER_TECHNIQUE_HORIZAL_hdef_web.pdf",
+     "titre": "Cahier technique, fixation des garde-corps (édition 09-25)"
+    },
+    {
+     "type": "autre",
+     "url": "https://www.horizal.com/data/medias/2426/style/default/250511_HORIZAL_NORME_NF_12_MAI_2026.pdf",
+     "titre": "Évolution de la norme NF P01-012 (mai 2026)"
+    },
+    {
+     "type": "autre",
+     "url": "https://www.horizal.com/data/medias/2391/style/default/Fiche_QCE_Horizal_GC_v1.pdf",
+     "titre": "Fiche QCE garde-corps (qualités environnementales du fabricant, pas une FDES)"
+    }
+   ],
+   "perf": "",
+   "projets": "",
+   "notes": "Fabrication à Bourgoin-Jallieu (38). Essais selon NF P01-012 et NF P01-013 : PV d'essais à demander au fabricant (non publiés sur la page Documentations). Pas de FDES trouvée sur INIES à ce jour.",
+   "verifie": "",
+   "cree": "2026-12-07",
+   "maj": "2026-12-07"
+  },
+  {
+   "id": "horizal-gc-barreaudage",
+   "lot": "L08",
+   "sous": "Garde-corps, escaliers, passerelles",
+   "nom": "Garde-corps aluminium à barreaudage (Modural, Heral)",
+   "fabricant": "Horizal",
+   "reference": "MODURAL et MODURAL Concept, HERAL (barreaudage vertical 54 × 15), FERIA barreaudage axé",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "garde-corps",
+    "aluminium",
+    "barreaudage"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.horizal.com/garde-corps-aluminium/garde-corps-alu-barreaudage",
+     "titre": "Garde-corps aluminium à barreaudage"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.horizal.com/data/medias/1786/style/default/FERIA_-_Barreaudage_axe0.pdf",
+     "titre": "FERIA, barreaudage axé"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.horizal.com/data/medias/1787/style/default/FERIA_-_Barreaudage_vertical_54x15_-_HERAL.pdf",
+     "titre": "FERIA, modèle Heral"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.horizal.com/data/medias/2428/style/default/plaquette_MODURAL_CONCEPT-7_pages_pour_web_only-12_MAI_2026.pdf",
+     "titre": "Plaquette Modural Concept (mai 2026)"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.horizal.com/data/medias/2447/style/default/PLAQUETTE_GENERALE_2027-compresse.pdf",
+     "titre": "Catalogue général garde-corps aluminium"
+    },
+    {
+     "type": "pose",
+     "url": "https://www.horizal.com/data/medias/2424/style/default/ED_09-25_CAHIER_TECHNIQUE_HORIZAL_hdef_web.pdf",
+     "titre": "Cahier technique, fixation des garde-corps (édition 09-25)"
+    },
+    {
+     "type": "autre",
+     "url": "https://www.horizal.com/data/medias/2426/style/default/250511_HORIZAL_NORME_NF_12_MAI_2026.pdf",
+     "titre": "Évolution de la norme NF P01-012 (mai 2026)"
+    },
+    {
+     "type": "autre",
+     "url": "https://www.horizal.com/data/medias/2391/style/default/Fiche_QCE_Horizal_GC_v1.pdf",
+     "titre": "Fiche QCE garde-corps (qualités environnementales du fabricant, pas une FDES)"
+    }
+   ],
+   "perf": "",
+   "projets": "",
+   "notes": "Fabrication à Bourgoin-Jallieu (38). Essais selon NF P01-012 et NF P01-013 : PV d'essais à demander au fabricant (non publiés sur la page Documentations). Pas de FDES trouvée sur INIES à ce jour.",
+   "verifie": "",
+   "cree": "2026-12-07",
+   "maj": "2026-12-07"
+  },
+  {
+   "id": "horizal-gc-lisses",
+   "lot": "L08",
+   "sous": "Garde-corps, escaliers, passerelles",
+   "nom": "Garde-corps aluminium à lisses sur muret",
+   "fabricant": "Horizal",
+   "reference": "FERIA lisses axées sur muret ; INITIAL lisses filantes",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "garde-corps",
+    "aluminium",
+    "lisses"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.horizal.com/garde-corps-aluminium/garde-corps-alu-lisses-sur-muret",
+     "titre": "Garde-corps aluminium à lisses sur muret"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.horizal.com/data/medias/1788/style/default/FERIA_-_Lisses_axees_sur_muret0.pdf",
+     "titre": "FERIA, lisses axées sur muret"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.horizal.com/data/medias/1806/style/default/INITIAL_-_Lisses_filantes0.pdf",
+     "titre": "INITIAL, lisses filantes"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.horizal.com/data/medias/2447/style/default/PLAQUETTE_GENERALE_2027-compresse.pdf",
+     "titre": "Catalogue général garde-corps aluminium"
+    },
+    {
+     "type": "pose",
+     "url": "https://www.horizal.com/data/medias/2424/style/default/ED_09-25_CAHIER_TECHNIQUE_HORIZAL_hdef_web.pdf",
+     "titre": "Cahier technique, fixation des garde-corps (édition 09-25)"
+    },
+    {
+     "type": "autre",
+     "url": "https://www.horizal.com/data/medias/2426/style/default/250511_HORIZAL_NORME_NF_12_MAI_2026.pdf",
+     "titre": "Évolution de la norme NF P01-012 (mai 2026)"
+    },
+    {
+     "type": "autre",
+     "url": "https://www.horizal.com/data/medias/2391/style/default/Fiche_QCE_Horizal_GC_v1.pdf",
+     "titre": "Fiche QCE garde-corps (qualités environnementales du fabricant, pas une FDES)"
+    }
+   ],
+   "perf": "",
+   "projets": "",
+   "notes": "Fabrication à Bourgoin-Jallieu (38). Essais selon NF P01-012 et NF P01-013 : PV d'essais à demander au fabricant (non publiés sur la page Documentations). Pas de FDES trouvée sur INIES à ce jour.",
+   "verifie": "",
+   "cree": "2026-12-07",
+   "maj": "2026-12-07"
+  },
+  {
+   "id": "horizal-gc-terrasse-inaccessible",
+   "lot": "L08",
+   "sous": "Garde-corps, escaliers, passerelles",
+   "nom": "Garde-corps pour terrasses inaccessibles (Gardal)",
+   "fabricant": "Horizal",
+   "reference": "Gardal",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "garde-corps",
+    "toiture-terrasse",
+    "sécurité"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.horizal.com/produits-complementaires/garde-corps-aluminium-terrasse-inaccessible",
+     "titre": "Garde-corps pour terrasse inaccessible"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.horizal.com/data/medias/1896/style/default/PRODUITS_COMP_-_Garde-corps_pour_terrasses_inaccessibles_-_modif..pdf",
+     "titre": "Fiche Gardal, terrasses inaccessibles"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.horizal.com/data/medias/2447/style/default/PLAQUETTE_GENERALE_2027-compresse.pdf",
+     "titre": "Catalogue général garde-corps aluminium"
+    }
+   ],
+   "perf": "",
+   "projets": "",
+   "notes": "Fabrication à Bourgoin-Jallieu (38). Essais selon NF P01-012 et NF P01-013 : PV d'essais à demander au fabricant (non publiés sur la page Documentations). Pas de FDES trouvée sur INIES à ce jour.",
+   "verifie": "",
+   "cree": "2026-12-07",
+   "maj": "2026-12-07"
+  },
+  {
+   "id": "horizal-main-courante",
+   "lot": "L08",
+   "sous": "Garde-corps, escaliers, passerelles",
+   "nom": "Main courante ronde et garde-corps d'escalier aluminium",
+   "fabricant": "Horizal",
+   "reference": "Main courante ronde, garde-corps rampant",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "main courante",
+    "escalier",
+    "aluminium"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.horizal.com/garde-corps-aluminium",
+     "titre": "Garde-corps aluminium Horizal"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.horizal.com/data/medias/1812/style/default/PRODUITS_COMP_-_Main_courante_ronde_et_garde-corps_d_escalier0.pdf",
+     "titre": "Fiche main courante ronde et garde-corps d'escalier"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.horizal.com/data/medias/2447/style/default/PLAQUETTE_GENERALE_2027-compresse.pdf",
+     "titre": "Catalogue général garde-corps aluminium"
+    },
+    {
+     "type": "pose",
+     "url": "https://www.horizal.com/data/medias/2424/style/default/ED_09-25_CAHIER_TECHNIQUE_HORIZAL_hdef_web.pdf",
+     "titre": "Cahier technique, fixation des garde-corps (édition 09-25)"
+    }
+   ],
+   "perf": "",
+   "projets": "",
+   "notes": "Fabrication à Bourgoin-Jallieu (38). Essais selon NF P01-012 et NF P01-013 : PV d'essais à demander au fabricant (non publiés sur la page Documentations). Pas de FDES trouvée sur INIES à ce jour.",
+   "verifie": "",
+   "cree": "2026-12-07",
+   "maj": "2026-12-07"
+  },
+  {
+   "id": "horizal-nez-de-dalle",
+   "lot": "L08",
+   "sous": "Garde-corps, escaliers, passerelles",
+   "nom": "Habillage de nez de dalle aluminium",
+   "fabricant": "Horizal",
+   "reference": "Habillage de nez de dalle (août 2024)",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "nez de dalle",
+    "habillage",
+    "aluminium"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.horizal.com/documentations-garde-corps-aluminium",
+     "titre": "Documentations Horizal"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.horizal.com/data/medias/2371/style/default/PRODUITS_COMP_-_HABILLAGE_DE_NEZ_DE_DALLE_-_AOUT-2024.pdf",
+     "titre": "Fiche habillage de nez de dalle (août 2024)"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.horizal.com/data/medias/2447/style/default/PLAQUETTE_GENERALE_2027-compresse.pdf",
+     "titre": "Catalogue général garde-corps aluminium"
+    }
+   ],
+   "perf": "",
+   "projets": "",
+   "notes": "Complément des garde-corps devant dalle.",
+   "verifie": "",
+   "cree": "2026-12-07",
+   "maj": "2026-12-07"
+  },
+  {
+   "id": "horizal-elial",
+   "lot": "L08",
+   "sous": "Remplissages de garde-corps, brise-vue",
+   "nom": "Brise-vues aluminium ÉLIAL, fixes et coulissants",
+   "fabricant": "Horizal",
+   "reference": "ÉLIAL (anciennement HÉLIAL), panneaux fixes et coulissants",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "brise-vue",
+    "aluminium",
+    "balcon"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.horizal.com/brise-vues-aluminium/brise-vues-alu-panneaux-fixes-coulissants",
+     "titre": "Brise-vues ÉLIAL"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.horizal.com/data/medias/2427/style/default/Plaquette_-_Brise-vue_8p_-_12_MAI_2026.pdf",
+     "titre": "Plaquette brise-vues (mai 2026)"
+    },
+    {
+     "type": "site",
+     "url": "https://www.batiproduits.com/fiche/produits/brises-vues-aluminium-elial-p492784420.html",
+     "titre": "ÉLIAL (Batiproduits, fiche technique à télécharger)"
+    },
+    {
+     "type": "autre",
+     "url": "https://www.horizal.com/data/medias/2390/style/default/Fiche_QCE_Horizal_BV_v1.pdf",
+     "titre": "Fiche QCE brise-vues (qualités environnementales du fabricant, pas une FDES)"
+    }
+   ],
+   "perf": "",
+   "projets": "",
+   "notes": "Fabrication à Bourgoin-Jallieu (38). Essais selon NF P01-012 et NF P01-013 : PV d'essais à demander au fabricant (non publiés sur la page Documentations). Pas de FDES trouvée sur INIES à ce jour.",
+   "verifie": "",
+   "cree": "2026-12-07",
+   "maj": "2026-12-07"
+  },
+  {
+   "id": "horizal-talial",
+   "lot": "L08",
+   "sous": "Remplissages de garde-corps, brise-vue",
+   "nom": "Brise-vues aluminium TALIAL, brise-vue garde-corps",
+   "fabricant": "Horizal",
+   "reference": "TALIAL (brise-vue faisant office de garde-corps)",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "brise-vue",
+    "garde-corps",
+    "aluminium"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.horizal.com/brise-vues-aluminium/brise-vues-alu-terrasse-balcon",
+     "titre": "Brise-vues TALIAL"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.horizal.com/data/medias/2427/style/default/Plaquette_-_Brise-vue_8p_-_12_MAI_2026.pdf",
+     "titre": "Plaquette brise-vues (mai 2026)"
+    },
+    {
+     "type": "autre",
+     "url": "https://www.horizal.com/data/medias/2390/style/default/Fiche_QCE_Horizal_BV_v1.pdf",
+     "titre": "Fiche QCE brise-vues (qualités environnementales du fabricant, pas une FDES)"
+    }
+   ],
+   "perf": "",
+   "projets": "",
+   "notes": "Fabrication à Bourgoin-Jallieu (38). Essais selon NF P01-012 et NF P01-013 : PV d'essais à demander au fabricant (non publiés sur la page Documentations). Pas de FDES trouvée sur INIES à ce jour.",
+   "verifie": "",
+   "cree": "2026-12-07",
+   "maj": "2026-12-07"
+  },
+  {
+   "id": "horizal-separations-balcons",
+   "lot": "L08",
+   "sous": "Remplissages de garde-corps, brise-vue",
+   "nom": "Séparations de balcons aluminium",
+   "fabricant": "Horizal",
+   "reference": "Séparatifs de balcons",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "séparatif",
+    "balcon",
+    "aluminium"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.horizal.com/documentations-garde-corps-aluminium",
+     "titre": "Documentations Horizal"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.horizal.com/data/medias/1813/style/default/Separations_de_balcons0.pdf",
+     "titre": "Fiche séparations de balcons"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.horizal.com/data/medias/2447/style/default/PLAQUETTE_GENERALE_2027-compresse.pdf",
+     "titre": "Catalogue général garde-corps aluminium"
+    }
+   ],
+   "perf": "",
+   "projets": "",
+   "notes": "Fabrication à Bourgoin-Jallieu (38). Essais selon NF P01-012 et NF P01-013 : PV d'essais à demander au fabricant (non publiés sur la page Documentations). Pas de FDES trouvée sur INIES à ce jour.",
+   "verifie": "",
+   "cree": "2026-12-07",
+   "maj": "2026-12-07"
+  },
+  {
+   "id": "horizal-portails-clotures",
+   "lot": "L08",
+   "sous": "Grilles, clôtures, portails",
+   "nom": "Portails, clôtures et barrières de piscine aluminium",
+   "fabricant": "Horizal",
+   "reference": "Portails et clôtures (réseau Les Portaliers), barrières de piscine Neptunal",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "portail",
+    "clôture",
+    "piscine",
+    "aluminium"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.horizal.com/clotures-aluminium",
+     "titre": "Clôtures aluminium Horizal"
+    },
+    {
+     "type": "site",
+     "url": "https://www.portailhorizal.com/",
+     "titre": "Portails et clôtures Horizal"
+    },
+    {
+     "type": "site",
+     "url": "https://www.horizal.com/solutions-habitat-individuel/barriere-piscine-aluminium",
+     "titre": "Barrières de piscine Neptunal"
+    }
+   ],
+   "perf": "",
+   "projets": "",
+   "notes": "Distribution par le réseau Les Portaliers ; barrières de piscine : vérifier la conformité NF P90-306 sur la documentation du modèle.",
+   "verifie": "",
+   "cree": "2026-12-07",
+   "maj": "2026-12-07"
   }
  ],
  "complements": [
@@ -46590,6 +47402,28 @@ window.TD_DONNEES = {
     "mail": "info@ceramichepiemme.it"
    },
    "notes": "Industrie Ceramiche Piemme S.p.A., Via del Crociale 42/44, 41042 Fiorano Modenese (MO), Italie. Pas d'agent France ni de commande d'échantillons en ligne indiqués sur le site : passer par le formulaire de contact ou un négoce. Certifications ISO 9001, 14001, 45001, 50001 ; déclaration LEED (page Téléchargements)."
+  },
+  "pfleiderer": {
+   "site": "pfleiderer.com",
+   "docs": "https://productfinder.pfleiderer.com",
+   "commercial": {
+    "nom": "Pfleiderer France SAS",
+    "fonction": "Reims ; showroom Paris 10e (sur rendez-vous, 01 87 44 65 18)",
+    "tel": "03 26 35 20 80",
+    "mail": "infofrance@pfleiderer.com"
+   },
+   "notes": "Pfleiderer France SAS, 10 esplanade Roland Garros, 51100 Reims. Showroom : 55 rue des Petites Écuries, 75010 Paris, sur rendez-vous. Fabrication en Allemagne (Neumarkt). Sélecteur de produits : productfinder.pfleiderer.com ; décors : workapp.pfleiderer.com ; configurateur de façade : pfleiderer.com/configurateur-de-facade."
+  },
+  "horizal": {
+   "site": "horizal.com",
+   "docs": "https://www.horizal.com/documentations-garde-corps-aluminium",
+   "commercial": {
+    "nom": "Horizal, service prescripteurs",
+    "fonction": "page Prescripteurs du site",
+    "tel": "04 74 93 25 35",
+    "url": "https://www.horizal.com/prescripteurs-0"
+   },
+   "notes": "Horizal, 174 route de Lyon, Domarin, 38300 Bourgoin-Jallieu. Réseau commercial par région : horizal.com/reseau-commercial-france. Fabricant de garde-corps aluminium depuis 1969 ; portails et clôtures via le réseau Les Portaliers."
   }
  },
  "liensRemplaces": {
