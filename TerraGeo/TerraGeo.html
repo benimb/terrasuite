@@ -225,7 +225,7 @@ body.wide3d .work{grid-template-columns:1fr} body.wide3d .side{display:none}
 <style>.ts-embed #homeLink,.ts-embed #back,.ts-embed .suite-btn{display:none!important}</style>
 <script src="../TerraChantier/terrasuite-compte.js" onerror="this.remove()"></script>
 <script>
-const APP_VERSION = '0.30';
+const APP_VERSION = '0.30.1';
 /* ================= Outils ================= */
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -1539,9 +1539,9 @@ function parcelMark(D, sc) {
   const hh = .05; sp.scale.set(hh * w / cv.height, hh, 1); sp.center.set(.5, 0); sp.position.set(X, Y, zt); sp.renderOrder = 10; grp.add(sp);
   grp.userData.parc = true; D._parc = grp; D.parcC = [X, Y, z0]; D.parcS = Math.max(...R.flatMap(r => r.map(c => Math.hypot(c[0] - cx, c[1] - cy)))); sc.add(grp);
 }
-/* cadrer la vue sur la parcelle étudiée (vue plongeante depuis le sud-ouest) */
-function parcFrame() { const D = v3.data; if (!D || !D.parcC || !v3.camera) return false; const [x, y, z] = D.parcC, d = Math.max(45, D.parcS * 5);
-  v3.controls.target.set(x, y, z); v3.camera.position.set(x - d * .55, y - d * .8, z + d * .65); v3.camera.up.set(0, 0, 1); v3.controls.update(); return true; }
+/* cadrer la vue sur la parcelle étudiée (vue plongeante depuis le sud-sud-ouest) */
+function parcFrame() { const D = v3.data; if (!D || !D.parcC || !v3.camera) return false; const [x, y, z] = D.parcC, d = Math.max(70, D.parcS * 6);
+  v3.controls.target.set(x, y, z); v3.camera.position.set(x - d * .3, y - d * .45, z + d * .95); // vue plongeante : la parcelle n'est pas cachée par les immeubles voisins v3.camera.up.set(0, 0, 1); v3.controls.update(); return true; }
 /* masquer la sélection ; « remplacer » : masquer puis insérer la maquette (origine au centre de l'emprise, à recaler en cliquant le point d'insertion) */
 function batHideSel(place) {
   const D = v3.data, S = site(), sel = D.selBats || []; if (!sel.length) return; for (const k of sel) if (!S.hide.includes(k)) S.hide.push(k); S.etat = 'projet';
