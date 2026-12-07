@@ -30,13 +30,13 @@ const TSP = (() => {
       if (!self.indexedDB) return ko(new Error('base du navigateur indisponible'));
       const r = indexedDB.open(NAME);
       r.onupgradeneeded = () => upgrade(r.result);
-      r.onsuccess = () => { const d = r.result; if (STORES.every(s => d.objectStoreNames.contains(s))) { d.onversionchange = () => { d.close(); dbp = null; }; return ok(d); }
+      r.onsuccess = () => { const d = r.result; if (STORES.every(s => d.objectStoreNames.contains(s))) { d.onversionchange = () => { d.close(); dbp = null; }; d.onclose = () => { dbp = null; }; return ok(d); }
         const v = d.version + 1; d.close(); const r2 = indexedDB.open(NAME, v); r2.onupgradeneeded = () => upgrade(r2.result);
-        r2.onsuccess = () => { r2.result.onversionchange = () => { r2.result.close(); dbp = null; }; ok(r2.result); }; r2.onerror = () => ko(r2.error); r2.onblocked = () => ko(new Error('base occupée par une autre page')); };
+        r2.onsuccess = () => { r2.result.onversionchange = () => { r2.result.close(); dbp = null; }; r2.result.onclose = () => { dbp = null; }; ok(r2.result); }; r2.onerror = () => ko(r2.error); r2.onblocked = () => ko(new Error('base occupée par une autre page')); };
       r.onerror = () => ko(r.error);
     }).catch(e => { dbp = null; throw e; }));
   }
-  const tx = async (mode, fn) => { const d = await open(); return new Promise((ok, ko) => { const t = d.transaction(['projets'], mode); let out; Promise.resolve(fn(t.objectStore('projets'))).then(v => { out = v; }); t.oncomplete = () => ok(out); t.onerror = () => ko(t.error); t.onabort = () => ko(t.error); }); };
+  const tx = async (mode, fn, again = true) => { const d = await open(); let t; try { t = d.transaction(['projets'], mode); } catch (e) { if (again && e && e.name === 'InvalidStateError') { dbp = null; return tx(mode, fn, false); } throw e; } return new Promise((ok, ko) => { let out; Promise.resolve(fn(t.objectStore('projets'))).then(v => { out = v; }); t.oncomplete = () => ok(out); t.onerror = () => ko(t.error); t.onabort = () => ko(t.error); }); };
   const req = r => new Promise((ok, ko) => { r.onsuccess = () => ok(r.result); r.onerror = () => ko(r.error); });
   const uid = () => (self.crypto && crypto.randomUUID ? crypto.randomUUID() : 'p-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10));
   const fix = p => { p.lots = Array.isArray(p.lots) ? p.lots : []; p.intervenants = Array.isArray(p.intervenants) ? p.intervenants : []; p.statut = p.statut || 'cours'; p.lots.forEach(l => { l.id = l.id || uid(); l.comp = Array.isArray(l.comp) ? l.comp : []; }); return p; };

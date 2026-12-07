@@ -1,8 +1,8 @@
 window.TD_DONNEES = {
  "app": "TerraDocs",
  "format": 1,
- "stamp": "base-publique-2026-12-04",
- "label": "base publique : sols souples Dalsouple, Gerflor (Mipolam, GTI Max, Tarasafe, Gerflex), Wattelez, Lock-Tile (Lock-Mat)",
+ "stamp": "base-publique-2026-12-07",
+ "label": "base publique : Ceramiche Piemme (29 collections de grès cérame, DoP, EPD, QB UPEC)",
  "lots": [
   {
    "id": "L00",
@@ -43571,6 +43571,1818 @@ window.TD_DONNEES = {
    "verifie": "2026-12-04",
    "cree": "2026-12-04",
    "maj": "2026-12-04"
+  },
+  {
+   "id": "piemme-oria",
+   "lot": "L11",
+   "nom": "Carrelage grès cérame Oria",
+   "fabricant": "Ceramiche Piemme",
+   "reference": "Oria",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "carrelage",
+    "grès cérame",
+    "effet pierre"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.ceramiche-piemme.com/fr/produit/oria/",
+     "titre": "Oria (page collection)"
+    },
+    {
+     "type": "dop",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/11/Declaration-des-Performances-FRA.pdf",
+     "titre": "Ceramiche Piemme, déclaration des performances (FR, rév. 01, toutes séries)"
+    },
+    {
+     "type": "fdes",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/AverageEPD_Template_Ceramic-Tile_8.5-9.5_2024_final.pdf",
+     "titre": "EPD moyenne EPDItaly 2024, grès cérame BIa 8,5 à 9,5 mm (EPD italienne, pas une FDES INIES)"
+    },
+    {
+     "type": "fds",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/2022-10-31-MSDS-declaration-I.C.PIEMME-series_ALL_221108120747.pdf",
+     "titre": "Déclaration MSDS (article non soumis à FDS), toutes séries"
+    },
+    {
+     "type": "cert",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/Articoli_classificati_QB-UPEC.pdf",
+     "titre": "Articles classés QB UPEC (liste)"
+    },
+    {
+     "type": "pose",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/NormePosa_Manutenzione_170823040131.pdf",
+     "titre": "Normes de pose et d'entretien"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/Piemme_Catalogo-Generale.pdf",
+     "titre": "Catalogue général 2026"
+    }
+   ],
+   "sous": "Carrelage, grès cérame, pierre",
+   "perf": "Grès cérame fin à pâte colorée (sauf mention contraire de la fiche)",
+   "projets": "",
+   "notes": "Collection relevée sur ceramiche-piemme.com (catégorie effet pierre). DoP, EPD, FDS, QB UPEC et notice de pose communs à la marque : vérifier que la série et le format visés figurent dans la DoP et la liste QB UPEC. Pas de fiche technique publiée pour cette collection : demander au fabricant.",
+   "verifie": "",
+   "cree": "2026-12-07",
+   "maj": "2026-12-07"
+  },
+  {
+   "id": "piemme-nura",
+   "lot": "L11",
+   "nom": "Carrelage grès cérame Nura",
+   "fabricant": "Ceramiche Piemme",
+   "reference": "Nura",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "carrelage",
+    "grès cérame",
+    "effet pierre"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.ceramiche-piemme.com/fr/produit/nura/",
+     "titre": "Nura (page collection)"
+    },
+    {
+     "type": "dop",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/11/Declaration-des-Performances-FRA.pdf",
+     "titre": "Ceramiche Piemme, déclaration des performances (FR, rév. 01, toutes séries)"
+    },
+    {
+     "type": "fdes",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/AverageEPD_Template_Ceramic-Tile_8.5-9.5_2024_final.pdf",
+     "titre": "EPD moyenne EPDItaly 2024, grès cérame BIa 8,5 à 9,5 mm (EPD italienne, pas une FDES INIES)"
+    },
+    {
+     "type": "fds",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/2022-10-31-MSDS-declaration-I.C.PIEMME-series_ALL_221108120747.pdf",
+     "titre": "Déclaration MSDS (article non soumis à FDS), toutes séries"
+    },
+    {
+     "type": "cert",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/Articoli_classificati_QB-UPEC.pdf",
+     "titre": "Articles classés QB UPEC (liste)"
+    },
+    {
+     "type": "pose",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/NormePosa_Manutenzione_170823040131.pdf",
+     "titre": "Normes de pose et d'entretien"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/Piemme_Catalogo-Generale.pdf",
+     "titre": "Catalogue général 2026"
+    }
+   ],
+   "sous": "Carrelage, grès cérame, pierre",
+   "perf": "Grès cérame fin à pâte colorée (sauf mention contraire de la fiche)",
+   "projets": "",
+   "notes": "Collection relevée sur ceramiche-piemme.com (catégorie effet pierre). DoP, EPD, FDS, QB UPEC et notice de pose communs à la marque : vérifier que la série et le format visés figurent dans la DoP et la liste QB UPEC. Pas de fiche technique publiée pour cette collection : demander au fabricant.",
+   "verifie": "",
+   "cree": "2026-12-07",
+   "maj": "2026-12-07"
+  },
+  {
+   "id": "piemme-moon",
+   "lot": "L11",
+   "nom": "Carrelage grès cérame Moon",
+   "fabricant": "Ceramiche Piemme",
+   "reference": "Moon",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "carrelage",
+    "grès cérame",
+    "effet pierre"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.ceramiche-piemme.com/fr/produit/moon/",
+     "titre": "Moon (page collection)"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/MOON-TECHNICAL-SPECIFICATIONS-Rev.00-02-05-2025.pdf",
+     "titre": "Moon, fiche technique"
+    },
+    {
+     "type": "dop",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/11/Declaration-des-Performances-FRA.pdf",
+     "titre": "Ceramiche Piemme, déclaration des performances (FR, rév. 01, toutes séries)"
+    },
+    {
+     "type": "fdes",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/AverageEPD_Template_Ceramic-Tile_8.5-9.5_2024_final.pdf",
+     "titre": "EPD moyenne EPDItaly 2024, grès cérame BIa 8,5 à 9,5 mm (EPD italienne, pas une FDES INIES)"
+    },
+    {
+     "type": "fds",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/2022-10-31-MSDS-declaration-I.C.PIEMME-series_ALL_221108120747.pdf",
+     "titre": "Déclaration MSDS (article non soumis à FDS), toutes séries"
+    },
+    {
+     "type": "cert",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/Articoli_classificati_QB-UPEC.pdf",
+     "titre": "Articles classés QB UPEC (liste)"
+    },
+    {
+     "type": "pose",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/NormePosa_Manutenzione_170823040131.pdf",
+     "titre": "Normes de pose et d'entretien"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/Piemme_Catalogo-Generale.pdf",
+     "titre": "Catalogue général 2026"
+    }
+   ],
+   "sous": "Carrelage, grès cérame, pierre",
+   "perf": "Grès cérame fin à pâte colorée (sauf mention contraire de la fiche)",
+   "projets": "",
+   "notes": "Collection relevée sur ceramiche-piemme.com (catégorie effet pierre). DoP, EPD, FDS, QB UPEC et notice de pose communs à la marque : vérifier que la série et le format visés figurent dans la DoP et la liste QB UPEC.",
+   "verifie": "",
+   "cree": "2026-12-07",
+   "maj": "2026-12-07"
+  },
+  {
+   "id": "piemme-makro-revolution",
+   "lot": "L11",
+   "nom": "Carrelage grès cérame Stone Revolution",
+   "fabricant": "Ceramiche Piemme",
+   "reference": "Stone Revolution",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "carrelage",
+    "grès cérame",
+    "effet pierre"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.ceramiche-piemme.com/fr/produit/makro-revolution/",
+     "titre": "Stone Revolution (page collection)"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/STONE-REVOLUTION-TECHNICAL-SPECIFICATIONS-Rev.01-16-01-2025.pdf",
+     "titre": "Stone Revolution, fiche technique"
+    },
+    {
+     "type": "dop",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/11/Declaration-des-Performances-FRA.pdf",
+     "titre": "Ceramiche Piemme, déclaration des performances (FR, rév. 01, toutes séries)"
+    },
+    {
+     "type": "fdes",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/AverageEPD_Template_Ceramic-Tile_8.5-9.5_2024_final.pdf",
+     "titre": "EPD moyenne EPDItaly 2024, grès cérame BIa 8,5 à 9,5 mm (EPD italienne, pas une FDES INIES)"
+    },
+    {
+     "type": "fds",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/2022-10-31-MSDS-declaration-I.C.PIEMME-series_ALL_221108120747.pdf",
+     "titre": "Déclaration MSDS (article non soumis à FDS), toutes séries"
+    },
+    {
+     "type": "cert",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/Articoli_classificati_QB-UPEC.pdf",
+     "titre": "Articles classés QB UPEC (liste)"
+    },
+    {
+     "type": "pose",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/NormePosa_Manutenzione_170823040131.pdf",
+     "titre": "Normes de pose et d'entretien"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/Piemme_Catalogo-Generale.pdf",
+     "titre": "Catalogue général 2026"
+    }
+   ],
+   "sous": "Carrelage, grès cérame, pierre",
+   "perf": "Grès cérame fin à pâte colorée (sauf mention contraire de la fiche)",
+   "projets": "",
+   "notes": "Collection relevée sur ceramiche-piemme.com (catégorie effet pierre). DoP, EPD, FDS, QB UPEC et notice de pose communs à la marque : vérifier que la série et le format visés figurent dans la DoP et la liste QB UPEC.",
+   "verifie": "",
+   "cree": "2026-12-07",
+   "maj": "2026-12-07"
+  },
+  {
+   "id": "piemme-limestone",
+   "lot": "L11",
+   "nom": "Carrelage grès cérame Limestone",
+   "fabricant": "Ceramiche Piemme",
+   "reference": "Limestone",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "carrelage",
+    "grès cérame",
+    "effet pierre"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.ceramiche-piemme.com/fr/produit/limestone/",
+     "titre": "Limestone (page collection)"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/LIMESTONE_DATA-SHEET_REV-19-12-2023.pdf",
+     "titre": "Limestone, fiche technique"
+    },
+    {
+     "type": "dop",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/11/Declaration-des-Performances-FRA.pdf",
+     "titre": "Ceramiche Piemme, déclaration des performances (FR, rév. 01, toutes séries)"
+    },
+    {
+     "type": "fdes",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/AverageEPD_Template_Ceramic-Tile_8.5-9.5_2024_final.pdf",
+     "titre": "EPD moyenne EPDItaly 2024, grès cérame BIa 8,5 à 9,5 mm (EPD italienne, pas une FDES INIES)"
+    },
+    {
+     "type": "fds",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/2022-10-31-MSDS-declaration-I.C.PIEMME-series_ALL_221108120747.pdf",
+     "titre": "Déclaration MSDS (article non soumis à FDS), toutes séries"
+    },
+    {
+     "type": "cert",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/Articoli_classificati_QB-UPEC.pdf",
+     "titre": "Articles classés QB UPEC (liste)"
+    },
+    {
+     "type": "pose",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/NormePosa_Manutenzione_170823040131.pdf",
+     "titre": "Normes de pose et d'entretien"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/Piemme_Catalogo-Generale.pdf",
+     "titre": "Catalogue général 2026"
+    }
+   ],
+   "sous": "Carrelage, grès cérame, pierre",
+   "perf": "Grès cérame fin à pâte colorée (sauf mention contraire de la fiche)",
+   "projets": "",
+   "notes": "Collection relevée sur ceramiche-piemme.com (catégorie effet pierre). DoP, EPD, FDS, QB UPEC et notice de pose communs à la marque : vérifier que la série et le format visés figurent dans la DoP et la liste QB UPEC.",
+   "verifie": "",
+   "cree": "2026-12-07",
+   "maj": "2026-12-07"
+  },
+  {
+   "id": "piemme-journey",
+   "lot": "L11",
+   "nom": "Carrelage grès cérame Journey",
+   "fabricant": "Ceramiche Piemme",
+   "reference": "Journey",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "carrelage",
+    "grès cérame",
+    "effet pierre"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.ceramiche-piemme.com/fr/produit/journey/",
+     "titre": "Journey (page collection)"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/JOURNEY_DATA-SHEET_REV-01-03-2022.pdf",
+     "titre": "Journey, fiche technique"
+    },
+    {
+     "type": "dop",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/11/Declaration-des-Performances-FRA.pdf",
+     "titre": "Ceramiche Piemme, déclaration des performances (FR, rév. 01, toutes séries)"
+    },
+    {
+     "type": "fdes",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/AverageEPD_Template_Ceramic-Tile_8.5-9.5_2024_final.pdf",
+     "titre": "EPD moyenne EPDItaly 2024, grès cérame BIa 8,5 à 9,5 mm (EPD italienne, pas une FDES INIES)"
+    },
+    {
+     "type": "fds",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/2022-10-31-MSDS-declaration-I.C.PIEMME-series_ALL_221108120747.pdf",
+     "titre": "Déclaration MSDS (article non soumis à FDS), toutes séries"
+    },
+    {
+     "type": "cert",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/Articoli_classificati_QB-UPEC.pdf",
+     "titre": "Articles classés QB UPEC (liste)"
+    },
+    {
+     "type": "pose",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/NormePosa_Manutenzione_170823040131.pdf",
+     "titre": "Normes de pose et d'entretien"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/Piemme_Catalogo-Generale.pdf",
+     "titre": "Catalogue général 2026"
+    }
+   ],
+   "sous": "Carrelage, grès cérame, pierre",
+   "perf": "Grès cérame fin à pâte colorée (sauf mention contraire de la fiche)",
+   "projets": "",
+   "notes": "Collection relevée sur ceramiche-piemme.com (catégorie effet pierre). DoP, EPD, FDS, QB UPEC et notice de pose communs à la marque : vérifier que la série et le format visés figurent dans la DoP et la liste QB UPEC.",
+   "verifie": "",
+   "cree": "2026-12-07",
+   "maj": "2026-12-07"
+  },
+  {
+   "id": "piemme-ibla",
+   "lot": "L11",
+   "nom": "Carrelage grès cérame Ibla",
+   "fabricant": "Ceramiche Piemme",
+   "reference": "Ibla",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "carrelage",
+    "grès cérame",
+    "effet pierre"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.ceramiche-piemme.com/fr/produit/ibla/",
+     "titre": "Ibla (page collection)"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/IBLA_DATA-SHEET_REV-12-10-2022.pdf",
+     "titre": "Ibla, fiche technique"
+    },
+    {
+     "type": "dop",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/11/Declaration-des-Performances-FRA.pdf",
+     "titre": "Ceramiche Piemme, déclaration des performances (FR, rév. 01, toutes séries)"
+    },
+    {
+     "type": "fdes",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/AverageEPD_Template_Ceramic-Tile_8.5-9.5_2024_final.pdf",
+     "titre": "EPD moyenne EPDItaly 2024, grès cérame BIa 8,5 à 9,5 mm (EPD italienne, pas une FDES INIES)"
+    },
+    {
+     "type": "fds",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/2022-10-31-MSDS-declaration-I.C.PIEMME-series_ALL_221108120747.pdf",
+     "titre": "Déclaration MSDS (article non soumis à FDS), toutes séries"
+    },
+    {
+     "type": "cert",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/Articoli_classificati_QB-UPEC.pdf",
+     "titre": "Articles classés QB UPEC (liste)"
+    },
+    {
+     "type": "pose",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/NormePosa_Manutenzione_170823040131.pdf",
+     "titre": "Normes de pose et d'entretien"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/Piemme_Catalogo-Generale.pdf",
+     "titre": "Catalogue général 2026"
+    }
+   ],
+   "sous": "Carrelage, grès cérame, pierre",
+   "perf": "Grès cérame fin à pâte colorée (sauf mention contraire de la fiche)",
+   "projets": "",
+   "notes": "Collection relevée sur ceramiche-piemme.com (catégorie effet pierre). DoP, EPD, FDS, QB UPEC et notice de pose communs à la marque : vérifier que la série et le format visés figurent dans la DoP et la liste QB UPEC.",
+   "verifie": "",
+   "cree": "2026-12-07",
+   "maj": "2026-12-07"
+  },
+  {
+   "id": "piemme-evoluta",
+   "lot": "L11",
+   "nom": "Carrelage grès cérame Evoluta",
+   "fabricant": "Ceramiche Piemme",
+   "reference": "Evoluta",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "carrelage",
+    "grès cérame",
+    "effet pierre"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.ceramiche-piemme.com/fr/produit/evoluta/",
+     "titre": "Evoluta (page collection)"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/EVOLUTA_DATA-SHEET_REV-11-11-2020.pdf",
+     "titre": "Evoluta, fiche technique"
+    },
+    {
+     "type": "dop",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/11/Declaration-des-Performances-FRA.pdf",
+     "titre": "Ceramiche Piemme, déclaration des performances (FR, rév. 01, toutes séries)"
+    },
+    {
+     "type": "fdes",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/AverageEPD_Template_Ceramic-Tile_8.5-9.5_2024_final.pdf",
+     "titre": "EPD moyenne EPDItaly 2024, grès cérame BIa 8,5 à 9,5 mm (EPD italienne, pas une FDES INIES)"
+    },
+    {
+     "type": "fds",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/2022-10-31-MSDS-declaration-I.C.PIEMME-series_ALL_221108120747.pdf",
+     "titre": "Déclaration MSDS (article non soumis à FDS), toutes séries"
+    },
+    {
+     "type": "cert",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/Articoli_classificati_QB-UPEC.pdf",
+     "titre": "Articles classés QB UPEC (liste)"
+    },
+    {
+     "type": "pose",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/NormePosa_Manutenzione_170823040131.pdf",
+     "titre": "Normes de pose et d'entretien"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/Piemme_Catalogo-Generale.pdf",
+     "titre": "Catalogue général 2026"
+    }
+   ],
+   "sous": "Carrelage, grès cérame, pierre",
+   "perf": "Grès cérame fin à pâte colorée (sauf mention contraire de la fiche)",
+   "projets": "",
+   "notes": "Collection relevée sur ceramiche-piemme.com (catégorie effet pierre). DoP, EPD, FDS, QB UPEC et notice de pose communs à la marque : vérifier que la série et le format visés figurent dans la DoP et la liste QB UPEC.",
+   "verifie": "",
+   "cree": "2026-12-07",
+   "maj": "2026-12-07"
+  },
+  {
+   "id": "piemme-artdesia-2-0",
+   "lot": "L11",
+   "nom": "Carrelage grès cérame Artdesia 2.0",
+   "fabricant": "Ceramiche Piemme",
+   "reference": "Artdesia 2.0",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "carrelage",
+    "grès cérame",
+    "effet pierre"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.ceramiche-piemme.com/fr/produit/artdesia_2-0/",
+     "titre": "Artdesia 2.0 (page collection)"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/ARTDESIA-2.0_DATA-SHEET_REV-03-10-2023.pdf",
+     "titre": "Artdesia 2.0, fiche technique"
+    },
+    {
+     "type": "dop",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/11/Declaration-des-Performances-FRA.pdf",
+     "titre": "Ceramiche Piemme, déclaration des performances (FR, rév. 01, toutes séries)"
+    },
+    {
+     "type": "fdes",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/AverageEPD_Template_Ceramic-Tile_8.5-9.5_2024_final.pdf",
+     "titre": "EPD moyenne EPDItaly 2024, grès cérame BIa 8,5 à 9,5 mm (EPD italienne, pas une FDES INIES)"
+    },
+    {
+     "type": "fds",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/2022-10-31-MSDS-declaration-I.C.PIEMME-series_ALL_221108120747.pdf",
+     "titre": "Déclaration MSDS (article non soumis à FDS), toutes séries"
+    },
+    {
+     "type": "cert",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/Articoli_classificati_QB-UPEC.pdf",
+     "titre": "Articles classés QB UPEC (liste)"
+    },
+    {
+     "type": "pose",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/NormePosa_Manutenzione_170823040131.pdf",
+     "titre": "Normes de pose et d'entretien"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/Piemme_Catalogo-Generale.pdf",
+     "titre": "Catalogue général 2026"
+    }
+   ],
+   "sous": "Carrelage, grès cérame, pierre",
+   "perf": "Grès cérame fin à pâte colorée (sauf mention contraire de la fiche)",
+   "projets": "",
+   "notes": "Collection relevée sur ceramiche-piemme.com (catégorie effet pierre). DoP, EPD, FDS, QB UPEC et notice de pose communs à la marque : vérifier que la série et le format visés figurent dans la DoP et la liste QB UPEC.",
+   "verifie": "",
+   "cree": "2026-12-07",
+   "maj": "2026-12-07"
+  },
+  {
+   "id": "piemme-uniquestone",
+   "lot": "L11",
+   "nom": "Carrelage grès cérame Uniquestone",
+   "fabricant": "Ceramiche Piemme",
+   "reference": "Uniquestone",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "carrelage",
+    "grès cérame",
+    "effet pierre"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.ceramiche-piemme.com/fr/produit/uniquestone/",
+     "titre": "Uniquestone (page collection)"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/UNIQUESTONE_DATA-SHEET_REV-12-10-2020.pdf",
+     "titre": "Uniquestone, fiche technique"
+    },
+    {
+     "type": "dop",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/11/Declaration-des-Performances-FRA.pdf",
+     "titre": "Ceramiche Piemme, déclaration des performances (FR, rév. 01, toutes séries)"
+    },
+    {
+     "type": "fdes",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/AverageEPD_Template_Ceramic-Tile_8.5-9.5_2024_final.pdf",
+     "titre": "EPD moyenne EPDItaly 2024, grès cérame BIa 8,5 à 9,5 mm (EPD italienne, pas une FDES INIES)"
+    },
+    {
+     "type": "fds",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/2022-10-31-MSDS-declaration-I.C.PIEMME-series_ALL_221108120747.pdf",
+     "titre": "Déclaration MSDS (article non soumis à FDS), toutes séries"
+    },
+    {
+     "type": "cert",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/Articoli_classificati_QB-UPEC.pdf",
+     "titre": "Articles classés QB UPEC (liste)"
+    },
+    {
+     "type": "pose",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/NormePosa_Manutenzione_170823040131.pdf",
+     "titre": "Normes de pose et d'entretien"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/Piemme_Catalogo-Generale.pdf",
+     "titre": "Catalogue général 2026"
+    }
+   ],
+   "sous": "Carrelage, grès cérame, pierre",
+   "perf": "Grès cérame fin à pâte colorée (sauf mention contraire de la fiche)",
+   "projets": "",
+   "notes": "Collection relevée sur ceramiche-piemme.com (catégorie effet pierre). DoP, EPD, FDS, QB UPEC et notice de pose communs à la marque : vérifier que la série et le format visés figurent dans la DoP et la liste QB UPEC.",
+   "verifie": "",
+   "cree": "2026-12-07",
+   "maj": "2026-12-07"
+  },
+  {
+   "id": "piemme-geostone",
+   "lot": "L11",
+   "nom": "Carrelage grès cérame Geostone",
+   "fabricant": "Ceramiche Piemme",
+   "reference": "Geostone",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "carrelage",
+    "grès cérame",
+    "effet pierre"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.ceramiche-piemme.com/fr/produit/geostone/",
+     "titre": "Geostone (page collection)"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/GEOSTONE_DATA-SHEET_REV-12-10-2020.pdf",
+     "titre": "Geostone, fiche technique"
+    },
+    {
+     "type": "dop",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/11/Declaration-des-Performances-FRA.pdf",
+     "titre": "Ceramiche Piemme, déclaration des performances (FR, rév. 01, toutes séries)"
+    },
+    {
+     "type": "fdes",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/AverageEPD_Template_Ceramic-Tile_8.5-9.5_2024_final.pdf",
+     "titre": "EPD moyenne EPDItaly 2024, grès cérame BIa 8,5 à 9,5 mm (EPD italienne, pas une FDES INIES)"
+    },
+    {
+     "type": "fds",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/2022-10-31-MSDS-declaration-I.C.PIEMME-series_ALL_221108120747.pdf",
+     "titre": "Déclaration MSDS (article non soumis à FDS), toutes séries"
+    },
+    {
+     "type": "cert",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/Articoli_classificati_QB-UPEC.pdf",
+     "titre": "Articles classés QB UPEC (liste)"
+    },
+    {
+     "type": "pose",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/NormePosa_Manutenzione_170823040131.pdf",
+     "titre": "Normes de pose et d'entretien"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/Piemme_Catalogo-Generale.pdf",
+     "titre": "Catalogue général 2026"
+    }
+   ],
+   "sous": "Carrelage, grès cérame, pierre",
+   "perf": "Grès cérame fin à pâte colorée (sauf mention contraire de la fiche)",
+   "projets": "",
+   "notes": "Collection relevée sur ceramiche-piemme.com (catégorie effet pierre). DoP, EPD, FDS, QB UPEC et notice de pose communs à la marque : vérifier que la série et le format visés figurent dans la DoP et la liste QB UPEC.",
+   "verifie": "",
+   "cree": "2026-12-07",
+   "maj": "2026-12-07"
+  },
+  {
+   "id": "piemme-purestone",
+   "lot": "L11",
+   "nom": "Carrelage grès cérame Purestone",
+   "fabricant": "Ceramiche Piemme",
+   "reference": "Purestone",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "carrelage",
+    "grès cérame",
+    "effet pierre"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.ceramiche-piemme.com/fr/produit/purestone/",
+     "titre": "Purestone (page collection)"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/PURESTONE_DATA-SHEET_REV-12-10-2020.pdf",
+     "titre": "Purestone, fiche technique"
+    },
+    {
+     "type": "dop",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/11/Declaration-des-Performances-FRA.pdf",
+     "titre": "Ceramiche Piemme, déclaration des performances (FR, rév. 01, toutes séries)"
+    },
+    {
+     "type": "fdes",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/AverageEPD_Template_Ceramic-Tile_8.5-9.5_2024_final.pdf",
+     "titre": "EPD moyenne EPDItaly 2024, grès cérame BIa 8,5 à 9,5 mm (EPD italienne, pas une FDES INIES)"
+    },
+    {
+     "type": "fds",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/2022-10-31-MSDS-declaration-I.C.PIEMME-series_ALL_221108120747.pdf",
+     "titre": "Déclaration MSDS (article non soumis à FDS), toutes séries"
+    },
+    {
+     "type": "cert",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/Articoli_classificati_QB-UPEC.pdf",
+     "titre": "Articles classés QB UPEC (liste)"
+    },
+    {
+     "type": "pose",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/NormePosa_Manutenzione_170823040131.pdf",
+     "titre": "Normes de pose et d'entretien"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/Piemme_Catalogo-Generale.pdf",
+     "titre": "Catalogue général 2026"
+    }
+   ],
+   "sous": "Carrelage, grès cérame, pierre",
+   "perf": "Grès cérame fin à pâte colorée (sauf mention contraire de la fiche)",
+   "projets": "",
+   "notes": "Collection relevée sur ceramiche-piemme.com (catégorie effet pierre). DoP, EPD, FDS, QB UPEC et notice de pose communs à la marque : vérifier que la série et le format visés figurent dans la DoP et la liste QB UPEC.",
+   "verifie": "",
+   "cree": "2026-12-07",
+   "maj": "2026-12-07"
+  },
+  {
+   "id": "piemme-cement-vibes",
+   "lot": "L11",
+   "nom": "Carrelage grès cérame Cement Vibes",
+   "fabricant": "Ceramiche Piemme",
+   "reference": "Cement Vibes",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "carrelage",
+    "grès cérame",
+    "effet béton"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.ceramiche-piemme.com/fr/produit/cement-vibes/",
+     "titre": "Cement Vibes (page collection)"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/CEMENT-VIBES-TECHNICAL-SPECIFICATIONS-Rev.02-29-07-2024.pdf",
+     "titre": "Cement Vibes, fiche technique"
+    },
+    {
+     "type": "dop",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/11/Declaration-des-Performances-FRA.pdf",
+     "titre": "Ceramiche Piemme, déclaration des performances (FR, rév. 01, toutes séries)"
+    },
+    {
+     "type": "fdes",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/AverageEPD_Template_Ceramic-Tile_8.5-9.5_2024_final.pdf",
+     "titre": "EPD moyenne EPDItaly 2024, grès cérame BIa 8,5 à 9,5 mm (EPD italienne, pas une FDES INIES)"
+    },
+    {
+     "type": "fds",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/2022-10-31-MSDS-declaration-I.C.PIEMME-series_ALL_221108120747.pdf",
+     "titre": "Déclaration MSDS (article non soumis à FDS), toutes séries"
+    },
+    {
+     "type": "cert",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/Articoli_classificati_QB-UPEC.pdf",
+     "titre": "Articles classés QB UPEC (liste)"
+    },
+    {
+     "type": "pose",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/NormePosa_Manutenzione_170823040131.pdf",
+     "titre": "Normes de pose et d'entretien"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/Piemme_Catalogo-Generale.pdf",
+     "titre": "Catalogue général 2026"
+    }
+   ],
+   "sous": "Carrelage, grès cérame, pierre",
+   "perf": "Grès cérame fin à pâte colorée (sauf mention contraire de la fiche)",
+   "projets": "",
+   "notes": "Collection relevée sur ceramiche-piemme.com (catégorie effet béton). DoP, EPD, FDS, QB UPEC et notice de pose communs à la marque : vérifier que la série et le format visés figurent dans la DoP et la liste QB UPEC.",
+   "verifie": "",
+   "cree": "2026-12-07",
+   "maj": "2026-12-07"
+  },
+  {
+   "id": "piemme-glitch",
+   "lot": "L11",
+   "nom": "Carrelage grès cérame Glitch",
+   "fabricant": "Ceramiche Piemme",
+   "reference": "Glitch",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "carrelage",
+    "grès cérame",
+    "effet béton"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.ceramiche-piemme.com/fr/produit/glitch/",
+     "titre": "Glitch (page collection)"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/GLITCH-TECHNICAL-SPECIFICATIONS-Rev.01-03-12-2025.pdf",
+     "titre": "Glitch, fiche technique"
+    },
+    {
+     "type": "dop",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/11/Declaration-des-Performances-FRA.pdf",
+     "titre": "Ceramiche Piemme, déclaration des performances (FR, rév. 01, toutes séries)"
+    },
+    {
+     "type": "fdes",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/AverageEPD_Template_Ceramic-Tile_8.5-9.5_2024_final.pdf",
+     "titre": "EPD moyenne EPDItaly 2024, grès cérame BIa 8,5 à 9,5 mm (EPD italienne, pas une FDES INIES)"
+    },
+    {
+     "type": "fds",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/2022-10-31-MSDS-declaration-I.C.PIEMME-series_ALL_221108120747.pdf",
+     "titre": "Déclaration MSDS (article non soumis à FDS), toutes séries"
+    },
+    {
+     "type": "cert",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/Articoli_classificati_QB-UPEC.pdf",
+     "titre": "Articles classés QB UPEC (liste)"
+    },
+    {
+     "type": "pose",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/NormePosa_Manutenzione_170823040131.pdf",
+     "titre": "Normes de pose et d'entretien"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/Piemme_Catalogo-Generale.pdf",
+     "titre": "Catalogue général 2026"
+    }
+   ],
+   "sous": "Carrelage, grès cérame, pierre",
+   "perf": "Grès cérame fin à pâte colorée (sauf mention contraire de la fiche)",
+   "projets": "",
+   "notes": "Collection relevée sur ceramiche-piemme.com (catégorie effet béton). DoP, EPD, FDS, QB UPEC et notice de pose communs à la marque : vérifier que la série et le format visés figurent dans la DoP et la liste QB UPEC.",
+   "verifie": "",
+   "cree": "2026-12-07",
+   "maj": "2026-12-07"
+  },
+  {
+   "id": "piemme-concrete",
+   "lot": "L11",
+   "nom": "Carrelage grès cérame Concrete",
+   "fabricant": "Ceramiche Piemme",
+   "reference": "Concrete",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "carrelage",
+    "grès cérame",
+    "effet béton"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.ceramiche-piemme.com/fr/produit/concrete/",
+     "titre": "Concrete (page collection)"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/CONCRETE_DATA-SHEET_REV-12-10-2020.pdf",
+     "titre": "Concrete, fiche technique"
+    },
+    {
+     "type": "dop",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/11/Declaration-des-Performances-FRA.pdf",
+     "titre": "Ceramiche Piemme, déclaration des performances (FR, rév. 01, toutes séries)"
+    },
+    {
+     "type": "fdes",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/AverageEPD_Template_Ceramic-Tile_8.5-9.5_2024_final.pdf",
+     "titre": "EPD moyenne EPDItaly 2024, grès cérame BIa 8,5 à 9,5 mm (EPD italienne, pas une FDES INIES)"
+    },
+    {
+     "type": "fds",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/2022-10-31-MSDS-declaration-I.C.PIEMME-series_ALL_221108120747.pdf",
+     "titre": "Déclaration MSDS (article non soumis à FDS), toutes séries"
+    },
+    {
+     "type": "cert",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/Articoli_classificati_QB-UPEC.pdf",
+     "titre": "Articles classés QB UPEC (liste)"
+    },
+    {
+     "type": "pose",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/NormePosa_Manutenzione_170823040131.pdf",
+     "titre": "Normes de pose et d'entretien"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/Piemme_Catalogo-Generale.pdf",
+     "titre": "Catalogue général 2026"
+    }
+   ],
+   "sous": "Carrelage, grès cérame, pierre",
+   "perf": "Grès cérame fin à pâte colorée (sauf mention contraire de la fiche)",
+   "projets": "",
+   "notes": "Collection relevée sur ceramiche-piemme.com (catégorie effet béton). DoP, EPD, FDS, QB UPEC et notice de pose communs à la marque : vérifier que la série et le format visés figurent dans la DoP et la liste QB UPEC.",
+   "verifie": "",
+   "cree": "2026-12-07",
+   "maj": "2026-12-07"
+  },
+  {
+   "id": "piemme-majestic-onyx",
+   "lot": "L11",
+   "nom": "Carrelage grès cérame Majestic Onyx",
+   "fabricant": "Ceramiche Piemme",
+   "reference": "Majestic Onyx",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "carrelage",
+    "grès cérame",
+    "effet marbre"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.ceramiche-piemme.com/fr/produit/majestic-onyx/",
+     "titre": "Majestic Onyx (page collection)"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/MAJESTIC-ONYX_DATA-SHEET_REV-15-11-2023.pdf",
+     "titre": "Majestic Onyx, fiche technique"
+    },
+    {
+     "type": "dop",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/11/Declaration-des-Performances-FRA.pdf",
+     "titre": "Ceramiche Piemme, déclaration des performances (FR, rév. 01, toutes séries)"
+    },
+    {
+     "type": "fdes",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/AverageEPD_Template_Ceramic-Tile_8.5-9.5_2024_final.pdf",
+     "titre": "EPD moyenne EPDItaly 2024, grès cérame BIa 8,5 à 9,5 mm (EPD italienne, pas une FDES INIES)"
+    },
+    {
+     "type": "fds",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/2022-10-31-MSDS-declaration-I.C.PIEMME-series_ALL_221108120747.pdf",
+     "titre": "Déclaration MSDS (article non soumis à FDS), toutes séries"
+    },
+    {
+     "type": "cert",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/Articoli_classificati_QB-UPEC.pdf",
+     "titre": "Articles classés QB UPEC (liste)"
+    },
+    {
+     "type": "pose",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/NormePosa_Manutenzione_170823040131.pdf",
+     "titre": "Normes de pose et d'entretien"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/Piemme_Catalogo-Generale.pdf",
+     "titre": "Catalogue général 2026"
+    }
+   ],
+   "sous": "Carrelage, grès cérame, pierre",
+   "perf": "Grès cérame fin à pâte colorée (sauf mention contraire de la fiche)",
+   "projets": "",
+   "notes": "Collection relevée sur ceramiche-piemme.com (catégorie effet marbre). DoP, EPD, FDS, QB UPEC et notice de pose communs à la marque : vérifier que la série et le format visés figurent dans la DoP et la liste QB UPEC.",
+   "verifie": "",
+   "cree": "2026-12-07",
+   "maj": "2026-12-07"
+  },
+  {
+   "id": "piemme-majestic-pure-selection",
+   "lot": "L11",
+   "nom": "Carrelage grès cérame Majestic Pure Selection",
+   "fabricant": "Ceramiche Piemme",
+   "reference": "Majestic Pure Selection",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "carrelage",
+    "grès cérame",
+    "effet marbre"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.ceramiche-piemme.com/fr/produit/majestic-pure-selection/",
+     "titre": "Majestic Pure Selection (page collection)"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/MAJESTIC-PURE-SELECTION_DATA-SHEET_REV-13-04-2021.pdf",
+     "titre": "Majestic Pure Selection, fiche technique"
+    },
+    {
+     "type": "dop",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/11/Declaration-des-Performances-FRA.pdf",
+     "titre": "Ceramiche Piemme, déclaration des performances (FR, rév. 01, toutes séries)"
+    },
+    {
+     "type": "fdes",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/AverageEPD_Template_Ceramic-Tile_8.5-9.5_2024_final.pdf",
+     "titre": "EPD moyenne EPDItaly 2024, grès cérame BIa 8,5 à 9,5 mm (EPD italienne, pas une FDES INIES)"
+    },
+    {
+     "type": "fds",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/2022-10-31-MSDS-declaration-I.C.PIEMME-series_ALL_221108120747.pdf",
+     "titre": "Déclaration MSDS (article non soumis à FDS), toutes séries"
+    },
+    {
+     "type": "cert",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/Articoli_classificati_QB-UPEC.pdf",
+     "titre": "Articles classés QB UPEC (liste)"
+    },
+    {
+     "type": "pose",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/NormePosa_Manutenzione_170823040131.pdf",
+     "titre": "Normes de pose et d'entretien"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/Piemme_Catalogo-Generale.pdf",
+     "titre": "Catalogue général 2026"
+    }
+   ],
+   "sous": "Carrelage, grès cérame, pierre",
+   "perf": "Grès cérame fin à pâte colorée (sauf mention contraire de la fiche)",
+   "projets": "",
+   "notes": "Collection relevée sur ceramiche-piemme.com (catégorie effet marbre). DoP, EPD, FDS, QB UPEC et notice de pose communs à la marque : vérifier que la série et le format visés figurent dans la DoP et la liste QB UPEC.",
+   "verifie": "",
+   "cree": "2026-12-07",
+   "maj": "2026-12-07"
+  },
+  {
+   "id": "piemme-majestic",
+   "lot": "L11",
+   "nom": "Carrelage grès cérame Majestic",
+   "fabricant": "Ceramiche Piemme",
+   "reference": "Majestic",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "carrelage",
+    "grès cérame",
+    "effet marbre"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.ceramiche-piemme.com/fr/produit/majestic/",
+     "titre": "Majestic (page collection)"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/MAJESTIC_DATA-SHEET_REV-12-10-2020.pdf",
+     "titre": "Majestic, fiche technique"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/PM_MAJESTIC.pdf",
+     "titre": "Majestic, catalogue"
+    },
+    {
+     "type": "pose",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/11/PM_NORME_POSA_LEVIGATO_FR.pdf",
+     "titre": "Pose et entretien des carreaux polis (Levigato), FR"
+    },
+    {
+     "type": "dop",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/11/Declaration-des-Performances-FRA.pdf",
+     "titre": "Ceramiche Piemme, déclaration des performances (FR, rév. 01, toutes séries)"
+    },
+    {
+     "type": "fdes",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/AverageEPD_Template_Ceramic-Tile_8.5-9.5_2024_final.pdf",
+     "titre": "EPD moyenne EPDItaly 2024, grès cérame BIa 8,5 à 9,5 mm (EPD italienne, pas une FDES INIES)"
+    },
+    {
+     "type": "fds",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/2022-10-31-MSDS-declaration-I.C.PIEMME-series_ALL_221108120747.pdf",
+     "titre": "Déclaration MSDS (article non soumis à FDS), toutes séries"
+    },
+    {
+     "type": "cert",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/Articoli_classificati_QB-UPEC.pdf",
+     "titre": "Articles classés QB UPEC (liste)"
+    },
+    {
+     "type": "pose",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/NormePosa_Manutenzione_170823040131.pdf",
+     "titre": "Normes de pose et d'entretien"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/Piemme_Catalogo-Generale.pdf",
+     "titre": "Catalogue général 2026"
+    }
+   ],
+   "sous": "Carrelage, grès cérame, pierre",
+   "perf": "Grès cérame fin à pâte colorée (sauf mention contraire de la fiche)",
+   "projets": "",
+   "notes": "Collection relevée sur ceramiche-piemme.com (catégorie effet marbre). DoP, EPD, FDS, QB UPEC et notice de pose communs à la marque : vérifier que la série et le format visés figurent dans la DoP et la liste QB UPEC.",
+   "verifie": "",
+   "cree": "2026-12-07",
+   "maj": "2026-12-07"
+  },
+  {
+   "id": "piemme-solonoce",
+   "lot": "L11",
+   "nom": "Carrelage grès cérame Solonoce",
+   "fabricant": "Ceramiche Piemme",
+   "reference": "Solonoce",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "carrelage",
+    "grès cérame",
+    "effet bois"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.ceramiche-piemme.com/fr/produit/solonoce/",
+     "titre": "Solonoce (page collection)"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/SOLONOCE-TECHNICAL-SPECIFICATIONS-Rev.00-30-10-2025.pdf",
+     "titre": "Solonoce, fiche technique"
+    },
+    {
+     "type": "dop",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/11/Declaration-des-Performances-FRA.pdf",
+     "titre": "Ceramiche Piemme, déclaration des performances (FR, rév. 01, toutes séries)"
+    },
+    {
+     "type": "fdes",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/AverageEPD_Template_Ceramic-Tile_8.5-9.5_2024_final.pdf",
+     "titre": "EPD moyenne EPDItaly 2024, grès cérame BIa 8,5 à 9,5 mm (EPD italienne, pas une FDES INIES)"
+    },
+    {
+     "type": "fds",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/2022-10-31-MSDS-declaration-I.C.PIEMME-series_ALL_221108120747.pdf",
+     "titre": "Déclaration MSDS (article non soumis à FDS), toutes séries"
+    },
+    {
+     "type": "cert",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/Articoli_classificati_QB-UPEC.pdf",
+     "titre": "Articles classés QB UPEC (liste)"
+    },
+    {
+     "type": "pose",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/NormePosa_Manutenzione_170823040131.pdf",
+     "titre": "Normes de pose et d'entretien"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/Piemme_Catalogo-Generale.pdf",
+     "titre": "Catalogue général 2026"
+    }
+   ],
+   "sous": "Carrelage, grès cérame, pierre",
+   "perf": "Grès cérame fin à pâte colorée (sauf mention contraire de la fiche)",
+   "projets": "",
+   "notes": "Collection relevée sur ceramiche-piemme.com (catégorie effet bois). DoP, EPD, FDS, QB UPEC et notice de pose communs à la marque : vérifier que la série et le format visés figurent dans la DoP et la liste QB UPEC.",
+   "verifie": "",
+   "cree": "2026-12-07",
+   "maj": "2026-12-07"
+  },
+  {
+   "id": "piemme-solorovere",
+   "lot": "L11",
+   "nom": "Carrelage grès cérame Solorovere",
+   "fabricant": "Ceramiche Piemme",
+   "reference": "Solorovere",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "carrelage",
+    "grès cérame",
+    "effet bois"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.ceramiche-piemme.com/fr/produit/solorovere/",
+     "titre": "Solorovere (page collection)"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/SOLOROVERE_DATA-SHEET_REV-22-06-2023.pdf",
+     "titre": "Solorovere, fiche technique"
+    },
+    {
+     "type": "dop",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/11/Declaration-des-Performances-FRA.pdf",
+     "titre": "Ceramiche Piemme, déclaration des performances (FR, rév. 01, toutes séries)"
+    },
+    {
+     "type": "fdes",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/AverageEPD_Template_Ceramic-Tile_8.5-9.5_2024_final.pdf",
+     "titre": "EPD moyenne EPDItaly 2024, grès cérame BIa 8,5 à 9,5 mm (EPD italienne, pas une FDES INIES)"
+    },
+    {
+     "type": "fds",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/2022-10-31-MSDS-declaration-I.C.PIEMME-series_ALL_221108120747.pdf",
+     "titre": "Déclaration MSDS (article non soumis à FDS), toutes séries"
+    },
+    {
+     "type": "cert",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/Articoli_classificati_QB-UPEC.pdf",
+     "titre": "Articles classés QB UPEC (liste)"
+    },
+    {
+     "type": "pose",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/NormePosa_Manutenzione_170823040131.pdf",
+     "titre": "Normes de pose et d'entretien"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/Piemme_Catalogo-Generale.pdf",
+     "titre": "Catalogue général 2026"
+    }
+   ],
+   "sous": "Carrelage, grès cérame, pierre",
+   "perf": "Grès cérame fin à pâte colorée (sauf mention contraire de la fiche)",
+   "projets": "",
+   "notes": "Collection relevée sur ceramiche-piemme.com (catégorie effet bois). DoP, EPD, FDS, QB UPEC et notice de pose communs à la marque : vérifier que la série et le format visés figurent dans la DoP et la liste QB UPEC.",
+   "verifie": "",
+   "cree": "2026-12-07",
+   "maj": "2026-12-07"
+  },
+  {
+   "id": "piemme-soul",
+   "lot": "L11",
+   "nom": "Carrelage grès cérame Soul",
+   "fabricant": "Ceramiche Piemme",
+   "reference": "Soul",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "carrelage",
+    "grès cérame",
+    "effet bois"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.ceramiche-piemme.com/fr/produit/soul/",
+     "titre": "Soul (page collection)"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/SOUL_DATA-SHEET_REV-26-10-2021.pdf",
+     "titre": "Soul, fiche technique"
+    },
+    {
+     "type": "dop",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/11/Declaration-des-Performances-FRA.pdf",
+     "titre": "Ceramiche Piemme, déclaration des performances (FR, rév. 01, toutes séries)"
+    },
+    {
+     "type": "fdes",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/AverageEPD_Template_Ceramic-Tile_8.5-9.5_2024_final.pdf",
+     "titre": "EPD moyenne EPDItaly 2024, grès cérame BIa 8,5 à 9,5 mm (EPD italienne, pas une FDES INIES)"
+    },
+    {
+     "type": "fds",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/2022-10-31-MSDS-declaration-I.C.PIEMME-series_ALL_221108120747.pdf",
+     "titre": "Déclaration MSDS (article non soumis à FDS), toutes séries"
+    },
+    {
+     "type": "cert",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/Articoli_classificati_QB-UPEC.pdf",
+     "titre": "Articles classés QB UPEC (liste)"
+    },
+    {
+     "type": "pose",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/NormePosa_Manutenzione_170823040131.pdf",
+     "titre": "Normes de pose et d'entretien"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/Piemme_Catalogo-Generale.pdf",
+     "titre": "Catalogue général 2026"
+    }
+   ],
+   "sous": "Carrelage, grès cérame, pierre",
+   "perf": "Grès cérame fin à pâte colorée (sauf mention contraire de la fiche)",
+   "projets": "",
+   "notes": "Collection relevée sur ceramiche-piemme.com (catégorie effet bois). DoP, EPD, FDS, QB UPEC et notice de pose communs à la marque : vérifier que la série et le format visés figurent dans la DoP et la liste QB UPEC.",
+   "verifie": "",
+   "cree": "2026-12-07",
+   "maj": "2026-12-07"
+  },
+  {
+   "id": "piemme-fleur-de-bois",
+   "lot": "L11",
+   "nom": "Carrelage grès cérame Fleur de Bois",
+   "fabricant": "Ceramiche Piemme",
+   "reference": "Fleur de Bois",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "carrelage",
+    "grès cérame",
+    "effet bois"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.ceramiche-piemme.com/fr/produit/fleur-de-bois/",
+     "titre": "Fleur de Bois (page collection)"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/FLEUR-DE-BOIS_DATA-SHEET_REV-26-10-2021.pdf",
+     "titre": "Fleur de Bois, fiche technique"
+    },
+    {
+     "type": "dop",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/11/Declaration-des-Performances-FRA.pdf",
+     "titre": "Ceramiche Piemme, déclaration des performances (FR, rév. 01, toutes séries)"
+    },
+    {
+     "type": "fdes",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/AverageEPD_Template_Ceramic-Tile_8.5-9.5_2024_final.pdf",
+     "titre": "EPD moyenne EPDItaly 2024, grès cérame BIa 8,5 à 9,5 mm (EPD italienne, pas une FDES INIES)"
+    },
+    {
+     "type": "fds",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/2022-10-31-MSDS-declaration-I.C.PIEMME-series_ALL_221108120747.pdf",
+     "titre": "Déclaration MSDS (article non soumis à FDS), toutes séries"
+    },
+    {
+     "type": "cert",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/Articoli_classificati_QB-UPEC.pdf",
+     "titre": "Articles classés QB UPEC (liste)"
+    },
+    {
+     "type": "pose",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/NormePosa_Manutenzione_170823040131.pdf",
+     "titre": "Normes de pose et d'entretien"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/Piemme_Catalogo-Generale.pdf",
+     "titre": "Catalogue général 2026"
+    }
+   ],
+   "sous": "Carrelage, grès cérame, pierre",
+   "perf": "Grès cérame fin à pâte colorée (sauf mention contraire de la fiche)",
+   "projets": "",
+   "notes": "Collection relevée sur ceramiche-piemme.com (catégorie effet bois). DoP, EPD, FDS, QB UPEC et notice de pose communs à la marque : vérifier que la série et le format visés figurent dans la DoP et la liste QB UPEC.",
+   "verifie": "",
+   "cree": "2026-12-07",
+   "maj": "2026-12-07"
+  },
+  {
+   "id": "piemme-makro-deco",
+   "lot": "L11",
+   "nom": "Carrelage grès cérame Makro Deco",
+   "fabricant": "Ceramiche Piemme",
+   "reference": "Makro Deco",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "carrelage",
+    "grès cérame",
+    "contemporain"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.ceramiche-piemme.com/fr/produit/makro-deco/",
+     "titre": "Makro Deco (page collection)"
+    },
+    {
+     "type": "dop",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/11/Declaration-des-Performances-FRA.pdf",
+     "titre": "Ceramiche Piemme, déclaration des performances (FR, rév. 01, toutes séries)"
+    },
+    {
+     "type": "fdes",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/AverageEPD_Template_Ceramic-Tile_8.5-9.5_2024_final.pdf",
+     "titre": "EPD moyenne EPDItaly 2024, grès cérame BIa 8,5 à 9,5 mm (EPD italienne, pas une FDES INIES)"
+    },
+    {
+     "type": "fds",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/2022-10-31-MSDS-declaration-I.C.PIEMME-series_ALL_221108120747.pdf",
+     "titre": "Déclaration MSDS (article non soumis à FDS), toutes séries"
+    },
+    {
+     "type": "cert",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/Articoli_classificati_QB-UPEC.pdf",
+     "titre": "Articles classés QB UPEC (liste)"
+    },
+    {
+     "type": "pose",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/NormePosa_Manutenzione_170823040131.pdf",
+     "titre": "Normes de pose et d'entretien"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/Piemme_Catalogo-Generale.pdf",
+     "titre": "Catalogue général 2026"
+    }
+   ],
+   "sous": "Carrelage, grès cérame, pierre",
+   "perf": "Grès cérame fin à pâte colorée (sauf mention contraire de la fiche)",
+   "projets": "",
+   "notes": "Collection relevée sur ceramiche-piemme.com (catégorie contemporain). DoP, EPD, FDS, QB UPEC et notice de pose communs à la marque : vérifier que la série et le format visés figurent dans la DoP et la liste QB UPEC. Pas de fiche technique publiée pour cette collection : demander au fabricant.",
+   "verifie": "",
+   "cree": "2026-12-07",
+   "maj": "2026-12-07"
+  },
+  {
+   "id": "piemme-makro-project",
+   "lot": "L11",
+   "nom": "Carrelage grès cérame Makro Project",
+   "fabricant": "Ceramiche Piemme",
+   "reference": "Makro Project",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "carrelage",
+    "grès cérame",
+    "contemporain"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.ceramiche-piemme.com/fr/produit/makro-project/",
+     "titre": "Makro Project (page collection)"
+    },
+    {
+     "type": "dop",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/11/Declaration-des-Performances-FRA.pdf",
+     "titre": "Ceramiche Piemme, déclaration des performances (FR, rév. 01, toutes séries)"
+    },
+    {
+     "type": "fdes",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/AverageEPD_Template_Ceramic-Tile_8.5-9.5_2024_final.pdf",
+     "titre": "EPD moyenne EPDItaly 2024, grès cérame BIa 8,5 à 9,5 mm (EPD italienne, pas une FDES INIES)"
+    },
+    {
+     "type": "fds",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/2022-10-31-MSDS-declaration-I.C.PIEMME-series_ALL_221108120747.pdf",
+     "titre": "Déclaration MSDS (article non soumis à FDS), toutes séries"
+    },
+    {
+     "type": "cert",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/Articoli_classificati_QB-UPEC.pdf",
+     "titre": "Articles classés QB UPEC (liste)"
+    },
+    {
+     "type": "pose",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/NormePosa_Manutenzione_170823040131.pdf",
+     "titre": "Normes de pose et d'entretien"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/Piemme_Catalogo-Generale.pdf",
+     "titre": "Catalogue général 2026"
+    }
+   ],
+   "sous": "Carrelage, grès cérame, pierre",
+   "perf": "Grès cérame fin à pâte colorée (sauf mention contraire de la fiche)",
+   "projets": "",
+   "notes": "Collection relevée sur ceramiche-piemme.com (catégorie contemporain). DoP, EPD, FDS, QB UPEC et notice de pose communs à la marque : vérifier que la série et le format visés figurent dans la DoP et la liste QB UPEC. Pas de fiche technique publiée pour cette collection : demander au fabricant.",
+   "verifie": "",
+   "cree": "2026-12-07",
+   "maj": "2026-12-07"
+  },
+  {
+   "id": "piemme-homey-paper-clay",
+   "lot": "L11",
+   "nom": "Carrelage grès cérame Homey Paper Clay",
+   "fabricant": "Ceramiche Piemme",
+   "reference": "Homey Paper Clay",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "carrelage",
+    "grès cérame",
+    "contemporain"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.ceramiche-piemme.com/fr/produit/homey-paper-clay/",
+     "titre": "Homey Paper Clay (page collection)"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/PM_HOMEY_PAPER_CLAY.pdf",
+     "titre": "Homey Paper Clay, catalogue"
+    },
+    {
+     "type": "dop",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/11/Declaration-des-Performances-FRA.pdf",
+     "titre": "Ceramiche Piemme, déclaration des performances (FR, rév. 01, toutes séries)"
+    },
+    {
+     "type": "fdes",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/AverageEPD_Template_Ceramic-Tile_8.5-9.5_2024_final.pdf",
+     "titre": "EPD moyenne EPDItaly 2024, grès cérame BIa 8,5 à 9,5 mm (EPD italienne, pas une FDES INIES)"
+    },
+    {
+     "type": "fds",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/2022-10-31-MSDS-declaration-I.C.PIEMME-series_ALL_221108120747.pdf",
+     "titre": "Déclaration MSDS (article non soumis à FDS), toutes séries"
+    },
+    {
+     "type": "cert",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/Articoli_classificati_QB-UPEC.pdf",
+     "titre": "Articles classés QB UPEC (liste)"
+    },
+    {
+     "type": "pose",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/NormePosa_Manutenzione_170823040131.pdf",
+     "titre": "Normes de pose et d'entretien"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/Piemme_Catalogo-Generale.pdf",
+     "titre": "Catalogue général 2026"
+    }
+   ],
+   "sous": "Carrelage, grès cérame, pierre",
+   "perf": "Grès cérame fin à pâte colorée (sauf mention contraire de la fiche)",
+   "projets": "",
+   "notes": "Collection relevée sur ceramiche-piemme.com (catégorie contemporain). DoP, EPD, FDS, QB UPEC et notice de pose communs à la marque : vérifier que la série et le format visés figurent dans la DoP et la liste QB UPEC. Pas de fiche technique publiée pour cette collection : demander au fabricant.",
+   "verifie": "",
+   "cree": "2026-12-07",
+   "maj": "2026-12-07"
+  },
+  {
+   "id": "piemme-homey",
+   "lot": "L11",
+   "nom": "Carrelage grès cérame Homey",
+   "fabricant": "Ceramiche Piemme",
+   "reference": "Homey",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "carrelage",
+    "grès cérame",
+    "contemporain"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.ceramiche-piemme.com/fr/produit/homey/",
+     "titre": "Homey (page collection)"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/HOMEY_DATA-SHEET_REV-24-08-2022.pdf",
+     "titre": "Homey, fiche technique"
+    },
+    {
+     "type": "dop",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/11/Declaration-des-Performances-FRA.pdf",
+     "titre": "Ceramiche Piemme, déclaration des performances (FR, rév. 01, toutes séries)"
+    },
+    {
+     "type": "fdes",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/AverageEPD_Template_Ceramic-Tile_8.5-9.5_2024_final.pdf",
+     "titre": "EPD moyenne EPDItaly 2024, grès cérame BIa 8,5 à 9,5 mm (EPD italienne, pas une FDES INIES)"
+    },
+    {
+     "type": "fds",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/2022-10-31-MSDS-declaration-I.C.PIEMME-series_ALL_221108120747.pdf",
+     "titre": "Déclaration MSDS (article non soumis à FDS), toutes séries"
+    },
+    {
+     "type": "cert",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/Articoli_classificati_QB-UPEC.pdf",
+     "titre": "Articles classés QB UPEC (liste)"
+    },
+    {
+     "type": "pose",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/NormePosa_Manutenzione_170823040131.pdf",
+     "titre": "Normes de pose et d'entretien"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/Piemme_Catalogo-Generale.pdf",
+     "titre": "Catalogue général 2026"
+    }
+   ],
+   "sous": "Carrelage, grès cérame, pierre",
+   "perf": "Grès cérame fin à pâte colorée (sauf mention contraire de la fiche)",
+   "projets": "",
+   "notes": "Collection relevée sur ceramiche-piemme.com (catégorie contemporain). DoP, EPD, FDS, QB UPEC et notice de pose communs à la marque : vérifier que la série et le format visés figurent dans la DoP et la liste QB UPEC.",
+   "verifie": "",
+   "cree": "2026-12-07",
+   "maj": "2026-12-07"
+  },
+  {
+   "id": "piemme-materia",
+   "lot": "L11",
+   "nom": "Carrelage grès cérame Materia",
+   "fabricant": "Ceramiche Piemme",
+   "reference": "Materia",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "carrelage",
+    "grès cérame",
+    "contemporain"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.ceramiche-piemme.com/fr/produit/materia/",
+     "titre": "Materia (page collection)"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/MATERIA_DATA-SHEET_REV-11-11-2020.pdf",
+     "titre": "Materia, fiche technique"
+    },
+    {
+     "type": "dop",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/11/Declaration-des-Performances-FRA.pdf",
+     "titre": "Ceramiche Piemme, déclaration des performances (FR, rév. 01, toutes séries)"
+    },
+    {
+     "type": "fdes",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/AverageEPD_Template_Ceramic-Tile_8.5-9.5_2024_final.pdf",
+     "titre": "EPD moyenne EPDItaly 2024, grès cérame BIa 8,5 à 9,5 mm (EPD italienne, pas une FDES INIES)"
+    },
+    {
+     "type": "fds",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/2022-10-31-MSDS-declaration-I.C.PIEMME-series_ALL_221108120747.pdf",
+     "titre": "Déclaration MSDS (article non soumis à FDS), toutes séries"
+    },
+    {
+     "type": "cert",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/Articoli_classificati_QB-UPEC.pdf",
+     "titre": "Articles classés QB UPEC (liste)"
+    },
+    {
+     "type": "pose",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/NormePosa_Manutenzione_170823040131.pdf",
+     "titre": "Normes de pose et d'entretien"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/Piemme_Catalogo-Generale.pdf",
+     "titre": "Catalogue général 2026"
+    }
+   ],
+   "sous": "Carrelage, grès cérame, pierre",
+   "perf": "Grès cérame fin à pâte colorée (sauf mention contraire de la fiche)",
+   "projets": "",
+   "notes": "Collection relevée sur ceramiche-piemme.com (catégorie contemporain). DoP, EPD, FDS, QB UPEC et notice de pose communs à la marque : vérifier que la série et le format visés figurent dans la DoP et la liste QB UPEC.",
+   "verifie": "",
+   "cree": "2026-12-07",
+   "maj": "2026-12-07"
+  },
+  {
+   "id": "piemme-fragments",
+   "lot": "L11",
+   "nom": "Carrelage grès cérame Fragments",
+   "fabricant": "Ceramiche Piemme",
+   "reference": "Fragments",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "carrelage",
+    "grès cérame",
+    "contemporain"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.ceramiche-piemme.com/fr/produit/fragments/",
+     "titre": "Fragments (page collection)"
+    },
+    {
+     "type": "dop",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/11/Declaration-des-Performances-FRA.pdf",
+     "titre": "Ceramiche Piemme, déclaration des performances (FR, rév. 01, toutes séries)"
+    },
+    {
+     "type": "fdes",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/AverageEPD_Template_Ceramic-Tile_8.5-9.5_2024_final.pdf",
+     "titre": "EPD moyenne EPDItaly 2024, grès cérame BIa 8,5 à 9,5 mm (EPD italienne, pas une FDES INIES)"
+    },
+    {
+     "type": "fds",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/2022-10-31-MSDS-declaration-I.C.PIEMME-series_ALL_221108120747.pdf",
+     "titre": "Déclaration MSDS (article non soumis à FDS), toutes séries"
+    },
+    {
+     "type": "cert",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/Articoli_classificati_QB-UPEC.pdf",
+     "titre": "Articles classés QB UPEC (liste)"
+    },
+    {
+     "type": "pose",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/NormePosa_Manutenzione_170823040131.pdf",
+     "titre": "Normes de pose et d'entretien"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/Piemme_Catalogo-Generale.pdf",
+     "titre": "Catalogue général 2026"
+    }
+   ],
+   "sous": "Carrelage, grès cérame, pierre",
+   "perf": "Grès cérame fin à pâte colorée (sauf mention contraire de la fiche)",
+   "projets": "",
+   "notes": "Collection relevée sur ceramiche-piemme.com (catégorie contemporain). DoP, EPD, FDS, QB UPEC et notice de pose communs à la marque : vérifier que la série et le format visés figurent dans la DoP et la liste QB UPEC. Pas de fiche technique publiée pour cette collection : demander au fabricant.",
+   "verifie": "",
+   "cree": "2026-12-07",
+   "maj": "2026-12-07"
+  },
+  {
+   "id": "piemme-venetian-marble",
+   "lot": "L11",
+   "nom": "Carrelage grès cérame Venetian Marble",
+   "fabricant": "Ceramiche Piemme",
+   "reference": "Venetian Marble",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "carrelage",
+    "grès cérame",
+    "contemporain"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.ceramiche-piemme.com/fr/produit/venetian-marble/",
+     "titre": "Venetian Marble (page collection)"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/VENETIAN-MARBLE_DATA-SHEET_REV-22-12-2022.pdf",
+     "titre": "Venetian Marble, fiche technique"
+    },
+    {
+     "type": "dop",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/11/Declaration-des-Performances-FRA.pdf",
+     "titre": "Ceramiche Piemme, déclaration des performances (FR, rév. 01, toutes séries)"
+    },
+    {
+     "type": "fdes",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/AverageEPD_Template_Ceramic-Tile_8.5-9.5_2024_final.pdf",
+     "titre": "EPD moyenne EPDItaly 2024, grès cérame BIa 8,5 à 9,5 mm (EPD italienne, pas une FDES INIES)"
+    },
+    {
+     "type": "fds",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/2022-10-31-MSDS-declaration-I.C.PIEMME-series_ALL_221108120747.pdf",
+     "titre": "Déclaration MSDS (article non soumis à FDS), toutes séries"
+    },
+    {
+     "type": "cert",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/Articoli_classificati_QB-UPEC.pdf",
+     "titre": "Articles classés QB UPEC (liste)"
+    },
+    {
+     "type": "pose",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/2023/09/NormePosa_Manutenzione_170823040131.pdf",
+     "titre": "Normes de pose et d'entretien"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.ceramiche-piemme.com/wp-content/uploads/Piemme_Catalogo-Generale.pdf",
+     "titre": "Catalogue général 2026"
+    }
+   ],
+   "sous": "Carrelage, grès cérame, pierre",
+   "perf": "Grès cérame fin à pâte colorée (sauf mention contraire de la fiche)",
+   "projets": "",
+   "notes": "Collection relevée sur ceramiche-piemme.com (catégorie contemporain). DoP, EPD, FDS, QB UPEC et notice de pose communs à la marque : vérifier que la série et le format visés figurent dans la DoP et la liste QB UPEC.",
+   "verifie": "",
+   "cree": "2026-12-07",
+   "maj": "2026-12-07"
   }
  ],
  "complements": [
@@ -44767,6 +46579,17 @@ window.TD_DONNEES = {
   },
   "lock-tile": {
    "notes": "Lock-Tile France, 617 avenue de Bayonne, 64210 Bidart. Dalles PVC emboîtables Lock-Tile et Lock-Mat."
+  },
+  "ceramiche piemme": {
+   "site": "ceramiche-piemme.com",
+   "docs": "https://www.ceramiche-piemme.com/fr/download-2/",
+   "commercial": {
+    "nom": "Industrie Ceramiche Piemme (siège)",
+    "fonction": "Fiorano Modenese, Italie",
+    "tel": "+39 0536 849 111",
+    "mail": "info@ceramichepiemme.it"
+   },
+   "notes": "Industrie Ceramiche Piemme S.p.A., Via del Crociale 42/44, 41042 Fiorano Modenese (MO), Italie. Pas d'agent France ni de commande d'échantillons en ligne indiqués sur le site : passer par le formulaire de contact ou un négoce. Certifications ISO 9001, 14001, 45001, 50001 ; déclaration LEED (page Téléchargements)."
   }
  },
  "liensRemplaces": {

@@ -5,6 +5,8 @@ const UNDO_LAB = { chantiers: 'fiche du chantier', plans: 'plan', photos: 'photo
 const DB = (() => {
   const NAME = 'terrachantier', VER = 4, STORES = ['chantiers', 'plans', 'photos', 'visites', 'reserves', 'contacts', 'projets', 'docs']; // « contacts » : carnet TerraContacts (v2) ; « projets » : projets de l'agence (v3) ; « docs » : données des autres applications (v4, ts-link.js)
   let dbp = null;
+  /* connexion fermée par une mise à niveau ou par le navigateur (Safari la ferme en arrière-plan) : rouverte à la demande suivante */
+  const keep = d => { d.onversionchange = () => { d.close(); dbp = null; }; d.onclose = () => { dbp = null; }; return d; };
   const open = () => dbp || (dbp = new Promise((ok, ko) => {
     const r = indexedDB.open(NAME, VER);
     r.onupgradeneeded = () => {
@@ -13,10 +15,10 @@ const DB = (() => {
       if (!d.objectStoreNames.contains('blobs')) d.createObjectStore('blobs', { keyPath: 'id' });
       if (!d.objectStoreNames.contains('meta')) d.createObjectStore('meta', { keyPath: 'k' });
     };
-    r.onsuccess = () => { r.result.onversionchange = () => { r.result.close(); dbp = null; }; ok(r.result); };
-    r.onerror = () => { if (r.error && r.error.name === 'VersionError') { const r2 = indexedDB.open(NAME); r2.onsuccess = () => ok(r2.result); r2.onerror = () => ko(r2.error); } else ko(r.error); }; // base déjà mise à niveau par une autre page
+    r.onsuccess = () => ok(keep(r.result));
+    r.onerror = () => { if (r.error && r.error.name === 'VersionError') { const r2 = indexedDB.open(NAME); r2.onsuccess = () => ok(keep(r2.result)); r2.onerror = () => ko(r2.error); } else ko(r.error); }; // base déjà mise à niveau par une autre page
   }));
-  const tx = async (stores, mode, fn) => { const d = await open(); return new Promise((ok, ko) => { const t = d.transaction(stores, mode); let out; Promise.resolve(fn(t)).then(v => { out = v; }); t.oncomplete = () => ok(out); t.onerror = () => ko(t.error); t.onabort = () => ko(t.error); }); };
+  const tx = async (stores, mode, fn, again = true) => { const d = await open(); let t; try { t = d.transaction(stores, mode); } catch (e) { if (again && e && e.name === 'InvalidStateError') { dbp = null; return tx(stores, mode, fn, false); } throw e; } return new Promise((ok, ko) => { let out; Promise.resolve(fn(t)).then(v => { out = v; }); t.oncomplete = () => ok(out); t.onerror = () => ko(t.error); t.onabort = () => ko(t.error); }); };
   const req = r => new Promise((ok, ko) => { r.onsuccess = () => ok(r.result); r.onerror = () => ko(r.error); });
   const uid = () => (crypto.randomUUID ? crypto.randomUUID() : 'id-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10));
   return {
