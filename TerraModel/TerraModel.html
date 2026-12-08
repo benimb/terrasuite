@@ -1490,7 +1490,7 @@ function levelNum(t) { t = String(t || '').toLowerCase().replace(/\s/g, ''); if 
 
 </script>
 <script>
-const APP_VERSION = '0.43';
+const APP_VERSION = '0.44';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const NF2 = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 /* unités : la maquette est en mètres ; les longueurs s'affichent et se saisissent dans l'unité choisie (m, cm, mm) ; surfaces en m², volumes en m³ */
@@ -2949,7 +2949,7 @@ const HELP = `<h3>Unités</h3><table>
 <tr><td>Solides</td><td>Deux groupes fermés sélectionnés (le premier, puis le second avec Maj) : union, intersection, premier moins second, second moins premier (percer un mur par le volume d'une baie, réunir deux ailes). Le résultat est un groupe, matériaux conservés. Découper : le second est découpé par le premier, qui reste entier. Diviser : trois groupes, la partie commune et le reste de chacun. Enveloppe externe : deux groupes ou plus réunis en un seul volume, sans faces intérieures.</td></tr>
 <tr><td>Terrain</td><td>Sélectionnez les courbes de niveau (traits placés à leur altitude, ou le groupe d'un tracé DXF importé en 3D), puis « Terrain » : surface triangulée passant par les courbes, groupe « Terrain » sur le calque Terrain, gazon, arêtes adoucies. Le terrain ne compte ni dans les surfaces, ni dans les niveaux, ni dans l'emprise.</td></tr>
 <tr><td>Bac à sable</td><td>Plus › Bac à sable : grille de départ (largeur, profondeur, pas) ; Modeler : clic sur le terrain pour une bosse du rayon et de la hauteur choisis, Maj+clic pour un creux, hauteur tapée au clavier ; Tamponner : le volume sélectionné (avec le terrain) reçoit une plateforme horizontale à son altitude basse, raccordée au terrain par un talus de la largeur choisie ; Projeter : traits, faces ou tracé sélectionnés drapés sur le terrain, dans un nouveau groupe. Marche aussi sur le terrain des courbes de niveau et le relief du site.</td></tr>
-<tr><td>Enveloppe du PLU</td><td>Plus › Enveloppe du PLU : la parcelle de l'étude de site (ou la face sélectionnée), ses côtés sur voie repérés d'après les parcelles voisines du cadastre, et les règles reprises de l'analyse du PLU du projet (ESQ › Règles du PLU) : reculs sur voie et sur limites, hauteur, emprise, pleine terre, bande principale (profondeur comptée depuis les côtés « voie ») et hauteur en bande secondaire ; un second front de terrain d'angle se marque « voie, sans bande ». « Bâtiments voisins » reprend les bâtiments existants autour (BD TOPO de l'IGN) en volumes simples verrouillés sur le calque Existant, pour se repérer, dans un rayon réglable (30 à 300 m, 90 m par défaut), chacun posé à son altitude par rapport au sol du projet (« suivre le relief », décochable) ; ils ne comptent ni dans les surfaces ni dans les métrés, ni dans le Zoom étendu (qui cadre le projet et la parcelle), et portent ombre dans l'ensoleillement ; une maquette placée sur son site les reçoit à sa première ouverture. Le gabarit est lui aussi verrouillé : il se refait par le panneau. Chaque valeur indique sa provenance (PLU avec l'article, saisie, à vérifier) et reste modifiable, côté par côté si besoin. « Dessiner » pose le volume translucide, la parcelle et les reculs cotés ; tableau : enveloppe au sol, emprise retenue, niveaux, surface de plancher théorique, reste libre et pleine terre exigée. Ni l'enveloppe ni la parcelle ne comptent dans les surfaces de la maquette.</td></tr>
+<tr><td>Enveloppe du PLU</td><td>Plus › Enveloppe du PLU : la parcelle de l'étude de site (ou la face sélectionnée), ses côtés sur voie repérés d'après les parcelles voisines du cadastre, et les règles reprises de l'analyse du PLU du projet (ESQ › Règles du PLU) : reculs sur voie et sur limites, hauteur, emprise, pleine terre, bande principale (profondeur comptée depuis les côtés « voie ») et hauteur en bande secondaire, emprise par bande (en % de la part du terrain dans la bande), retrait des limites proportionnel à la hauteur (0,5 pour L ≥ H/2 : gabarit en gradins d'un étage), attique au-dessus de la hauteur maximale en retrait sur voie ; un second front de terrain d'angle se marque « voie, sans bande ». « Bâtiments voisins » reprend les bâtiments existants autour (BD TOPO de l'IGN) en volumes simples verrouillés sur le calque Existant, pour se repérer, dans un rayon réglable (30 à 300 m, 90 m par défaut), chacun posé à son altitude par rapport au sol du projet (« suivre le relief », décochable) ; ils ne comptent ni dans les surfaces ni dans les métrés, ni dans le Zoom étendu (qui cadre le projet et la parcelle), et portent ombre dans l'ensoleillement ; une maquette placée sur son site les reçoit à sa première ouverture. Le gabarit est lui aussi verrouillé : il se refait par le panneau. Chaque valeur indique sa provenance (PLU avec l'article, saisie, à vérifier) et reste modifiable, côté par côté si besoin. « Dessiner » pose le volume translucide, la parcelle et les reculs cotés ; tableau : enveloppe au sol, emprise retenue, niveaux, surface de plancher théorique, reste libre et pleine terre exigée. Ni l'enveloppe ni la parcelle ne comptent dans les surfaces de la maquette.</td></tr>
 <tr><td>Variantes de volumes</td><td>Plus › Variantes de volumes (ou bouton du panneau de l'enveloppe) : volumes posés dans l'enveloppe du PLU et coupés par elle, d'après quelques réponses : forme (plots, barres, en L, en U, îlot, tours sur socle, socle courbe en lobes, plateau arrondi ou arc), hauteur, épaisseur, côté des plots ou des tours, nombre de bâtiments, écart, orientation (plus long côté, côté sur voie, angle libre), niveaux du socle, coût au m² de plancher. L'emprise autorisée est tenue (épaisseurs réduites au besoin). Pour chaque variante : emprise, CES, niveaux, surface de plancher théorique, COS, rendement par rapport à l'enveloppe, reste libre et pleine terre, linéaire de façade, coût. Plancher net estimé : par niveau, emprise moins l'épaisseur des murs de façade et les trémies des noyaux (un noyau par tranche d'étage, dès deux niveaux), et 10 % de moins pour des logements desservis par des parties communes intérieures (hypothèses réglables). Coût au m² tapé, ou repris d'une estimation TerraEstim du projet (total HT avec aléas ÷ surface). « Autre variante » tourne la forme d'un quart de tour ; « Garder » l'ajoute au tableau de comparaison, « Toutes les formes » ajoute une variante de chaque forme ; « Retenir » fige la variante en groupes ordinaires sur le calque Projet (« Libérer » les retire) ; tableau en CSV. La proposition est dessinée sur le calque Variantes et compte dans les surfaces.</td></tr>
 <tr><td>Programme</td><td>Plus › Programme : programme du projet (TerraSuite, ESQ › Programme, où Claude peut analyser celui du maître d'ouvrage), sinon programme saisi ou importé dans la maquette (nom, nombre, surface utile, niveau, exigences). Comparaison en direct : surface utile, plancher à prévoir (SU ÷ 0,82, réglable), plancher brut de la maquette et écart, aussi dans le bandeau des indicateurs. « Répartir dans les volumes » (sélectionnés, sinon tous) : noyaux (escalier, ascenseur, gaines) d'après la surface d'étage, aux mêmes places à tous les niveaux ; locaux posés niveau par niveau en blocs colorés, au niveau demandé sinon de bas en haut, les locaux cités dans les exigences d'un autre restant voisins ; étiquettes ; reste en circulations ; locaux sans place signalés ; distance maximale au noyau le plus proche (alerte au-delà de 40 m, contrôle indicatif). Blocs sur le calque Programme, à reprendre à la main, hors des surfaces de la maquette. « Rayons X » pour les voir à travers les volumes.</td></tr>
 <tr><td>Ensoleillement</td><td>Plus › Ensoleillement (ou Options, ou bouton du panneau des variantes) : heures de soleil direct pour le 20 mars, le 21 juin, le 21 décembre ou la date du panneau Ombres, au lieu et au fuseau de ce panneau, par quart d'heure. Carte de couleurs posée sur les faces et sur le sol autour (parcelle ou maquette, plus une marge, quand il n'y a pas de terrain modélisé) ; pas de 0,5 à 4 m. Tableau : façades par orientation, toitures et sol (surface, moyenne, minimum, part au-dessus du seuil, part sans soleil). Les groupes du calque Existant sont comptés comme voisins : heures avec et sans le projet, perte. « Planche des trois dates » : PNG de la vue actuelle aux trois dates, avec légende et chiffres. Le résultat s'efface dès que la maquette change.</td></tr>
@@ -3853,7 +3853,8 @@ async function reliefFromGeo() {
    Résultat : volume translucide « Enveloppe du PLU », reculs cotés, parcelle, tableau des surfaces. Paramètres gardés avec la maquette : M.env. */
 
 var ENVS = { P: null, parc: '', voisines: null, plu: null, note: '' };
-const ENV_DEF = { voie: 0, lim: 3, H: 12, emp: null, pt: null, het: 3, kinds: null, dx: null, bp: null, Hs: null };
+const ENV_DEF = { voie: 0, lim: 3, H: 12, emp: null, pt: null, het: 3, kinds: null, dx: null, bp: null, Hs: null, kH: null, empB: null, empS: null, att: null, attR: null };
+/* 0.44 : kH, retrait des limites proportionnel à la hauteur (0,5 pour L ≥ H/2, gabarit en gradins par étage) ; empB / empS, emprise en % de la part du terrain dans chaque bande ; att, hauteur d'attique au-dessus de H, en retrait de attR sur les côtés sur voie */
 /* côtés : « voie » (porte la bande principale), « voie2 » (voie sans bande principale : second front d'un terrain d'angle), « limite » */
 const onVoie = k => k === 'voie' || k === 'voie2';
 const env = () => ({ ...ENV_DEF, ...(M.env || {}) });
@@ -3888,10 +3889,14 @@ function pluValues(r) {
   for (const x of L) { const t = (x.t + ' ' + (r.auto ? '' : x.v)).toLowerCase();
     if (/bande secondaire/.test(t) && /hauteur/.test(t)) set('Hs', pluNum(x.v, 'm'), x);
     if (/bande principale/.test(t) && /profondeur/.test(t) && !/hauteur|emprise/.test(t)) set('bp', pluNum(x.v, 'm'), x);
-    if (/hauteur/.test(t) && !/bande secondaire/.test(x.t.toLowerCase()) && !/cl[oô]ture|sous plafond|acrot|garde-corps/.test(t)) set('H', pluNum(x.v, 'm'), x);
+    if (/hauteur/.test(t) && !/bande secondaire/.test(x.t.toLowerCase()) && !/cl[oô]ture|sous plafond|acrot|garde-corps|attique/.test(t)) set('H', pluNum(x.v, 'm'), x);
     if (/limites? s[ée]paratives?/.test(t)) set('lim', pluNum(x.v, 'm'), x);
     else if (/(voie|alignement|emprises? publiques?)/.test(t) && /(recul|implant|retrait|alignement|voie)/.test(t)) set('voie', /alignement/i.test(x.v) && pluNum(x.v, 'm') == null ? 0 : pluNum(x.v, 'm'), x);
-    if (/emprise au sol/.test(t)) set('emp', pluNum(x.v, '%'), x);
+    if (/emprise/.test(t) && /bande principale/.test(t)) set('empB', pluNum(x.v, '%'), x);
+    else if (/emprise/.test(t) && /bande secondaire/.test(t)) set('empS', pluNum(x.v, '%'), x);
+    else if (/emprise au sol/.test(t)) set('emp', pluNum(x.v, '%'), x);
+    if (/limites? s[ée]paratives?/.test(t)) { const mH = String(x.v).match(/\bH\s*\/\s*(\d+(?:[.,]\d+)?)|L\s*[≥>]=?\s*H\s*\/\s*(\d+(?:[.,]\d+)?)|moiti[ée] de la (?:diff[ée]rence d'altitude|hauteur)/i); if (mH) set('kH', mH[1] || mH[2] ? Math.round(100 / parseFloat((mH[1] || mH[2]).replace(',', '.'))) / 100 : 0.5, x); }
+    if (/attique/.test(t)) { if (/retrait|recul/.test(t)) set('attR', pluNum(x.v, 'm'), x); else if (/hauteur/.test(t)) set('att', pluNum(x.v, 'm'), x); }
     if (/pleine terre|espaces? verts?|espaces? libres?/.test(t)) set('pt', pluNum(x.v, '%'), x); }
   return out;
 }
@@ -3913,17 +3918,45 @@ async function envPrepare() {
   ENVS.plu = pluValues(await pluRecord());
   if (!ENVS.P) return false;
   const e = env(), n = ENVS.P.length; let kinds = Array.isArray(e.kinds) && e.kinds.length === n ? e.kinds : ENVS.voisines ? edgeKinds(ENVS.P, ENVS.voisines) : ENVS.P.map(() => 'limite');
-  const upd = { kinds }; for (const k of ['voie', 'lim', 'H', 'emp', 'pt', 'bp', 'Hs']) if (ENVS.plu[k] && !(M.env && M.env['_' + k])) upd[k] = ENVS.plu[k].v;
+  const upd = { kinds }; for (const k of ['voie', 'lim', 'H', 'emp', 'pt', 'bp', 'Hs', 'kH', 'empB', 'empS', 'att', 'attR']) if (ENVS.plu[k] && !(M.env && M.env['_' + k])) upd[k] = ENVS.plu[k].v;
   M.env = { ...e, ...upd }; save(); return true;
 }
 /* reculs par côté : voie ou limite, sauf valeur propre au côté */
 const envD = e => ENVS.P.map((_, i) => (e.dx && e.dx[i] != null && isFinite(e.dx[i])) ? +e.dx[i] : onVoie(e.kinds[i]) ? +e.voie || 0 : +e.lim || 0);
+const rArea = r => Math.abs(area2(r.o)) - (r.h || []).reduce((a, h) => a + Math.abs(area2(h)), 0);
+/* niveaux de l'enveloppe (0.44) : pour chaque étage, recul des limites max(recul, kH × haut de l'étage), découpe par bandes, hauteur de la bande secondaire ;
+   attique au-dessus de H, en retrait de attR sur les côtés sur voie. Rend [{ zA, zB, reg: [{ o, h, band }], att }] */
+function envLevels(e, D) {
+  const P = ENVS.P, H = +e.H || 0, het = Math.max(2.2, +e.het || 3), kH = +e.kH > 0 ? +e.kH : 0, Hs = e.Hs != null && e.Hs !== '' ? +e.Hs : null, out = [];
+  const regs = (Dk, zA, zB) => { const Qk = insetPoly2(P, Dk); if (!Qk) return null; const B = envBands(e, Qk); if (!B) return [{ o: Qk, h: [], band: '' }];
+    return [...B.prin.map(r => ({ ...r, band: 'prin' })), ...(Hs > zA ? B.sec.map(r => ({ ...r, band: 'sec', zTop: Math.min(zB, Hs) })) : [])]; };
+  const n = kH ? Math.ceil(H / het - 1e-9) : 1; let Dl = D;
+  for (let k = 1; k <= n; k++) { const zA = kH ? (k - 1) * het : 0, zB = kH ? Math.min(k * het, H) : H; Dl = D.map((d, i) => kH && !onVoie(e.kinds[i]) ? Math.max(d, kH * zB) : d);
+    const R = regs(Dl, zA, zB); if (!R || !R.length) break; out.push({ zA, zB, reg: R }); }
+  if (+e.att > 0 && out.length) { const Da = Dl.map((d, i) => d + (onVoie(e.kinds[i]) ? Math.max(0, +e.attR || 0) : 0) + (kH && !onVoie(e.kinds[i]) ? kH * (+e.att) : 0)), Qa = insetPoly2(P, Da);
+    if (Qa) { const B = envBands(e, Qa), R = B ? B.prin.map(r => ({ ...r, band: 'prin' })) : [{ o: Qa, h: [], band: '' }]; if (R.length) out.push({ zA: H, zB: H + (+e.att), reg: R, att: 1 }); } }
+  return out;
+}
 function envCalc() {
-  const e = env(), P = ENVS.P; if (!P) return null; const Q = insetPoly2(P, envD(e)), sP = Math.abs(area2(P)); if (!Q) return { sP, Q: null };
-  const sQ = area2(Q), empMax = e.emp != null && e.emp !== '' ? sP * e.emp / 100 : Infinity, sol = Math.min(sQ, empMax), het = Math.max(2.2, +e.het || 3), niv = Math.max(1, Math.floor((+e.H || 0) / het + 1e-9));
-  const B = envBands(e, Q), out = { sP, Q, sQ, empMax, sol, niv, sdp: sol * niv, ptMin: e.pt != null && e.pt !== '' ? sP * e.pt / 100 : null, libre: sP - sol };
-  if (B) { const sS = B.sec.reduce((s, r) => s + Math.abs(area2(r.o)) - r.h.reduce((a, h) => a + Math.abs(area2(h)), 0), 0), sPr = Math.max(0, sQ - sS), nivS = Math.max(0, Math.floor((+e.Hs || 0) / het + 1e-9)), solP = Math.min(sPr, sol), solS = Math.min(sS, sol - solP);
-    Object.assign(out, { B, sPr, sS, nivS, solP, solS, sdp: solP * niv + solS * nivS }); }
+  const e = env(), P = ENVS.P; if (!P) return null; const D = envD(e), Q = insetPoly2(P, D), sP = Math.abs(area2(P)); if (!Q) return { sP, Q: null };
+  const sQ = area2(Q), empMax = e.emp != null && e.emp !== '' ? sP * e.emp / 100 : Infinity, het = Math.max(2.2, +e.het || 3), niv = Math.max(1, Math.floor((+e.H || 0) / het + 1e-9));
+  const B = envBands(e, Q), out = { sP, Q, sQ, empMax, niv, ptMin: e.pt != null && e.pt !== '' ? sP * e.pt / 100 : null };
+  // emprise par bande : % de la part du terrain dans chaque bande (bande principale comptée depuis les côtés « voie » sur la parcelle entière)
+  let capP = Infinity, capS = Infinity;
+  if (B && (+e.empB > 0 || +e.empS > 0)) { const T = envBands(e, P); if (T) { const tP = T.prin.reduce((a, r) => a + rArea(r), 0), tS = Math.max(0, sP - tP); if (+e.empB > 0) capP = tP * e.empB / 100; if (+e.empS > 0) capS = tS * e.empS / 100; Object.assign(out, { tP, tS, capP, capS }); } }
+  const L = envLevels(e, D); out.L = L;
+  // plancher : étages de het dans chaque gradin ; la surface d'un étage ne dépasse pas l'emprise retenue de sa bande
+  if (B) { const sS = B.sec.reduce((s, r) => s + rArea(r), 0), sPr = Math.max(0, sQ - sS), nivS = Math.max(0, Math.floor((+e.Hs || 0) / het + 1e-9)), solP = Math.min(sPr, capP, empMax), solS = Math.min(sS, capS, Math.max(0, empMax - solP));
+    Object.assign(out, { B, sPr, sS, nivS, solP, solS, sol: solP + solS }); }
+  else out.sol = Math.min(sQ, empMax);
+  const cap = band => B ? (band === 'sec' ? out.solS : out.solP) : out.sol; let sdp = 0, nivT = 0;
+  for (const lv of L) { const n = Math.max(0, Math.floor((lv.zB - lv.zA) / het + 1e-9)) || (lv.att && lv.zB - lv.zA >= 2.2 ? 1 : 0); if (!n) continue;
+    for (let j = 0; j < n; j++) { const z = lv.zA + j * het; let a = 0; for (const band of B ? ['prin', 'sec'] : ['']) { const rr = lv.reg.filter(r => r.band === band && (r.zTop == null || r.zTop - z >= 2.2)); if (!rr.length) continue;
+        a += Math.min(rr.reduce((s, r) => s + rArea(r), 0), cap(band)); } if (a > 0) { sdp += a; nivT++; } } }
+  // sans gradins ni attique : calcul d'origine (étages pleins sur toute l'emprise retenue)
+  if (!(+e.kH > 0) && !(+e.att > 0)) sdp = B ? out.solP * niv + out.solS * out.nivS : out.sol * niv;
+  const nAtt = L.some(l => l.att) && (+e.att >= 2.2) ? 1 : 0;
+  Object.assign(out, { sdp, libre: sP - out.sol, nAtt, steps: L.filter(l => !l.att).length });
   return out;
 }
 /* bandes de constructibilité : bande principale de profondeur bp comptée depuis les côtés « voie » (hauteur H), bande secondaire au-delà (hauteur Hs) */
@@ -3938,17 +3971,19 @@ function envBands(e, Q) {
 }
 function envBuild() {
   const e = env(), R = envCalc(); if (!R || !R.Q) { setStatus('Enveloppe impossible : les reculs ne laissent rien de constructible sur cette parcelle', 'err'); return; }
-  const z0 = ENVS.z || 0, P = ENVS.P, D = envD(e), m3 = R.B ? null : prismModel(R.Q, z0, +e.H || 0);
+  const z0 = ENVS.z || 0, P = ENVS.P, D = envD(e), lev = +e.kH > 0 || +e.att > 0, m3 = R.B || lev ? null : prismModel(R.Q, z0, +e.H || 0);
   ST.sysOp = true; let ok; try { ok = doOp(m => { m.G = m.G || {}; for (const g in m.G) if (m.G[g].plu) delete m.G[g]; for (const a in m.an || {}) if (m.an[a].env) delete m.an[a];
     matEnsure(m, 'enveloppe'); m.tags = m.tags || {}; if (!m.tags.PLU) m.tags.PLU = { vis: true };
     const add = (nom, mod, extra) => { const Qv = Object.values(mod.v); if (!Qv.length) return; const t = [0, 1, 2].map(i => Math.min(...Qv.map(p => p[i]))), sub = shiftModel(mod, vmul(t, -1)); sub.l = sub.l || {}; m.G['g' + (m.n++)] = { nom, t, m: sub, tag: 'PLU', plu: 1, lock: true, ...extra }; }; // verrouillé : se refait par le panneau de l'enveloppe
     if (m3) add('Enveloppe du PLU', m3, { mat: 'enveloppe' });
+    else if (lev) R.L.forEach((lv, k) => lv.reg.forEach((r, i) => { const zt = r.zTop != null ? r.zTop : lv.zB; if (!(zt > lv.zA)) return; let mod; try { mod = prismModel(r.o, z0 + lv.zA, zt - lv.zA); } catch (er) { return; }
+      add('Enveloppe du PLU · ' + (lv.att ? 'attique' : R.L.length > 1 && +e.kH > 0 ? 'gradin ' + (k + 1) : 'volume') + (r.band === 'sec' ? ' · bande secondaire' : r.band === 'prin' ? ' · bande principale' : '') + (lv.reg.length > 2 ? ' ' + (i + 1) : ''), mod, { mat: 'enveloppe' }); }));
     else { R.B.prin.forEach((r, i) => add('Enveloppe du PLU · bande principale' + (R.B.prin.length > 1 ? ' ' + (i + 1) : ''), prismModel(r.o, z0, +e.H || 0), { mat: 'enveloppe' }));
       if (+e.Hs > 0) R.B.sec.forEach((r, i) => add('Enveloppe du PLU · bande secondaire' + (R.B.sec.length > 1 ? ' ' + (i + 1) : ''), prismModel(r.o, z0, +e.Hs), { mat: 'enveloppe' })); }
     const L = newModel(); const ids = P.map(p => addV(L, [p[0], p[1], z0 + 0.01])); ids.forEach((id, i) => { L.l[L.n++] = [id, ids[(i + 1) % ids.length]]; }); add('Parcelle', L, {});
     m.an = m.an || {}; P.forEach((p, i) => { if (!(D[i] > 0)) return; const q = P[(i + 1) % P.length], u = vnorm([q[0] - p[0], q[1] - p[1], 0]), nn = [-u[1], u[0], 0], a = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2, z0 + 0.02];
       m.an['a' + (m.n++)] = { k: 'dim', a, b: vadd(a, vmul(nn, D[i])), o: vmul(u, 0.8), env: 1 }; }); }); } finally { ST.sysOp = false; }
-  if (ok === false) return; envPanel(); setStatus(`Enveloppe du PLU : ${fmtA(R.sQ)} au sol, ${numL(+e.H)} ${UNIT} de haut${R.B ? ` (bande principale), ${numL(+e.Hs)} ${UNIT} en bande secondaire` : ''}, ${R.niv} niveau${R.niv > 1 ? 'x' : ''} · surface de plancher théorique ${fmtA(R.sdp)}`, 'ok');
+  if (ok === false) return; envPanel(); setStatus(`Enveloppe du PLU : ${fmtA(R.sQ)} au sol, ${numL(+e.H)} ${UNIT} de haut${R.B ? ` (bande principale), ${numL(+e.Hs)} ${UNIT} en bande secondaire` : ''}${+e.kH > 0 ? `, ${R.steps} gradins (retrait ${numL(+e.kH)} × H sur les limites)` : ''}${R.nAtt ? ', attique' : ''}, ${R.niv + R.nAtt} niveau${R.niv + R.nAtt > 1 ? 'x' : ''} · surface de plancher théorique ${fmtA(R.sdp)}`, 'ok');
 }
 function envRemove() { ST.sysOp = true; try { doOp(m => { for (const g in m.G || {}) if (m.G[g].plu) delete m.G[g]; for (const a in m.an || {}) if (m.an[a].env) delete m.an[a]; }); } finally { ST.sysOp = false; } envPanel(); }
 /* ---- bâtiments voisins (BD TOPO de l'IGN) : volumes simples, verrouillés, calque Existant, pour se repérer ; hors surfaces, emprise et métrés ----
@@ -3996,12 +4031,12 @@ function envPanel() {
     ${isFinite(R.empMax) ? `<tr><th>Emprise autorisée (${String(e.emp).replace('.', ',')} %)</th><td class="num mono">${fmtA(R.empMax)}</td></tr>` : ''}
     <tr><th>Emprise retenue</th><td class="num mono"><b>${fmtA(R.sol)}</b>${isFinite(R.empMax) && R.empMax < R.sQ ? ' <small class="hint0">(limitée par l\'emprise)</small>' : ''}</td></tr>
     ${R.B ? `<tr><th>Bande principale au sol</th><td class="num mono">${fmtA(R.sPr)}</td></tr><tr><th>Bande secondaire au sol</th><td class="num mono">${fmtA(R.sS)}</td></tr>` : ''}
-    <tr><th>Niveaux (${numL(+e.H)} ${UNIT} ÷ ${numL(+e.het)})</th><td class="num mono">${R.niv}${R.B ? ` <small class="hint0">bande secondaire : ${R.nivS}</small>` : ''}</td></tr>
+    <tr><th>Niveaux (${numL(+e.H)} ${UNIT} ÷ ${numL(+e.het)})</th><td class="num mono">${R.niv}${R.B ? ` <small class="hint0">bande secondaire : ${R.nivS}</small>` : ''}${R.nAtt ? ' <small class="hint0">+ attique</small>' : ''}</td></tr>${+e.kH > 0 ? `<tr><th>Gradins (retrait ${numL(+e.kH)} × H sur les limites)</th><td class="num mono">${R.steps}</td></tr>` : ''}${isFinite(R.capP) || isFinite(R.capS) ? `<tr><th>Emprise autorisée par bande</th><td class="num mono">${isFinite(R.capP) ? 'principale ' + fmtA(R.capP) : ''}${isFinite(R.capP) && isFinite(R.capS) ? ' · ' : ''}${isFinite(R.capS) ? 'secondaire ' + fmtA(R.capS) : ''}</td></tr>` : ''}
     <tr><th>Surface de plancher théorique</th><td class="num mono"><b>${fmtA(R.sdp)}</b></td></tr>
     <tr><th>Reste libre au sol</th><td class="num mono">${fmtA(R.libre)}${R.ptMin != null ? ` <small class="${R.libre >= R.ptMin ? 'hint0' : 'err'}">pleine terre exigée ${fmtA(R.ptMin)}</small>` : ''}</td></tr></tbody></table>`;
   panel('envP', `<div class="vhead"><b>Enveloppe constructible</b><button class="btn sm" data-a="x">Fermer ×</button></div>
     <div class="hint0">Parcelle : ${escH(ENVS.parc)} · ${P.length} côtés. ${has ? 'Règles reprises de l\'analyse du PLU du projet (survolez la provenance pour l\'extrait).' : 'Pas d\'analyse du PLU importée (ESQ › Règles du PLU) : valeurs à saisir.'} ${escH(ENVS.note)}</div>
-    <table class="nivt env"><tbody>${fld('voie', 'Recul sur voie', UNIT)}${fld('lim', 'Recul des limites séparatives', UNIT)}${fld('H', 'Hauteur maximale', UNIT)}${fld('emp', 'Emprise au sol maximale', '%')}${fld('pt', 'Pleine terre minimale', '%')}${fld('bp', 'Profondeur de la bande principale', UNIT)}${fld('Hs', 'Hauteur en bande secondaire', UNIT)}
+    <table class="nivt env"><tbody>${fld('voie', 'Recul sur voie', UNIT)}${fld('lim', 'Recul des limites séparatives', UNIT)}${fld('H', 'Hauteur maximale', UNIT)}${fld('emp', 'Emprise au sol maximale', '%')}${fld('pt', 'Pleine terre minimale', '%')}${fld('bp', 'Profondeur de la bande principale', UNIT)}${fld('Hs', 'Hauteur en bande secondaire', UNIT)}${fld('empB', 'Emprise en bande principale', '% de la bande')}${fld('empS', 'Emprise en bande secondaire', '% de la bande')}${fld('kH', 'Retrait des limites proportionnel à la hauteur', '× H (0,5 : L ≥ H/2)')}${fld('att', 'Attique au-dessus de la hauteur maximale', UNIT)}${fld('attR', 'Retrait de l\'attique sur voie', UNIT)}
       <tr><th>Hauteur d'étage</th><td><input type="text" inputmode="decimal" data-k="het" value="${String(e.het).replace('.', ',')}"> ${UNIT}</td><td><span class="pv hy">hypothèse</span></td></tr></tbody></table>
     <details${e.dx && e.dx.some(v => v != null) ? ' open' : ''}><summary><b>Côtés de la parcelle</b> <span class="hint0">${e.kinds.filter(onVoie).length} sur voie${e.kinds.includes('voie2') ? ` (${e.kinds.filter(k => k === 'voie').length} avec bande principale)` : ''}</span></summary>
     <table class="nivt"><thead><tr><th>Côté</th><th class="num">Longueur</th><th>Type</th><th>Recul (${UNIT})</th></tr></thead><tbody>
@@ -4009,12 +4044,12 @@ function envPanel() {
     ${res}
     <div class="r"><button class="btn sm pri" data-a="go">${Object.values(M.G || {}).some(g => g.plu) ? 'Mettre à jour l\'enveloppe' : 'Dessiner l\'enveloppe'}</button>${Object.values(M.G || {}).some(g => g.plu) ? '<button class="btn sm" data-a="rm">Retirer</button>' : ''}<button class="btn sm" data-a="prep" title="Relire la parcelle, les voisines et l'analyse du PLU">Relire</button><button class="btn sm" data-a="ctx" title="Bâtiments existants autour de la parcelle (BD TOPO de l'IGN), en volumes simples verrouillés sur le calque Existant : repères pour l'esquisse, hors surfaces et métrés">${Object.values(M.G || {}).some(g => g.ctx) ? 'Mettre à jour les voisins' : 'Bâtiments voisins'}</button>${Object.values(M.G || {}).some(g => g.ctx) ? '<button class="btn sm" data-a="ctxx">Retirer les voisins</button>' : ''}</div>
     <div class="r" title="Bâtiments voisins : distance autour du point d'insertion de la maquette, et pied de chaque bâtiment à son altitude (BD TOPO) par rapport au sol du projet"><span class="hint0">Voisins dans un rayon de</span> <input type="number" data-ctxr="1" min="30" max="300" step="10" value="${Math.round(+M.ctxR || 90)}" style="width:62px"> m <label class="hint0"><input type="checkbox" data-ctxrel="1"${M.ctxRel !== false ? ' checked' : ''}> suivre le relief</label></div>
-    <div class="hint0">Volume théorique : bande principale comptée depuis les côtés « voie » (un terrain d'angle n'en garde souvent qu'une : passez l'autre front en « voie, sans bande ») ; retraits proportionnels à la hauteur, prospects, attiques, règles d'aspect et servitudes non pris en compte. Ne remplace ni le règlement ni l'instruction.</div>`);
+    <div class="hint0">Volume théorique : bande principale comptée depuis les côtés « voie » (un terrain d'angle n'en garde souvent qu'une : passez l'autre front en « voie, sans bande ») ; retrait proportionnel à la hauteur traité en gradins d'un étage (pas de pente continue), prospect sur voie, règles d'aspect et servitudes non pris en compte. Ne remplace ni le règlement ni l'instruction.</div>`);
   el.onclick = ev => { const b = ev.target.closest('button'); if (!b) return; const a = b.dataset.a; if (a === 'x') { el.hidden = true; guide(); } else if (a === 'go') envBuild(); else if (a === 'rm') envRemove(); else if (a === 'prep') envOpen(); else if (a === 'ctx') ctxLoad().then(envPanel); else if (a === 'ctxx') { ctxRemove(); envPanel(); } cv.focus(); };
   el.onchange = ev => { const t = ev.target, d = t.dataset, v = String(t.value).trim() === '' ? null : parseFloat(String(t.value).replace(',', '.'));
     if (d.ctxr || d.ctxrel) { const r = d.ctxr ? Math.max(30, Math.min(300, Math.round(v || 90))) : Math.round(+M.ctxR || 90), rl = d.ctxrel ? t.checked : M.ctxRel !== false; ST.sysOp = true; try { doOp(m => { m.ctxR = r; m.ctxRel = rl; }); } finally { ST.sysOp = false; }
       if (Object.values(M.G || {}).some(g => g.ctx)) ctxLoad(r).then(envPanel); else envPanel(); return; }
-    const E2 = { ...env() }; if (d.k) { E2[d.k] = v == null ? (d.k === 'emp' || d.k === 'pt' ? null : 0) : v; if (d.k !== 'het') E2['_' + d.k] = 1; }
+    const E2 = { ...env() }; if (d.k) { E2[d.k] = v == null ? (['emp', 'pt', 'empB', 'empS', 'kH', 'att', 'attR'].includes(d.k) ? null : 0) : v; if (d.k !== 'het') E2['_' + d.k] = 1; }
     else if (d.kind != null) { E2.kinds = E2.kinds.slice(); E2.kinds[+d.kind] = t.value; } else if (d.dx != null) { E2.dx = (E2.dx || ENVS.P.map(() => null)).slice(); E2.dx[+d.dx] = v; } else return;
     doOp(m => { m.env = E2; }); if (Object.values(M.G || {}).some(g => g.plu)) envBuild(); else envPanel(); };
   el.onmouseover = ev => { const r = ev.target.closest('tr[data-i]'); if (!r) return; const i = +r.dataset.i, p = P[i], q = P[(i + 1) % P.length], z = (ENVS.z || 0) + 0.05; guide([p[0], p[1], z], [q[0], q[1], z], '#D97706'); };
