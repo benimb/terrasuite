@@ -1490,7 +1490,7 @@ function levelNum(t) { t = String(t || '').toLowerCase().replace(/\s/g, ''); if 
 
 </script>
 <script>
-const APP_VERSION = '0.49';
+const APP_VERSION = '0.50';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const NF2 = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 /* unités : la maquette est en mètres ; les longueurs s'affichent et se saisissent dans l'unité choisie (m, cm, mm) ; surfaces en m², volumes en m³ */
@@ -2954,7 +2954,7 @@ const HELP = `<h3>Unités</h3><table>
 <tr><td>Programme</td><td>Plus › Programme : programme du projet (TerraSuite, ESQ › Programme, où Claude peut analyser celui du maître d'ouvrage), sinon programme saisi ou importé dans la maquette (nom, nombre, surface utile, niveau, exigences). Comparaison en direct : surface utile, plancher à prévoir (SU ÷ 0,82, réglable), plancher brut de la maquette et écart, aussi dans le bandeau des indicateurs. « Répartir dans les volumes » (sélectionnés, sinon tous) : noyaux (escalier, ascenseur, gaines) d'après la surface d'étage, aux mêmes places à tous les niveaux ; locaux posés niveau par niveau en blocs colorés, au niveau demandé sinon de bas en haut, les locaux cités dans les exigences d'un autre restant voisins ; étiquettes ; reste en circulations ; locaux sans place signalés ; distance maximale au noyau le plus proche (alerte au-delà de 40 m, contrôle indicatif). Blocs sur le calque Programme, à reprendre à la main, hors des surfaces de la maquette. « Rayons X » pour les voir à travers les volumes.</td></tr>
 <tr><td>Ensoleillement</td><td>Plus › Ensoleillement (ou Options, ou bouton du panneau des variantes) : heures de soleil direct pour le 20 mars, le 21 juin, le 21 décembre ou la date du panneau Ombres, au lieu et au fuseau de ce panneau, par quart d'heure. Carte de couleurs posée sur les faces et sur le sol autour (parcelle ou maquette, plus une marge, quand il n'y a pas de terrain modélisé) ; pas de 0,5 à 4 m. Tableau : façades par orientation, toitures et sol (surface, moyenne, minimum, part au-dessus du seuil, part sans soleil). Les groupes du calque Existant sont comptés comme voisins : heures avec et sans le projet, perte. « Planche des trois dates » : PNG de la vue actuelle aux trois dates, avec légende et chiffres. Le résultat s'efface dès que la maquette change.</td></tr>
 <tr><td>Indicateurs</td><td>Bandeau en haut de la vue, dès qu'une enveloppe du PLU est posée : emprise (en rouge au-delà de l'emprise autorisée), CES, surface de plancher brute (niveaux du panneau Niveaux, sinon sections tous les étages), COS, rendement par rapport à l'enveloppe, reste libre au sol (en rouge sous la pleine terre exigée). Recalculé à chaque modification ; × ou Options › Indicateurs pour le masquer ou le rétablir.</td></tr>
-<tr><td>Rendu réaliste</td><td>Plus › Rendu réaliste ou Fichier › Rendu réaliste : image par lancer de rayons (three-gpu-pathtracer, licence MIT), avec la lumière du soleil (date, heure et lieu du panneau Ombres) et du ciel, ombres douces, reflets et verre transparent. Matériaux reconnus par leur nom (verre, métal, zinc, eau, béton, bois…), textures reprises ; l'aspect (non métallique, métal, verre) et la brillance se règlent par matériau dans le panneau Matériaux (« Au rendu »). Qualité : aperçu (32 passes), bonne (256), haute (1 024) ; taille : fenêtre, 1 920 ou 3 840 px de large ; fond ciel ou blanc ; sol. L'image s'affine à l'écran ; « Enregistrer l'image » en PNG ; « Toutes les vues » : une image par vue enregistrée. Clic sur l'image ou Échap pour revenir à la maquette. « Exporter en glTF » : fichier GLB (maquette, matériaux, soleil, caméra) pour Blender (Cycles) ou LuxCoreRender. Le moteur (1 Mo) est chargé au premier rendu ; il demande WebGL 2.</td></tr>
+<tr><td>Rendu réaliste</td><td>Plus › Rendu réaliste ou Fichier › Rendu réaliste : image par lancer de rayons (three-gpu-pathtracer, licence MIT), avec la lumière du soleil (date, heure et lieu du panneau Ombres) et du ciel, ombres douces, reflets et verre transparent. Matériaux reconnus par leur nom (verre, métal, zinc, eau, béton, bois…), textures reprises ; l'aspect (non métallique, métal, verre) et la brillance se règlent par matériau dans le panneau Matériaux (« Au rendu ») ; les motifs s'affichent aussi dans la vue de travail (Affichage › Motifs, décochable). Qualité : aperçu (32 passes), bonne (256), haute (1 024) ; taille : fenêtre, 1 920 ou 3 840 px de large ; fond ciel ou blanc ; sol. L'image s'affine à l'écran ; « Enregistrer l'image » en PNG ; « Toutes les vues » : une image par vue enregistrée. Clic sur l'image ou Échap pour revenir à la maquette. « Exporter en glTF » : fichier GLB (maquette, matériaux, soleil, caméra) pour Blender (Cycles) ou LuxCoreRender. Le moteur (1 Mo) est chargé au premier rendu ; il demande WebGL 2.</td></tr>
 <tr><td>Relief du site</td><td>Plus › Relief du site (maquette d'un projet placé dans l'étude de site TerraGeo) : terrain repris de l'altimétrie IGN autour du point d'insertion (rayon au choix), altitudes rapportées au niveau 0 du projet, limites des parcelles drapées dessus. Un nouvel appel remplace le terrain précédent.</td></tr>
 <tr><td>Texte 3D</td><td>Plus › Texte 3D : clic sur une face ou au sol, puis le texte, la hauteur des lettres et l'épaisseur (0 : à plat). Le texte devient un groupe.</td></tr>
 <tr><td>Correction</td><td>Juste après un rectangle, un cercle ou un pousser/tirer, une nouvelle saisie au clavier corrige la cote.</td></tr></table>
@@ -3024,13 +3024,18 @@ const matOf = (m, id) => (id && (String(id).startsWith('lay:') ? layMat(m, Strin
 ST.paint = 'brique'; ST.style = 'mat';
 const MC = new Map();
 function faceMat(id, back) {
-  const st = ST.style, d = id ? matOf(rootM(), id) : null, tx = d && d.tex && (st === 'mat' || st === 'noedge') && !back, k = (back ? 'b' : 'f') + '|' + st + '|' + (d ? d.c + '|' + (d.a || 1) : '') + (tx ? '|t' + id + d.tex.length + '|' + d.tw + '|' + d.th : '');
+  const st = ST.style, d = id ? matOf(rootM(), id) : null, tx = d && d.tex && (st === 'mat' || st === 'noedge') && !back;
+  /* motifs du rendu dans la vue de travail (0.50) : brique, tuile, ardoise, zinc, bois, pierre, béton, enduit, végétal reconnus par le nom, si l'option est cochée */
+  const K = !tx && d && !back && (st === 'mat' || st === 'noedge') && motV() && (d.a || 1) >= 1 ? renKind((String(id) + ' ' + (d.nom || '')).toLowerCase()) : null;
+  const k = (back ? 'b' : 'f') + '|' + st + '|' + (d ? d.c + '|' + (d.a || 1) : '') + (tx ? '|t' + id + d.tex.length + '|' + d.tw + '|' + d.th : '') + (K ? '|p' + K[0] : '');
   if (MC.has(k)) return MC.get(k);
   const op = st === 'xray' ? 0.42 : d && st !== 'mono' ? (d.a || 1) : 1, color = back ? (css('--back') || '#A9B7C6') : d && st !== 'mono' ? d.c : (css('--face') || '#F2EFE9');
   const mt = new THREE.MeshLambertMaterial({ color, side: back ? THREE.BackSide : THREE.FrontSide, transparent: op < 1, opacity: op, depthWrite: op >= 1, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
   if (tx) { mt.map = texOf(id, d); mt.color.set('#ffffff'); }
+  else if (K) { try { const P = renProc(THREE, K, d.c), t = P.map; t.repeat.set(P.rep[0], P.rep[1]); if (!('colorSpace' in t) && THREE.sRGBEncoding) t.encoding = THREE.sRGBEncoding; mt.map = t; mt.color.set('#ffffff'); } catch (e) {} }
   MC.set(k, mt); return mt;
 }
+const motV = () => { if (ST.motV == null) { try { ST.motV = localStorage.getItem('tm-motifs-vue') !== '0'; } catch (e) { ST.motV = true; } } return ST.motV; };
 const rootM = () => (ST.ctx && ST.root) || M;
 function clearMatCache() { for (const m of MC.values()) m.dispose(); MC.clear(); }
 /* faces d'une maquette rangées par matériau */
@@ -4259,6 +4264,7 @@ function selAct6(a, v) {
 function dispPanel2() {
   const R = rootM(), c = hidCount(M), sm = R.smA != null ? R.smA : 25;
   return `<div class="r"><b>Lissage</b> <input type="number" data-sma="1" min="0" max="90" step="1" value="${sm}" style="width:58px" title="Facettes voisines à moins de cet angle : une seule surface courbe, lisse (25° par défaut)"> ° <span class="hint0">entre facettes d'une surface courbe</span></div>
+    <div class="r"><b>Motifs</b> <label class="hint0" title="Brique, tuile, ardoise, zinc, bois, pierre, béton, enduit, végétal : motif du rendu réaliste, reconnu par le nom du matériau, à sa taille réelle (styles Matériaux et Sans arêtes)"><input type="checkbox" data-motv="1"${motV() ? ' checked' : ''}> afficher les motifs des matériaux</label></div>
     <div class="r"><b>Géométrie cachée</b> : ${c.f} face(s), ${c.e} arête(s) <label class="hint0"><input type="checkbox" data-hid="1"${ST.showHid ? ' checked' : ''}> afficher</label>${c.f || c.e ? ' <button class="btn sm" data-a="unhideall">Tout réafficher</button>' : ''}</div>
     <div class="r"><b>Axes</b> : ${R.ax ? 'déplacés <button class="btn sm" data-a="axreset">Axes d\'origine</button>' : 'd\'origine'} <button class="btn sm" data-a="axtool" title="Outil Axes : origine, axe rouge, plan rouge-vert">Placer…</button></div>`;
 }
@@ -4269,6 +4275,7 @@ function dispAct2(a) {
 function dispChange2(t) {
   if (t.dataset.sma) { const v = parseFloat(String(t.value).replace(',', '.')); if (isFinite(v)) setSmA(v); dispPanel(); return true; }
   if (t.dataset.hid) { setShowHid(t.checked); dispPanel(); return true; }
+  if (t.dataset.motv) { ST.motV = t.checked; try { localStorage.setItem('tm-motifs-vue', t.checked ? '1' : '0'); } catch (e) {} clearMatCache(); show(M); dispPanel(); return true; }
   return false;
 }
 
@@ -5844,7 +5851,7 @@ const renCfg = () => ({ q: 256, taille: 'ecran', fond: 'ciel', sol: true, soleil
 async function renLib() { if (REN.lib) return REN.lib; let err; for (const u of REN_SRC) { try { REN.lib = await import(new URL(u, location.href).href); return REN.lib; } catch (e) { err = e; } } throw err || new Error('moteur introuvable'); }
 
 /* matériau physique d'après le matériau TerraModel (0.34.1 : verre mince transparent, métaux réfléchissants, motifs procéduraux) */
-const RENPROC = new Map();
+var RENPROC = RENPROC || new Map(); /* var : la vue de travail peut demander un motif avant cette ligne (0.50) */
 function renHex(c) { const n = parseInt(String(c || '#888888').replace('#', '').padEnd(6, '8').slice(0, 6), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
 function renRnd(seed) { let s = seed >>> 0 || 1; return () => { s ^= s << 13; s >>>= 0; s ^= s >> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; }
 /* motif d'un matériau reconnu par son nom : [type, largeur et hauteur du motif en m] */
@@ -5862,7 +5869,7 @@ function renKind(nom) {
 }
 /* textures couleur, relief (normal map) et rugosité dessinées sur canvas, à la teinte du matériau */
 function renProc(T, kind, col) {
-  const key = kind[0] + '|' + col; if (RENPROC.has(key)) return RENPROC.get(key);
+  const key = (T === window.THREE ? 'vue|' : '') + kind[0] + '|' + col; /* vue de travail et moteur de rendu : deux copies de three.js, textures séparées */ RENPROC = RENPROC || new Map(); if (RENPROC.has(key)) return RENPROC.get(key);
   const [type, w, h] = kind, ppm = type === 'beton' || type === 'pierre' ? 320 : 600, W = Math.round(w * ppm), H = Math.round(h * ppm);
   const C = document.createElement('canvas'); C.width = W; C.height = H; const g = C.getContext('2d');
   const hgt = new Float32Array(W * H).fill(1), rough = new Float32Array(W * H).fill(0.85), base = renHex(col), rnd = renRnd(type.length * 7919 + base[0] * 31 + base[1]);
