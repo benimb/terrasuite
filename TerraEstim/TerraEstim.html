@@ -383,7 +383,7 @@ function migrateLots(D) {
 }
 /* index par défaut de chaque lot (modifiable dans Indices et réglages) */
 const LOT_INDEX = Object.fromEntries(NOMENCLATURE.map(([c, , i]) => [c, i]));
-const APP_VERSION = '0.30';
+const APP_VERSION = '0.33';
 const LOTS_DEFAULT = NOMENCLATURE.map(([code, nom]) => ({ code, nom, indice: '' }));
 const SETTINGS_DEFAULT = { lots: LOTS_DEFAULT, stat: 'median', partFixe: 0, retenuesOnly: false, defIndex: 'BT01', tva: 20, aleas: 5, locNorm: true };
 
@@ -1835,42 +1835,51 @@ const MQ = [
   { k: 'toit', lot: '05', unit: 'm²', des: 'Étanchéité des toitures-terrasses (maquette 3D)', re: /etancheite/, re2: /(courante|toiture|terrasse)/ },
   { k: 'pente', lot: '04', unit: 'm²', des: 'Couverture des toitures en pente (maquette 3D)', re: /(couverture|tuiles?|ardoises?)/ },
   { k: 'opaque', lot: '06', unit: 'm²', des: 'Façades : isolation et revêtement des parties pleines (maquette 3D)', re: /(isolation thermique par l.?exterieur|\bite\b|enduit monocouche|bardage)/ },
-  { k: 'vitrage', lot: '07', unit: 'm²', des: 'Menuiseries extérieures (maquette 3D)', re: /(chassis|fenetres?|menuiseries? exterieures?)/, re2: /(alu|pvc|bois|acier|vitrage)/ }
+  { k: 'vitrage', lot: '07', unit: 'm²', des: 'Menuiseries extérieures (maquette 3D)', re: /(chassis|fenetres?|menuiseries? exterieures?)/, re2: /(alu|pvc|bois|acier|vitrage)/ },
+  { k: 'voiles', lot: '02', unit: 'm³', des: 'Voiles des noyaux en béton armé (maquette 3D)', re: /\b(voiles?|refends?)\b/, re2: /beton/ },
+  // 0.32 : longueur des acrotères (TerraModel 0.48)
+  { k: 'acroL', lot: '02', unit: 'ml', des: 'Acrotères en béton armé (maquette 3D)', re: /acroteres?/, no: /facade|interieur/ },
+  { k: 'releve', src: 'acroL', lot: '05', unit: 'ml', des: 'Relevés d\'étanchéité sur acrotères (maquette 3D)', re: /releves?/, re2: /(etanch|isol|toiture|terrasse)/, no: /tete/ },
+  { k: 'couvertine', src: 'acroL', lot: '05', unit: 'ml', des: 'Couvertines d\'acrotères (maquette 3D)', re: /couvertines?/ }
 ];
 /* libellés écartés : travaux sur l'existant, provisoires, accessoires */
 const MQ_NO = /(depose|curage|demoli|echafaud|reprise|ouverture|bouchement|provisoire|existant|nettoyage|revision|adaptation|remplissage|tremie|store|protection|primaire|pare.?vapeur)/;
 const modBat = m => (m && m.surf && m.surf.bat) || null;
-function mqQty(b, k) { if (!b) return 0; const v = k === 'opaque' ? (+b.facades || 0) - (+b.vitrage || 0) : +b[k] || 0; return Math.round(Math.max(0, v) * 100) / 100; }
+function mqQty(b, k, e) { if (!b) return 0; if (k === 'vitrage' && mqUnitU(e, b)) return +b.baies || 0; const src = (MQ.find(d => d.k === k) || {}).src || k, v = k === 'opaque' ? (+b.facades || 0) - (+b.vitrage || 0) : +b[src] || 0; return Math.round(Math.max(0, v) * 100) / 100; }
+/* 0.31 : menuiseries comptées à l'unité (nombre de baies de la maquette) quand l'estimation le demande (e.mqU) ; prestation choisie par métré (e.mqPick) ; métré écarté (e.mqOff) */
+const mqUnitU = (e, b) => !!(e && e.mqU && b && +b.baies > 0);
+const mqDef = (d, e, b) => d.k === 'vitrage' && mqUnitU(e, b) ? { ...d, unit: 'u', des: 'Menuiseries extérieures, à l\'unité (maquette 3D)' } : d;
 /* prestation de la base la mieux fournie en prix pour un métré (même lot, même unité, libellé reconnu) */
-function mqMatch(d) {
-  let best = null, bn = -1;
+function mqCands(d) { const out = [];
   for (const [id, p] of st.data.prestations) { if (!String(p.lot || '').startsWith(d.lot) || normUnit(p.unite) !== d.unit) continue; const t = norm(p.designation || ''); if (!d.re.test(t) || (d.re2 && !d.re2.test(t)) || MQ_NO.test(t) || (d.no && d.no.test(t))) continue;
-    const r = refPrice(id); if (!r || !(r.pu > 0)) continue; const n = r.stats ? r.stats.n : 0.5; if (n > bn) { bn = n; best = { id, p, pu: r && r.pu } } }
-  return best;
-}
+    const r = refPrice(id); if (!r || !(r.pu > 0)) continue; out.push({ id, p, pu: r.pu, n: r.stats ? r.stats.n : 0.5 }); }
+  return out.sort((a, b) => b.n - a.n || a.pu - b.pu).slice(0, 8); }
+/* prestation retenue pour un métré : celle choisie dans l'estimation, sinon la mieux fournie en prix */
+function mqMatch(d, e) { const C = mqCands(d), pk = e && e.mqPick && e.mqPick[d.k]; if (pk) { const c = C.find(x => x.id === pk); if (c) return c; const p = st.data.prestations.get(pk); if (p) { const r = refPrice(pk); return { id: pk, p, pu: r && r.pu }; } } return C[0] || null; }
 function estMqHtml(e, m) {
   const b = modBat(m); if (!b) return '';
-  const L = e.lignes || [], q = x => NFq.format(Math.round(x * 100) / 100), rows = MQ.map(d => ({ d, v: mqQty(b, d.k), l: L.find(l => l.mq === d.k), mt: mqMatch(d) })).filter(r => r.v > 0);
-  if (!rows.length) return ''; const stale = rows.filter(r => r.l && !r.l.mqMan && Math.abs((+r.l.qte || 0) - r.v) > 0.005).length, miss = rows.filter(r => !r.l).length;
+  const L = e.lignes || [], q = x => NFq.format(Math.round(x * 100) / 100), off = new Set(e.mqOff || []), rows = MQ.map(d0 => { const d = mqDef(d0, e, b); return { d, v: mqQty(b, d.k, e), l: L.find(l => l.mq === d.k), mt: mqMatch(d, e), C: mqCands(d), off: off.has(d.k) }; }).filter(r => r.v > 0);
+  if (!rows.length) return ''; const stale = rows.filter(r => r.l && !r.l.mqMan && Math.abs((+r.l.qte || 0) - r.v) > 0.005).length, miss = rows.filter(r => !r.l && !r.off).length;
   return `<h4 style="margin:6px 0 0">Bâtiment tiré des volumes</h4>
     <table class="t"><thead><tr><th style="text-align:left">Métré</th><th style="text-align:right">Quantité</th><th style="text-align:left">Prix de la base</th><th style="text-align:left">Dans l'estimation</th></tr></thead><tbody>
-    ${rows.map(r => `<tr><td>${esc(r.d.lot)} · ${esc(r.d.des.replace(' (maquette 3D)', ''))}</td><td style="text-align:right">${q(r.v)} ${r.d.unit}</td><td>${r.mt ? esc(r.mt.p.designation) + (r.mt.pu ? ' · ' + NFq.format(Math.round(r.mt.pu)) + ' €' : '') : '<span class="hint">aucune prestation chiffrée reconnue : ligne libre, à relier à une prestation ou à chiffrer</span>'}</td><td>${r.l ? r.l.mqMan ? `<span class="hint">${q(+r.l.qte || 0)} ${r.d.unit}, saisie à la main (gardée)</span>` : (Math.abs((+r.l.qte || 0) - r.v) > 0.005 ? `<span class="flag">${q(+r.l.qte || 0)} ${r.d.unit} (à mettre à jour)</span>` : 'oui') : '<span class="hint">non</span>'}</td></tr>`).join('')}</tbody></table>
-    <p class="hint">Les lignes de métré suivent la maquette (mise à jour en chaîne) ; une quantité saisie à la main n'est plus modifiée. ${b.baies ? b.baies + ' baies, ' : ''}épaisseurs ${String(b.ep || '').replace('.', ',')} m (murs) et ${String(b.epd || '').replace('.', ',')} m (planchers), calculé le ${esc(String(b.date || '').split('-').reverse().join('/'))}.</p>
+    ${rows.map(r => `<tr><td>${esc(r.d.lot)} · ${esc(r.d.des.replace(' (maquette 3D)', ''))}</td><td style="text-align:right">${q(r.v)} ${r.d.unit}</td><td>${r.C.length > 1 ? `<select data-mqpick="${r.d.k}" title="Prestations de la base reconnues pour ce métré, la mieux fournie en prix d'abord">${r.C.map(c => `<option value="${esc(c.id)}"${r.mt && r.mt.id === c.id ? ' selected' : ''}>${esc(c.p.designation)} · ${NFq.format(Math.round(c.pu))} €${c.n >= 1 ? ' (' + c.n + ' prix)' : ''}</option>`).join('')}</select>` : r.mt ? esc(r.mt.p.designation) + (r.mt.pu ? ' · ' + NFq.format(Math.round(r.mt.pu)) + ' €' : '') : '<span class="hint">aucune prestation chiffrée reconnue : ligne libre, à relier à une prestation ou à chiffrer</span>'}${r.d.k === 'vitrage' && +b.baies > 0 ? `<br><label class="hint"><input type="checkbox" data-mqu="1"${e.mqU ? ' checked' : ''}> compter à l'unité (${b.baies} baies)</label>` : ''}</td><td>${r.off && !r.l ? '<span class="hint">écarté</span> <button class="btn" data-mqon="' + r.d.k + '" style="padding:2px 8px">Rétablir</button>' : r.l ? r.l.mqMan ? `<span class="hint">${q(+r.l.qte || 0)} ${r.d.unit}, saisie à la main (gardée)</span>` : (Math.abs((+r.l.qte || 0) - r.v) > 0.005 ? `<span class="flag">${q(+r.l.qte || 0)} ${r.d.unit} (à mettre à jour)</span>` : 'oui') : '<span class="hint">non</span>'}</td></tr>`).join('')}</tbody></table>
+    <p class="hint">Les lignes de métré suivent la maquette (mise à jour en chaîne) ; une quantité saisie à la main n'est plus modifiée ; une ligne supprimée est écartée et ne revient pas (« Rétablir » la propose de nouveau). ${b.baies ? b.baies + ' baies, ' : ''}épaisseurs ${String(b.ep || '').replace('.', ',')} m (murs) et ${String(b.epd || '').replace('.', ',')} m (planchers), calculé le ${esc(String(b.date || '').split('-').reverse().join('/'))}.</p>
     ${miss || stale ? `<button class="btn" id="eModMq" style="white-space:normal;text-align:left">${miss ? `Ajouter ${miss} ligne${miss > 1 ? 's' : ''} de métré${stale ? ` et mettre à jour ${stale} quantité${stale > 1 ? 's' : ''}` : ''}` : `Mettre à jour ${stale} quantité${stale > 1 ? 's' : ''}`}</button>` : '<p class="hint">Les quantités de l\'estimation sont celles de la maquette.</p>'}`;
 }
 /* mise à jour en chaîne : les lignes de métré suivent la maquette, sauf celles dont la quantité a été saisie à la main (l.mqMan) */
 function mqFollow() {
   if (!st.data || !st.data.estimations) return 0; let n = 0;
   for (const [id, e] of st.data.estimations) { const b = modBat(modOf(e)); if (!b || !(e.lignes || []).some(l => l.mq && !l.mqMan)) continue; let ch = 0;
-    for (const l of e.lignes) { if (!l.mq || l.mqMan) continue; const v = mqQty(b, l.mq); if (v > 0 && Math.abs((+l.qte || 0) - v) > 0.005) { l.qte = v; l.qteTxt = null; ch++; } }
+    for (const l of e.lignes) { if (!l.mq || l.mqMan) continue; const v = mqQty(b, l.mq, e); if (v > 0 && Math.abs((+l.qte || 0) - v) > 0.005) { l.qte = v; l.qteTxt = null; ch++; } }
     if (ch) { Store.put('estimations', id, e); n += ch; } }
   if (n) setStatus(n + ' quantité(s) de métré mise(s) à jour d\'après la maquette 3D', 'ok'); return n;
 }
 function estMqApply(e) {
   const b = modBat(modOf(e)); if (!b) return 0; e.lignes = e.lignes || []; let n = 0;
-  for (const d of MQ) { const v = mqQty(b, d.k); if (!(v > 0)) continue; const l = e.lignes.find(x => x.mq === d.k);
+  const off = new Set(e.mqOff || []);
+  for (const d0 of MQ) { const d = mqDef(d0, e, b), v = mqQty(b, d.k, e); if (!(v > 0)) continue; const l = e.lignes.find(x => x.mq === d.k);
     if (l) { if (!l.mqMan && Math.abs((+l.qte || 0) - v) > 0.005) { l.qte = v; l.qteTxt = null; n++; } continue; }
-    const mt = mqMatch(d); e.lignes.push({ id: uid(), lot: mt ? mt.p.lot : d.lot, pid: mt ? mt.id : '', des: mt ? '' : d.des, unit: d.unit, qte: v, pu: null, mq: d.k }); n++; }
+    if (off.has(d.k)) continue; const mt = mqMatch(d, e); e.lignes.push({ id: uid(), lot: mt ? mt.p.lot : d.lot, pid: mt ? mt.id : '', des: mt ? '' : d.des, unit: d.unit, qte: v, pu: null, mq: d.k }); n++; }
   return n;
 }
 function estModCard(e) {
@@ -1891,6 +1900,9 @@ function estModCard(e) {
 }
 function bindEstMod(id, e) {
   const bq = $('#eModMq'); if (bq) bq.onclick = () => { const n = estMqApply(e); Store.put('estimations', id, e); setStatus(n + ' ligne(s) de métré reprise(s) de la maquette 3D', 'ok'); renderAll(); };
+  $$('#estMod [data-mqpick]').forEach(sl => sl.onchange = () => { const k = sl.dataset.mqpick; e.mqPick = { ...(e.mqPick || {}), [k]: sl.value }; const l = (e.lignes || []).find(x => x.mq === k), p = st.data.prestations.get(sl.value); if (l && p) { l.pid = sl.value; l.lot = p.lot; l.des = ''; l.pu = null; } Store.put('estimations', id, e); setStatus('Prestation du métré changée', 'ok'); renderAll(); });
+  const cu = $('#estMod [data-mqu]'); if (cu) cu.onchange = () => { e.mqU = cu.checked; const b0 = modBat(modOf(e)), l = (e.lignes || []).find(x => x.mq === 'vitrage'); if (l && !l.mqMan) { const d = mqDef(MQ.find(x => x.k === 'vitrage'), e, b0), mt = mqMatch(d, e); l.unit = d.unit; l.qte = mqQty(b0, 'vitrage', e); l.qteTxt = null; l.pid = mt ? mt.id : ''; l.lot = mt ? mt.p.lot : d.lot; l.des = mt ? '' : d.des; l.pu = null; } Store.put('estimations', id, e); setStatus(cu.checked ? 'Menuiseries comptées à l\'unité' : 'Menuiseries comptées en m²', 'ok'); renderAll(); };
+  $$('#estMod [data-mqon]').forEach(bt => bt.onclick = () => { e.mqOff = (e.mqOff || []).filter(k => k !== bt.dataset.mqon); Store.put('estimations', id, e); renderAll(); });
   const b = $('#eModSurf'); if (b) b.onclick = () => { const v = modSdp(modOf(e)); if (v === null) return; e.surface = v; e.surfLabel = 'SDP'; Store.put('estimations', id, e); setStatus('Surface reprise de la maquette 3D : ' + NFq.format(v) + ' m²', 'ok'); renderAll(); };
 }
 function estAllotCard(e, C) {
@@ -2207,7 +2219,7 @@ function bindEst(id, e) {
       }
     });
   });
-  $$('#view button[data-del]').forEach(b => b.onclick = () => { const l = e.lignes[+b.dataset.del]; e.lignes.splice(+b.dataset.del, 1); if (!e.lignes.some(x => x.lot === l.lot) && !(e.lots || []).includes(l.lot)) { e.lots = [...(e.lots || []), l.lot]; } save(); renderAll(); });
+  $$('#view button[data-del]').forEach(b => b.onclick = () => { const l = e.lignes[+b.dataset.del]; e.lignes.splice(+b.dataset.del, 1); if (l.mq) e.mqOff = [...new Set([...(e.mqOff || []), l.mq])]; /* métré écarté : ne revient pas au prochain « Ajouter » */ if (!e.lignes.some(x => x.lot === l.lot) && !(e.lots || []).includes(l.lot)) { e.lots = [...(e.lots || []), l.lot]; } save(); renderAll(); });
   $$('#view input[data-addlot]').forEach(inp => {
     const key = inp.dataset.addlot, mid = key.startsWith('M:') ? key.slice(2) : null, lot = mid !== null ? mFirstLot(allotOf(e), mid) : key;
     attachAC(inp, { lot, allowFree: true, onPick: (pid, txt) => {

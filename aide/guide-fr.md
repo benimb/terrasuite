@@ -132,10 +132,11 @@ Autres commandes utiles : Grouper (Ctrl+G), Copier (Ctrl+C), Coller (Ctrl+V), Co
 
 **Fonctions d'étude**
 
-- **Enveloppe constructible** : parcelle, reculs, hauteur, emprise et pleine terre repris du PLU.
-- **Variantes de volumes** dans l'enveloppe (plot, barre, L, U, îlot, tours sur socle) : SDP, niveaux, emprise, rendement ; tableau de comparaison, puis « Retenir ».
+- **Enveloppe constructible** : parcelle, reculs, hauteur, emprise et pleine terre repris du PLU ; bandes principale et secondaire avec leur emprise propre, retrait des limites proportionnel à la hauteur (L ≥ H/2, en gradins d'un étage), attique en retrait sur voie, prospect sur voie H ≤ L + x (largeur de la voie mesurée sur le cadastre, modifiable).
+- **Bâtiments voisins** (panneau de l'enveloppe) : bâtiments existants autour de la parcelle (BD TOPO de l'IGN), en volumes gris verrouillés sur le calque Existant ; rayon réglable de 30 à 300 m, pied de chaque bâtiment posé sur le relief. Ils ne comptent pas dans les surfaces ni dans le cadrage de la vue (Zoom étendu cadre le projet).
+- **Variantes de volumes** dans l'enveloppe (plot, barre, L, U, îlot, tours sur socle) : SDP, niveaux, emprise, rendement ; recoupées étage par étage par l'enveloppe (bandes, gradins, attique) ; tableau de comparaison, puis « Retenir ».
 - **Programme** : locaux comparés à la maquette, noyaux, locaux répartis étage par étage en blocs colorés.
-- **Du volume au bâtiment** : murs, planchers, toitures-terrasses et acrotères tirés des volumes.
+- **Du volume au bâtiment** : murs, planchers, toitures-terrasses et acrotères tirés des volumes ; les noyaux du programme deviennent des voiles en béton et percent les planchers (trémies).
 - **Mise à jour en chaîne** : programme, volumes, locaux, bâtiment et métrés de l'estimation, sans refaire les étapes validées.
 - **Ensoleillement** : heures de soleil sur les façades et au sol, voisins avec et sans le projet, planche des trois dates.
 - **Terrain** : relief IGN repris de TerraGeo, bac à sable (modeler, tamponner, projeter).
@@ -145,7 +146,7 @@ Autres commandes utiles : Grouper (Ctrl+G), Copier (Ctrl+C), Coller (Ctrl+V), Co
 **Présentation et sorties**
 
 - Vues enregistrées et caméras (compatibles avec TerraGeo), annotations sur la vue figée ou sur un tableau blanc.
-- Rendu réaliste par lancer de rayons (soleil, ciel, ombres douces, reflets), image PNG. Il s'arrête quand on tourne la vue, sauf option contraire.
+- Rendu réaliste par lancer de rayons (soleil, ciel, ombres douces, reflets), image PNG ; aspect (non métallique, métal, verre) et brillance réglables par matériau dans le panneau Matériaux. Les motifs du rendu (brique, tuile, bois, zinc…) s'affichent aussi dans la vue de travail (Affichage › Motifs). Il s'arrête quand on tourne la vue, sauf option contraire.
 - Planche A3 de réunion : perspective, plan des reculs, chiffres du projet, ensoleillement au 21 décembre.
 - Plans de permis : plan de masse (PC2), coupe (PC3), façades (PC5), à l'échelle, avec cartouche.
 - Fichier › Mise en page et PDF : pages A4 à A0, fenêtres de vues à l'échelle.
@@ -158,7 +159,7 @@ Rassemble les informations géographiques et urbanistiques d'une parcelle dans u
 
 - **Parcelle** : cliquer sur la carte sélectionne la parcelle cadastrale ; Maj + clic ou « + Ajouter des parcelles » en sélectionne plusieurs. Hors de France ou sans cadastre : dessiner le contour du terrain.
 - **Calques** : cartes du PLU (zonage, prescriptions, servitudes) du Géoportail de l'urbanisme, couches IGN, photo aérienne IGN ou Esri (monde entier), OpenStreetMap.
-- **Vue 3D du site** : bâtiments BD TOPO, relief IGN, toitures LiDAR HD, photo aérienne plaquée ; vue 3D photoréaliste Google (affichage seul).
+- **Vue 3D du site** : bâtiments BD TOPO, relief IGN, toitures LiDAR HD, photo aérienne plaquée, arbres OpenStreetMap (bouton « Arbres » pour les masquer, aussi dans les exports) ; vue 3D photoréaliste Google (affichage seul).
 - **Repère de la parcelle** : dans la vue 3D, la parcelle étudiée est teintée en orange, entourée d'une clôture orange et signalée par une étiquette à son nom, toujours visible au-dessus des toits ; les bâtiments de la parcelle sont soulignés en orange. La vue s'ouvre cadrée sur la parcelle ; « ⌖ Parcelle » y revient. Le repère se masque dans Options. Une maquette TerraModel qui porte sa position (projet exemple) se place d'elle-même, avec le gabarit du PLU en violet translucide.
 - **Vue piéton** : marcher dans la rue avec les flèches du clavier ; photos de rue Panoramax ou Google Street View.
 - **Projet dans le site** : masquer des bâtiments existants et placer la maquette TerraModel ; caméras avant / après.
@@ -178,7 +179,7 @@ Estimation par lot, DPGF pour les entreprises et CCTP reliés aux lignes. Les pr
 | Devis d'entreprises | DPGF reçues, comparées ligne à ligne à l'estimation |
 | Indices et réglages | Indice du lieu (1 = médiane des départements), revalorisation INSEE |
 
-- **Faire une estimation** : « Nouvelle estimation », puis ajoutez des prestations tirées de la base de prix (prix de vos DPGF importées, ou saisis). Les métrés de la maquette 3D se mettent à jour d'eux-mêmes ; une quantité saisie à la main est gardée.
+- **Faire une estimation** : « Nouvelle estimation », puis ajoutez des prestations tirées de la base de prix (prix de vos DPGF importées, ou saisis). Les métrés de la maquette 3D se mettent à jour d'eux-mêmes ; une quantité saisie à la main est gardée, une ligne de métré supprimée ne revient pas (« Rétablir »), la prestation de chaque métré se choisit dans une liste et les menuiseries peuvent se compter à l'unité (nombre de baies) ; les acrotères donnent leur longueur (béton, relevés d'étanchéité, couvertines, en mètres linéaires).
 - **Lieu du projet** : un indice de prix selon l'adresse s'applique aux prix de référence (environ 1,3 à Paris). Les prix saisis à la ligne ne changent pas.
 - **Lots du marché** : l'estimation suit la nomenclature commune (lots 00 à 20) ; les lots et sous-lots se regroupent ensuite en lots du marché pour obtenir le découpage réel du chantier.
 - **CCTP** : chaque ligne renvoie à un article de CCTP (plusieurs lignes peuvent partager un article). Le CCTP ne donne jamais de quantités, qui relèvent de la DPGF.

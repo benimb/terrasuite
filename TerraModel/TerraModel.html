@@ -1490,7 +1490,7 @@ function levelNum(t) { t = String(t || '').toLowerCase().replace(/\s/g, ''); if 
 
 </script>
 <script>
-const APP_VERSION = '0.42';
+const APP_VERSION = '0.51';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const NF2 = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 /* unités : la maquette est en mètres ; les longueurs s'affichent et se saisissent dans l'unité choisie (m, cm, mm) ; surfaces en m², volumes en m³ */
@@ -1517,7 +1517,7 @@ function storeRecs() { try { localStorage.setItem(KEY, JSON.stringify(PR.recs));
 /* surfaces de la maquette, reprises plus tard par l'estimation sommaire */
 /* métrés du bâtiment tiré des volumes, repris par TerraEstim (lignes de métré) */
 function batSurf(m) { const B = m && m.bat, st = B && B.st; if (!st) return undefined; const N = Object.values(st.niv || {}), r = x => Math.round(x * 100) / 100;
-  return { facades: st.fac, vitrage: st.vitrage || 0, baies: st.baies || 0, toit: st.toit || 0, pente: st.pente || 0, murs: r(N.reduce((t, n) => t + (+n.murs || 0), 0)), planchers: r(N.reduce((t, n) => t + (+n.plancher || 0), 0)), beton: st.beton, ep: B.ep, epd: B.epd, date: B.date }; }
+  return { facades: st.fac, vitrage: st.vitrage || 0, baies: st.baies || 0, acroL: st.acroL || 0, acro: B.acro || 0, pignons: st.pign || 0, voiles: st.voiles || 0, tremies: st.tremies || 0, toit: st.toit || 0, pente: st.pente || 0, murs: r(N.reduce((t, n) => t + (+n.murs || 0), 0)), planchers: r(N.reduce((t, n) => t + (+n.plancher || 0), 0)), beton: st.beton, ep: B.ep, epd: B.epd, date: B.date }; }
 function surfaces(m) { let total = 0, up = 0, vert = 0; for (const k in m.f) { const f = m.f[k], a = faceArea(m, f), n = faceN(m, f); total += a; if (n[2] > 0.999) up += a; else if (Math.abs(n[2]) < 1e-3) vert += a; } const r = x => Math.round(x * 100) / 100, v = closedVolume(m); return { total: r(total), horizontales: r(up), verticales: r(vert), volume: v == null ? null : r(v) }; }
 /* ce qui part au serveur : sans la position de la caméra (propre à chaque appareil) */
 const syncView = () => Object.fromEntries(Object.entries(PR.recs).map(([k, r]) => [k, { ...r, cam: undefined }]));
@@ -1740,8 +1740,8 @@ function pointUnder(sx, sy) {
   const r = setRay(sx, sy), g = rayPlane(r.o, r.d, [0, 0, 0], [0, 0, 1]); if (g && vdist(g, camPos()) < 9000) return g;
   return vadd(r.o, vmul(r.d, Math.max(1, vdist(camPos(), ST.focus))));
 }
-function bounds(keys) {
-  const extra = []; if (!keys) for (const gid in M.G || {}) extra.push(...groupPts(M.G[gid])); else for (const gid of keys.g || []) if (M.G && M.G[gid]) extra.push(...groupPts(M.G[gid]));
+function bounds(keys, all) { // sans sélection : la maquette sans les bâtiments voisins (contexte), sauf all ou maquette réduite à ses voisins
+  const extra = []; if (!keys) { const gs = Object.keys(M.G || {}), own = gs.filter(gid => !M.G[gid].ctx); for (const gid of (all || (!own.length && !Object.keys(M.v).length) ? gs : own)) extra.push(...groupPts(M.G[gid])); } else for (const gid of keys.g || []) if (M.G && M.G[gid]) extra.push(...groupPts(M.G[gid]));
   const ids = new Set(); if (keys) { for (const k of keys.f) if (M.f[k]) for (const L of loopsOf(M.f[k])) L.forEach(i => ids.add(i)); for (const e of keys.e) e.split('|').forEach(i => ids.add(+i)); } else Object.keys(M.v).forEach(i => ids.add(+i));
   const P = [...ids].map(i => M.v[i]).filter(Boolean).concat(extra); if (!P.length) return null;
   const lo = [0, 1, 2].map(i => Math.min(...P.map(p => p[i]))), hi = [0, 1, 2].map(i => Math.max(...P.map(p => p[i]))), c = vmul(vadd(lo, hi), .5);
@@ -2949,12 +2949,12 @@ const HELP = `<h3>Unités</h3><table>
 <tr><td>Solides</td><td>Deux groupes fermés sélectionnés (le premier, puis le second avec Maj) : union, intersection, premier moins second, second moins premier (percer un mur par le volume d'une baie, réunir deux ailes). Le résultat est un groupe, matériaux conservés. Découper : le second est découpé par le premier, qui reste entier. Diviser : trois groupes, la partie commune et le reste de chacun. Enveloppe externe : deux groupes ou plus réunis en un seul volume, sans faces intérieures.</td></tr>
 <tr><td>Terrain</td><td>Sélectionnez les courbes de niveau (traits placés à leur altitude, ou le groupe d'un tracé DXF importé en 3D), puis « Terrain » : surface triangulée passant par les courbes, groupe « Terrain » sur le calque Terrain, gazon, arêtes adoucies. Le terrain ne compte ni dans les surfaces, ni dans les niveaux, ni dans l'emprise.</td></tr>
 <tr><td>Bac à sable</td><td>Plus › Bac à sable : grille de départ (largeur, profondeur, pas) ; Modeler : clic sur le terrain pour une bosse du rayon et de la hauteur choisis, Maj+clic pour un creux, hauteur tapée au clavier ; Tamponner : le volume sélectionné (avec le terrain) reçoit une plateforme horizontale à son altitude basse, raccordée au terrain par un talus de la largeur choisie ; Projeter : traits, faces ou tracé sélectionnés drapés sur le terrain, dans un nouveau groupe. Marche aussi sur le terrain des courbes de niveau et le relief du site.</td></tr>
-<tr><td>Enveloppe du PLU</td><td>Plus › Enveloppe du PLU : la parcelle de l'étude de site (ou la face sélectionnée), ses côtés sur voie repérés d'après les parcelles voisines du cadastre, et les règles reprises de l'analyse du PLU du projet (ESQ › Règles du PLU) : reculs sur voie et sur limites, hauteur, emprise, pleine terre, bande principale (profondeur comptée depuis les côtés « voie ») et hauteur en bande secondaire ; un second front de terrain d'angle se marque « voie, sans bande ». « Bâtiments voisins » reprend les bâtiments existants autour (BD TOPO de l'IGN) en volumes simples verrouillés sur le calque Existant, pour se repérer ; ils ne comptent ni dans les surfaces ni dans les métrés, et portent ombre dans l'ensoleillement ; une maquette placée sur son site les reçoit à sa première ouverture. Le gabarit est lui aussi verrouillé : il se refait par le panneau. Chaque valeur indique sa provenance (PLU avec l'article, saisie, à vérifier) et reste modifiable, côté par côté si besoin. « Dessiner » pose le volume translucide, la parcelle et les reculs cotés ; tableau : enveloppe au sol, emprise retenue, niveaux, surface de plancher théorique, reste libre et pleine terre exigée. Ni l'enveloppe ni la parcelle ne comptent dans les surfaces de la maquette.</td></tr>
-<tr><td>Variantes de volumes</td><td>Plus › Variantes de volumes (ou bouton du panneau de l'enveloppe) : volumes posés dans l'enveloppe du PLU et coupés par elle, d'après quelques réponses : forme (plots, barres, en L, en U, îlot, tours sur socle, socle courbe en lobes, plateau arrondi ou arc), hauteur, épaisseur, côté des plots ou des tours, nombre de bâtiments, écart, orientation (plus long côté, côté sur voie, angle libre), niveaux du socle, coût au m² de plancher. L'emprise autorisée est tenue (épaisseurs réduites au besoin). Pour chaque variante : emprise, CES, niveaux, surface de plancher théorique, COS, rendement par rapport à l'enveloppe, reste libre et pleine terre, linéaire de façade, coût. Plancher net estimé : par niveau, emprise moins l'épaisseur des murs de façade et les trémies des noyaux (un noyau par tranche d'étage, dès deux niveaux), et 10 % de moins pour des logements desservis par des parties communes intérieures (hypothèses réglables). Coût au m² tapé, ou repris d'une estimation TerraEstim du projet (total HT avec aléas ÷ surface). « Autre variante » tourne la forme d'un quart de tour ; « Garder » l'ajoute au tableau de comparaison, « Toutes les formes » ajoute une variante de chaque forme ; « Retenir » fige la variante en groupes ordinaires sur le calque Projet (« Libérer » les retire) ; tableau en CSV. La proposition est dessinée sur le calque Variantes et compte dans les surfaces.</td></tr>
+<tr><td>Enveloppe du PLU</td><td>Plus › Enveloppe du PLU : la parcelle de l'étude de site (ou la face sélectionnée), ses côtés sur voie repérés d'après les parcelles voisines du cadastre, et les règles reprises de l'analyse du PLU du projet (ESQ › Règles du PLU) : reculs sur voie et sur limites, hauteur, emprise, pleine terre, bande principale (profondeur comptée depuis les côtés « voie ») et hauteur en bande secondaire, emprise par bande (en % de la part du terrain dans la bande), retrait des limites proportionnel à la hauteur (0,5 pour L ≥ H/2 : gabarit en gradins d'un étage), attique au-dessus de la hauteur maximale en retrait sur voie, prospect sur voie H ≤ L + x (largeur de la voie mesurée sur le cadastre, d'une parcelle à celle d'en face, modifiable) ; un second front de terrain d'angle se marque « voie, sans bande ». « Bâtiments voisins » reprend les bâtiments existants autour (BD TOPO de l'IGN) en volumes simples verrouillés sur le calque Existant, pour se repérer, dans un rayon réglable (30 à 300 m, 90 m par défaut), chacun posé à son altitude par rapport au sol du projet (« suivre le relief », décochable) ; ils ne comptent ni dans les surfaces ni dans les métrés, ni dans le Zoom étendu (qui cadre le projet et la parcelle), et portent ombre dans l'ensoleillement ; une maquette placée sur son site les reçoit à sa première ouverture. Le gabarit est lui aussi verrouillé : il se refait par le panneau. Chaque valeur indique sa provenance (PLU avec l'article, saisie, à vérifier) et reste modifiable, côté par côté si besoin. « Dessiner » pose le volume translucide, la parcelle et les reculs cotés ; tableau : enveloppe au sol, emprise retenue, niveaux, surface de plancher théorique, reste libre et pleine terre exigée. Ni l'enveloppe ni la parcelle ne comptent dans les surfaces de la maquette.</td></tr>
+<tr><td>Variantes de volumes</td><td>Plus › Variantes de volumes (ou bouton du panneau de l'enveloppe) : volumes posés dans l'enveloppe du PLU et coupés par elle, d'après quelques réponses : forme (plots, barres, en L, en U, îlot, tours sur socle, socle courbe en lobes, plateau arrondi ou arc), hauteur, épaisseur, côté des plots ou des tours, nombre de bâtiments, écart, orientation (plus long côté, côté sur voie, angle libre), niveaux du socle, coût au m² de plancher. L'emprise autorisée est tenue (épaisseurs réduites au besoin). Chaque étage est recoupé par l'enveloppe : hauteur de la bande secondaire, gradins du retrait H/2 et du prospect, attique ajouté au-dessus de la hauteur maximale. Pour chaque variante : emprise, CES, niveaux, surface de plancher théorique, COS, rendement par rapport à l'enveloppe, reste libre et pleine terre, linéaire de façade, coût. Plancher net estimé : par niveau, emprise moins l'épaisseur des murs de façade et les trémies des noyaux (un noyau par tranche d'étage, dès deux niveaux), et 10 % de moins pour des logements desservis par des parties communes intérieures (hypothèses réglables). Coût au m² tapé, ou repris d'une estimation TerraEstim du projet (total HT avec aléas ÷ surface). « Autre variante » tourne la forme d'un quart de tour ; « Garder » l'ajoute au tableau de comparaison, « Toutes les formes » ajoute une variante de chaque forme ; « Retenir » fige la variante en groupes ordinaires sur le calque Projet (« Libérer » les retire) ; tableau en CSV. La proposition est dessinée sur le calque Variantes et compte dans les surfaces.</td></tr>
 <tr><td>Programme</td><td>Plus › Programme : programme du projet (TerraSuite, ESQ › Programme, où Claude peut analyser celui du maître d'ouvrage), sinon programme saisi ou importé dans la maquette (nom, nombre, surface utile, niveau, exigences). Comparaison en direct : surface utile, plancher à prévoir (SU ÷ 0,82, réglable), plancher brut de la maquette et écart, aussi dans le bandeau des indicateurs. « Répartir dans les volumes » (sélectionnés, sinon tous) : noyaux (escalier, ascenseur, gaines) d'après la surface d'étage, aux mêmes places à tous les niveaux ; locaux posés niveau par niveau en blocs colorés, au niveau demandé sinon de bas en haut, les locaux cités dans les exigences d'un autre restant voisins ; étiquettes ; reste en circulations ; locaux sans place signalés ; distance maximale au noyau le plus proche (alerte au-delà de 40 m, contrôle indicatif). Blocs sur le calque Programme, à reprendre à la main, hors des surfaces de la maquette. « Rayons X » pour les voir à travers les volumes.</td></tr>
 <tr><td>Ensoleillement</td><td>Plus › Ensoleillement (ou Options, ou bouton du panneau des variantes) : heures de soleil direct pour le 20 mars, le 21 juin, le 21 décembre ou la date du panneau Ombres, au lieu et au fuseau de ce panneau, par quart d'heure. Carte de couleurs posée sur les faces et sur le sol autour (parcelle ou maquette, plus une marge, quand il n'y a pas de terrain modélisé) ; pas de 0,5 à 4 m. Tableau : façades par orientation, toitures et sol (surface, moyenne, minimum, part au-dessus du seuil, part sans soleil). Les groupes du calque Existant sont comptés comme voisins : heures avec et sans le projet, perte. « Planche des trois dates » : PNG de la vue actuelle aux trois dates, avec légende et chiffres. Le résultat s'efface dès que la maquette change.</td></tr>
 <tr><td>Indicateurs</td><td>Bandeau en haut de la vue, dès qu'une enveloppe du PLU est posée : emprise (en rouge au-delà de l'emprise autorisée), CES, surface de plancher brute (niveaux du panneau Niveaux, sinon sections tous les étages), COS, rendement par rapport à l'enveloppe, reste libre au sol (en rouge sous la pleine terre exigée). Recalculé à chaque modification ; × ou Options › Indicateurs pour le masquer ou le rétablir.</td></tr>
-<tr><td>Rendu réaliste</td><td>Plus › Rendu réaliste ou Fichier › Rendu réaliste : image par lancer de rayons (three-gpu-pathtracer, licence MIT), avec la lumière du soleil (date, heure et lieu du panneau Ombres) et du ciel, ombres douces, reflets et verre transparent. Matériaux reconnus par leur nom (verre, métal, zinc, eau, béton, bois…), textures reprises. Qualité : aperçu (32 passes), bonne (256), haute (1 024) ; taille : fenêtre, 1 920 ou 3 840 px de large ; fond ciel ou blanc ; sol. L'image s'affine à l'écran ; « Enregistrer l'image » en PNG ; « Toutes les vues » : une image par vue enregistrée. Clic sur l'image ou Échap pour revenir à la maquette. « Exporter en glTF » : fichier GLB (maquette, matériaux, soleil, caméra) pour Blender (Cycles) ou LuxCoreRender. Le moteur (1 Mo) est chargé au premier rendu ; il demande WebGL 2.</td></tr>
+<tr><td>Rendu réaliste</td><td>Plus › Rendu réaliste ou Fichier › Rendu réaliste : image par lancer de rayons (three-gpu-pathtracer, licence MIT), avec la lumière du soleil (date, heure et lieu du panneau Ombres) et du ciel, ombres douces, reflets et verre transparent. Matériaux reconnus par leur nom (verre, métal, zinc, eau, béton, bois…), textures reprises ; l'aspect (non métallique, métal, verre) et la brillance se règlent par matériau dans le panneau Matériaux (« Au rendu ») ; les motifs s'affichent aussi dans la vue de travail (Affichage › Motifs, décochable). Qualité : aperçu (32 passes), bonne (256), haute (1 024) ; taille : fenêtre, 1 920 ou 3 840 px de large ; fond ciel ou blanc ; sol. L'image s'affine à l'écran ; « Enregistrer l'image » en PNG ; « Toutes les vues » : une image par vue enregistrée. Clic sur l'image ou Échap pour revenir à la maquette. « Exporter en glTF » : fichier GLB (maquette, matériaux, soleil, caméra) pour Blender (Cycles) ou LuxCoreRender. Le moteur (1 Mo) est chargé au premier rendu ; il demande WebGL 2.</td></tr>
 <tr><td>Relief du site</td><td>Plus › Relief du site (maquette d'un projet placé dans l'étude de site TerraGeo) : terrain repris de l'altimétrie IGN autour du point d'insertion (rayon au choix), altitudes rapportées au niveau 0 du projet, limites des parcelles drapées dessus. Un nouvel appel remplace le terrain précédent.</td></tr>
 <tr><td>Texte 3D</td><td>Plus › Texte 3D : clic sur une face ou au sol, puis le texte, la hauteur des lettres et l'épaisseur (0 : à plat). Le texte devient un groupe.</td></tr>
 <tr><td>Correction</td><td>Juste après un rectangle, un cercle ou un pousser/tirer, une nouvelle saisie au clavier corrige la cote.</td></tr></table>
@@ -2968,7 +2968,7 @@ const HELP = `<h3>Unités</h3><table>
 <tr><td>Mise en page</td><td>Fichier › Mise en page et PDF : pages A4 à A0, fenêtres de vues à l'échelle (plan, façades, coupes, vues enregistrées ; une vue en perspective donne une image), glissées sur l'aperçu ; cartouche avec l'agence (fiche « Mon agence » de TerraContacts) et le projet ; échelle graphique, nord. PDF en traits vectoriels, lignes cachées retirées, parties coupées remplies : imprimez-le à 100 % (taille réelle). DXF de la page en millimètres.</td></tr>
 <tr><td>Planche de présentation</td><td>Mise en page › Planche de présentation : page A3 avec la perspective (première vue enregistrée en perspective, sinon la vue actuelle), l'ensoleillement au 21 décembre, le plan des reculs et les chiffres du projet. Chaque fenêtre peut aussi être posée seule (+ Fenêtre, puis la liste) : « Chiffres du projet » (parcelle, zone constructible, emprise et CES, hauteur, niveaux, plancher brut et par niveau, COS, rendement, reste libre, plancher net et coût de la variante retenue, écart au programme ; valeur en rouge si une règle n'est pas tenue), « Plan des reculs » (vue de dessus à l'échelle, parcelle, bande de recul grisée, limite constructible en tireté, recul coté et type de chaque côté), « Ensoleillement » (21 décembre, 20 mars, 21 juin ou les trois, calculé à l'export, avec légende et moyennes).</td></tr>
 <tr><td>Annoter (réunion)</td><td>Plus › Annoter (ou Fichier) : la vue se fige ; crayon, flèche, cadre, texte, gomme, cinq couleurs ; « tableau blanc » pour dessiner sur une page vierge. Ctrl+Z retire le dernier trait, Échap ferme. Enregistrer garde le dessin dans un onglet de vue (« Réunion du … ») : il revient avec l'onglet, disparaît quand on tourne autour, se modifie par le bouton Modifier ; il est enregistré avec la maquette et partagé avec le projet. PNG pour l'envoyer ; en mise en page, la vue annotée donne une fenêtre avec les traits en vectoriel.</td></tr>
-<tr><td>Volumes en bâtiment</td><td>Plus › Volumes en bâtiment : les volumes sélectionnés (sinon tous les volumes fermés visibles) deviennent des murs extérieurs (épaisseur prise à l'intérieur, aussi autour des patios), un plancher à chaque niveau, des toitures-terrasses sur les parties qui s'arrêtent (attiques) et des acrotères. Sans niveaux, ils sont créés d'après la hauteur d'étage. Chaque élément est un groupe du calque « Bâtiment », typé pour l'IFC (mur, dalle, toiture) et rangé à son niveau. Les volumes d'origine sont masqués : ils restent la référence des surfaces ; « Mettre à jour » refait le bâtiment après une retouche des volumes (affichez-les dans Structure), « Revenir aux volumes » le retire. Baies (0.32) : part vitrée des façades (25 % par défaut, 0 pour aucune), largeur, hauteur et allège ; sur chaque pan de façade, un nombre de baies réparties régulièrement (au moins 50 cm entre elles et aux angles), percées à travers le mur, avec leur menuiserie (groupe « Menuiseries extérieures », typé fenêtre pour l\'IFC, en verre) ; les volumes accolés sont réunis (pas de mur ni de baie sur la limite commune). Nombre de baies et surface vitrée par niveau dans le panneau, reprises dans les chiffres du projet. Les métrés (murs, planchers, toitures, façades pleines, menuiseries) partent avec la maquette : dans TerraEstim, la carte Maquette 3D de l\'estimation du projet propose de les ajouter en lignes et de tenir leurs quantités à jour. Toits en pente (0.31) : chaque versant devient une toiture épaissie vers l\'intérieur (matériau des toitures en pente, tuile par défaut), les murs s\'arrêtent à l\'égout et les pignons montent jusqu\'au faîtage ; un plancher de combles est posé si un niveau tombe à l\'égout ; le dessus plat d\'un toit brisé devient une terrasse sans acrotère. Métrés par niveau : plancher, façades, béton.</td></tr>
+<tr><td>Volumes en bâtiment</td><td>Plus › Volumes en bâtiment : les volumes sélectionnés (sinon tous les volumes fermés visibles) deviennent des murs extérieurs (épaisseur prise à l'intérieur, aussi autour des patios), un plancher à chaque niveau, des toitures-terrasses sur les parties qui s'arrêtent (attiques) et des acrotères. Les noyaux placés par le Programme deviennent des voiles en béton (épaisseur réglable) à chaque niveau et percent les planchers au-dessus du plancher bas (trémies) ; volumes de voiles et surface des trémies dans les métrés. Sans niveaux, ils sont créés d'après la hauteur d'étage. Chaque élément est un groupe du calque « Bâtiment », typé pour l'IFC (mur, dalle, toiture) et rangé à son niveau. Les volumes d'origine sont masqués : ils restent la référence des surfaces ; « Mettre à jour » refait le bâtiment après une retouche des volumes (affichez-les dans Structure), « Revenir aux volumes » le retire. Baies (0.32) : part vitrée des façades (25 % par défaut, 0 pour aucune), largeur, hauteur et allège ; sur chaque pan de façade, un nombre de baies réparties régulièrement (au moins 50 cm entre elles et aux angles), percées à travers le mur, avec leur menuiserie (groupe « Menuiseries extérieures », typé fenêtre pour l\'IFC, en verre) ; les volumes accolés sont réunis (pas de mur ni de baie sur la limite commune). Nombre de baies et surface vitrée par niveau dans le panneau, reprises dans les chiffres du projet. Les métrés (murs, planchers, toitures, façades pleines, menuiseries) partent avec la maquette : dans TerraEstim, la carte Maquette 3D de l\'estimation du projet propose de les ajouter en lignes et de tenir leurs quantités à jour. Toits en pente (0.31) : chaque versant devient une toiture épaissie vers l\'intérieur (matériau des toitures en pente, tuile par défaut), les murs s\'arrêtent à l\'égout et les pignons montent jusqu\'au faîtage ; un plancher de combles est posé si un niveau tombe à l\'égout ; le dessus plat d\'un toit brisé devient une terrasse sans acrotère. Métrés par niveau : plancher, façades, béton.</td></tr>
 <tr><td>Mise à jour en chaîne</td><td>Plus › Mise à jour en chaîne : quand le programme change, « Mettre à jour la chaîne » refait dans l\'ordre les volumes (variante retenue : nombre de niveaux ajusté pour couvrir le plancher à prévoir, sans dépasser la hauteur du PLU), les locaux répartis, le bâtiment (murs, planchers, toitures, baies) ; TerraEstim met ensuite à jour les lignes de métré. Cochez « validé » sur une étape pour qu\'elle ne soit plus refaite ; des volumes retouchés à la main depuis le dernier calcul sont gardés (sauf « Recalculer même les volumes retouchés »). Dans TerraEstim, une quantité de métré saisie à la main n\'est plus modifiée. Un programme modifié est signalé à l\'ouverture de la maquette.</td></tr>
 <tr><td>Permis</td><td>Fichier › Pièces du permis : PC2 plan de masse, PC3 coupe (coupe verticale existante, sinon une coupe créée au milieu), PC5 quatre façades à la même échelle, A3 paysage avec cartouche. À compléter (cotes, terrain naturel et fini, raccordements) avant le dépôt.</td></tr>
 <tr><td>Rapport, IFC</td><td>Fichier › Rapport des entités : CSV pour Excel (groupes et composants, matériaux et surfaces, niveaux, totaux). Barre de sélection, groupes : type IFC (mur, dalle, toiture, poteau, poutre, porte, fenêtre, escalier, garde-corps, mobilier…), sinon déduit du nom, repris à l'export IFC.</td></tr>
@@ -3024,13 +3024,18 @@ const matOf = (m, id) => (id && (String(id).startsWith('lay:') ? layMat(m, Strin
 ST.paint = 'brique'; ST.style = 'mat';
 const MC = new Map();
 function faceMat(id, back) {
-  const st = ST.style, d = id ? matOf(rootM(), id) : null, tx = d && d.tex && (st === 'mat' || st === 'noedge') && !back, k = (back ? 'b' : 'f') + '|' + st + '|' + (d ? d.c + '|' + (d.a || 1) : '') + (tx ? '|t' + id + d.tex.length + '|' + d.tw + '|' + d.th : '');
+  const st = ST.style, d = id ? matOf(rootM(), id) : null, tx = d && d.tex && (st === 'mat' || st === 'noedge') && !back;
+  /* motifs du rendu dans la vue de travail (0.50) : brique, tuile, ardoise, zinc, bois, pierre, béton, enduit, végétal reconnus par le nom, si l'option est cochée */
+  const K = !tx && d && !back && (st === 'mat' || st === 'noedge') && motV() && (d.a || 1) >= 1 ? renKind((String(id) + ' ' + (d.nom || '')).toLowerCase()) : null;
+  const k = (back ? 'b' : 'f') + '|' + st + '|' + (d ? d.c + '|' + (d.a || 1) : '') + (tx ? '|t' + id + d.tex.length + '|' + d.tw + '|' + d.th : '') + (K ? '|p' + K[0] : '');
   if (MC.has(k)) return MC.get(k);
   const op = st === 'xray' ? 0.42 : d && st !== 'mono' ? (d.a || 1) : 1, color = back ? (css('--back') || '#A9B7C6') : d && st !== 'mono' ? d.c : (css('--face') || '#F2EFE9');
   const mt = new THREE.MeshLambertMaterial({ color, side: back ? THREE.BackSide : THREE.FrontSide, transparent: op < 1, opacity: op, depthWrite: op >= 1, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
   if (tx) { mt.map = texOf(id, d); mt.color.set('#ffffff'); }
+  else if (K) { try { const P = renProc(THREE, K, d.c), t = P.map; t.repeat.set(P.rep[0], P.rep[1]); if (!('colorSpace' in t) && THREE.sRGBEncoding) t.encoding = THREE.sRGBEncoding; mt.map = t; mt.color.set('#ffffff'); } catch (e) {} }
   MC.set(k, mt); return mt;
 }
+const motV = () => { if (ST.motV == null) { try { ST.motV = localStorage.getItem('tm-motifs-vue') !== '0'; } catch (e) { ST.motV = true; } } return ST.motV; };
 const rootM = () => (ST.ctx && ST.root) || M;
 function clearMatCache() { for (const m of MC.values()) m.dispose(); MC.clear(); }
 /* faces d'une maquette rangées par matériau */
@@ -3062,7 +3067,8 @@ function matPanel() {
   panel('matP', `<div class="vhead"><b>Matériaux</b><button class="btn sm" data-a="x">Fermer ×</button></div>
     <div class="hint0">Choisissez un matériau puis cliquez les faces (outil Peindre, B). Ctrl : tout le volume ; Maj : toutes les faces du même matériau ; Alt : pipette.</div>
     <div><b>Dans la maquette</b></div><div class="sws">${sw('', null)}${used.map(id => sw(id, R.mat[id], `<small>${matCount(id)}</small>`)).join('')}</div>
-    ${cur && R.mat && R.mat[cur] ? `<div class="r"><input type="color" data-a="col" value="${escH(R.mat[cur].c)}" title="Couleur"><input type="text" data-a="nom" value="${escH(R.mat[cur].nom)}" style="flex:1;min-width:0"><label class="hint0" title="Opacité : 100 % opaque, moins : transparent (verre, eau)">Opacité <input type="range" data-a="op" min="5" max="100" step="5" value="${Math.round((R.mat[cur].a || 1) * 100)}" style="width:80px;vertical-align:middle"> <span class="mono" data-op>${Math.round((R.mat[cur].a || 1) * 100)} %</span></label><button class="btn sm danger" data-a="del" title="Retirer ce matériau des faces et de la maquette">×</button></div>` : ''}
+    ${cur && R.mat && R.mat[cur] ? `<div class="r"><input type="color" data-a="col" value="${escH(R.mat[cur].c)}" title="Couleur"><input type="text" data-a="nom" value="${escH(R.mat[cur].nom)}" style="flex:1;min-width:0"><label class="hint0" title="Opacité : 100 % opaque, moins : transparent (verre, eau)">Opacité <input type="range" data-a="op" min="5" max="100" step="5" value="${Math.round((R.mat[cur].a || 1) * 100)}" style="width:80px;vertical-align:middle"> <span class="mono" data-op>${Math.round((R.mat[cur].a || 1) * 100)} %</span></label><button class="btn sm danger" data-a="del" title="Retirer ce matériau des faces et de la maquette">×</button></div>
+      <div class="r" title="Aspect du matériau dans le rendu réaliste : automatique (d'après le nom : verre, métal, zinc, eau…), ou choisi ; la brillance va de mat (0) à poli (100)"><label class="hint0">Au rendu <select class="btn sm" data-a="asp">${[['', 'automatique (d\'après le nom)'], ['mat', 'non métallique'], ['metal', 'métal'], ['verre', 'verre']].map(([v, t]) => `<option value="${v}"${(R.mat[cur].asp || '') === v ? ' selected' : ''}>${t}</option>`).join('')}</select></label>${R.mat[cur].asp ? (() => { const br = R.mat[cur].br != null ? +R.mat[cur].br : R.mat[cur].asp === 'metal' ? 70 : R.mat[cur].asp === 'verre' ? 99 : 15; return `<label class="hint0">Brillance <input type="range" data-a="br" min="0" max="100" step="5" value="${br}" style="width:90px;vertical-align:middle"> <span class="mono" data-br>${br}</span></label>`; })() : ''}</div>` : ''}
     <div><b>Bibliothèque</b></div><div class="sws">${PRESETS.filter(p => !used.includes(p[0])).map(p => sw(p[0], presetOf(p[0]))).join('')}</div>
     ${cur && R.mat && R.mat[cur] && R.mat[cur].tex ? `<div class="r"><span class="hint0">Texture : largeur ${numL(R.mat[cur].tw)} × hauteur ${numL(R.mat[cur].th)} ${UNIT}</span><button class="btn sm" data-a="tsz">Taille…</button></div>` : ''}
     <div class="r"><button class="btn sm" data-a="new">+ Couleur…</button><button class="btn sm" data-a="tex" title="Image (photo de matériau, motif) plaquée sur les faces, à sa taille réelle">+ Texture (image)…</button></div>`);
@@ -3071,9 +3077,9 @@ function matPanel() {
     if (a === 'tex') { texNew(); return; } if (a === 'tsz') { texSize(cur); return; }
     if (a === 'new') { const nom = (prompt('Nom du matériau (ex. Bardage bois, Enduit gris)') || '').trim(); if (!nom) return; const id = 'c' + Date.now().toString(36); doOp(m => { m.mat = m.mat || {}; m.mat[id] = { nom, c: '#C8A878', a: 1 }; }); ST.paint = id; matPanel(); return; }
     if (a === 'del') { const id = cur; doOp(m => { delete m.mat[id]; for (const k in m.f) if (m.f[k].m === id) delete m.f[k].m; for (const g in m.G || {}) { if (m.G[g].mat === id) delete m.G[g].mat; for (const k in m.G[g].m.f) if (m.G[g].m.f[k].m === id) delete m.G[g].m.f[k].m; } }); ST.paint = ''; matPanel(); } };
-  el.oninput = e => { if (e.target.dataset.a === 'op') { const o = el.querySelector('[data-op]'); if (o) o.textContent = e.target.value + ' %'; } };
-  el.onchange = e => { const a = e.target.dataset.a, id = cur; if (!id || !rootM().mat || !rootM().mat[id]) return; const v = a === 'col' ? e.target.value : a === 'nom' ? e.target.value.trim() : a === 'op' ? Math.max(5, Math.min(100, +e.target.value)) / 100 : e.target.checked;
-    const set = m => { if (a === 'col') m.mat[id].c = v; else if (a === 'nom' && v) m.mat[id].nom = v; else if (a === 'tr') m.mat[id].a = v ? 0.4 : 1; else if (a === 'op') m.mat[id].a = v; };
+  el.oninput = e => { if (e.target.dataset.a === 'op') { const o = el.querySelector('[data-op]'); if (o) o.textContent = e.target.value + ' %'; } if (e.target.dataset.a === 'br') { const o = el.querySelector('[data-br]'); if (o) o.textContent = e.target.value; } };
+  el.onchange = e => { const a = e.target.dataset.a, id = cur; if (!id || !rootM().mat || !rootM().mat[id]) return; const v = a === 'col' || a === 'asp' ? e.target.value : a === 'nom' ? e.target.value.trim() : a === 'op' ? Math.max(5, Math.min(100, +e.target.value)) / 100 : a === 'br' ? Math.max(0, Math.min(100, +e.target.value)) : e.target.checked;
+    const set = m => { if (a === 'col') m.mat[id].c = v; else if (a === 'nom' && v) m.mat[id].nom = v; else if (a === 'tr') m.mat[id].a = v ? 0.4 : 1; else if (a === 'op') m.mat[id].a = v; else if (a === 'asp') { if (v) m.mat[id].asp = v; else delete m.mat[id].asp; delete m.mat[id].br; } else if (a === 'br') m.mat[id].br = v; };
     if (ST.ctx) { set(ST.root); show(M); save(); } else doOp(set); clearMatCache(); show(M); matPanel(); };
 }
 
@@ -3111,7 +3117,7 @@ function applySun() {
   const was = renderer.shadowMap.enabled; renderer.shadowMap.enabled = !!dir; sun.castShadow = !!dir;
   if (was !== !!dir) { for (const m of MC.values()) m.needsUpdate = true; mat.front.needsUpdate = mat.back.needsUpdate = true; }
   if (dir) {
-    const b = bounds() || { c: [0, 0, 0], r: 10 }, R = Math.max(5, b.r * 1.6);
+    const b = bounds(null, true) || { c: [0, 0, 0], r: 10 }, R = Math.max(5, b.r * 1.6);
     sun.position.set(...vadd(b.c, vmul(dir, R * 3))); sun.target.position.set(...b.c); if (!sun.target.parent) scene.add(sun.target);
     const S = sun.shadow; S.mapSize.set(4096, 4096); S.bias = -0.0004; S.normalBias = 0.02; Object.assign(S.camera, { left: -R, right: R, top: R, bottom: -R, near: 0.1, far: R * 6 }); S.camera.updateProjectionMatrix(); if (S.map) { S.map.dispose(); S.map = null; }
     const li = (c.li ?? 50) / 100, om = (c.om ?? 50) / 100; sun.intensity = 0.7 * (0.5 + li) * Math.min(1, 0.35 + Math.sin(ST.sunInfo.alt) * 1.4); hemi.intensity = 0.72 * (1.3 - om * 0.6);
@@ -3853,7 +3859,9 @@ async function reliefFromGeo() {
    Résultat : volume translucide « Enveloppe du PLU », reculs cotés, parcelle, tableau des surfaces. Paramètres gardés avec la maquette : M.env. */
 
 var ENVS = { P: null, parc: '', voisines: null, plu: null, note: '' };
-const ENV_DEF = { voie: 0, lim: 3, H: 12, emp: null, pt: null, het: 3, kinds: null, dx: null, bp: null, Hs: null };
+const ENV_DEF = { voie: 0, lim: 3, H: 12, emp: null, pt: null, het: 3, kinds: null, dx: null, bp: null, Hs: null, kH: null, empB: null, empS: null, att: null, attR: null, vW: null, vX: null };
+/* 0.45 : prospect sur voie H ≤ L + vX, L = largeur de la voie vW + recul : au-delà, le volume recule en gradins sur les côtés « voie » */
+/* 0.44 : kH, retrait des limites proportionnel à la hauteur (0,5 pour L ≥ H/2, gabarit en gradins par étage) ; empB / empS, emprise en % de la part du terrain dans chaque bande ; att, hauteur d'attique au-dessus de H, en retrait de attR sur les côtés sur voie */
 /* côtés : « voie » (porte la bande principale), « voie2 » (voie sans bande principale : second front d'un terrain d'angle), « limite » */
 const onVoie = k => k === 'voie' || k === 'voie2';
 const env = () => ({ ...ENV_DEF, ...(M.env || {}) });
@@ -3888,10 +3896,15 @@ function pluValues(r) {
   for (const x of L) { const t = (x.t + ' ' + (r.auto ? '' : x.v)).toLowerCase();
     if (/bande secondaire/.test(t) && /hauteur/.test(t)) set('Hs', pluNum(x.v, 'm'), x);
     if (/bande principale/.test(t) && /profondeur/.test(t) && !/hauteur|emprise/.test(t)) set('bp', pluNum(x.v, 'm'), x);
-    if (/hauteur/.test(t) && !/bande secondaire/.test(x.t.toLowerCase()) && !/cl[oô]ture|sous plafond|acrot|garde-corps/.test(t)) set('H', pluNum(x.v, 'm'), x);
+    if (/hauteur/.test(t) && !/bande secondaire/.test(x.t.toLowerCase()) && !/cl[oô]ture|sous plafond|acrot|garde-corps|attique/.test(t)) set('H', pluNum(x.v, 'm'), x);
     if (/limites? s[ée]paratives?/.test(t)) set('lim', pluNum(x.v, 'm'), x);
-    else if (/(voie|alignement|emprises? publiques?)/.test(t) && /(recul|implant|retrait|alignement|voie)/.test(t)) set('voie', /alignement/i.test(x.v) && pluNum(x.v, 'm') == null ? 0 : pluNum(x.v, 'm'), x);
-    if (/emprise au sol/.test(t)) set('emp', pluNum(x.v, '%'), x);
+    else if (/(voie|alignement|emprises? publiques?)/.test(t) && /(recul|implant|retrait|alignement|voie)/.test(t) && !/prospect/.test(t) && !/H\s*[≤<]=?\s*L/i.test(x.v)) set('voie', /alignement/i.test(x.v) && pluNum(x.v, 'm') == null ? 0 : pluNum(x.v, 'm'), x);
+    if (/emprise/.test(t) && /bande principale/.test(t)) set('empB', pluNum(x.v, '%'), x);
+    else if (/emprise/.test(t) && /bande secondaire/.test(t)) set('empS', pluNum(x.v, '%'), x);
+    else if (/emprise au sol/.test(t)) set('emp', pluNum(x.v, '%'), x);
+    if (/limites? s[ée]paratives?/.test(t)) { const mH = String(x.v).match(/\bH\s*\/\s*(\d+(?:[.,]\d+)?)|L\s*[≥>]=?\s*H\s*\/\s*(\d+(?:[.,]\d+)?)|moiti[ée] de la (?:diff[ée]rence d'altitude|hauteur)/i); if (mH) set('kH', mH[1] || mH[2] ? Math.round(100 / parseFloat((mH[1] || mH[2]).replace(',', '.'))) / 100 : 0.5, x); }
+    if (/prospect|(voie|alignement)/.test(t) && /H\s*[≤<]=?\s*L/i.test(x.v)) { const mX = String(x.v).match(/H\s*[≤<]=?\s*L\s*\+\s*(\d+(?:[.,]\d+)?)/i); set('vX', mX ? parseFloat(mX[1].replace(',', '.')) : 0, x); }
+    if (/attique/.test(t)) { if (/retrait|recul/.test(t)) set('attR', pluNum(x.v, 'm'), x); else if (/hauteur/.test(t)) set('att', pluNum(x.v, 'm'), x); }
     if (/pleine terre|espaces? verts?|espaces? libres?/.test(t)) set('pt', pluNum(x.v, '%'), x); }
   return out;
 }
@@ -3913,17 +3926,54 @@ async function envPrepare() {
   ENVS.plu = pluValues(await pluRecord());
   if (!ENVS.P) return false;
   const e = env(), n = ENVS.P.length; let kinds = Array.isArray(e.kinds) && e.kinds.length === n ? e.kinds : ENVS.voisines ? edgeKinds(ENVS.P, ENVS.voisines) : ENVS.P.map(() => 'limite');
-  const upd = { kinds }; for (const k of ['voie', 'lim', 'H', 'emp', 'pt', 'bp', 'Hs']) if (ENVS.plu[k] && !(M.env && M.env['_' + k])) upd[k] = ENVS.plu[k].v;
+  const upd = { kinds }; for (const k of ['voie', 'lim', 'H', 'emp', 'pt', 'bp', 'Hs', 'kH', 'empB', 'empS', 'att', 'attR', 'vX']) if (ENVS.plu[k] && !(M.env && M.env['_' + k])) upd[k] = ENVS.plu[k].v;
+  ENVS.vW = voieWidth(ENVS.P, kinds, ENVS.voisines); if (ENVS.vW != null && ENVS.plu.vX && !(M.env && M.env._vW)) upd.vW = ENVS.vW; // prospect du PLU : largeur de la voie reprise du cadastre
   M.env = { ...e, ...upd }; save(); return true;
 }
+/* largeur de la voie (0.47) : depuis le milieu de chaque côté « voie », distance à la première parcelle de l'autre côté de la rue (cadastre), au plus 60 m ;
+   rend la plus petite des largeurs trouvées, arrondie au décimètre, ou null */
+function voieWidth(P, kinds, V) { if (!P || !V || !V.length) return null; const n = P.length, ccw = area2(P) > 0; let best = null;
+  P.forEach((p, i) => { if (!onVoie(kinds[i])) return; const q = P[(i + 1) % n], l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1, t = [(q[0] - p[0]) / l, (q[1] - p[1]) / l], o = ccw ? [t[1], -t[0]] : [-t[1], t[0]];
+    for (const f of [0.5, 0.3, 0.7]) { const m = [p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f], a = [m[0] + o[0] * 1.5, m[1] + o[1] * 1.5], b = [m[0] + o[0] * 60, m[1] + o[1] * 60]; let tMin = Infinity;
+      for (const R of V) for (let k = 0; k < R.length; k++) { const x = segCross2(a, b, R[k], R[(k + 1) % R.length]); if (x && x.t >= 0 && x.t <= 1) tMin = Math.min(tMin, x.t); }
+      if (isFinite(tMin)) { const w = Math.round((1.5 + tMin * 58.5) * 10) / 10; if (best == null || w < best) best = w; break; } } });
+  return best; }
 /* reculs par côté : voie ou limite, sauf valeur propre au côté */
 const envD = e => ENVS.P.map((_, i) => (e.dx && e.dx[i] != null && isFinite(e.dx[i])) ? +e.dx[i] : onVoie(e.kinds[i]) ? +e.voie || 0 : +e.lim || 0);
+const rArea = r => Math.abs(area2(r.o)) - (r.h || []).reduce((a, h) => a + Math.abs(area2(h)), 0);
+/* niveaux de l'enveloppe (0.44) : pour chaque étage, recul des limites max(recul, kH × haut de l'étage), découpe par bandes, hauteur de la bande secondaire ;
+   attique au-dessus de H, en retrait de attR sur les côtés sur voie. Rend [{ zA, zB, reg: [{ o, h, band }], att }] */
+function envLevels(e, D) {
+  const P = ENVS.P, H = +e.H || 0, het = Math.max(2.2, +e.het || 3), kH = +e.kH > 0 ? +e.kH : 0, vW = e.vW != null && e.vW !== '' && +e.vW >= 0 ? +e.vW : null, vX = +e.vX || 0, pros = (i, z) => vW != null && onVoie(e.kinds[i]) ? Math.max(0, z - vX - vW) : 0, stp = kH || vW != null, Hs = e.Hs != null && e.Hs !== '' ? +e.Hs : null, out = [];
+  const regs = (Dk, zA, zB) => { const Qk = insetPoly2(P, Dk); if (!Qk) return null; const B = envBands(e, Qk); if (!B) return [{ o: Qk, h: [], band: '' }];
+    return [...B.prin.map(r => ({ ...r, band: 'prin' })), ...(Hs > zA ? B.sec.map(r => ({ ...r, band: 'sec', zTop: Math.min(zB, Hs) })) : [])]; };
+  const n = stp ? Math.ceil(H / het - 1e-9) : 1; let Dl = D;
+  for (let k = 1; k <= n; k++) { const zA = stp ? (k - 1) * het : 0, zB = stp ? Math.min(k * het, H) : H; Dl = D.map((d, i) => Math.max(kH && !onVoie(e.kinds[i]) ? Math.max(d, kH * zB) : d, pros(i, zB)));
+    const R = regs(Dl, zA, zB); if (!R || !R.length) break; out.push({ zA, zB, reg: R }); }
+  if (+e.att > 0 && out.length) { const Da = Dl.map((d, i) => d + (onVoie(e.kinds[i]) ? Math.max(0, +e.attR || 0) : 0) + (kH && !onVoie(e.kinds[i]) ? kH * (+e.att) : 0)), Da2 = Da.map((d, i) => Math.max(d, pros(i, H + (+e.att)))), Qa = insetPoly2(P, Da2);
+    if (Qa) { const B = envBands(e, Qa), R = B ? B.prin.map(r => ({ ...r, band: 'prin' })) : [{ o: Qa, h: [], band: '' }]; if (R.length) out.push({ zA: H, zB: H + (+e.att), reg: R, att: 1 }); } }
+  return out;
+}
 function envCalc() {
-  const e = env(), P = ENVS.P; if (!P) return null; const Q = insetPoly2(P, envD(e)), sP = Math.abs(area2(P)); if (!Q) return { sP, Q: null };
-  const sQ = area2(Q), empMax = e.emp != null && e.emp !== '' ? sP * e.emp / 100 : Infinity, sol = Math.min(sQ, empMax), het = Math.max(2.2, +e.het || 3), niv = Math.max(1, Math.floor((+e.H || 0) / het + 1e-9));
-  const B = envBands(e, Q), out = { sP, Q, sQ, empMax, sol, niv, sdp: sol * niv, ptMin: e.pt != null && e.pt !== '' ? sP * e.pt / 100 : null, libre: sP - sol };
-  if (B) { const sS = B.sec.reduce((s, r) => s + Math.abs(area2(r.o)) - r.h.reduce((a, h) => a + Math.abs(area2(h)), 0), 0), sPr = Math.max(0, sQ - sS), nivS = Math.max(0, Math.floor((+e.Hs || 0) / het + 1e-9)), solP = Math.min(sPr, sol), solS = Math.min(sS, sol - solP);
-    Object.assign(out, { B, sPr, sS, nivS, solP, solS, sdp: solP * niv + solS * nivS }); }
+  const e = env(), P = ENVS.P; if (!P) return null; const D = envD(e), Q = insetPoly2(P, D), sP = Math.abs(area2(P)); if (!Q) return { sP, Q: null };
+  const sQ = area2(Q), empMax = e.emp != null && e.emp !== '' ? sP * e.emp / 100 : Infinity, het = Math.max(2.2, +e.het || 3), niv = Math.max(1, Math.floor((+e.H || 0) / het + 1e-9));
+  const B = envBands(e, Q), out = { sP, Q, sQ, empMax, niv, ptMin: e.pt != null && e.pt !== '' ? sP * e.pt / 100 : null };
+  // emprise par bande : % de la part du terrain dans chaque bande (bande principale comptée depuis les côtés « voie » sur la parcelle entière)
+  let capP = Infinity, capS = Infinity;
+  if (B && (+e.empB > 0 || +e.empS > 0)) { const T = envBands(e, P); if (T) { const tP = T.prin.reduce((a, r) => a + rArea(r), 0), tS = Math.max(0, sP - tP); if (+e.empB > 0) capP = tP * e.empB / 100; if (+e.empS > 0) capS = tS * e.empS / 100; Object.assign(out, { tP, tS, capP, capS }); } }
+  const L = envLevels(e, D); out.L = L;
+  // plancher : étages de het dans chaque gradin ; la surface d'un étage ne dépasse pas l'emprise retenue de sa bande
+  if (B) { const sS = B.sec.reduce((s, r) => s + rArea(r), 0), sPr = Math.max(0, sQ - sS), nivS = Math.max(0, Math.floor((+e.Hs || 0) / het + 1e-9)), solP = Math.min(sPr, capP, empMax), solS = Math.min(sS, capS, Math.max(0, empMax - solP));
+    Object.assign(out, { B, sPr, sS, nivS, solP, solS, sol: solP + solS }); }
+  else out.sol = Math.min(sQ, empMax);
+  const cap = band => B ? (band === 'sec' ? out.solS : out.solP) : out.sol; let sdp = 0, nivT = 0;
+  for (const lv of L) { const n = Math.max(0, Math.floor((lv.zB - lv.zA) / het + 1e-9)) || (lv.att && lv.zB - lv.zA >= 2.2 ? 1 : 0); if (!n) continue;
+    for (let j = 0; j < n; j++) { const z = lv.zA + j * het; let a = 0; for (const band of B ? ['prin', 'sec'] : ['']) { const rr = lv.reg.filter(r => r.band === band && (r.zTop == null || r.zTop - z >= 2.2)); if (!rr.length) continue;
+        a += Math.min(rr.reduce((s, r) => s + rArea(r), 0), cap(band)); } if (a > 0) { sdp += a; nivT++; } } }
+  // sans gradins ni attique : calcul d'origine (étages pleins sur toute l'emprise retenue)
+  if (!(+e.kH > 0) && !(+e.att > 0) && !(e.vW != null && e.vW !== '')) sdp = B ? out.solP * niv + out.solS * out.nivS : out.sol * niv;
+  const nAtt = L.some(l => l.att) && (+e.att >= 2.2) ? 1 : 0;
+  Object.assign(out, { sdp, libre: sP - out.sol, nAtt, steps: L.filter(l => !l.att).length });
   return out;
 }
 /* bandes de constructibilité : bande principale de profondeur bp comptée depuis les côtés « voie » (hauteur H), bande secondaire au-delà (hauteur Hs) */
@@ -3938,41 +3988,51 @@ function envBands(e, Q) {
 }
 function envBuild() {
   const e = env(), R = envCalc(); if (!R || !R.Q) { setStatus('Enveloppe impossible : les reculs ne laissent rien de constructible sur cette parcelle', 'err'); return; }
-  const z0 = ENVS.z || 0, P = ENVS.P, D = envD(e), m3 = R.B ? null : prismModel(R.Q, z0, +e.H || 0);
+  const z0 = ENVS.z || 0, P = ENVS.P, D = envD(e), lev = +e.kH > 0 || +e.att > 0 || (e.vW != null && e.vW !== ''), m3 = R.B || lev ? null : prismModel(R.Q, z0, +e.H || 0);
   ST.sysOp = true; let ok; try { ok = doOp(m => { m.G = m.G || {}; for (const g in m.G) if (m.G[g].plu) delete m.G[g]; for (const a in m.an || {}) if (m.an[a].env) delete m.an[a];
     matEnsure(m, 'enveloppe'); m.tags = m.tags || {}; if (!m.tags.PLU) m.tags.PLU = { vis: true };
     const add = (nom, mod, extra) => { const Qv = Object.values(mod.v); if (!Qv.length) return; const t = [0, 1, 2].map(i => Math.min(...Qv.map(p => p[i]))), sub = shiftModel(mod, vmul(t, -1)); sub.l = sub.l || {}; m.G['g' + (m.n++)] = { nom, t, m: sub, tag: 'PLU', plu: 1, lock: true, ...extra }; }; // verrouillé : se refait par le panneau de l'enveloppe
     if (m3) add('Enveloppe du PLU', m3, { mat: 'enveloppe' });
+    else if (lev) R.L.forEach((lv, k) => lv.reg.forEach((r, i) => { const zt = r.zTop != null ? r.zTop : lv.zB; if (!(zt > lv.zA)) return; let mod; try { mod = prismModel(r.o, z0 + lv.zA, zt - lv.zA); } catch (er) { return; }
+      add('Enveloppe du PLU · ' + (lv.att ? 'attique' : R.L.filter(l => !l.att).length > 1 ? 'gradin ' + (k + 1) : 'volume') + (r.band === 'sec' ? ' · bande secondaire' : r.band === 'prin' ? ' · bande principale' : '') + (lv.reg.length > 2 ? ' ' + (i + 1) : ''), mod, { mat: 'enveloppe' }); }));
     else { R.B.prin.forEach((r, i) => add('Enveloppe du PLU · bande principale' + (R.B.prin.length > 1 ? ' ' + (i + 1) : ''), prismModel(r.o, z0, +e.H || 0), { mat: 'enveloppe' }));
       if (+e.Hs > 0) R.B.sec.forEach((r, i) => add('Enveloppe du PLU · bande secondaire' + (R.B.sec.length > 1 ? ' ' + (i + 1) : ''), prismModel(r.o, z0, +e.Hs), { mat: 'enveloppe' })); }
     const L = newModel(); const ids = P.map(p => addV(L, [p[0], p[1], z0 + 0.01])); ids.forEach((id, i) => { L.l[L.n++] = [id, ids[(i + 1) % ids.length]]; }); add('Parcelle', L, {});
     m.an = m.an || {}; P.forEach((p, i) => { if (!(D[i] > 0)) return; const q = P[(i + 1) % P.length], u = vnorm([q[0] - p[0], q[1] - p[1], 0]), nn = [-u[1], u[0], 0], a = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2, z0 + 0.02];
       m.an['a' + (m.n++)] = { k: 'dim', a, b: vadd(a, vmul(nn, D[i])), o: vmul(u, 0.8), env: 1 }; }); }); } finally { ST.sysOp = false; }
-  if (ok === false) return; envPanel(); setStatus(`Enveloppe du PLU : ${fmtA(R.sQ)} au sol, ${numL(+e.H)} ${UNIT} de haut${R.B ? ` (bande principale), ${numL(+e.Hs)} ${UNIT} en bande secondaire` : ''}, ${R.niv} niveau${R.niv > 1 ? 'x' : ''} · surface de plancher théorique ${fmtA(R.sdp)}`, 'ok');
+  if (ok === false) return; envPanel(); setStatus(`Enveloppe du PLU : ${fmtA(R.sQ)} au sol, ${numL(+e.H)} ${UNIT} de haut${R.B ? ` (bande principale), ${numL(+e.Hs)} ${UNIT} en bande secondaire` : ''}${R.steps > 1 ? `, ${R.steps} gradins${+e.kH > 0 ? ` (retrait ${numL(+e.kH)} × H sur les limites)` : ''}${e.vW != null && e.vW !== '' ? ' (prospect sur voie)' : ''}` : ''}${R.nAtt ? ', attique' : ''}, ${R.niv + R.nAtt} niveau${R.niv + R.nAtt > 1 ? 'x' : ''} · surface de plancher théorique ${fmtA(R.sdp)}`, 'ok');
 }
 function envRemove() { ST.sysOp = true; try { doOp(m => { for (const g in m.G || {}) if (m.G[g].plu) delete m.G[g]; for (const a in m.an || {}) if (m.an[a].env) delete m.an[a]; }); } finally { ST.sysOp = false; } envPanel(); }
 /* ---- bâtiments voisins (BD TOPO de l'IGN) : volumes simples, verrouillés, calque Existant, pour se repérer ; hors surfaces, emprise et métrés ----
    Repère : origine de la maquette en Lambert-93 (M.geo, projet exemple) ou point d'insertion de l'étude de site (TerraGeo). Les bâtiments dont le centre
    tombe dans la parcelle de l'enveloppe ne sont pas repris (la maquette les remplace). Hauteur BD TOPO, sinon altitudes, sinon étages × 3 + 1, sinon 6 m ; pied au niveau 0. */
 async function ctxOrigin() { if (M.geo && isFinite(+M.geo.x) && isFinite(+M.geo.y)) return { x: +M.geo.x, y: +M.geo.y, rot: +M.geo.rot || 0 }; const f = await geoSite(); return f ? f.site.mq : null; }
-async function ctxLoad(R = 90, quiet) {
+async function ctxLoad(R, quiet) {
+  R = Math.max(30, Math.min(300, Math.round(+R || +M.ctxR || 90))); const rel = M.ctxRel !== false;
   const q = await ctxOrigin(); if (!q) { if (!quiet) setStatus('Bâtiments voisins : placez d\'abord la maquette dans l\'étude de site (TerraGeo, Projet)', 'err'); return; }
   const X = geoXf({ site: { mq: q } }), bb = [q.x - R, q.y - R, q.x + R, q.y + R]; if (!quiet) setStatus('Bâtiments voisins : lecture de la BD TOPO…');
   let J; try { const r = await fetch(`https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=BDTOPO_V3:batiment&OUTPUTFORMAT=application/json&SRSNAME=EPSG:2154&COUNT=2000&BBOX=${bb.map(v => v.toFixed(1)).join(',')},urn:ogc:def:crs:EPSG::2154`); if (!r.ok) throw new Error('HTTP ' + r.status); J = await r.json(); }
   catch (e) { if (!quiet) setStatus('Bâtiments voisins injoignables (IGN) : ' + e.message, 'err'); return; }
-  envFromModel(); const P = ENVS.P, L = [];
+  envFromModel(); const P = ENVS.P, L = [], Zp = [];
   for (const ft of J.features || []) { const p = ft.properties || {}, h = +p.hauteur > 0 ? +p.hauteur : (+p.altitude_maximale_toit - +p.altitude_minimale_sol) > 0 ? +p.altitude_maximale_toit - +p.altitude_minimale_sol : +p.nombre_d_etages > 0 ? +p.nombre_d_etages * 3 + 1 : 6;
+    const zs = +p.altitude_minimale_sol;
     for (const R0 of ringsOf(ft.geometry)) { let Q; try { Q = cleanPoly2(R0.map(c => X.toM(c[0], c[1]))); } catch (e) { continue; } if (Q.length < 3 || Math.abs(area2(Q)) < 4) continue;
-      const c = [Q.reduce((a, v) => a + v[0], 0) / Q.length, Q.reduce((a, v) => a + v[1], 0) / Q.length]; if (P && pip2(c, P)) continue; L.push({ Q, h: Math.round(h * 10) / 10, us: p.usage_1 || '' }); } }
+      const c = [Q.reduce((a, v) => a + v[0], 0) / Q.length, Q.reduce((a, v) => a + v[1], 0) / Q.length], zv = isFinite(zs) && zs > -100 ? zs : null;
+      if (P && pip2(c, P)) { if (zv != null) Zp.push(zv); continue; } L.push({ Q, c, z: zv, h: Math.round(h * 10) / 10, us: p.usage_1 || '' }); } }
+  // relief (0.43) : pied de chaque voisin à son altitude BD TOPO, comptée depuis le sol du projet (M.geo.z, sinon bâtiments de la parcelle, sinon les 5 voisins les plus proches)
+  let z0 = M.geo && isFinite(+M.geo.z) ? +M.geo.z : Zp.length ? Math.min(...Zp) : null;
+  if (z0 == null) { const cP = P ? [P.reduce((a, v) => a + v[0], 0) / P.length, P.reduce((a, v) => a + v[1], 0) / P.length] : [0, 0], nz = L.filter(b => b.z != null).sort((a, b) => Math.hypot(a.c[0] - cP[0], a.c[1] - cP[1]) - Math.hypot(b.c[0] - cP[0], b.c[1] - cP[1])).slice(0, 5).map(b => b.z).sort((a, b) => a - b); if (nz.length) z0 = nz[nz.length >> 1]; }
+  L.forEach(b => { b.dz = rel && z0 != null && b.z != null ? Math.max(-40, Math.min(40, Math.round((b.z - z0) * 10) / 10)) : 0; });
   ST.sysOp = true; try { doOp(m => { m.G = m.G || {}; for (const g in m.G) if (m.G[g].ctx) delete m.G[g]; matEnsure(m, 'existant'); m.tags = m.tags || {}; if (!m.tags.Existant) m.tags.Existant = { vis: true };
-    L.forEach((b, i) => { let mm; try { mm = prismModel(b.Q, 0, b.h); } catch (e) { return; } const V = Object.values(mm.v); if (!V.length) return; const t = [0, 1, 2].map(k => Math.min(...V.map(v => v[k]))), sub = shiftModel(mm, vmul(t, -1)); sub.l = sub.l || {};
-      m.G['g' + (m.n++)] = { nom: 'Voisin ' + (i + 1) + (b.us ? ' · ' + b.us.toLowerCase() : '') + ' · ' + String(b.h).replace('.', ',') + ' m', t, m: sub, tag: 'Existant', mat: 'existant', lock: true, ctx: 1 }; });
-    m.ctxAt = new Date().toISOString().slice(0, 10); }); } finally { ST.sysOp = false; }
-  setStatus(`${L.length} bâtiment${L.length > 1 ? 's' : ''} voisin${L.length > 1 ? 's' : ''} (BD TOPO IGN, ${R} m autour), verrouillés, calque Existant`, 'ok');
+    L.forEach((b, i) => { let mm; try { mm = prismModel(b.Q, b.dz, b.h); } catch (e) { return; } const V = Object.values(mm.v); if (!V.length) return; const t = [0, 1, 2].map(k => Math.min(...V.map(v => v[k]))), sub = shiftModel(mm, vmul(t, -1)); sub.l = sub.l || {};
+      m.G['g' + (m.n++)] = { nom: 'Voisin ' + (i + 1) + (b.us ? ' · ' + b.us.toLowerCase() : '') + ' · ' + String(b.h).replace('.', ',') + ' m' + (b.dz ? ' · pied à ' + (b.dz > 0 ? '+' : '') + String(b.dz).replace('.', ',') + ' m' : ''), t, m: sub, tag: 'Existant', mat: 'existant', lock: true, ctx: 1 }; });
+    m.ctxAt = new Date().toISOString().slice(0, 10); m.ctxR = R; }); } finally { ST.sysOp = false; }
+  const nz = L.filter(b => b.dz).length;
+  setStatus(`${L.length} bâtiment${L.length > 1 ? 's' : ''} voisin${L.length > 1 ? 's' : ''} (BD TOPO IGN, ${R} m autour), verrouillés, calque Existant${rel ? (z0 == null ? ' · altitudes absentes : posés au niveau 0' : nz ? ` · ${nz} posé${nz > 1 ? 's' : ''} sur le relief` : ' · terrain plat') : ' · posés au niveau 0'}`, 'ok');
 }
 function ctxRemove() { ST.sysOp = true; try { doOp(m => { for (const g in m.G || {}) if (m.G[g].ctx) delete m.G[g]; m.ctxAt = 'retirés'; }); } finally { ST.sysOp = false; } setStatus('Bâtiments voisins retirés'); }
 /* maquette géoréférencée ouverte pour la première fois : voisins chargés d'office */
-function ctxAuto() { if (PR.rid === LIBRE || !M.geo || M.ctxAt) return; ctxLoad(90, true); }
+function ctxAuto() { if (PR.rid === LIBRE || !M.geo || M.ctxAt) return; ctxLoad(M.ctxR || 90, true); }
 
 /* ---- panneau ---- */
 function envPanel() {
@@ -3981,29 +4041,32 @@ function envPanel() {
     <div class="hint0">La parcelle vient de l'étude de site du projet (TerraGeo : parcelles choisies et maquette placée dans le site). À défaut, tracez la parcelle au sol (ou importez-la), sélectionnez sa face puis relancez.</div>
     <div class="r"><button class="btn sm" data-a="prep">Reprendre la parcelle</button></div>`); el.onclick = ev => { const b = ev.target.closest('button'); if (!b) return; if (b.dataset.a === 'x') el.hidden = true; else envOpen(); }; return; }
   const R = envCalc(), D = envD(e), pv = ENVS.plu || {}, has = Object.keys(pv).length;
-  const src = k => M.env && M.env['_' + k] ? '<span class="pv sa">saisi</span>' : pv[k] ? `<span class="pv plu" title="${escH(pv[k].txt)}">PLU · ${escH(pv[k].src)}</span>` : '<span class="pv hy">à vérifier</span>';
+  const src = k => M.env && M.env['_' + k] ? '<span class="pv sa">saisi</span>' : k === 'vW' && ENVS.vW != null ? `<span class="pv plu" title="Distance mesurée sur le cadastre, depuis le côté sur voie jusqu'à la parcelle d'en face (la plus étroite des voies)">cadastre · ${numL(ENVS.vW)} ${UNIT}</span>` : pv[k] ? `<span class="pv plu" title="${escH(pv[k].txt)}">PLU · ${escH(pv[k].src)}</span>` : '<span class="pv hy">à vérifier</span>';
   const fld = (k, lab, u) => `<tr><th>${lab}</th><td><input type="text" inputmode="decimal" data-k="${k}" value="${e[k] == null || e[k] === '' ? '' : String(e[k]).replace('.', ',')}" placeholder="—"> ${u}</td><td>${src(k)}</td></tr>`;
   const res = !R ? '' : !R.Q ? '<div class="err">Les reculs ne laissent rien de constructible.</div>' : `<table class="nivt"><tbody>
     <tr><th>Parcelle</th><td class="num mono">${fmtA(R.sP)}</td></tr><tr><th>Enveloppe au sol (reculs)</th><td class="num mono">${fmtA(R.sQ)}</td></tr>
     ${isFinite(R.empMax) ? `<tr><th>Emprise autorisée (${String(e.emp).replace('.', ',')} %)</th><td class="num mono">${fmtA(R.empMax)}</td></tr>` : ''}
     <tr><th>Emprise retenue</th><td class="num mono"><b>${fmtA(R.sol)}</b>${isFinite(R.empMax) && R.empMax < R.sQ ? ' <small class="hint0">(limitée par l\'emprise)</small>' : ''}</td></tr>
     ${R.B ? `<tr><th>Bande principale au sol</th><td class="num mono">${fmtA(R.sPr)}</td></tr><tr><th>Bande secondaire au sol</th><td class="num mono">${fmtA(R.sS)}</td></tr>` : ''}
-    <tr><th>Niveaux (${numL(+e.H)} ${UNIT} ÷ ${numL(+e.het)})</th><td class="num mono">${R.niv}${R.B ? ` <small class="hint0">bande secondaire : ${R.nivS}</small>` : ''}</td></tr>
+    <tr><th>Niveaux (${numL(+e.H)} ${UNIT} ÷ ${numL(+e.het)})</th><td class="num mono">${R.niv}${R.B ? ` <small class="hint0">bande secondaire : ${R.nivS}</small>` : ''}${R.nAtt ? ' <small class="hint0">+ attique</small>' : ''}</td></tr>${R.steps > 1 ? `<tr><th>Gradins${+e.kH > 0 ? ` (retrait ${numL(+e.kH)} × H sur les limites)` : ''}${e.vW != null && e.vW !== '' ? ' (prospect H ≤ L + ' + numL(+e.vX || 0) + ')' : ''}</th><td class="num mono">${R.steps}</td></tr>` : ''}${isFinite(R.capP) || isFinite(R.capS) ? `<tr><th>Emprise autorisée par bande</th><td class="num mono">${isFinite(R.capP) ? 'principale ' + fmtA(R.capP) : ''}${isFinite(R.capP) && isFinite(R.capS) ? ' · ' : ''}${isFinite(R.capS) ? 'secondaire ' + fmtA(R.capS) : ''}</td></tr>` : ''}
     <tr><th>Surface de plancher théorique</th><td class="num mono"><b>${fmtA(R.sdp)}</b></td></tr>
     <tr><th>Reste libre au sol</th><td class="num mono">${fmtA(R.libre)}${R.ptMin != null ? ` <small class="${R.libre >= R.ptMin ? 'hint0' : 'err'}">pleine terre exigée ${fmtA(R.ptMin)}</small>` : ''}</td></tr></tbody></table>`;
   panel('envP', `<div class="vhead"><b>Enveloppe constructible</b><button class="btn sm" data-a="x">Fermer ×</button></div>
     <div class="hint0">Parcelle : ${escH(ENVS.parc)} · ${P.length} côtés. ${has ? 'Règles reprises de l\'analyse du PLU du projet (survolez la provenance pour l\'extrait).' : 'Pas d\'analyse du PLU importée (ESQ › Règles du PLU) : valeurs à saisir.'} ${escH(ENVS.note)}</div>
-    <table class="nivt env"><tbody>${fld('voie', 'Recul sur voie', UNIT)}${fld('lim', 'Recul des limites séparatives', UNIT)}${fld('H', 'Hauteur maximale', UNIT)}${fld('emp', 'Emprise au sol maximale', '%')}${fld('pt', 'Pleine terre minimale', '%')}${fld('bp', 'Profondeur de la bande principale', UNIT)}${fld('Hs', 'Hauteur en bande secondaire', UNIT)}
+    <table class="nivt env"><tbody>${fld('voie', 'Recul sur voie', UNIT)}${fld('lim', 'Recul des limites séparatives', UNIT)}${fld('H', 'Hauteur maximale', UNIT)}${fld('emp', 'Emprise au sol maximale', '%')}${fld('pt', 'Pleine terre minimale', '%')}${fld('bp', 'Profondeur de la bande principale', UNIT)}${fld('Hs', 'Hauteur en bande secondaire', UNIT)}${fld('empB', 'Emprise en bande principale', '% de la bande')}${fld('empS', 'Emprise en bande secondaire', '% de la bande')}${fld('kH', 'Retrait des limites proportionnel à la hauteur', '× H (0,5 : L ≥ H/2)')}${fld('att', 'Attique au-dessus de la hauteur maximale', UNIT)}${fld('attR', 'Retrait de l\'attique sur voie', UNIT)}${fld('vW', 'Prospect sur voie : largeur de la voie', UNIT)}${fld('vX', 'Prospect sur voie : H ≤ L + …', UNIT)}
       <tr><th>Hauteur d'étage</th><td><input type="text" inputmode="decimal" data-k="het" value="${String(e.het).replace('.', ',')}"> ${UNIT}</td><td><span class="pv hy">hypothèse</span></td></tr></tbody></table>
     <details${e.dx && e.dx.some(v => v != null) ? ' open' : ''}><summary><b>Côtés de la parcelle</b> <span class="hint0">${e.kinds.filter(onVoie).length} sur voie${e.kinds.includes('voie2') ? ` (${e.kinds.filter(k => k === 'voie').length} avec bande principale)` : ''}</span></summary>
     <table class="nivt"><thead><tr><th>Côté</th><th class="num">Longueur</th><th>Type</th><th>Recul (${UNIT})</th></tr></thead><tbody>
     ${P.map((p, i) => { const q = P[(i + 1) % P.length]; return `<tr data-i="${i}"><td>${i + 1}</td><td class="num mono">${numL(Math.hypot(q[0] - p[0], q[1] - p[1]))}</td><td><select class="btn sm" data-kind="${i}"><option value="voie"${e.kinds[i] === 'voie' ? ' selected' : ''}>voie</option><option value="voie2"${e.kinds[i] === 'voie2' ? ' selected' : ''} title="Second front d'un terrain d'angle : recul sur voie, sans bande principale">voie, sans bande</option><option value="limite"${!onVoie(e.kinds[i]) ? ' selected' : ''}>limite</option></select></td><td><input type="text" inputmode="decimal" data-dx="${i}" value="${e.dx && e.dx[i] != null ? String(e.dx[i]).replace('.', ',') : ''}" placeholder="${numL(D[i])}" style="width:64px"></td></tr>`; }).join('')}</tbody></table></details>
     ${res}
     <div class="r"><button class="btn sm pri" data-a="go">${Object.values(M.G || {}).some(g => g.plu) ? 'Mettre à jour l\'enveloppe' : 'Dessiner l\'enveloppe'}</button>${Object.values(M.G || {}).some(g => g.plu) ? '<button class="btn sm" data-a="rm">Retirer</button>' : ''}<button class="btn sm" data-a="prep" title="Relire la parcelle, les voisines et l'analyse du PLU">Relire</button><button class="btn sm" data-a="ctx" title="Bâtiments existants autour de la parcelle (BD TOPO de l'IGN), en volumes simples verrouillés sur le calque Existant : repères pour l'esquisse, hors surfaces et métrés">${Object.values(M.G || {}).some(g => g.ctx) ? 'Mettre à jour les voisins' : 'Bâtiments voisins'}</button>${Object.values(M.G || {}).some(g => g.ctx) ? '<button class="btn sm" data-a="ctxx">Retirer les voisins</button>' : ''}</div>
-    <div class="hint0">Volume théorique : bande principale comptée depuis les côtés « voie » (un terrain d'angle n'en garde souvent qu'une : passez l'autre front en « voie, sans bande ») ; retraits proportionnels à la hauteur, prospects, attiques, règles d'aspect et servitudes non pris en compte. Ne remplace ni le règlement ni l'instruction.</div>`);
+    <div class="r" title="Bâtiments voisins : distance autour du point d'insertion de la maquette, et pied de chaque bâtiment à son altitude (BD TOPO) par rapport au sol du projet"><span class="hint0">Voisins dans un rayon de</span> <input type="number" data-ctxr="1" min="30" max="300" step="10" value="${Math.round(+M.ctxR || 90)}" style="width:62px"> m <label class="hint0"><input type="checkbox" data-ctxrel="1"${M.ctxRel !== false ? ' checked' : ''}> suivre le relief</label></div>
+    <div class="hint0">Volume théorique : bande principale comptée depuis les côtés « voie » (un terrain d'angle n'en garde souvent qu'une : passez l'autre front en « voie, sans bande ») ; retrait proportionnel à la hauteur et prospect sur voie traités en gradins d'un étage, pas en pente continue ; règles d'aspect et servitudes non pris en compte. Ne remplace ni le règlement ni l'instruction.</div>`);
   el.onclick = ev => { const b = ev.target.closest('button'); if (!b) return; const a = b.dataset.a; if (a === 'x') { el.hidden = true; guide(); } else if (a === 'go') envBuild(); else if (a === 'rm') envRemove(); else if (a === 'prep') envOpen(); else if (a === 'ctx') ctxLoad().then(envPanel); else if (a === 'ctxx') { ctxRemove(); envPanel(); } cv.focus(); };
   el.onchange = ev => { const t = ev.target, d = t.dataset, v = String(t.value).trim() === '' ? null : parseFloat(String(t.value).replace(',', '.'));
-    const E2 = { ...env() }; if (d.k) { E2[d.k] = v == null ? (d.k === 'emp' || d.k === 'pt' ? null : 0) : v; if (d.k !== 'het') E2['_' + d.k] = 1; }
+    if (d.ctxr || d.ctxrel) { const r = d.ctxr ? Math.max(30, Math.min(300, Math.round(v || 90))) : Math.round(+M.ctxR || 90), rl = d.ctxrel ? t.checked : M.ctxRel !== false; ST.sysOp = true; try { doOp(m => { m.ctxR = r; m.ctxRel = rl; }); } finally { ST.sysOp = false; }
+      if (Object.values(M.G || {}).some(g => g.ctx)) ctxLoad(r).then(envPanel); else envPanel(); return; }
+    const E2 = { ...env() }; if (d.k) { E2[d.k] = v == null ? (['emp', 'pt', 'empB', 'empS', 'kH', 'att', 'attR', 'vW', 'vX'].includes(d.k) ? null : 0) : v; if (d.k !== 'het') E2['_' + d.k] = 1; }
     else if (d.kind != null) { E2.kinds = E2.kinds.slice(); E2.kinds[+d.kind] = t.value; } else if (d.dx != null) { E2.dx = (E2.dx || ENVS.P.map(() => null)).slice(); E2.dx[+d.dx] = v; } else return;
     doOp(m => { m.env = E2; }); if (Object.values(M.G || {}).some(g => g.plu)) envBuild(); else envPanel(); };
   el.onmouseover = ev => { const r = ev.target.closest('tr[data-i]'); if (!r) return; const i = +r.dataset.i, p = P[i], q = P[(i + 1) % P.length], z = (ENVS.z || 0) + 0.05; guide([p[0], p[1], z], [q[0], q[1], z], '#D97706'); };
@@ -4201,6 +4264,7 @@ function selAct6(a, v) {
 function dispPanel2() {
   const R = rootM(), c = hidCount(M), sm = R.smA != null ? R.smA : 25;
   return `<div class="r"><b>Lissage</b> <input type="number" data-sma="1" min="0" max="90" step="1" value="${sm}" style="width:58px" title="Facettes voisines à moins de cet angle : une seule surface courbe, lisse (25° par défaut)"> ° <span class="hint0">entre facettes d'une surface courbe</span></div>
+    <div class="r"><b>Motifs</b> <label class="hint0" title="Brique, tuile, ardoise, zinc, bois, pierre, béton, enduit, végétal : motif du rendu réaliste, reconnu par le nom du matériau, à sa taille réelle (styles Matériaux et Sans arêtes)"><input type="checkbox" data-motv="1"${motV() ? ' checked' : ''}> afficher les motifs des matériaux</label></div>
     <div class="r"><b>Géométrie cachée</b> : ${c.f} face(s), ${c.e} arête(s) <label class="hint0"><input type="checkbox" data-hid="1"${ST.showHid ? ' checked' : ''}> afficher</label>${c.f || c.e ? ' <button class="btn sm" data-a="unhideall">Tout réafficher</button>' : ''}</div>
     <div class="r"><b>Axes</b> : ${R.ax ? 'déplacés <button class="btn sm" data-a="axreset">Axes d\'origine</button>' : 'd\'origine'} <button class="btn sm" data-a="axtool" title="Outil Axes : origine, axe rouge, plan rouge-vert">Placer…</button></div>`;
 }
@@ -4211,6 +4275,7 @@ function dispAct2(a) {
 function dispChange2(t) {
   if (t.dataset.sma) { const v = parseFloat(String(t.value).replace(',', '.')); if (isFinite(v)) setSmA(v); dispPanel(); return true; }
   if (t.dataset.hid) { setShowHid(t.checked); dispPanel(); return true; }
+  if (t.dataset.motv) { ST.motV = t.checked; try { localStorage.setItem('tm-motifs-vue', t.checked ? '1' : '0'); } catch (e) {} clearMatCache(); show(M); dispPanel(); return true; }
   return false;
 }
 
@@ -5492,7 +5557,27 @@ function vrAngle(q) { const P = ENVS.P || [], e = env(); let a = 0;
 /* paramètres du noyau d'après les réponses et l'enveloppe */
 function vrParams(q) { const e = env(), R = envCalc(), H = Math.min(+e.H || 0, q.H != null && q.H !== '' ? +q.H : +e.H || 0);
   return { H, het: +e.het || 3, ep: +q.ep || 12, s: +q.s || 18, n: q.n > 0 ? Math.round(q.n) : 0, gap: q.gap != null && q.gap !== '' ? +q.gap : Math.max(6, Math.round(H / 2)), ang: vrAngle(q), hs: +q.hs || 1, form: q.form, empMax: R && isFinite(R.empMax) ? R.empMax : null, z0: ENVS.z || 0 }; }
-function vrRun(type, p) { const R = envCalc(); if (!R || !R.Q) return { err: 'Pas d\'enveloppe constructible : ouvrez d\'abord l\'enveloppe du PLU' }; try { return varGen(type, R.Q, p); } catch (e) { return { err: 'Calcul impossible : ' + e.message }; } }
+function vrRun(type, p) { const R = envCalc(); if (!R || !R.Q) return { err: 'Pas d\'enveloppe constructible : ouvrez d\'abord l\'enveloppe du PLU' }; try { return vrClip(varGen(type, R.Q, p), p, R); } catch (e) { return { err: 'Calcul impossible : ' + e.message }; } }
+/* 0.46 : variante recoupée étage par étage par l'enveloppe (bande secondaire et sa hauteur, gradins H/2 et prospect, attique en plus au-dessus de H) ;
+   étages de même surface regroupés en un volume. Enveloppe simple (un seul volume sans bandes) : variante inchangée. */
+function vrClip(G, p, R) {
+  const L = R && R.L; if (!G || G.err || !L || !L.length || (L.length === 1 && L[0].reg.length === 1 && !L[0].reg[0].band)) return G;
+  const het = Math.max(2.2, +p.het || 3), z0 = p.z0 || 0, inter = (A, B) => { const out = []; for (const r of A) for (const b of B) { let x = []; try { x = bool2([r.o], b.o, [...(r.h || []), ...(b.h || [])]); } catch (e) {} out.push(...x); } return out; };
+  const allow = zr => { const lv = L.find(l => zr >= l.zA - 1e-6 && zr < l.zB - 1e-6); return lv ? lv.reg.filter(r => (r.zTop == null ? lv.zB : r.zTop) - zr >= Math.min(het, 2.2) - 1e-6) : []; };
+  const att = L.find(l => l.att), parts = []; let nivMax = 0;
+  for (const x of G.parts) { const fl = []; for (let j = 0; j < x.niv; j++) { const zr = x.z - z0 + j * het, Rg = inter(x.R, allow(zr)); fl.push({ zr, R: Rg, a: Rg.reduce((s, r) => s + rArea(r), 0) }); }
+    // attique : un étage de plus sur le dernier étage plein, recoupé par le volume d'attique (si la variante monte jusqu'à H)
+    const last = fl[fl.length - 1]; if (att && last && last.a > 0 && Math.abs(last.zr + het - att.zA) < het * 0.5 && att.zB - att.zA >= 2.2) { const Rg = inter(last.R, att.reg); fl.push({ zr: last.zr + het, R: Rg, a: Rg.reduce((s, r) => s + rArea(r), 0), att: 1 }); }
+    let k = 0, cur = null; for (const f of fl) { if (!(f.a > 0.5)) { cur = null; continue; }
+      if (cur && Math.abs(cur.a - f.a) < 0.05 && !f.att) { cur.niv++; cur.h += het; continue; }
+      cur = { nom: x.nom + (f.att ? ' · attique' : ''), R: f.R, z: z0 + f.zr, h: het, niv: 1, a: f.a }; parts.push(cur); k++; }
+    nivMax = Math.max(nivMax, fl.filter(f => f.a > 0.5).length); }
+  if (!parts.length) return { err: 'La variante ne tient pas dans l\'enveloppe étage par étage : réduisez l\'épaisseur ou la hauteur' };
+  // volumes d'un même bâtiment : numérotés par gradin s'il y en a plusieurs
+  const cnt = {}; parts.forEach(x => { cnt[x.nom] = (cnt[x.nom] || 0) + 1; }); const seen = {}; parts.forEach(x => { if (cnt[x.nom] > 1) { seen[x.nom] = (seen[x.nom] || 0) + 1; x.nom += ' · gradin ' + seen[x.nom]; } delete x.a; });
+  const foot = parts.filter(x => Math.abs(x.z - z0) < 1e-6).flatMap(x => x.R);
+  return { ...G, parts, sdp: parts.reduce((s, x) => s + regArea(x.R) * x.niv, 0), niv: Math.max(nivMax, ...parts.map(x => Math.round((x.z - z0) / het) + x.niv)), emp: foot.length ? regArea(foot) : G.emp, clip: 1, nbP: G.parts.length };
+}
 /* indicateurs d'une variante calculée */
 /* surface de plancher nette estimée : par niveau, emprise moins l'épaisseur des murs de façade (périmètre × épaisseur) et les trémies des noyaux
    (un noyau par tranche d'étage, dès deux niveaux), puis 10 % de moins pour des logements desservis par des parties communes intérieures (art. R111-22 du code de l'urbanisme) */
@@ -5500,7 +5585,7 @@ function vrNet(G, q) { q = { ...VQ_DEF, ...(q || {}) }; let s = 0, nc = 0; const
   for (const x of G.parts) { const A = regArea(x.R), Pm = regPerim(x.R), c = two ? Math.max(1, Math.ceil(A / Math.max(50, +q.noyPar || 600))) : 0; nc = Math.max(nc, c); s += Math.max(0, A - Pm * (+q.mur || 0) - c * (+q.noy || 0)) * x.niv; }
   return { net: s * (q.log10 ? 0.9 : 1), noyaux: nc }; }
 function vrInd(G, q) { const R = envCalc(); if (!R || G.err) return null; const sP = R.sP, N = vrNet(G, q), cout = q && q.cout > 0 ? G.sdp * q.cout : null;
-  return { emp: G.emp, ces: G.emp / sP, niv: G.niv, sdp: G.sdp, cos: G.sdp / sP, rend: R.sdp > 0 ? G.sdp / R.sdp : null, pt: sP - G.emp, ptOk: R.ptMin == null || sP - G.emp >= R.ptMin - 1e-6, fac: G.perim, nb: G.parts.length, k: G.k, cout, net: N.net, noyaux: N.noyaux }; }
+  return { emp: G.emp, ces: G.emp / sP, niv: G.niv, sdp: G.sdp, cos: G.sdp / sP, rend: R.sdp > 0 ? G.sdp / R.sdp : null, pt: sP - G.emp, ptOk: R.ptMin == null || sP - G.emp >= R.ptMin - 1e-6, fac: G.perim, nb: G.nbP || G.parts.length, k: G.k, cout, net: N.net, noyaux: N.noyaux }; }
 const vrLabel = (type, form) => VAR_TYPES[type] + (type === 'courbe' ? ' (' + VAR_FORMS[form || 'lobes'] + ')' : '');
 const VNF0 = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 });
 const vrPct = x => x == null ? '—' : Math.round(x * 100) + ' %';
@@ -5521,7 +5606,7 @@ function vrDraw(m, nom, G, mark) {
 const vrDrawn = () => Object.values(M.G || {}).some(g => g.vr);
 function vrShow(entry) { const q = entry ? { ...vrQ(), ...entry.q } : vrQ(), type = entry ? entry.type : q.type, G = vrRun(type, entry ? entry.p : vrParams(q));
   if (G.err) { setStatus(G.err, 'err'); return; } const nom = entry ? entry.nom : 'Proposition'; doOp(m => { vrDraw(m, nom, G, entry ? entry.id : 'cur'); });
-  const I = vrInd(G, q); setStatus(`${nom} · ${vrLabel(type, q.form)} : emprise ${fmtA(I.emp)}, ${I.niv} niveau${I.niv > 1 ? 'x' : ''}, surface de plancher ${fmtA(I.sdp)}${I.k < 0.999 ? ' (épaisseurs réduites pour tenir l\'emprise)' : ''}`, 'ok'); vrPanel(); }
+  const I = vrInd(G, q); setStatus(`${nom} · ${vrLabel(type, q.form)} : emprise ${fmtA(I.emp)}, ${I.niv} niveau${I.niv > 1 ? 'x' : ''}, surface de plancher ${fmtA(I.sdp)}${I.k < 0.999 ? ' (épaisseurs réduites pour tenir l\'emprise)' : ''}${G.clip ? ' · recoupée étage par étage par l\'enveloppe (bandes, gradins, attique)' : ''}`, 'ok'); vrPanel(); }
 /* garder la proposition en cours (ou une forme donnée) dans la liste */
 function vrKeep(types) { const q = vrQ(), out = [];
   const ok = doOp(m => { const V = m.vars = { q, L: [], seq: 0, ...(m.vars || {}) }; V.L = (V.L || []).slice();
@@ -5766,7 +5851,7 @@ const renCfg = () => ({ q: 256, taille: 'ecran', fond: 'ciel', sol: true, soleil
 async function renLib() { if (REN.lib) return REN.lib; let err; for (const u of REN_SRC) { try { REN.lib = await import(new URL(u, location.href).href); return REN.lib; } catch (e) { err = e; } } throw err || new Error('moteur introuvable'); }
 
 /* matériau physique d'après le matériau TerraModel (0.34.1 : verre mince transparent, métaux réfléchissants, motifs procéduraux) */
-const RENPROC = new Map();
+var RENPROC = RENPROC || new Map(); /* var : la vue de travail peut demander un motif avant cette ligne (0.50) */
 function renHex(c) { const n = parseInt(String(c || '#888888').replace('#', '').padEnd(6, '8').slice(0, 6), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
 function renRnd(seed) { let s = seed >>> 0 || 1; return () => { s ^= s << 13; s >>>= 0; s ^= s >> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; }
 /* motif d'un matériau reconnu par son nom : [type, largeur et hauteur du motif en m] */
@@ -5784,7 +5869,7 @@ function renKind(nom) {
 }
 /* textures couleur, relief (normal map) et rugosité dessinées sur canvas, à la teinte du matériau */
 function renProc(T, kind, col) {
-  const key = kind[0] + '|' + col; if (RENPROC.has(key)) return RENPROC.get(key);
+  const key = (T === window.THREE ? 'vue|' : '') + kind[0] + '|' + col; /* vue de travail et moteur de rendu : deux copies de three.js, textures séparées */ RENPROC = RENPROC || new Map(); if (RENPROC.has(key)) return RENPROC.get(key);
   const [type, w, h] = kind, ppm = type === 'beton' || type === 'pierre' ? 320 : 600, W = Math.round(w * ppm), H = Math.round(h * ppm);
   const C = document.createElement('canvas'); C.width = W; C.height = H; const g = C.getContext('2d');
   const hgt = new Float32Array(W * H).fill(1), rough = new Float32Array(W * H).fill(0.85), base = renHex(col), rnd = renRnd(type.length * 7919 + base[0] * 31 + base[1]);
@@ -5860,9 +5945,14 @@ async function renMat(T, id) {
     if (/zinc|bac acier|joint debout/.test(nom) && !(d && d.tex)) { const P = renProc(T, renKind(nom) || ['zinc', 1, 1], '#' + c.getHexString()); m.normalMap = P.normalMap; m.roughnessMap = P.roughnessMap; rep = P.rep; }
   }
   else if (d && d.a < 1 && !renKind(nom)) Object.assign(m, { transparent: true, opacity: d.a });
+  // aspect réglé dans le panneau Matériaux (0.49) : non métallique, métal ou verre, et brillance de 0 (mat) à 100 (poli) ; la rugosité est 1 − brillance
+  const asp = d && d.asp, rough = d && d.br != null ? Math.max(0.01, 1 - (+d.br) / 100) : asp === 'metal' ? 0.3 : asp === 'verre' ? 0.01 : 0.85;
+  if (asp === 'verre') { Object.assign(m, { transmission: 1, roughness: rough, ior: 1.5, thickness: 0, metalness: 0, specularIntensity: 1, transparent: false, opacity: 1 }); const c = new T.Color(d.c || '#DCEBF0'); c.lerp(new T.Color('#ffffff'), 0.85); m.color.copy(c); }
+  else if (asp === 'metal') { const c = new T.Color(d.c || '#9aa0a4'), hsl = {}; c.getHSL(hsl); if (hsl.l < 0.45) c.setHSL(hsl.h, hsl.s, 0.3 + hsl.l * 0.5); Object.assign(m, { metalness: 1, transmission: 0, roughness: rough }); m.color.copy(c); }
+  else if (asp === 'mat') Object.assign(m, { metalness: 0, transmission: 0, roughness: rough });
   if (d && d.tex) { try { const t = await new T.TextureLoader().loadAsync(d.tex); t.wrapS = t.wrapT = T.RepeatWrapping; t.colorSpace = T.SRGBColorSpace; m.map = t; m.color.set('#ffffff'); } catch (e) {} return { m, rep: [1 / Math.max(0.01, +d.tw || 1), 1 / Math.max(0.01, +d.th || 1)] }; }
   const K = m.metalness || m.transmission ? null : renKind(nom);
-  if (K && renCfg().motifs !== false) { const P = renProc(T, K, d ? d.c : '#cccccc'); m.map = P.map; m.normalMap = P.normalMap; m.roughnessMap = P.roughnessMap; m.roughness = 1; m.color.set('#ffffff'); rep = P.rep; }
+  if (K && renCfg().motifs !== false) { const P = renProc(T, K, d ? d.c : '#cccccc'); m.map = P.map; m.normalMap = P.normalMap; m.roughnessMap = P.roughnessMap; m.roughness = asp === 'mat' && d.br != null ? Math.min(1, rough * 1.2) : 1; m.color.set('#ffffff'); rep = P.rep; } // brillance réglée : la carte de rugosité du motif est mise à l'échelle
   return { m, rep };
 }
 /* direction du soleil : date et heure du panneau Ombres (même s'il est éteint) */
@@ -6401,7 +6491,8 @@ function annPNG() {
    pas effacés : ils restent la référence des surfaces (niveaux, indicateurs, estimation) et « Revenir aux volumes » les rétablit.
    Données : M.bat = { ep, epd, acro, het, mw, md, mt, src: [groupes d'origine], date, st (métrés) } ; groupes créés : g.bat = 1, g.nivZ ; volumes d'origine : g.batSrc = 1. */
 
-const BAT_DEF = { ep: 0.3, epd: 0.22, acro: 1, het: 3, mw: 'enduit', md: 'beton', mt: 'beton', mp: 'tuile', niv: true, vit: 25, lb: 1.2, hb: 2.15, al: 0.9 };
+const BAT_DEF = { ep: 0.3, epd: 0.22, acro: 1, het: 3, mw: 'enduit', md: 'beton', mt: 'beton', mp: 'tuile', niv: true, vit: 25, lb: 1.2, hb: 2.15, al: 0.9, noy: true, epn: 0.2 };
+/* 0.51 : noyaux du programme (escalier, ascenseur, gaines ; groupes « Noyau » du calque Programme) : voiles en béton d'épaisseur epn sur leur pourtour, à chaque niveau, et trémies dans les planchers au-dessus du plancher bas */
 const batCfg = () => ({ ...BAT_DEF, ...((rootM().batCfg) || {}), ...((rootM().bat) || {}) });
 const batOk = g => !!(g && g.m && !g.plu && !g.prog && !g.bat && !g.vr && !isTerrain(g) && g.tag !== 'Existant' && g.mat !== 'existant' && Object.keys(g.m.f || {}).length && closedVolume(g.m) != null);
 function batSources(m, list) {
@@ -6451,6 +6542,12 @@ function batBuild(m, cfg, list) {
   if (!N.length && cfg.niv) { N = []; for (let z = zmin, i = 0; z < zmax - 0.5; z += het, i++) N.push({ nom: i ? 'R+' + i : 'RDC', z: Math.round(z * 1000) / 1000 }); m.niv = [...(m.niv || []), ...N].sort((a, b) => a.z - b.z); made = true; }
   if (!N.length) N = [{ nom: 'RDC', z: zmin }];
   const nivOf = z => { let n = N[0]; for (const x of N) if (x.z <= z + 0.05) n = x; return n; };
+  // noyaux du programme : contour en plan (face du dessous) et hauteur ; seulement ceux posés dans les volumes transformés
+  const cores = []; if (cfg.noy !== false) for (const g in m.G || {}) { const G0 = m.G[g]; if (!G0.prog || !/^noyau/i.test(G0.nom || '') || G0.hid) continue; const w = shiftModel(G0.m, G0.t), Z = Object.values(w.v).map(p => p[2]); let P = null;
+    for (const k in w.f) { const f = w.f[k]; if (faceN(w, f)[2] < -0.999) { P = cleanPoly2(f.o.map(i => w.v[i])); break; } } if (!P || P.length < 3) continue;
+    const c = [P.reduce((a, p) => a + p[0], 0) / P.length, P.reduce((a, p) => a + p[1], 0) / P.length]; if (!batSec(fm, (zmin + Math.min(zmax, Math.max(...Z))) / 2).some(R => pip2(c, R.o))) continue;
+    cores.push({ P, z0: Math.min(...Z), z1: Math.max(...Z) }); }
+  const minusCores = (A, z) => { const C = cores.filter(k => z > k.z0 + 0.06 && z < k.z1 - 0.06).map(k => k.P); if (!C.length) return A; const out = []; for (const R of A) { let r = []; try { r = bool2([R.o], null, [...(R.h || []), ...C]); } catch (e) { r = [R]; } out.push(...r); } return out.filter(R => regArea([R]) > 0.05); };
   // par volume : modèle à sa place, bas de la toiture en pente (zr, Infinity pour un toit plat)
   const gW = {}; for (const g of src) { const w = shiftModel(m.G[g].m, m.G[g].t); let zr = Infinity; for (const k in w.f) { const f = w.f[k], n = faceN(w, f); if (n[2] > 0.05 && n[2] < 0.999) for (const i of f.o) zr = Math.min(zr, w.v[i][2]); } gW[g] = { w, zr: isFinite(zr) ? Math.round(zr * 100) / 100 : Infinity }; }
   const fmOf = L => flatModel({ v: {}, f: {}, l: {}, n: 1, G: Object.fromEntries(L.map(g => [g, m.G[g]])) });
@@ -6461,7 +6558,7 @@ function batBuild(m, cfg, list) {
   const Z = [...new Set(Zs.map(z => Math.round(z * 100) / 100))].sort((a, b) => a - b).filter((z, i, A) => !i || z - A[i - 1] > 0.05);
   const isNiv = z => N.some(n => Math.abs(n.z - z) < 0.06) || Math.abs(z - zmin) < 0.06, slabAt = z => isNiv(z) || upAt(z).length > 0;
   const G = {}, put = (key, nom, ifc, mat, nivZ, part) => { if (!part || !Object.keys(part.f).length) return; if (!G[key]) G[key] = { nom, ifc, mat, nivZ, m: newModel() }; const T = G[key].m, map = {}; for (const k in part.v) { const id = T.n++; T.v[id] = part.v[k].slice(); map[k] = id; } for (const k in part.f) { const f = part.f[k]; addF(T, { o: f.o.map(i => map[i]), h: (f.h || []).map(L => L.map(i => map[i])), m: f.m }); } }; // pièces gardées distinctes (pas de soudure entre elles)
-  const st = { niv: {}, fac: 0, toit: 0, pente: 0, beton: 0, fails: 0, baies: 0, vitrage: 0 }, S = n => st.niv[n.nom] || (st.niv[n.nom] = { nom: n.nom, z: n.z, plancher: 0, facade: 0, murs: 0 });
+  const st = { niv: {}, fac: 0, toit: 0, pente: 0, beton: 0, fails: 0, baies: 0, vitrage: 0, acroL: 0, pign: 0, voiles: 0, tremies: 0, noyaux: cores.length }, S = n => st.niv[n.nom] || (st.niv[n.nom] = { nom: n.nom, z: n.z, plancher: 0, facade: 0, murs: 0 });
   // murs, tranche par tranche, des volumes encore sous leur toiture en pente
   for (let i = 0; i + 1 < Z.length; i++) { const za = Z[i], zb = Z[i + 1], L = src.filter(g => gW[g].zr >= zb - 0.01); if (!L.length) continue; const h = zb - za - (slabAt(zb) ? epd : 0); if (h < 0.05) continue;
     const A = batSec(fmOf(L), (za + zb) / 2); if (!A.length) continue; const n = nivOf(za), regs = [];
@@ -6471,13 +6568,18 @@ function batBuild(m, cfg, list) {
       put('w' + n.z, 'Murs extérieurs ' + n.nom, 'IfcWall', cfg.mw, n.z, W); } }
   // planchers, toitures-terrasses (dessus des volumes non couverts), acrotères
   for (const z of Z) { const A = z < zmax - 0.05 ? batSec(fm, z + 0.05) : [], n = nivOf(z);
-    if (A.length && isNiv(z)) { put('d' + n.z, (Math.abs(z - zmin) < 0.06 ? 'Plancher bas ' : 'Plancher ') + n.nom, 'IfcSlab', cfg.md, n.z, regionPrism(A, z - epd, epd)); const a = regArea(A); S(n).plancher += a; st.beton += a * epd; }
+    if (A.length && isNiv(z)) { const A2 = Math.abs(z - zmin) < 0.06 ? A : minusCores(A, z); if (A2.length) { put('d' + n.z, (Math.abs(z - zmin) < 0.06 ? 'Plancher bas ' : 'Plancher ') + n.nom, 'IfcSlab', cfg.md, n.z, regionPrism(A2, z - epd, epd)); const a = regArea(A2); S(n).plancher += a; st.beton += a * epd; st.tremies += regArea(A) - a; } }
     const U = z > zmin + 0.05 ? upAt(z) : []; if (!U.length) continue; const nb = nivOf(z - 0.1), top = z >= zmax - 0.05;
     for (const flat of [true, false]) { const Uf = U.filter(u => (gW[u.g].zr > z + 0.05) === flat); if (!Uf.length) continue; // dessus plat d'un toit en pente (brisis) : terrasse sans acrotère
       const T = bool2(Uf.map(u => u.o), null, [...A.map(R => R.o), ...Uf.flatMap(u => u.h)]).filter(R => regArea([R]) > 0.05); if (!T.length) continue;
       put('t' + z, top ? 'Toiture-terrasse' : 'Toiture-terrasse sur ' + nb.nom, 'IfcRoof', cfg.mt, nb.z, regionPrism(T, z - epd, epd)); const a = regArea(T); st.toit += a; st.beton += a * epd;
       if (flat && acro > 0) { const ring = []; for (const R of T) { const inner = insetPoly2(R.o, R.o.map(() => Math.min(ep, 0.2))); if (inner) ring.push(...bool2([R.o], null, [inner, ...A.map(Q => Q.o)])); }
-        if (ring.length) put('a' + z, 'Acrotères ' + (top ? 'toiture' : nb.nom), 'IfcWall', cfg.mw, nb.z, regionPrism(ring, z, acro)); } } }
+        if (ring.length) { put('a' + z, 'Acrotères ' + (top ? 'toiture' : nb.nom), 'IfcWall', cfg.mw, nb.z, regionPrism(ring, z, acro)); st.acroL += regArea(ring) / Math.min(ep, 0.2); } } } } // longueur d'acrotère : surface de l'anneau ÷ son épaisseur (0.48)
+  // voiles des noyaux, niveau par niveau (du plancher au-dessous du plancher suivant)
+  const epn = Math.max(0.1, +cfg.epn || 0.2);
+  for (const k of cores) { const inner = insetPoly2(k.P, k.P.map(() => epn)); if (!inner) continue; let ring = []; try { ring = bool2([k.P], null, [inner]); } catch (e) { continue; } if (!ring.length) continue;
+    const Lz = [...N.map(n => n.z), zmax].filter((z, i, A) => i === A.length - 1 || z >= k.z0 - 0.06); for (let i = 0; i + 1 < Lz.length; i++) { const za = Math.max(Lz[i], k.z0 - 0.06), zb = Math.min(Lz[i + 1], k.z1 + 0.06); const h = zb - za - epd; if (h < 0.5) continue; /* arrêtés sous le plancher ou la toiture du dessus */
+      const n = nivOf(za + 0.01), a = regArea(ring); put('n' + n.z, 'Voiles des noyaux ' + n.nom, 'IfcWall', 'beton', n.z, regionPrism(ring, za, h)); st.voiles += a * h; st.beton += a * h; } }
   // toitures en pente : versants épaissis vers l'intérieur ; pignons et murs au-dessus de l'égout
   const clipZ = (P, z0) => { const out = []; for (let i = 0; i < P.length; i++) { const a = P[i], b = P[(i + 1) % P.length], ia = a[2] >= z0 - 1e-6, ib = b[2] >= z0 - 1e-6; if (ia) out.push(a); if (ia !== ib) { const t = (z0 - a[2]) / (b[2] - a[2]); out.push(vadd(a, vmul(vsub(b, a), t))); } } return out; };
   const slabOf = (P, n, d, H) => { const mm = newModel(), o = P.map(p => addV(mm, p)), hs = (H || []).map(L => L.map(p => addV(mm, p))); let f = { o, h: hs }; if (vdot(newell(mm, o), n) < 0) f = revF(f); const fid = addF(mm, f); fixT(mm); pushPull(mm, fid, -d); return mm; };
@@ -6485,18 +6587,18 @@ function batBuild(m, cfg, list) {
     for (const k in w.f) { const f = w.f[k], n = faceN(w, f), P = f.o.map(i => w.v[i]);
       if (n[2] > 0.05 && n[2] < 0.999) { put('p' + g, 'Toiture en pente' + (src.filter(x => isFinite(gW[x].zr)).length > 1 ? ' ' + nom : ''), 'IfcRoof', cfg.mp, nr.z, slabOf(P, n, epd, (f.h || []).map(H => H.map(i => w.v[i])))); const a = faceArea(w, f); st.pente += a; st.beton += a * epd; }
       else if (Math.abs(n[2]) < 1e-3 && Math.max(...P.map(p => p[2])) > zr + 0.05) { const Q = clipZ(P, zr); if (Q.length < 3) continue; const mm = slabOf(Q, n, ep); const a = vlen(newell(mm, Object.values(mm.f)[0].o)) / 2;
-        put('g' + g, 'Pignons et murs des combles' + (src.filter(x => isFinite(gW[x].zr)).length > 1 ? ' ' + nom : ''), 'IfcWall', cfg.mw, nr.z, mm); S(nr).facade += a; st.fac += a; S(nr).murs += a * ep; st.beton += a * ep; } } }
+        put('g' + g, 'Pignons et murs des combles' + (src.filter(x => isFinite(gW[x].zr)).length > 1 ? ' ' + nom : ''), 'IfcWall', cfg.mw, nr.z, mm); S(nr).facade += a; st.fac += a; st.pign += a; S(nr).murs += a * ep; st.beton += a * ep; } } }
   // groupes : origine au coin bas, calque Bâtiment ; volumes d'origine masqués
   m.G = m.G || {}; m.tags = m.tags || {}; if (!m.tags['Bâtiment']) m.tags['Bâtiment'] = { vis: true }; for (const id of [cfg.mw, cfg.md, cfg.mt, cfg.mp, 'verre']) matEnsure(m, id);
   let ng = 0; for (const k of Object.keys(G).sort((a, b) => G[a].nivZ - G[b].nivZ || a.localeCompare(b))) { const g = G[k], P = Object.values(g.m.v); if (!P.length) continue; const t = [0, 1, 2].map(i => Math.min(...P.map(p => p[i]))), sub = shiftModel(g.m, vmul(t, -1)); sub.l = sub.l || {};
     m.G['g' + (m.n++)] = { nom: g.nom, t, m: sub, tag: 'Bâtiment', mat: g.mat, ifc: g.ifc, bat: 1, nivZ: g.nivZ }; ng++; }
   for (const g of src) { m.G[g].hid = true; m.G[g].batSrc = 1; }
-  const r2 = x => Math.round(x * 100) / 100; st.fac = r2(st.fac); st.toit = r2(st.toit); st.pente = r2(st.pente); st.vitrage = r2(st.vitrage); st.beton = r2(st.beton); for (const k in st.niv) { const s = st.niv[k]; s.plancher = r2(s.plancher); s.facade = r2(s.facade); s.murs = r2(s.murs); s.vitrage = r2(s.vitrage || 0); s.baies = s.baies || 0; }
-  m.bat = { ep, epd, acro, het, mw: cfg.mw, md: cfg.md, mt: cfg.mt, mp: cfg.mp, niv: cfg.niv, vit: cfg.vit, lb: cfg.lb, hb: cfg.hb, al: cfg.al, src, date: new Date().toISOString().slice(0, 10), st, nivMade: made ? N.map(n => ({ nom: n.nom, z: n.z })) : undefined };
+  const r2 = x => Math.round(x * 100) / 100; st.fac = r2(st.fac); st.toit = r2(st.toit); st.pente = r2(st.pente); st.vitrage = r2(st.vitrage); st.beton = r2(st.beton); st.acroL = r2(st.acroL); st.pign = r2(st.pign); st.voiles = r2(st.voiles); st.tremies = r2(st.tremies); for (const k in st.niv) { const s = st.niv[k]; s.plancher = r2(s.plancher); s.facade = r2(s.facade); s.murs = r2(s.murs); s.vitrage = r2(s.vitrage || 0); s.baies = s.baies || 0; }
+  m.bat = { ep, epd, acro, het, noy: cfg.noy !== false, epn: cfg.epn, mw: cfg.mw, md: cfg.md, mt: cfg.mt, mp: cfg.mp, niv: cfg.niv, vit: cfg.vit, lb: cfg.lb, hb: cfg.hb, al: cfg.al, src, date: new Date().toISOString().slice(0, 10), st, nivMade: made ? N.map(n => ({ nom: n.nom, z: n.z })) : undefined };
   return { ng, src: src.length, niv: N.length, made, st };
 }
 function batRemove(m) { const nm = m.bat && m.bat.nivMade; if (nm && m.niv) m.niv = m.niv.filter(n => !nm.some(x => x.nom === n.nom && Math.abs(x.z - n.z) < 1e-6)); // niveaux créés par la transformation : recréés d'après la hauteur des volumes
-  for (const g in m.G || {}) { if (m.G[g].bat) delete m.G[g]; else if (m.G[g].batSrc) { delete m.G[g].hid; delete m.G[g].batSrc; } } const keep = m.bat ? { ep: m.bat.ep, epd: m.bat.epd, acro: m.bat.acro, het: m.bat.het, mw: m.bat.mw, md: m.bat.md, mt: m.bat.mt, mp: m.bat.mp, vit: m.bat.vit, lb: m.bat.lb, hb: m.bat.hb, al: m.bat.al } : null; delete m.bat; return keep; }
+  for (const g in m.G || {}) { if (m.G[g].bat) delete m.G[g]; else if (m.G[g].batSrc) { delete m.G[g].hid; delete m.G[g].batSrc; } } const keep = m.bat ? { ep: m.bat.ep, epd: m.bat.epd, acro: m.bat.acro, het: m.bat.het, noy: m.bat.noy, epn: m.bat.epn, mw: m.bat.mw, md: m.bat.md, mt: m.bat.mt, mp: m.bat.mp, vit: m.bat.vit, lb: m.bat.lb, hb: m.bat.hb, al: m.bat.al } : null; delete m.bat; return keep; }
 function batRun(cfg) {
   if (ST.ctx) exitGroup(true); let res = null; setStatus('Transformation des volumes en cours…');
   const ok = doOp(m => { const prev = m.bat ? { ...m.bat } : null; if (prev) batRemove(m);
@@ -6514,11 +6616,11 @@ function batPanel() {
   const tab = !st ? '' : `<table class="nivt"><thead><tr><th>Niveau</th><th class="num">Plancher m²</th><th class="num">Façades m²</th><th class="num">Baies</th><th class="num">Vitrage m²</th><th class="num">Murs m³</th></tr></thead><tbody>
     ${Object.values(st.niv).sort((a, b) => a.z - b.z).map(s => `<tr><td>${escH(s.nom)}</td><td class="num mono">${f0(s.plancher)}</td><td class="num mono">${f0(s.facade)}</td><td class="num mono">${s.baies || ''}</td><td class="num mono">${s.vitrage ? f0(s.vitrage) : ''}</td><td class="num mono">${NF2.format(s.murs)}</td></tr>`).join('')}</tbody>
     <tfoot><tr><td><b>Total</b></td><td class="num mono"><b>${f0(Object.values(st.niv).reduce((t, s) => t + s.plancher, 0))}</b></td><td class="num mono"><b>${f0(st.fac)}</b></td><td class="num mono"><b>${st.baies || ''}</b></td><td class="num mono"><b>${st.vitrage ? f0(st.vitrage) : ''}</b></td><td class="num mono">${NF2.format(Object.values(st.niv).reduce((t, s) => t + s.murs, 0))}</td></tr></tfoot></table>
-    <div class="hint0">${st.fac ? `Part vitrée obtenue ${Math.round(100 * (st.vitrage || 0) / st.fac)} % · ` : ''}Toitures-terrasses ${f0(st.toit)} m²${st.pente ? ` · toitures en pente ${f0(st.pente)} m²` : ''} · béton (murs et dalles) ${NF2.format(st.beton)} m³ · fait le ${escH(B.date.split('-').reverse().join('/'))}${st.fails ? ` · <b class="err">${st.fails} contour(s) sans mur (décalage impossible)</b>` : ''}</div>`;
+    <div class="hint0">${st.fac ? `Part vitrée obtenue ${Math.round(100 * (st.vitrage || 0) / st.fac)} % · ` : ''}Toitures-terrasses ${f0(st.toit)} m²${st.acroL ? ` · acrotères ${f0(st.acroL)} m` : ''}${st.pente ? ` · toitures en pente ${f0(st.pente)} m²` : ''}${st.pign ? ` · pignons des combles ${f0(st.pign)} m²` : ''}${st.noyaux ? ` · ${st.noyaux} noyau${st.noyaux > 1 ? 'x' : ''} : voiles ${NF2.format(st.voiles)} m³, trémies ${f0(st.tremies)} m²` : ''} · béton (murs et dalles) ${NF2.format(st.beton)} m³ · fait le ${escH(B.date.split('-').reverse().join('/'))}${st.fails ? ` · <b class="err">${st.fails} contour(s) sans mur (décalage impossible)</b>` : ''}</div>`;
   panel('batP', `<div class="vhead"><b>Du volume au bâtiment</b><button class="btn sm" data-a="x">Fermer ×</button></div>
-    <div class="hint0">Les volumes d'esquisse deviennent des murs extérieurs, des planchers à chaque niveau, des toitures-terrasses et des acrotères, typés pour l'export IFC (Revit, ArchiCAD). Les volumes d'origine sont masqués et restent la référence des surfaces.</div>
+    <div class="hint0">Les volumes d'esquisse deviennent des murs extérieurs, des planchers à chaque niveau, des toitures-terrasses et des acrotères, typés pour l'export IFC (Revit, ArchiCAD). Les volumes d'origine sont masqués et restent la référence des surfaces. Les noyaux du Programme deviennent des voiles et percent les planchers.</div>
     <div class="hint0"><b>Volumes</b> : ${B ? `${(B.src || []).length} volume(s) d'origine` : selN ? `${selN} volume(s) sélectionné(s)` : `${src.length} volume(s) fermé(s) visibles${src.length ? '' : ' : groupez d\'abord la géométrie (un groupe par volume)'}`}. Niveaux : ${(M.niv || []).length ? (M.niv || []).map(n => escH(n.nom)).join(', ') : 'aucun (créés d\'après la hauteur d\'étage)'}.</div>
-    <table class="nivt env"><tbody>${num('ep', 'Murs extérieurs', UNIT === 'm' ? 'm' : UNIT)}${num('epd', 'Planchers et toitures', 'm')}${num('acro', 'Acrotères (hauteur)', 'm', '0 : sans acrotère')}${num('het', 'Hauteur d\'étage', 'm', 'Si la maquette n\'a pas de niveaux')}${num('vit', 'Part vitrée des façades', '%', '0 : sans baies ; nombre de baies arrondi par pan de façade')}${num('lb', 'Baies : largeur', 'm')}${num('hb', 'hauteur', 'm')}${num('al', 'allège', 'm', 'Hauteur du bas de la baie au-dessus du plancher')}
+    <table class="nivt env"><tbody>${num('ep', 'Murs extérieurs', UNIT === 'm' ? 'm' : UNIT)}${num('epd', 'Planchers et toitures', 'm')}${num('acro', 'Acrotères (hauteur)', 'm', '0 : sans acrotère')}<tr><th title="Noyaux placés par le Programme (Plus › Programme, « Répartir ») : voiles en béton sur leur pourtour à chaque niveau, trémies dans les planchers au-dessus du plancher bas">Noyaux du programme</th><td><label class="hint0"><input type="checkbox" data-k="noy"${c.noy !== false ? ' checked' : ''}> voiles</label> <input type="text" inputmode="decimal" data-k="epn" value="${String(c.epn || 0.2).replace('.', ',')}" style="width:44px"> m</td></tr>${num('het', 'Hauteur d\'étage', 'm', 'Si la maquette n\'a pas de niveaux')}${num('vit', 'Part vitrée des façades', '%', '0 : sans baies ; nombre de baies arrondi par pan de façade')}${num('lb', 'Baies : largeur', 'm')}${num('hb', 'hauteur', 'm')}${num('al', 'allège', 'm', 'Hauteur du bas de la baie au-dessus du plancher')}
       <tr><th>Matériau des murs</th><td>${matSel('mw')}</td></tr><tr><th>des planchers</th><td>${matSel('md')}</td></tr><tr><th>des toitures-terrasses</th><td>${matSel('mt')}</td></tr><tr><th>des toitures en pente</th><td>${matSel('mp')}</td></tr></tbody></table>
     <div class="r"><button class="btn sm pri" data-a="go"${!B && !src.length ? ' disabled' : ''}>${B ? 'Mettre à jour le bâtiment' : 'Transformer en bâtiment'}</button>${B ? '<button class="btn sm" data-a="rm" title="Retirer murs, planchers et toitures ; les volumes d\'origine reviennent">Revenir aux volumes</button><button class="btn sm" data-a="ifc">Exporter en IFC</button>' : ''}</div>
     ${tab}
@@ -6526,7 +6628,7 @@ function batPanel() {
   el.onclick = ev => { const b = ev.target.closest('button'); if (!b) return; const a = b.dataset.a;
     if (a === 'x') el.hidden = true; else if (a === 'go') batRun(batCfg()); else if (a === 'ifc') exportIFC();
     else if (a === 'rm') { doOp(m => { const k = batRemove(m); if (k) m.batCfg = k; }); batPanel(); setStatus('Volumes d\'origine rétablis, éléments du bâtiment retirés', 'ok'); } cv.focus(); };
-  el.onchange = ev => { const k = ev.target.dataset.k; if (!k) return; const v = ['mw', 'md', 'mt', 'mp'].includes(k) ? ev.target.value : parseFloat(String(ev.target.value).replace(',', '.')); if (typeof v === 'number' && !(v >= 0)) return;
+  el.onchange = ev => { const k = ev.target.dataset.k; if (!k) return; const v = ['mw', 'md', 'mt', 'mp'].includes(k) ? ev.target.value : k === 'noy' ? ev.target.checked : parseFloat(String(ev.target.value).replace(',', '.')); if (typeof v === 'number' && !(v >= 0)) return;
     const R0 = rootM(); if (R0.bat) R0.bat[k] = v; else R0.batCfg = { ...(R0.batCfg || {}), [k]: v }; save(); };
 }
 function batOpen() { if (ST.ctx) exitGroup(true); dockOthers(x => { x.hidden = true; }); $('#batP').hidden = false; batPanel(); cv.focus(); }
