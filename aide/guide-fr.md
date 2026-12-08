@@ -159,7 +159,7 @@ Rassemble les informations géographiques et urbanistiques d'une parcelle dans u
 
 - **Parcelle** : cliquer sur la carte sélectionne la parcelle cadastrale ; Maj + clic ou « + Ajouter des parcelles » en sélectionne plusieurs. Hors de France ou sans cadastre : dessiner le contour du terrain.
 - **Calques** : cartes du PLU (zonage, prescriptions, servitudes) du Géoportail de l'urbanisme, couches IGN, photo aérienne IGN ou Esri (monde entier), OpenStreetMap.
-- **Vue 3D du site** : bâtiments BD TOPO, relief IGN, toitures LiDAR HD, photo aérienne plaquée ; vue 3D photoréaliste Google (affichage seul).
+- **Vue 3D du site** : bâtiments BD TOPO, relief IGN, toitures LiDAR HD, photo aérienne plaquée, arbres OpenStreetMap (bouton « Arbres » pour les masquer, aussi dans les exports) ; vue 3D photoréaliste Google (affichage seul).
 - **Repère de la parcelle** : dans la vue 3D, la parcelle étudiée est teintée en orange, entourée d'une clôture orange et signalée par une étiquette à son nom, toujours visible au-dessus des toits ; les bâtiments de la parcelle sont soulignés en orange. La vue s'ouvre cadrée sur la parcelle ; « ⌖ Parcelle » y revient. Le repère se masque dans Options. Une maquette TerraModel qui porte sa position (projet exemple) se place d'elle-même, avec le gabarit du PLU en violet translucide.
 - **Vue piéton** : marcher dans la rue avec les flèches du clavier ; photos de rue Panoramax ou Google Street View.
 - **Projet dans le site** : masquer des bâtiments existants et placer la maquette TerraModel ; caméras avant / après.
