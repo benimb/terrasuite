@@ -179,7 +179,7 @@ Estimation par lot, DPGF pour les entreprises et CCTP reliés aux lignes. Les pr
 | Devis d'entreprises | DPGF reçues, comparées ligne à ligne à l'estimation |
 | Indices et réglages | Indice du lieu (1 = médiane des départements), revalorisation INSEE |
 
-- **Faire une estimation** : « Nouvelle estimation », puis ajoutez des prestations tirées de la base de prix (prix de vos DPGF importées, ou saisis). Les métrés de la maquette 3D se mettent à jour d'eux-mêmes ; une quantité saisie à la main est gardée.
+- **Faire une estimation** : « Nouvelle estimation », puis ajoutez des prestations tirées de la base de prix (prix de vos DPGF importées, ou saisis). Les métrés de la maquette 3D se mettent à jour d'eux-mêmes ; une quantité saisie à la main est gardée, une ligne de métré supprimée ne revient pas (« Rétablir »), la prestation de chaque métré se choisit dans une liste et les menuiseries peuvent se compter à l'unité (nombre de baies).
 - **Lieu du projet** : un indice de prix selon l'adresse s'applique aux prix de référence (environ 1,3 à Paris). Les prix saisis à la ligne ne changent pas.
 - **Lots du marché** : l'estimation suit la nomenclature commune (lots 00 à 20) ; les lots et sous-lots se regroupent ensuite en lots du marché pour obtenir le découpage réel du chantier.
 - **CCTP** : chaque ligne renvoie à un article de CCTP (plusieurs lignes peuvent partager un article). Le CCTP ne donne jamais de quantités, qui relèvent de la DPGF.
