@@ -383,7 +383,7 @@ function migrateLots(D) {
 }
 /* index par défaut de chaque lot (modifiable dans Indices et réglages) */
 const LOT_INDEX = Object.fromEntries(NOMENCLATURE.map(([c, , i]) => [c, i]));
-const APP_VERSION = '0.32';
+const APP_VERSION = '0.33';
 const LOTS_DEFAULT = NOMENCLATURE.map(([code, nom]) => ({ code, nom, indice: '' }));
 const SETTINGS_DEFAULT = { lots: LOTS_DEFAULT, stat: 'median', partFixe: 0, retenuesOnly: false, defIndex: 'BT01', tva: 20, aleas: 5, locNorm: true };
 
@@ -1836,6 +1836,7 @@ const MQ = [
   { k: 'pente', lot: '04', unit: 'm²', des: 'Couverture des toitures en pente (maquette 3D)', re: /(couverture|tuiles?|ardoises?)/ },
   { k: 'opaque', lot: '06', unit: 'm²', des: 'Façades : isolation et revêtement des parties pleines (maquette 3D)', re: /(isolation thermique par l.?exterieur|\bite\b|enduit monocouche|bardage)/ },
   { k: 'vitrage', lot: '07', unit: 'm²', des: 'Menuiseries extérieures (maquette 3D)', re: /(chassis|fenetres?|menuiseries? exterieures?)/, re2: /(alu|pvc|bois|acier|vitrage)/ },
+  { k: 'voiles', lot: '02', unit: 'm³', des: 'Voiles des noyaux en béton armé (maquette 3D)', re: /\b(voiles?|refends?)\b/, re2: /beton/ },
   // 0.32 : longueur des acrotères (TerraModel 0.48)
   { k: 'acroL', lot: '02', unit: 'ml', des: 'Acrotères en béton armé (maquette 3D)', re: /acroteres?/, no: /facade|interieur/ },
   { k: 'releve', src: 'acroL', lot: '05', unit: 'ml', des: 'Relevés d\'étanchéité sur acrotères (maquette 3D)', re: /releves?/, re2: /(etanch|isol|toiture|terrasse)/, no: /tete/ },

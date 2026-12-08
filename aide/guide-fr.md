@@ -136,7 +136,7 @@ Autres commandes utiles : Grouper (Ctrl+G), Copier (Ctrl+C), Coller (Ctrl+V), Co
 - **Bâtiments voisins** (panneau de l'enveloppe) : bâtiments existants autour de la parcelle (BD TOPO de l'IGN), en volumes gris verrouillés sur le calque Existant ; rayon réglable de 30 à 300 m, pied de chaque bâtiment posé sur le relief. Ils ne comptent pas dans les surfaces ni dans le cadrage de la vue (Zoom étendu cadre le projet).
 - **Variantes de volumes** dans l'enveloppe (plot, barre, L, U, îlot, tours sur socle) : SDP, niveaux, emprise, rendement ; recoupées étage par étage par l'enveloppe (bandes, gradins, attique) ; tableau de comparaison, puis « Retenir ».
 - **Programme** : locaux comparés à la maquette, noyaux, locaux répartis étage par étage en blocs colorés.
-- **Du volume au bâtiment** : murs, planchers, toitures-terrasses et acrotères tirés des volumes.
+- **Du volume au bâtiment** : murs, planchers, toitures-terrasses et acrotères tirés des volumes ; les noyaux du programme deviennent des voiles en béton et percent les planchers (trémies).
 - **Mise à jour en chaîne** : programme, volumes, locaux, bâtiment et métrés de l'estimation, sans refaire les étapes validées.
 - **Ensoleillement** : heures de soleil sur les façades et au sol, voisins avec et sans le projet, planche des trois dates.
 - **Terrain** : relief IGN repris de TerraGeo, bac à sable (modeler, tamponner, projeter).
