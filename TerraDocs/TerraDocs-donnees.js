@@ -1,8 +1,8 @@
 window.TD_DONNEES = {
  "app": "TerraDocs",
  "format": 1,
- "stamp": "base-publique-2026-12-07b",
- "label": "base publique : Pfleiderer (Duropal HPL, compacts, XTerior, plans de travail) et Horizal (garde-corps, brise-vues, clôtures aluminium)",
+ "stamp": "base-publique-2026-12-08a",
+ "label": "base publique : Heinen Doors, Coferming, Hunter Douglas Architectural, compléments Hörmann et Huet ; films pour vitrages 3M ; sols souples Gerflor, Dalsouple, Wattelez, Lock-Tile",
  "lots": [
   {
    "id": "L00",
@@ -15684,6 +15684,21 @@ window.TD_DONNEES = {
      "type": "site",
      "url": "https://www.huet.fr/les-produits/les-produits-portes/portes-interieures-techniques/porte-coupe-feu-ei30-das-simple-action/item/club-36-das",
      "titre": "Club 36 DAS"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.huet.fr/catalogue/catalogue-portes",
+     "titre": "Catalogue portes Huet"
+    },
+    {
+     "type": "pv",
+     "url": "https://www.huet.fr/proces-verbaux",
+     "titre": "Procès-verbaux (feu, acoustique)"
+    },
+    {
+     "type": "site",
+     "url": "https://www.huet.fr/documentation",
+     "titre": "Documentations"
     }
    ],
    "sous": "Portes intérieures",
@@ -15692,7 +15707,7 @@ window.TD_DONNEES = {
    "notes": "",
    "verifie": "",
    "cree": "2026-11-04",
-   "maj": "2026-11-04"
+   "maj": "2026-12-08"
   },
   {
    "id": "jeldwen-portes-techniques",
@@ -15856,6 +15871,21 @@ window.TD_DONNEES = {
      "type": "site",
      "url": "https://www.hormann.fr/industrie-logistique-tertiaire-commerce/bloc-portes/portes-multifonctionnelles/",
      "titre": "Portes coupe-feu et multifonctionnelles"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.hormann.fr/fileadmin/_country/kataloge/pdf/85115-Stahltueren-FR.pdf",
+     "titre": "Catalogue portes en acier (KSI, WAT 40, ZK, OIT 40, huisseries)"
+    },
+    {
+     "type": "site",
+     "url": "https://www.hormann.fr/mediacenter/",
+     "titre": "Catalogues Hörmann (Mediacenter)"
+    },
+    {
+     "type": "site",
+     "url": "https://hbp.hoermann.com/fr/portal/",
+     "titre": "ProductPortal : données techniques, BIM, CAO, descriptifs"
     }
    ],
    "sous": "Portes et cloisons acier",
@@ -15864,7 +15894,7 @@ window.TD_DONNEES = {
    "notes": "",
    "verifie": "",
    "cree": "2026-11-04",
-   "maj": "2026-11-04"
+   "maj": "2026-12-08"
   },
   {
    "id": "seigneurie-interieur",
@@ -41692,15 +41722,25 @@ window.TD_DONNEES = {
      "type": "site",
      "url": "https://www.3mfrance.fr/3M/fr_FR/p/c/films/i/solutions-commerciales/",
      "titre": "Films 3M (France)"
+    },
+    {
+     "type": "cat",
+     "url": "https://multimedia.3m.com/mws/media/1699409O/brochure-commerciale-film-3m-prestige-de-protection-solaire.pdf",
+     "titre": "Brochure Films de protection solaire 3M Prestige (en français)"
+    },
+    {
+     "type": "autre",
+     "url": "https://multimedia.3m.com/mws/media/1650286O/films-pour-vitrages-3m-garantie-premium-pour-transformateurs-agres.pdf",
+     "titre": "Garantie premium des films pour vitrages 3M posés par un applicateur agréé (durées par gamme ; édition suisse, montants en CHF)"
     }
    ],
    "sous": "Films pour vitrages (solaires, sécurité, décoratifs)",
    "perf": "Prestige intérieur ou extérieur ; Scotchshield Ultra : sécurité et protection solaire",
    "projets": "",
-   "notes": "Adresses relevées le 19/11/2026 dans l'index de recherche, non ouvertes.",
+   "notes": "Fiche de gamme. Fiches par série ajoutées le 07/12/2026 : Prestige intérieur, Prestige Exterior, Night Vision, Neutral/Silver, Thinsulate, All Seasons, Scotchshield Ultra, Ultra Prestige, Ultra Night Vision, S2400, anti-graffiti, Daylight Redirecting. Liens de gamme relevés le 19/11/2026.",
    "verifie": "",
    "cree": "2026-11-19",
-   "maj": "2026-11-19"
+   "maj": "2026-12-07"
   },
   {
    "id": "3m-fasara-dichroic",
@@ -41721,15 +41761,30 @@ window.TD_DONNEES = {
      "type": "site",
      "url": "https://www.3mbelgique.be/3M/fr_BE/architectural-design-fr-be/produits",
      "titre": "Films architecturaux 3M"
+    },
+    {
+     "type": "ft",
+     "url": "https://multimedia.3m.com/mws/media/1575402O/bulletin-technique-films-decoratifs-pour-vitrages.pdf",
+     "titre": "Bulletin technique FASARA (juin 2022, en français)"
+    },
+    {
+     "type": "ft",
+     "url": "https://multimedia.3m.com/mws/media/1575403O/bulletin-technique-film-dichroique-chill-blaze.pdf",
+     "titre": "Bulletin produit Dichroïque DF-PA « Chill » et « Blaze » (août 2020, en français)"
+    },
+    {
+     "type": "cat",
+     "url": "https://multimedia.3m.com/mws/media/1782355O/brochure-decoration-de-vitrages-2020-2021.pdf",
+     "titre": "Brochure Décoration de vitrages, collection 2020-2021 (en français)"
     }
    ],
    "sous": "Films pour vitrages (solaires, sécurité, décoratifs)",
-   "perf": "",
+   "perf": "FASARA : plus de 100 motifs, pose intérieure (Mat Crystal 2 et Milky Crystal seuls admis sur la face extérieure, voir bulletin) ; durée de vie prévue 5 à 20 ans en vertical intérieur. Dichroïque : 10 ans en intérieur sans UV, 7 ans en face intérieure d'un vitrage extérieur (bulletins 3M).",
    "projets": "",
-   "notes": "Adresses relevées le 19/11/2026 dans l'index de recherche, non ouvertes.",
+   "notes": "Bulletins FASARA et Dichroïque relevés le 07/12/2026 dans l'index de recherche, non ouverts. Liens de gamme relevés le 19/11/2026.",
    "verifie": "",
    "cree": "2026-11-19",
-   "maj": "2026-11-19"
+   "maj": "2026-12-07"
   },
   {
    "id": "3m-di-noc",
@@ -41750,15 +41805,30 @@ window.TD_DONNEES = {
      "type": "site",
      "url": "https://www.3mbelgique.be/3M/fr_BE/architectural-design-fr-be/produits",
      "titre": "Films architecturaux 3M"
+    },
+    {
+     "type": "ft",
+     "url": "https://multimedia.3m.com/mws/media/1575406O/bulletin-technique-revetement-di-noc.pdf",
+     "titre": "Bulletin produit DI-NOC AF, constructions standard (mars 2021, en français)"
+    },
+    {
+     "type": "dop",
+     "url": "https://multimedia.3m.com/mws/media/1451644O/declaration-of-performance-3m-di-noc-di-noc-1-cpr-ja0017.pdf",
+     "titre": "Déclaration des performances DI-NOC (1-CPR-JA0017)"
+    },
+    {
+     "type": "cat",
+     "url": "https://multimedia.3m.com/mws/media/1239344O/sample-book-di-noc-architectural-finishes-2020-2022.pdf",
+     "titre": "Nuancier DI-NOC 2020-2022"
     }
    ],
    "sous": "Revêtements adhésifs architecturaux",
    "perf": "Séries Exterior, Abrasion Resistant, Glass, carrelage mural",
    "projets": "",
-   "notes": "Adresses relevées le 19/11/2026 dans l'index de recherche, non ouvertes.",
+   "notes": "Bulletin, DoP et nuancier relevés le 07/12/2026 dans l'index de recherche, non ouverts. Liens de gamme relevés le 19/11/2026.",
    "verifie": "",
    "cree": "2026-11-19",
-   "maj": "2026-11-19"
+   "maj": "2026-12-07"
   },
   {
    "id": "sika-cuvelage",
@@ -43096,482 +43166,6 @@ window.TD_DONNEES = {
      "titre": "Téléchargements Fundermax (certificats, DoP, avis techniques)"
     }
    ]
-  },
-  {
-   "id": "dalsouple-dalles-caoutchouc",
-   "lot": "L12",
-   "sous": "Sols caoutchouc",
-   "fabricant": "Dalsouple",
-   "nom": "Dalles et plaques caoutchouc Dalsouple (Uni lisse, Reliefs, Micro-reliefs)",
-   "reference": "Uni (2, 2,5 et 3 mm), Reliefs (17 modèles : Alpha, Delta, Marina, Omega, Hêta…, 2,5 ou 3,5 mm), Micro-reliefs (6 modèles)",
-   "statut": "ref",
-   "fav": false,
-   "tags": [
-    "caoutchouc",
-    "dalle",
-    "relief",
-    "antidérapant",
-    "fabriqué en France"
-   ],
-   "liens": [
-    {
-     "type": "site",
-     "url": "https://www.batiproduits.com/fiche/produits/dalles-ou-plaques-lisses-dans-un-nombre-infini-de-p68921413.html",
-     "titre": "Uni, dalles ou plaques lisses (fiche)"
-    },
-    {
-     "type": "site",
-     "url": "https://www.batiproduits.com/fiche/produits/dalles-a-relief-en-17-modeles-p68921433.html",
-     "titre": "Reliefs, 17 modèles (fiche)"
-    },
-    {
-     "type": "site",
-     "url": "https://www.batiproduits.com/fiche/produits/plaques-caoutchouc-en-six-modeles-micro-relief-p68921423.html",
-     "titre": "Micro-reliefs, 6 modèles (fiche)"
-    },
-    {
-     "type": "cat",
-     "url": "https://pdf.archiexpo.com/pdf/dalsouple/unismooth/89958-437668.html",
-     "titre": "Catalogues Dalsouple (Uni, Reliefs, Micro-reliefs, Dallastic, nuancier)"
-    }
-   ],
-   "perf": "Caoutchouc synthétique renforcé de silice, teinté dans la masse, traité anti-UV",
-   "projets": "",
-   "notes": "Fabricant français (Bouchemaine, 49). 80 teintes standard, teintes Pantone sur commande. Le classement feu cité sur Batiproduits (M2, PV LNE ancien) est à faire actualiser en euroclasse (Bfl-s1 attendu en ERP) avant prescription.",
-   "verifie": "2026-12-04",
-   "cree": "2026-12-04",
-   "maj": "2026-12-04"
-  },
-  {
-   "id": "dalsouple-dalsport",
-   "lot": "L12",
-   "sous": "Sols caoutchouc",
-   "fabricant": "Dalsouple",
-   "nom": "Dalles caoutchouc à embrèvement Dalsouple Dalsport (salles de sport)",
-   "reference": "Dalsport 60 x 60 cm, 7 ou 10 mm, lisse ou granité",
-   "statut": "ref",
-   "fav": false,
-   "tags": [
-    "caoutchouc",
-    "sport",
-    "dalle",
-    "embrèvement"
-   ],
-   "liens": [
-    {
-     "type": "site",
-     "url": "https://www.batiproduits.com/fiche/produits/dalles-a-embrevement-dalsport-p68921448.html",
-     "titre": "Dalsport (fiche)"
-    }
-   ],
-   "perf": "Garantie 10 ans",
-   "projets": "",
-   "notes": "",
-   "verifie": "2026-12-04",
-   "cree": "2026-12-04",
-   "maj": "2026-12-04"
-  },
-  {
-   "id": "dalsouple-pmr",
-   "lot": "L12",
-   "sous": "Sols caoutchouc",
-   "fabricant": "Dalsouple",
-   "nom": "Dalles caoutchouc d'accessibilité Dalsouple (Euprosodos rampes, Praxis pastillée, Agora éveil de vigilance)",
-   "reference": "Euprosodos, Praxis, Agora",
-   "statut": "ref",
-   "fav": false,
-   "tags": [
-    "caoutchouc",
-    "PMR",
-    "podotactile",
-    "rampe",
-    "extérieur"
-   ],
-   "liens": [
-    {
-     "type": "site",
-     "url": "https://www.batiproduits.com/fiche/produits/dalles-caoutchouc-pour-rampes-handicapees-eupro-p68921468.html",
-     "titre": "Euprosodos, rampes (fiche)"
-    },
-    {
-     "type": "site",
-     "url": "https://www.batiproduits.com/fiche/produits/dalle-caoutchouc-a-surface-pastillee-praxis-p68921453.html",
-     "titre": "Praxis, surface pastillée (fiche)"
-    },
-    {
-     "type": "site",
-     "url": "https://www.batiproduits.com/fiche/produits/dalle-caoutchouc-pour-prevention-des-obstacles-p68921458.html",
-     "titre": "Agora, prévention des obstacles (fiche)"
-    }
-   ],
-   "perf": "",
-   "projets": "",
-   "notes": "Pose collée, intérieur ou extérieur. Pour les bandes d'éveil de vigilance, vérifier la conformité à la NF P98-351 sur la fiche du modèle retenu.",
-   "verifie": "2026-12-04",
-   "cree": "2026-12-04",
-   "maj": "2026-12-04"
-  },
-  {
-   "id": "gerflor-mipolam",
-   "lot": "L12",
-   "sous": "Sols PVC",
-   "fabricant": "Gerflor",
-   "nom": "Sols PVC homogènes Gerflor Mipolam (Affinity, Accord, Elegance, Symbioz, Biocontrol, EL conducteurs)",
-   "reference": "Mipolam Affinity, Accord, Elegance, Cosmo, Troplan, Symbioz, Biocontrol Performance, Technic EL5, Accord EL7",
-   "statut": "ref",
-   "fav": false,
-   "tags": [
-    "sol PVC",
-    "homogène",
-    "santé",
-    "enseignement",
-    "Mipolam",
-    "conducteur"
-   ],
-   "liens": [
-    {
-     "type": "site",
-     "url": "https://www.gerflor.fr/produits/mipolam-affinity-4426-baltic-86804426",
-     "titre": "Mipolam Affinity (exemple de coloris, documents techniques)"
-    },
-    {
-     "type": "site",
-     "url": "https://www.batiproduits.com/fiche/produits/revetements-de-sol-en-pvc-homogene-mipolam-p68904183.html",
-     "titre": "Gamme Mipolam (UPEC, fiche)"
-    },
-    {
-     "type": "site",
-     "url": "https://www.batiproduits.com/fiche/produits/revetement-de-sol-pvc-avec-plastifiant-vegetal-p68903913.html",
-     "titre": "Mipolam Symbioz, plastifiant végétal"
-    },
-    {
-     "type": "site",
-     "url": "https://www.batiproduits.com/fiche/produits/revetements-de-sol-en-pvc-homogene-conducteur-ou-p68904178.html",
-     "titre": "Mipolam EL, conducteurs et dissipateurs"
-    },
-    {
-     "type": "site",
-     "url": "https://www.batiproduits.com/fiche/produits/sol-pvc-hautes-performances-pour-salles-propres-p166986005.html",
-     "titre": "Mipolam Biocontrol Performance, salles propres"
-    }
-   ],
-   "perf": "Affinity : 2 mm, groupe T, Bfl-s1, R9 (R10 disponible), classes 23/34/43, ΔLw 5 dB ; UPEC U4P3E2/3C2",
-   "projets": "",
-   "notes": "Marque historique de Gerflor (premier sol vinylique homogène). Traitement Evercare, sans métallisation. Rouleaux de 2 m, dalles sur quantité.",
-   "verifie": "2026-12-04",
-   "cree": "2026-12-04",
-   "maj": "2026-12-04"
-  },
-  {
-   "id": "gerflor-gti-max",
-   "lot": "L12",
-   "sous": "Sols PVC",
-   "fabricant": "Gerflor",
-   "nom": "Dalles PVC plombantes Gerflor GTI Max (Connect à queues d'aronde, Cleantech soudées)",
-   "reference": "GTI Max Connect, GTI Max Cleantech",
-   "statut": "ref",
-   "fav": false,
-   "tags": [
-    "dalle PVC",
-    "plombante",
-    "industriel",
-    "fort trafic",
-    "rénovation en site occupé",
-    "amiante"
-   ],
-   "liens": [
-    {
-     "type": "site",
-     "url": "https://www.gerflor.fr/produits/gti-max-connect",
-     "titre": "GTI Max Connect"
-    },
-    {
-     "type": "site",
-     "url": "https://www.gerflor.fr/produits/gti-max-cleantech",
-     "titre": "GTI Max Cleantech"
-    },
-    {
-     "type": "site",
-     "url": "https://www.batiproduits.com/fiche/produits/dalle-vinyle-amovible-resistant-au-trafic-intense-p134965915.html",
-     "titre": "GTI Max (fiche, brochure, avis technique)"
-    }
-   ],
-   "perf": "6 mm, groupe T, Bfl-s1, R10, UPEC U4P4S E2C2",
-   "projets": "",
-   "notes": "Pose libre sans colle sur supports existants, y compris amiantés ou humides. Avis technique cité par Batiproduits : 12/14-1673, validité à contrôler sur evaluation.cstb.fr. Voir aussi la GTI EL5 citée au CCTP CTN.",
-   "verifie": "2026-12-04",
-   "cree": "2026-12-04",
-   "maj": "2026-12-04"
-  },
-  {
-   "id": "gerflor-tarasafe",
-   "lot": "L12",
-   "sous": "Sols PVC",
-   "fabricant": "Gerflor",
-   "nom": "Sols PVC de sécurité Gerflor Tarasafe (Standard, Plus spécial cuisines)",
-   "reference": "Tarasafe Standard, Tarasafe Plus",
-   "statut": "ref",
-   "fav": false,
-   "tags": [
-    "sol PVC",
-    "antidérapant",
-    "R10",
-    "cuisine",
-    "douche"
-   ],
-   "liens": [
-    {
-     "type": "site",
-     "url": "https://www.gerflor.fr/zones/cuisine-collective.html",
-     "titre": "Tarasafe Plus, cuisines collectives (sous avis technique)"
-    },
-    {
-     "type": "cat",
-     "url": "https://www.gerflor.co.uk/media/tarasafe-standard-carte-uk.pdf",
-     "titre": "Tarasafe Standard, carte coloris (édition UK)"
-    }
-   ],
-   "perf": "R10, Bfl-s1, UPEC U4P3E2/3C2, classes 34/43 ; Plus : 2,5 mm sur envers textile",
-   "projets": "",
-   "notes": "Particules antidérapantes dans la masse, sans carborundum. Complète la fiche Taralay (Taralay Sécurité Compact).",
-   "verifie": "2026-12-04",
-   "cree": "2026-12-04",
-   "maj": "2026-12-04"
-  },
-  {
-   "id": "gerflor-gerflex",
-   "lot": "L12",
-   "sous": "Sols PVC",
-   "fabricant": "Gerflor",
-   "nom": "Dalles PVC auto-adhésives Gerflor Gerflex (marque historique)",
-   "reference": "Gerflex",
-   "statut": "ref",
-   "fav": false,
-   "tags": [
-    "dalle PVC",
-    "auto-adhésif",
-    "Gerflex",
-    "résidentiel"
-   ],
-   "liens": [
-    {
-     "type": "site",
-     "url": "https://www.batiproduits.com/fiche/fabricant/gerflor-60253/offre-ct13818.html",
-     "titre": "Gerflor, historique des marques (Mipolam, Taraflex, Gerflex)"
-    }
-   ],
-   "perf": "",
-   "projets": "",
-   "notes": "Dalles auto-adhésives lancées par Gerflor en 1985 sous la marque Gerflex. Les dalles auto-adhésives actuelles de Gerflor sont diffusées en négoce grand public sous d'autres noms : vérifier la gamme en vigueur avant prescription (usage résidentiel, U2S).",
-   "verifie": "2026-12-04",
-   "cree": "2026-12-04",
-   "maj": "2026-12-04"
-  },
-  {
-   "id": "wattelez-sols-amortissants",
-   "lot": "L12",
-   "sous": "Sols caoutchouc",
-   "fabricant": "Wattelez",
-   "nom": "Sols amortissants Wattelez pour aires de jeux (dalles Dallochut et Garochut, sol coulé Garochut)",
-   "reference": "Dallochut 500 x 500 mm (30, 40, 70 mm), Garochut 250 x 250 x 40 mm à cavaliers, Garochut coulé",
-   "statut": "ref",
-   "fav": false,
-   "tags": [
-    "caoutchouc recyclé",
-    "aire de jeux",
-    "amortissant",
-    "HIC",
-    "extérieur"
-   ],
-   "liens": [
-    {
-     "type": "site",
-     "url": "https://wattelez.com/categorie-produit/collectivite/protection_des_personnes_3/sol_amortissant_et_aire_de_jeu/dalles_amortissantes/",
-     "titre": "Dalles amortissantes (site du fabricant)"
-    },
-    {
-     "type": "site",
-     "url": "https://wattelez.com/categorie-produit/collectivite/protection_des_personnes_3/sol_amortissant_et_aire_de_jeu/sol_amortissant_coule/",
-     "titre": "Sol amortissant coulé (site du fabricant)"
-    },
-    {
-     "type": "site",
-     "url": "https://www.batiproduits.com/fiche/produits/dalle-amortissante-dallochut-wattelez-p487618375.html",
-     "titre": "Dallochut (fiche)"
-    },
-    {
-     "type": "site",
-     "url": "https://www.batiproduits.com/fiche/produits/sol-coule-anti-derapant-et-amortissant-pour-aire-p487171747.html",
-     "titre": "Garochut coulé (fiche)"
-    }
-   ],
-   "perf": "Épaisseur adaptée à la hauteur de chute critique : HIC 1000 jusqu'à 2,10 m (Dallochut 70 mm)",
-   "projets": "",
-   "notes": "Caoutchouc recyclé. Hauteur de chute à justifier selon NF EN 1177 pour chaque équipement.",
-   "verifie": "2026-12-04",
-   "cree": "2026-12-04",
-   "maj": "2026-12-04"
-  },
-  {
-   "id": "wattelez-resiliant",
-   "lot": "L12",
-   "sous": "Sous-couches acoustiques",
-   "fabricant": "Wattelez",
-   "nom": "Matelas acoustique et antivibratoire Wattelez Résiliant (sous chape, sous carrelage)",
-   "reference": "Résiliant acoustique 3, 5, 8 mm ; antivibratoire 10 à 25 mm ; Résiliant Fenix",
-   "statut": "ref",
-   "fav": false,
-   "tags": [
-    "sous-couche",
-    "acoustique",
-    "antivibratoire",
-    "caoutchouc recyclé",
-    "chape flottante"
-   ],
-   "liens": [
-    {
-     "type": "site",
-     "url": "https://wattelez.com/categorie-produit/industrie-et-batiment/antivibratoire_et_desolidarisation/desolidarisation_de_la_structure_1/sous_chape/",
-     "titre": "Sous chape (site du fabricant)"
-    },
-    {
-     "type": "site",
-     "url": "https://wattelez.com/categorie-produit/industrie-et-batiment/antivibratoire_et_desolidarisation/isolation_phonique/",
-     "titre": "Isolation phonique (site du fabricant)"
-    },
-    {
-     "type": "site",
-     "url": "https://www.archiexpo.com/prod/wattelez/product-2948-1203481.html",
-     "titre": "Résiliant Fenix"
-    }
-   ],
-   "perf": "",
-   "projets": "",
-   "notes": "Granulats de caoutchouc vulcanisé liés par résine. Fiche Batiproduits signalée « plus commercialisé » : vérifier la référence en cours et demander le PV ΔLw sous chape (NF DTU 52.10).",
-   "verifie": "2026-12-04",
-   "cree": "2026-12-04",
-   "maj": "2026-12-04"
-  },
-  {
-   "id": "wattelez-solclip",
-   "lot": "L12",
-   "sous": "Sols PVC",
-   "fabricant": "Wattelez",
-   "nom": "Dalles anti-fatigue emboîtables Wattelez Solclip (postes de travail debout)",
-   "reference": "Solclip 18, Solclip Evolution 500 x 500 x 18 mm",
-   "statut": "ref",
-   "fav": false,
-   "tags": [
-    "anti-fatigue",
-    "dalle",
-    "queue d'aronde",
-    "industriel",
-    "atelier"
-   ],
-   "liens": [
-    {
-     "type": "site",
-     "url": "https://wattelez.com/categorie-produit/industrie-et-batiment/ergonomie_du_poste_de_travail_1/tapis_antifatigue/",
-     "titre": "Tapis anti-fatigue (site du fabricant)"
-    },
-    {
-     "type": "site",
-     "url": "https://www.batiproduits.com/fiche/produits/dalle-solclip-evolution-500mm-x-500mm-ep-18mm-noir-p487309716.html",
-     "titre": "Solclip Evolution (fiche)"
-    }
-   ],
-   "perf": "",
-   "projets": "",
-   "notes": "Assemblage par queues d'aronde au maillet, bords droits et d'angle. Ateliers, locaux techniques.",
-   "verifie": "2026-12-04",
-   "cree": "2026-12-04",
-   "maj": "2026-12-04"
-  },
-  {
-   "id": "locktile-lock-mat",
-   "lot": "L12",
-   "sous": "Sols PVC",
-   "fabricant": "Lock-Tile",
-   "nom": "Dalles caillebotis PVC emboîtables Lock-Mat (Comfort, Open drainante)",
-   "reference": "Lock-Mat Comfort, Lock-Mat Open, 500 x 500 mm, 14 ou 17 mm",
-   "statut": "ref",
-   "fav": false,
-   "tags": [
-    "dalle PVC",
-    "caillebotis",
-    "emboîtable",
-    "anti-fatigue",
-    "drainant",
-    "Lock-Mat"
-   ],
-   "liens": [
-    {
-     "type": "site",
-     "url": "https://www.batiproduits.com/fiche/produits/dalles-caillebotis-en-pvc-a-assemblage-par-emboi-p69092283.html",
-     "titre": "Lock-Mat (fiche)"
-    },
-    {
-     "type": "ft",
-     "url": "https://pdf.directindustry.com/pdf/ecoloc-pvc-interlocking-floor-tiles/ecoloc-comfort/26189-1086357.html",
-     "titre": "Lock-Mat Comfort 14, fiche de spécification"
-    },
-    {
-     "type": "ft",
-     "url": "https://pdf.directindustry.com/pdf/ecoloc-pvc-interlocking-floor-tiles/ecoloc-open/26189-1086358.html",
-     "titre": "Lock-Mat Open 14, fiche de spécification"
-    },
-    {
-     "type": "ft",
-     "url": "https://pdf.directindustry.com/pdf/ecoloc/lock-mat-fact-sheet/26189-225501.html",
-     "titre": "Lock-Mat, fiche produit (dimensions, dureté)"
-    }
-   ],
-   "perf": "Open 14 mm env. 8,5 kg/m² ; Comfort 17 mm env. 9 kg/m² ; 87 à 96 Shore A",
-   "projets": "",
-   "notes": "Pose libre sans colle, Comfort et Open combinables. Marque Lock-Tile (groupe Ecoloc / Unicorn).",
-   "verifie": "2026-12-04",
-   "cree": "2026-12-04",
-   "maj": "2026-12-04"
-  },
-  {
-   "id": "locktile-lock-tile",
-   "lot": "L12",
-   "sous": "Sols PVC",
-   "fabricant": "Lock-Tile",
-   "nom": "Dalles PVC emboîtables Lock-Tile (Color, Constat ESD, Pictotile)",
-   "reference": "Lock-Tile 50 x 50 cm env. 7 mm, Constat (conducteur), Pictotile (signalétique photoluminescente), Multi-Tile",
-   "statut": "ref",
-   "fav": false,
-   "tags": [
-    "dalle PVC",
-    "clipsable",
-    "industriel",
-    "ESD",
-    "rénovation"
-   ],
-   "liens": [
-    {
-     "type": "site",
-     "url": "https://www.batiweb.com/fabricant/lock-tile-france-802",
-     "titre": "Lock-Tile France (Batiweb)"
-    },
-    {
-     "type": "site",
-     "url": "https://www.batiproduits.com/fiche/produits/dalle-pvc-pour-sol-antistatique-et-conducteur-perm-p69092273.html",
-     "titre": "Lock-Tile Constat, antistatique et conducteur"
-    },
-    {
-     "type": "site",
-     "url": "https://www.batiproduits.com/fiche/produits/dalles-antiderapantes-pvc-a-assemblage-par-embo-p69092278.html",
-     "titre": "Lock-Tile / Pictotile (fiche)"
-    }
-   ],
-   "perf": "Env. 8 kg/m² ; Constat conforme EN 61340-5-1",
-   "projets": "",
-   "notes": "Queues d'aronde, pose libre sans préparation du support. Lock-Tile France, Bidart (64).",
-   "verifie": "2026-12-04",
-   "cree": "2026-12-04",
-   "maj": "2026-12-04"
   },
   {
    "id": "piemme-oria",
@@ -46195,6 +45789,1855 @@ window.TD_DONNEES = {
    "verifie": "",
    "cree": "2026-12-07",
    "maj": "2026-12-07"
+  },
+  {
+   "id": "3m-prestige-interieur",
+   "lot": "L13",
+   "sous": "Films pour vitrages (solaires, sécurité, décoratifs)",
+   "nom": "Films de protection solaire Prestige intérieur (PR 20 à PR 70), sans métal",
+   "fabricant": "3M",
+   "reference": "Prestige 20, 40, 50, 60, 70 (pose intérieure)",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "film solaire",
+    "vitrage",
+    "sans métal",
+    "rénovation",
+    "confort d'été"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.3mfrance.fr/3M/fr_FR/p/c/i/energie/conservation-de-l-energie",
+     "titre": "Films de protection solaire et d'isolation 3M (France)"
+    },
+    {
+     "type": "ft",
+     "url": "https://multimedia.3m.com/mws/media/448835O/produktinformation-sonnenschutzfolie-prestige-70.pdf",
+     "titre": "Bulletin produit Prestige 70 (Europe, déc. 2019, en allemand)"
+    },
+    {
+     "type": "ft",
+     "url": "https://multimedia.3m.com/mws/media/1704917O/prestige-series.pdf",
+     "titre": "Spécifications et fiches techniques de la série Prestige (3M, 2019, en anglais)"
+    },
+    {
+     "type": "fdes",
+     "url": "https://environdec.com/library/epd994",
+     "titre": "EPD Prestige 70, EN 15804+A2 (International EPD System ; validité indiquée jusqu'au 18/10/2026)"
+    },
+    {
+     "type": "cat",
+     "url": "https://multimedia.3m.com/mws/media/1699409O/brochure-commerciale-film-3m-prestige-de-protection-solaire.pdf",
+     "titre": "Brochure Films de protection solaire 3M Prestige (en français)"
+    },
+    {
+     "type": "cat",
+     "url": "https://multimedia.3m.com/mws/media/1579348O/brochure-sun-control-films.pdf",
+     "titre": "Brochure des films de protection solaire 3M, valeurs sur double vitrage clair 6 mm (en anglais)"
+    },
+    {
+     "type": "autre",
+     "url": "https://multimedia.3m.com/mws/media/1650286O/films-pour-vitrages-3m-garantie-premium-pour-transformateurs-agres.pdf",
+     "titre": "Garantie premium des films pour vitrages 3M posés par un applicateur agréé (durées par gamme ; édition suisse, montants en CHF)"
+    }
+   ],
+   "perf": "Film multicouche sans métal de 58 µm. Prestige 70 intérieur sur double vitrage clair 6 mm : TL 62 %, g 0,56 (brochure 3M). Faible réflexion, pas de perturbation des ondes.",
+   "projets": "",
+   "notes": "Garantie 3M de 15 ans en pose intérieure (bulletin de garantie premium). L'EPD environdec n'est pas une FDES INIES et sa date de validité est dépassée : vérifier une mise à jour. Pose par un applicateur agréé 3M, après contrôle du risque de casse thermique du vitrage existant (liste de contrôle 3M « Window Film Glass Checklist »). Adresses relevées le 07/12/2026 dans l'index de recherche, non ouvertes une à une. Bulletins produits européens en anglais (versions françaises non publiées pour cette gamme).",
+   "verifie": "",
+   "cree": "2026-12-07",
+   "maj": "2026-12-07"
+  },
+  {
+   "id": "3m-prestige-exterieur",
+   "lot": "L13",
+   "sous": "Films pour vitrages (solaires, sécurité, décoratifs)",
+   "nom": "Films de protection solaire Prestige Exterior (PR 20 X à PR 70 X), pose extérieure sans métal",
+   "fabricant": "3M",
+   "reference": "Prestige 20, 40, 50, 70 Exterior",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "film solaire",
+    "vitrage",
+    "sans métal",
+    "pose extérieure",
+    "rénovation",
+    "confort d'été"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.3mbelgique.be/3M/fr_BE/architectural-design-fr-be/produits",
+     "titre": "Films architecturaux 3M, dont Prestige Exterior (Belgique)"
+    },
+    {
+     "type": "ft",
+     "url": "https://multimedia.3m.com/mws/media/2579515O/3m-prestige-50-exterior-window-film.pdf",
+     "titre": "Bulletin produit Prestige 50 Exterior (Europe, mai 2025, en anglais)"
+    },
+    {
+     "type": "ft",
+     "url": "https://multimedia.3m.com/mws/media/1704918O/prestige-70x.pdf",
+     "titre": "Fiche technique Prestige 70 Exterior (3M, 2019, en anglais)"
+    },
+    {
+     "type": "ft",
+     "url": "https://multimedia.3m.com/mws/media/1704861O/exterior-pretige-series.pdf",
+     "titre": "Spécifications de la série Prestige Exterior (3M, en anglais)"
+    },
+    {
+     "type": "fdes",
+     "url": "https://environdec.com/library/epd993",
+     "titre": "EPD Prestige 40 Exterior, EN 15804+A2 (International EPD System)"
+    },
+    {
+     "type": "cat",
+     "url": "https://multimedia.3m.com/mws/media/1699409O/brochure-commerciale-film-3m-prestige-de-protection-solaire.pdf",
+     "titre": "Brochure Films de protection solaire 3M Prestige (en français)"
+    },
+    {
+     "type": "cat",
+     "url": "https://multimedia.3m.com/mws/media/1579348O/brochure-sun-control-films.pdf",
+     "titre": "Brochure des films de protection solaire 3M, valeurs sur double vitrage clair 6 mm (en anglais)"
+    },
+    {
+     "type": "autre",
+     "url": "https://multimedia.3m.com/mws/media/1650286O/films-pour-vitrages-3m-garantie-premium-pour-transformateurs-agres.pdf",
+     "titre": "Garantie premium des films pour vitrages 3M posés par un applicateur agréé (durées par gamme ; édition suisse, montants en CHF)"
+    }
+   ],
+   "perf": "Prestige 70 Exterior sur double vitrage clair 6 mm : TL 63 %, g 0,39, énergie solaire rejetée 61 % (brochure 3M). Joint de bord à prévoir si l'eau peut stagner en pied de film.",
+   "projets": "",
+   "notes": "Pose extérieure : arrête la chaleur avant le vitrage, utile quand l'intervention côté intérieur est impossible. Durée de garantie en pose extérieure à lire sur le bulletin de garantie. Validité de l'EPD à contrôler. Pose par un applicateur agréé 3M, après contrôle du risque de casse thermique du vitrage existant (liste de contrôle 3M « Window Film Glass Checklist »). Adresses relevées le 07/12/2026 dans l'index de recherche, non ouvertes une à une. Bulletins produits européens en anglais (versions françaises non publiées pour cette gamme).",
+   "verifie": "",
+   "cree": "2026-12-07",
+   "maj": "2026-12-07"
+  },
+  {
+   "id": "3m-night-vision",
+   "lot": "L13",
+   "sous": "Films pour vitrages (solaires, sécurité, décoratifs)",
+   "nom": "Films de protection solaire Night Vision (NV 15, 25, 35), faible réflexion intérieure",
+   "fabricant": "3M",
+   "reference": "Night Vision 15, 25, 35 (pose intérieure)",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "film solaire",
+    "anti-éblouissement",
+    "vitrage",
+    "intimité"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.3mfrance.fr/3M/fr_FR/p/c/i/energie/conservation-de-l-energie",
+     "titre": "Films de protection solaire et d'isolation 3M (France)"
+    },
+    {
+     "type": "ft",
+     "url": "https://multimedia.3m.com/mws/media/1645157O/3m-night-vision-25-solar-control-window-film.pdf",
+     "titre": "Bulletin produit Night Vision 25 (Europe, avril 2026, en anglais)"
+    },
+    {
+     "type": "ft",
+     "url": "https://multimedia.3m.com/mws/media/1645156O/3m-night-vision-35-solar-control-window-film.pdf",
+     "titre": "Bulletin produit Night Vision 35 (Europe, avril 2026, en anglais)"
+    },
+    {
+     "type": "cat",
+     "url": "https://multimedia.3m.com/mws/media/1157642O/3m-sun-control-window-film-night-vision-product-card.pdf",
+     "titre": "Fiche de présentation Night Vision avec tableau de performances (3M, en anglais)"
+    },
+    {
+     "type": "cat",
+     "url": "https://multimedia.3m.com/mws/media/1579348O/brochure-sun-control-films.pdf",
+     "titre": "Brochure des films de protection solaire 3M, valeurs sur double vitrage clair 6 mm (en anglais)"
+    },
+    {
+     "type": "autre",
+     "url": "https://multimedia.3m.com/mws/media/1650286O/films-pour-vitrages-3m-garantie-premium-pour-transformateurs-agres.pdf",
+     "titre": "Garantie premium des films pour vitrages 3M posés par un applicateur agréé (durées par gamme ; édition suisse, montants en CHF)"
+    }
+   ],
+   "perf": "Night Vision 25 sur double vitrage clair 6 mm : TL 22 %, g 0,49, énergie solaire rejetée 51 % (brochure 3M). Réflexion intérieure faible : vue conservée la nuit ; teintes sombres : intimité de jour.",
+   "projets": "",
+   "notes": "Garantie 3M de 12 ans en pose intérieure. Pose par un applicateur agréé 3M, après contrôle du risque de casse thermique du vitrage existant (liste de contrôle 3M « Window Film Glass Checklist »). Adresses relevées le 07/12/2026 dans l'index de recherche, non ouvertes une à une. Bulletins produits européens en anglais (versions françaises non publiées pour cette gamme).",
+   "verifie": "",
+   "cree": "2026-12-07",
+   "maj": "2026-12-07"
+  },
+  {
+   "id": "3m-neutral-silver",
+   "lot": "L13",
+   "sous": "Films pour vitrages (solaires, sécurité, décoratifs)",
+   "nom": "Films de protection solaire métallisés Neutral, Silver et Nickel (séries traditionnelles)",
+   "fabricant": "3M",
+   "reference": "Neutral 20, 35, 50, 70 ; Neutral 35 Exterior ; Silver 20 ; Silver 15 et 35 Exterior ; Nickel 50 ; Silver 15 Plastic (polycarbonate, PMMA)",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "film solaire",
+    "film réfléchissant",
+    "métallisé",
+    "vitrage"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.3mfrance.fr/3M/fr_FR/p/c/i/energie/conservation-de-l-energie",
+     "titre": "Films de protection solaire et d'isolation 3M (France)"
+    },
+    {
+     "type": "ft",
+     "url": "https://multimedia.3m.com/mws/media/1434513O/3m-silver-35-exterior-solar-control-window-film.pdf",
+     "titre": "Bulletin produit Silver 35 Exterior (Europe, avril 2026, en anglais)"
+    },
+    {
+     "type": "cat",
+     "url": "https://multimedia.3m.com/mws/media/1579348O/brochure-sun-control-films.pdf",
+     "titre": "Brochure des films de protection solaire 3M, valeurs sur double vitrage clair 6 mm (en anglais)"
+    },
+    {
+     "type": "cat",
+     "url": "https://multimedia.3m.com/mws/media/1989730O/window-film-tds-solar-property-summary.pdf",
+     "titre": "Récapitulatif des performances solaires des films 3M (2021, valeurs américaines, en anglais)"
+    },
+    {
+     "type": "autre",
+     "url": "https://multimedia.3m.com/mws/media/1650286O/films-pour-vitrages-3m-garantie-premium-pour-transformateurs-agres.pdf",
+     "titre": "Garantie premium des films pour vitrages 3M posés par un applicateur agréé (durées par gamme ; édition suisse, montants en CHF)"
+    }
+   ],
+   "perf": "Sur double vitrage clair 6 mm (brochure 3M) : Neutral 35 intérieur TL 32 %, g 0,51 ; Silver 35 Exterior TL 33 %, g 0,28 ; Silver 20 intérieur TL 15 %, g 0,33.",
+   "projets": "",
+   "notes": "Films métallisés à aspect réfléchissant en façade : faire valider l'aspect extérieur (PLU, ABF) et vérifier l'effet sur la réception radio et téléphonique. Garantie 3M de 10 ans en pose intérieure. Pose par un applicateur agréé 3M, après contrôle du risque de casse thermique du vitrage existant (liste de contrôle 3M « Window Film Glass Checklist »). Adresses relevées le 07/12/2026 dans l'index de recherche, non ouvertes une à une. Bulletins produits européens en anglais (versions françaises non publiées pour cette gamme).",
+   "verifie": "",
+   "cree": "2026-12-07",
+   "maj": "2026-12-07"
+  },
+  {
+   "id": "3m-thinsulate-cc75",
+   "lot": "L13",
+   "sous": "Films pour vitrages (solaires, sécurité, décoratifs)",
+   "nom": "Film isolant basse émissivité Thinsulate Climate Control 75 (CC75)",
+   "fabricant": "3M",
+   "reference": "Thinsulate CC75 (pose intérieure)",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "film isolant",
+    "basse émissivité",
+    "vitrage",
+    "rénovation énergétique",
+    "confort d'hiver"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.3mbelgique.be/3M/fr_BE/p/c/films/films-pour-fenetre/",
+     "titre": "Films pour vitrages 3M, dont films d'isolation (Belgique)"
+    },
+    {
+     "type": "ft",
+     "url": "https://multimedia.3m.com/mws/media/1435912O/product-bulletin-thinsulate-cc75-climate-control-window-film.pdf",
+     "titre": "Bulletin produit Thinsulate CC75 (Europe, avril 2020, en anglais)"
+    },
+    {
+     "type": "ft",
+     "url": "https://multimedia.3m.com/mws/media/1704952O/climate-control-75.pdf",
+     "titre": "Fiche technique Thinsulate Climate Control 75 (3M, 2019, en anglais)"
+    },
+    {
+     "type": "ft",
+     "url": "https://multimedia.3m.com/mws/media/1704950O/thinsulate-series.pdf",
+     "titre": "Spécifications de la série Thinsulate Climate Control (3M, en anglais)"
+    },
+    {
+     "type": "autre",
+     "url": "https://multimedia.3m.com/mws/media/1650286O/films-pour-vitrages-3m-garantie-premium-pour-transformateurs-agres.pdf",
+     "titre": "Garantie premium des films pour vitrages 3M posés par un applicateur agréé (durées par gamme ; édition suisse, montants en CHF)"
+    }
+   ],
+   "perf": "Émissivité 0,14 (fiche technique 3M). Film d'aspect neutre : réduit les déperditions par le vitrage en hiver et les apports solaires en été.",
+   "projets": "",
+   "notes": "Traces de doigts plus visibles que sur un film classique (bulletin produit). Gain sur le coefficient Uw à faire calculer selon le vitrage existant. Garantie 3M de 10 ans. Pose par un applicateur agréé 3M, après contrôle du risque de casse thermique du vitrage existant (liste de contrôle 3M « Window Film Glass Checklist »). Adresses relevées le 07/12/2026 dans l'index de recherche, non ouvertes une à une. Bulletins produits européens en anglais (versions françaises non publiées pour cette gamme).",
+   "verifie": "",
+   "cree": "2026-12-07",
+   "maj": "2026-12-07"
+  },
+  {
+   "id": "3m-all-seasons",
+   "lot": "L13",
+   "sous": "Films pour vitrages (solaires, sécurité, décoratifs)",
+   "nom": "Films de protection solaire basse émissivité All Seasons (Silver 20, Amber 35)",
+   "fabricant": "3M",
+   "reference": "All Seasons Silver 20, Amber 35 (pose intérieure)",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "film solaire",
+    "basse émissivité",
+    "vitrage",
+    "film réfléchissant"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.3mfrance.fr/3M/fr_FR/p/c/i/energie/conservation-de-l-energie",
+     "titre": "Films de protection solaire et d'isolation 3M (France)"
+    },
+    {
+     "type": "cat",
+     "url": "https://multimedia.3m.com/mws/media/1579343O/flyer-all-seasons-window-films-series.pdf",
+     "titre": "Fiche de présentation de la série All Seasons avec tableau de performances (3M)"
+    },
+    {
+     "type": "autre",
+     "url": "https://multimedia.3m.com/mws/media/1650286O/films-pour-vitrages-3m-garantie-premium-pour-transformateurs-agres.pdf",
+     "titre": "Garantie premium des films pour vitrages 3M posés par un applicateur agréé (durées par gamme ; édition suisse, montants en CHF)"
+    }
+   ],
+   "perf": "Film réfléchissant à faible émissivité : protection solaire en été et réduction des déperditions en hiver, surtout sur simple vitrage.",
+   "projets": "",
+   "notes": "Garantie 3M de 8 ans. Pose par un applicateur agréé 3M, après contrôle du risque de casse thermique du vitrage existant (liste de contrôle 3M « Window Film Glass Checklist »). Adresses relevées le 07/12/2026 dans l'index de recherche, non ouvertes une à une. Bulletins produits européens en anglais (versions françaises non publiées pour cette gamme).",
+   "verifie": "",
+   "cree": "2026-12-07",
+   "maj": "2026-12-07"
+  },
+  {
+   "id": "3m-scotchshield-ultra",
+   "lot": "L13",
+   "sous": "Films pour vitrages (solaires, sécurité, décoratifs)",
+   "nom": "Films de sécurité Scotchshield Ultra S600 et S800 (bris de glace, effraction, explosion)",
+   "fabricant": "3M",
+   "reference": "Scotchshield Ultra S600, Ultra S800 (pose intérieure)",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "film de sécurité",
+    "anti-effraction",
+    "bris de glace",
+    "vitrage",
+    "EN 356",
+    "EN 12600"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.3mfrance.fr/3M/fr_FR/films-pour-vitrages-fr/",
+     "titre": "Films pour vitrages 3M (France)"
+    },
+    {
+     "type": "ft",
+     "url": "https://multimedia.3m.com/mws/media/1511872O/product-bulletin-ultra-s800-window-film.pdf",
+     "titre": "Bulletin produit Ultra S800 (Europe, oct. 2021, en anglais)"
+    },
+    {
+     "type": "ft",
+     "url": "https://multimedia.3m.com/mws/media/1704958O/3m-scotchshield-safety-security-window-film-ultra-s800-technical-data-sheet.pdf",
+     "titre": "Fiche technique Ultra S800 (3M, rév. G, janv. 2025, en anglais)"
+    },
+    {
+     "type": "ft",
+     "url": "https://multimedia.3m.com/mws/media/1705626O/ultra-s600.pdf",
+     "titre": "Fiche technique Ultra S600 (3M, 2019, en anglais)"
+    },
+    {
+     "type": "ft",
+     "url": "https://multimedia.3m.com/mws/media/1704957O/saswf-s600.pdf",
+     "titre": "Spécifications Ultra S600 (3M, en anglais)"
+    },
+    {
+     "type": "cat",
+     "url": "https://multimedia.3m.com/mws/media/1870794O/3m-scotchshield-window-film-ultra-family-card.pdf",
+     "titre": "Fiche de présentation de la série Scotchshield Ultra (3M, en anglais)"
+    },
+    {
+     "type": "autre",
+     "url": "https://multimedia.3m.com/mws/media/1650286O/films-pour-vitrages-3m-garantie-premium-pour-transformateurs-agres.pdf",
+     "titre": "Garantie premium des films pour vitrages 3M posés par un applicateur agréé (durées par gamme ; édition suisse, montants en CHF)"
+    }
+   ],
+   "perf": "Ultra S800 : EN 12600 1B1 (verre 4 et 6 mm), EN 356 P1A (verre recuit 4 et 6 mm) et P2A (verre trempé 5 mm), TL 87 % sur verre clair 6 mm (bulletin produit 3M).",
+   "projets": "",
+   "notes": "Classements obtenus avec un vitrage donné et, selon l'essai, avec une fixation périmétrique du film (mastic 3M IPA ou profilé) : à préciser au CCTP. Le film n'est pas pare-balles et n'arrête pas une intrusion. Garantie 3M de 15 ans. Pose par un applicateur agréé 3M, après contrôle du risque de casse thermique du vitrage existant (liste de contrôle 3M « Window Film Glass Checklist »). Adresses relevées le 07/12/2026 dans l'index de recherche, non ouvertes une à une. Bulletins produits européens en anglais (versions françaises non publiées pour cette gamme).",
+   "verifie": "",
+   "cree": "2026-12-07",
+   "maj": "2026-12-07"
+  },
+  {
+   "id": "3m-scotchshield-ultra-prestige",
+   "lot": "L13",
+   "sous": "Films pour vitrages (solaires, sécurité, décoratifs)",
+   "nom": "Films de sécurité et de protection solaire Scotchshield Ultra Prestige, sans métal",
+   "fabricant": "3M",
+   "reference": "Scotchshield Ultra Prestige S70 et teintes de la série (pose intérieure)",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "film de sécurité",
+    "film solaire",
+    "bris de glace",
+    "vitrage",
+    "sans métal",
+    "EN 12600"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.3msuisse.ch/3M/fr_CH/p/c/films/i/design-et-construction",
+     "titre": "Films 3M design et construction, dont Scotchshield Ultra Prestige (Suisse)"
+    },
+    {
+     "type": "ft",
+     "url": "https://multimedia.3m.com/mws/media/1478597O/3m-ultra-prestige-70.pdf",
+     "titre": "Fiche technique Ultra Prestige S70 (Europe, sept. 2016, en anglais)"
+    },
+    {
+     "type": "cat",
+     "url": "https://multimedia.3m.com/mws/media/1173223O/3mtm-scotchshieldtm-window-film-ultra-prestige-family-card.pdf",
+     "titre": "Fiche de présentation de la série Ultra Prestige (3M, 2025, en anglais)"
+    },
+    {
+     "type": "cat",
+     "url": "https://multimedia.3m.com/mws/media/1989730O/window-film-tds-solar-property-summary.pdf",
+     "titre": "Récapitulatif des performances solaires des films 3M (2021, valeurs américaines, en anglais)"
+    },
+    {
+     "type": "autre",
+     "url": "https://multimedia.3m.com/mws/media/1650286O/films-pour-vitrages-3m-garantie-premium-pour-transformateurs-agres.pdf",
+     "titre": "Garantie premium des films pour vitrages 3M posés par un applicateur agréé (durées par gamme ; édition suisse, montants en CHF)"
+    }
+   ],
+   "perf": "Film de sécurité multicouche associé au film optique Prestige. Classé selon EN 12600 (fiche technique 3M). Ultra Prestige S70 : TL 68 % sur simple vitrage clair (récapitulatif 3M).",
+   "projets": "",
+   "notes": "Fiche technique européenne ancienne (2016) : demander la version à jour. Garantie 3M de 15 ans. Pose par un applicateur agréé 3M, après contrôle du risque de casse thermique du vitrage existant (liste de contrôle 3M « Window Film Glass Checklist »). Adresses relevées le 07/12/2026 dans l'index de recherche, non ouvertes une à une. Bulletins produits européens en anglais (versions françaises non publiées pour cette gamme).",
+   "verifie": "",
+   "cree": "2026-12-07",
+   "maj": "2026-12-07"
+  },
+  {
+   "id": "3m-scotchshield-ultra-night-vision",
+   "lot": "L13",
+   "sous": "Films pour vitrages (solaires, sécurité, décoratifs)",
+   "nom": "Film de sécurité et de protection solaire Scotchshield Ultra Night Vision S25",
+   "fabricant": "3M",
+   "reference": "Scotchshield Ultra Night Vision S25 (pose intérieure)",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "film de sécurité",
+    "film solaire",
+    "anti-éblouissement",
+    "vitrage"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.3mfrance.fr/3M/fr_FR/films-pour-vitrages-fr/",
+     "titre": "Films pour vitrages 3M (France)"
+    },
+    {
+     "type": "ft",
+     "url": "https://multimedia.3m.com/mws/media/1704953O/3m-scotchshield-safety-security-window-film-ultra-night-vision-s25-technical-data-sheet.pdf",
+     "titre": "Fiche technique Ultra Night Vision S25 (3M, rév. E, janv. 2025, en anglais)"
+    },
+    {
+     "type": "cat",
+     "url": "https://multimedia.3m.com/mws/media/1160051O/3m-tm-scotchshield-window-film-ultra-night-vision-product-card.pdf",
+     "titre": "Fiche de présentation Ultra Night Vision (3M, en anglais)"
+    },
+    {
+     "type": "cat",
+     "url": "https://multimedia.3m.com/mws/media/1989730O/window-film-tds-solar-property-summary.pdf",
+     "titre": "Récapitulatif des performances solaires des films 3M (2021, valeurs américaines, en anglais)"
+    },
+    {
+     "type": "autre",
+     "url": "https://multimedia.3m.com/mws/media/1650286O/films-pour-vitrages-3m-garantie-premium-pour-transformateurs-agres.pdf",
+     "titre": "Garantie premium des films pour vitrages 3M posés par un applicateur agréé (durées par gamme ; édition suisse, montants en CHF)"
+    }
+   ],
+   "perf": "Film de sécurité de 0,2 mm combiné au film solaire Night Vision ; TL 24 % sur simple vitrage clair (récapitulatif 3M).",
+   "projets": "",
+   "notes": "Garantie 3M de 12 ans. Pose par un applicateur agréé 3M, après contrôle du risque de casse thermique du vitrage existant (liste de contrôle 3M « Window Film Glass Checklist »). Adresses relevées le 07/12/2026 dans l'index de recherche, non ouvertes une à une. Bulletins produits européens en anglais (versions françaises non publiées pour cette gamme).",
+   "verifie": "",
+   "cree": "2026-12-07",
+   "maj": "2026-12-07"
+  },
+  {
+   "id": "3m-scotchshield-s2400",
+   "lot": "L13",
+   "sous": "Films pour vitrages (solaires, sécurité, décoratifs)",
+   "nom": "Film de sécurité renforcé Scotchshield S2400 (anti-effraction)",
+   "fabricant": "3M",
+   "reference": "Scotchshield Security S2400",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "film de sécurité",
+    "anti-effraction",
+    "bris de glace",
+    "vitrage",
+    "EN 356",
+    "EN 12600"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.3mfrance.fr/3M/fr_FR/films-pour-vitrages-fr/",
+     "titre": "Films pour vitrages 3M (France)"
+    },
+    {
+     "type": "ft",
+     "url": "https://multimedia.3m.com/mws/media/2565209O/3m-scotchshield-security-window-film-s2400.pdf",
+     "titre": "Bulletin produit Scotchshield S2400 (3M, en anglais)"
+    },
+    {
+     "type": "ft",
+     "url": "https://multimedia.3m.com/mws/media/2565208O/3m-scotchshield-security-window-film-s2400-technical-specifications.pdf",
+     "titre": "Spécifications techniques Scotchshield S2400 (rév. B, mai 2025, en anglais)"
+    }
+   ],
+   "perf": "EN 356 P3A (verre recuit 4 mm), P2A (verre recuit 6 mm et trempé 5 mm) ; EN 12600 1B1/1B1 ; 99 % des UV arrêtés (bulletin produit 3M).",
+   "projets": "",
+   "notes": "Gamme récente : disponibilité en France et garantie à confirmer auprès de 3M France. Pose par un applicateur agréé 3M, après contrôle du risque de casse thermique du vitrage existant (liste de contrôle 3M « Window Film Glass Checklist »). Adresses relevées le 07/12/2026 dans l'index de recherche, non ouvertes une à une. Bulletins produits européens en anglais (versions françaises non publiées pour cette gamme).",
+   "verifie": "",
+   "cree": "2026-12-07",
+   "maj": "2026-12-07"
+  },
+  {
+   "id": "3m-anti-graffiti-ag4",
+   "lot": "L13",
+   "sous": "Films pour vitrages (solaires, sécurité, décoratifs)",
+   "nom": "Film anti-graffiti pour vitrages AG4 (film de protection remplaçable)",
+   "fabricant": "3M",
+   "reference": "Anti Graffiti AG4",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "anti-graffiti",
+    "vitrage",
+    "protection",
+    "vandalisme"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.3mfrance.fr/3M/fr_FR/films-pour-vitrages-fr/",
+     "titre": "Films pour vitrages 3M (France)"
+    },
+    {
+     "type": "ft",
+     "url": "https://multimedia.3m.com/mws/media/1478552O/anti-graffiti-ag4.pdf",
+     "titre": "Fiche technique du film anti-graffiti AG4 pour vitrage (en français)"
+    }
+   ],
+   "perf": "Polyester transparent à surface résistante aux rayures et aux taches ; pose intérieure ou extérieure sur verre plat (fiche 3M).",
+   "projets": "",
+   "notes": "Film sacrificiel : prévoir son remplacement dans le contrat d'entretien (vitrines, abris, halls). Adresses relevées le 07/12/2026 dans l'index de recherche, non ouvertes une à une. Bulletins produits européens en anglais (versions françaises non publiées pour cette gamme).",
+   "verifie": "",
+   "cree": "2026-12-07",
+   "maj": "2026-12-07"
+  },
+  {
+   "id": "3m-daylight-redirecting",
+   "lot": "L13",
+   "sous": "Films pour vitrages (solaires, sécurité, décoratifs)",
+   "nom": "Film de redirection de la lumière naturelle Daylight Redirecting Film (DRF)",
+   "fabricant": "3M",
+   "reference": "Daylight Redirecting Film, pose intérieure en partie haute des baies",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "éclairage naturel",
+    "film prismatique",
+    "vitrage",
+    "confort visuel"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.3mfrance.fr/3M/fr_FR/p/c/i/energie/conservation-de-l-energie",
+     "titre": "Films de protection solaire et d'isolation 3M (France)"
+    },
+    {
+     "type": "cat",
+     "url": "https://multimedia.3m.com/mws/media/1209715O/3m-daylight-redirecting-film.pdf",
+     "titre": "Brochure Daylight Redirecting Film (3M, en anglais)"
+    },
+    {
+     "type": "autre",
+     "url": "https://multimedia.3m.com/mws/media/1650286O/films-pour-vitrages-3m-garantie-premium-pour-transformateurs-agres.pdf",
+     "titre": "Garantie premium des films pour vitrages 3M posés par un applicateur agréé (durées par gamme ; édition suisse, montants en CHF)"
+    }
+   ],
+   "perf": "Microprismes qui renvoient plus de 80 % de la lumière du jour vers le plafond ; film posé en imposte, au-dessus de la hauteur des yeux (brochure 3M).",
+   "projets": "",
+   "notes": "Utile pour les plateaux profonds ; à justifier par une étude d'éclairage naturel. Garantie 3M de 10 ans. Adresses relevées le 07/12/2026 dans l'index de recherche, non ouvertes une à une. Bulletins produits européens en anglais (versions françaises non publiées pour cette gamme).",
+   "verifie": "",
+   "cree": "2026-12-07",
+   "maj": "2026-12-07"
+  },
+  {
+   "id": "heinen-portes-coupe-feu",
+   "lot": "L08",
+   "sous": "Portes et cloisons acier",
+   "nom": "Blocs-portes acier coupe-feu Metal+ (EI1-30 à EI1-120)",
+   "fabricant": "Heinen Doors",
+   "reference": "Metal+ EI",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "porte acier",
+    "coupe-feu",
+    "EI30",
+    "EI60",
+    "EI120"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.heinen-doors.com/fr/produits/les-portes-coupe-feu-heinen/",
+     "titre": "Portes coupe-feu Heinen"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.heinen-doors.com/fr/?wpdmdl=6520",
+     "titre": "Fiche technique FTHE 0001 Metal+ EI1-30"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.heinen-doors.com/fr/?wpdmdl=6546",
+     "titre": "Fiche technique FTHE 0007 Metal+ EI1-120"
+    },
+    {
+     "type": "autre",
+     "url": "https://www.heinen-doors.com/fr/?wpdmdl=2759",
+     "titre": "Cahier des charges SPHE 0000 portes battantes huisserie scellée"
+    }
+   ],
+   "perf": "",
+   "projets": "",
+   "notes": "Portes extérieures piétonnes marquées CE selon EN 16034 et EN 14351-1.",
+   "verifie": "",
+   "cree": "2026-12-08",
+   "maj": "2026-12-08"
+  },
+  {
+   "id": "heinen-portes-anti-effraction",
+   "lot": "L08",
+   "sous": "Portes et cloisons acier",
+   "nom": "Blocs-portes acier anti-effraction Metal+ (CR2 à CR6)",
+   "fabricant": "Heinen Doors",
+   "reference": "Metal+ CR",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "porte acier",
+    "anti-effraction",
+    "CR3",
+    "sûreté"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.heinen-doors.com/fr/produits/portes-anti-effraction/",
+     "titre": "Portes anti-effraction Heinen"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.heinen-doors.com/fr/?wpdmdl=10126",
+     "titre": "Fiche technique FTHE 0020 Metal+ CR2"
+    }
+   ],
+   "perf": "",
+   "projets": "",
+   "notes": "Essais EN 1627 à 1630. Habillage possible sans perte de performance.",
+   "verifie": "",
+   "cree": "2026-12-08",
+   "maj": "2026-12-08"
+  },
+  {
+   "id": "heinen-portes-acoustiques",
+   "lot": "L08",
+   "sous": "Portes et cloisons acier",
+   "nom": "Blocs-portes acier acoustiques Metal+",
+   "fabricant": "Heinen Doors",
+   "reference": "Metal+ acoustique",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "porte acier",
+    "acoustique"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.heinen-doors.com/fr/produits/portes-acoustiques/",
+     "titre": "Portes acoustiques Heinen"
+    }
+   ],
+   "perf": "",
+   "projets": "",
+   "notes": "",
+   "verifie": "",
+   "cree": "2026-12-08",
+   "maj": "2026-12-08"
+  },
+  {
+   "id": "heinen-portes-pare-balles",
+   "lot": "L08",
+   "sous": "Portes et cloisons acier",
+   "nom": "Blocs-portes acier pare-balles et anti-explosion",
+   "fabricant": "Heinen Doors",
+   "reference": "Metal+ FB",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "porte acier",
+    "pare-balles",
+    "anti-explosion",
+    "sûreté"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.heinen-doors.com/fr/produits/portes-pare-balles/",
+     "titre": "Portes pare-balles Heinen"
+    },
+    {
+     "type": "site",
+     "url": "https://www.heinen-doors.com/fr/performances/anti-explosion/",
+     "titre": "Performance anti-explosion"
+    }
+   ],
+   "perf": "",
+   "projets": "",
+   "notes": "",
+   "verifie": "",
+   "cree": "2026-12-08",
+   "maj": "2026-12-08"
+  },
+  {
+   "id": "heinen-portes-xxl-va-et-vient",
+   "lot": "L08",
+   "sous": "Portes et cloisons acier",
+   "nom": "Portes battantes XXL et portes va-et-vient acier",
+   "fabricant": "Heinen Doors",
+   "reference": "XXL, va-et-vient",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "porte acier",
+    "grande dimension",
+    "va-et-vient"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.heinen-doors.com/fr/produits/porte-battante-xxl/",
+     "titre": "Portes battantes XXL"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.heinen-doors.com/fr/?wpdmdl=27866",
+     "titre": "Fiche technique FTHE 0300 porte va-et-vient"
+    },
+    {
+     "type": "autre",
+     "url": "https://www.heinen-doors.com/fr/?wpdmdl=2760",
+     "titre": "Cahier des charges SPHE 0300 portes va-et-vient"
+    }
+   ],
+   "perf": "",
+   "projets": "",
+   "notes": "",
+   "verifie": "",
+   "cree": "2026-12-08",
+   "maj": "2026-12-08"
+  },
+  {
+   "id": "heinen-chassis-vitres",
+   "lot": "L08",
+   "sous": "Portes et cloisons acier",
+   "nom": "Châssis et ensembles vitrés acier",
+   "fabricant": "Heinen Doors",
+   "reference": "Châssis vitrés",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "châssis vitré",
+    "acier",
+    "coupe-feu"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.heinen-doors.com/fr/produits/chassis-et-ensemble-vitre/",
+     "titre": "Châssis et ensembles vitrés"
+    }
+   ],
+   "perf": "",
+   "projets": "",
+   "notes": "",
+   "verifie": "",
+   "cree": "2026-12-08",
+   "maj": "2026-12-08"
+  },
+  {
+   "id": "heinen-documentation",
+   "lot": "L08",
+   "sous": "Portes et cloisons acier",
+   "nom": "Documentation Heinen Doors : catalogue, fiches techniques, cahiers des charges, manuels de pose, certificats CE",
+   "fabricant": "Heinen Doors",
+   "reference": "Catalogue DOHE CAT",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "documentation",
+    "porte acier"
+   ],
+   "liens": [
+    {
+     "type": "cat",
+     "url": "https://www.heinen-doors.com/fr/?wpdmdl=38130",
+     "titre": "Catalogue Heinen Doors (DOHE CAT)"
+    },
+    {
+     "type": "site",
+     "url": "https://www.heinen-doors.com/fr/telechargements-heinen/",
+     "titre": "Téléchargements (fiches FTHE, cahiers des charges SPHE, manuels MPHE)"
+    },
+    {
+     "type": "pose",
+     "url": "https://www.heinen-doors.com/fr/?wpdmdl=11769",
+     "titre": "Manuel de pose MPHE 0000, pose scellée"
+    }
+   ],
+   "perf": "",
+   "projets": "",
+   "notes": "Plans DRHE réservés à l'espace pro.",
+   "verifie": "",
+   "cree": "2026-12-08",
+   "maj": "2026-12-08"
+  },
+  {
+   "id": "coferming-cofrastyl-bso",
+   "lot": "L07",
+   "sous": "Occultations",
+   "nom": "Coffre bois Cofrastyl avec brise-soleil orientable intégré",
+   "fabricant": "Coferming",
+   "reference": "Cofrastyl BSO intégré",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "coffre bois",
+    "BSO",
+    "bloc-baie",
+    "isolation intérieure"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.coferming.fr/",
+     "titre": "Coferming"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.calameo.com/read/00544103846417f9982cf",
+     "titre": "Brochure Cofrastyl BSO intégré"
+    }
+   ],
+   "perf": "",
+   "projets": "",
+   "notes": "Coffres bois sur mesure fabriqués en Vendée, bois certifié PEFC.",
+   "verifie": "",
+   "cree": "2026-12-08",
+   "maj": "2026-12-08"
+  },
+  {
+   "id": "coferming-cofrastyl-zip",
+   "lot": "L07",
+   "sous": "Occultations",
+   "nom": "Coffre bois Cofrastyl avec store toile zip intégré",
+   "fabricant": "Coferming",
+   "reference": "Cofrastyl store zip intégré",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "coffre bois",
+    "store zip",
+    "screen",
+    "bloc-baie"
+   ],
+   "liens": [
+    {
+     "type": "cat",
+     "url": "https://www.calameo.com/read/00544103838557df1c59a",
+     "titre": "Brochure Cofrastyl store toile zip intégré"
+    }
+   ],
+   "perf": "",
+   "projets": "",
+   "notes": "",
+   "verifie": "",
+   "cree": "2026-12-08",
+   "maj": "2026-12-08"
+  },
+  {
+   "id": "coferming-bloc-baie-green-fit",
+   "lot": "L07",
+   "sous": "Occultations",
+   "nom": "Bloc-baie bois Green Fit avec coffre et volet roulant",
+   "fabricant": "Coferming",
+   "reference": "Bloc baie Green Fit",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "bloc-baie",
+    "coffre bois",
+    "volet roulant"
+   ],
+   "liens": [
+    {
+     "type": "cat",
+     "url": "https://www.calameo.com/read/005441038b92934b2ad28",
+     "titre": "Brochure Bloc baie Green Fit"
+    }
+   ],
+   "perf": "",
+   "projets": "",
+   "notes": "Autres gammes citées par la presse : Kuadri, Cofrastyl Menuisé, Aluré, Intex (pas de page sur le site, en construction).",
+   "verifie": "",
+   "cree": "2026-12-08",
+   "maj": "2026-12-08"
+  },
+  {
+   "id": "hunterdouglas-luxalon-plafonds-interieurs",
+   "lot": "L09",
+   "sous": "Plafonds",
+   "nom": "Plafonds métalliques Luxalon (lames, panneaux larges, cellules, métal déployé, baffles)",
+   "fabricant": "Hunter Douglas",
+   "reference": "Luxalon",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "plafond métallique",
+    "aluminium",
+    "acoustique"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.hunterdouglasarchitectural.eu/fr-fr/plafonds-fr-2/plafonds-metalliques-interieur/",
+     "titre": "Plafonds métalliques intérieurs Luxalon"
+    },
+    {
+     "type": "site",
+     "url": "https://www.hunterdouglasarchitectural.eu/fr-fr/downloads/",
+     "titre": "Téléchargements Hunter Douglas Architectural"
+    }
+   ],
+   "perf": "",
+   "projets": "",
+   "notes": "",
+   "verifie": "",
+   "cree": "2026-12-08",
+   "maj": "2026-12-08"
+  },
+  {
+   "id": "hunterdouglas-heartfelt",
+   "lot": "L09",
+   "sous": "Panneaux et baffles acoustiques",
+   "nom": "Plafonds et murs acoustiques en feutre HeartFelt (Linear, Baffle, Origami, Multipanel)",
+   "fabricant": "Hunter Douglas",
+   "reference": "HeartFelt",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "feutre",
+    "acoustique",
+    "baffle",
+    "plafond"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.hunterdouglasarchitectural.eu/fr-fr/plafonds-fr-2/plafonds-feutre-interieur/",
+     "titre": "Plafonds en feutre HeartFelt"
+    },
+    {
+     "type": "site",
+     "url": "https://www.hunterdouglasarchitectural.eu/fr-fr/murs/murs-en-feutre/",
+     "titre": "Murs en feutre"
+    }
+   ],
+   "perf": "",
+   "projets": "",
+   "notes": "Feutre PES thermoformé, réaction au feu B-s1,d0.",
+   "verifie": "",
+   "cree": "2026-12-08",
+   "maj": "2026-12-08"
+  },
+  {
+   "id": "hunterdouglas-derako-bois",
+   "lot": "L09",
+   "sous": "Plafonds",
+   "nom": "Plafonds et murs en bois Derako (lames massives, plaquées, grilles)",
+   "fabricant": "Hunter Douglas",
+   "reference": "Derako",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "plafond bois",
+    "acoustique",
+    "habillage mural"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.hunterdouglasarchitectural.eu/fr-fr/plafonds-fr-2/plafonds-interieurs-en-bois/",
+     "titre": "Plafonds intérieurs en bois"
+    },
+    {
+     "type": "site",
+     "url": "https://www.hunterdouglasarchitectural.eu/fr-fr/murs/murs-en-bois/",
+     "titre": "Murs en bois"
+    }
+   ],
+   "perf": "",
+   "projets": "",
+   "notes": "",
+   "verifie": "",
+   "cree": "2026-12-08",
+   "maj": "2026-12-08"
+  },
+  {
+   "id": "hunterdouglas-plafonds-exterieurs",
+   "lot": "L06",
+   "sous": "Bardages",
+   "nom": "Plafonds extérieurs métal et bois (sous-faces, auvents, passages couverts)",
+   "fabricant": "Hunter Douglas",
+   "reference": "Luxalon extérieur, Derako extérieur",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "sous-face",
+    "plafond extérieur",
+    "auvent"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.hunterdouglasarchitectural.eu/fr-fr/plafonds-fr-2/plafonds-metalliques-exterieur-fr/",
+     "titre": "Plafonds métalliques extérieurs"
+    },
+    {
+     "type": "site",
+     "url": "https://www.hunterdouglasarchitectural.eu/fr-fr/plafonds-fr-2/plafonds-bois-exterieur/",
+     "titre": "Plafonds bois extérieurs"
+    }
+   ],
+   "perf": "",
+   "projets": "",
+   "notes": "",
+   "verifie": "",
+   "cree": "2026-12-08",
+   "maj": "2026-12-08"
+  },
+  {
+   "id": "hunterdouglas-facades",
+   "lot": "L06",
+   "sous": "Bardages",
+   "nom": "Bardages et façades métalliques Luxalon",
+   "fabricant": "Hunter Douglas",
+   "reference": "Luxalon façades",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "bardage",
+    "façade",
+    "aluminium"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.hunterdouglasarchitectural.eu/fr-fr/facades-fr/",
+     "titre": "Façades Hunter Douglas Architectural"
+    }
+   ],
+   "perf": "",
+   "projets": "",
+   "notes": "",
+   "verifie": "",
+   "cree": "2026-12-08",
+   "maj": "2026-12-08"
+  },
+  {
+   "id": "hunterdouglas-brise-soleil",
+   "lot": "L07",
+   "sous": "Occultations",
+   "nom": "Brise-soleil extérieurs Luxalon SunLouvre (70S, 132S, 84R)",
+   "fabricant": "Hunter Douglas",
+   "reference": "SunLouvre",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "brise-soleil",
+    "protection solaire",
+    "façade"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.hunterdouglasarchitectural.eu/fr-fr/brise-soleil-exterieur/",
+     "titre": "Brise-soleil extérieurs"
+    },
+    {
+     "type": "site",
+     "url": "https://www.hunterdouglasarchitectural.eu/en-eu/exterior-sun-control/luxalon-70s-132s-sunlouvre/",
+     "titre": "Luxalon 70S / 132S SunLouvre (en anglais)"
+    }
+   ],
+   "perf": "",
+   "projets": "",
+   "notes": "Le site indique que ces produits ne sont pas disponibles dans tous les pays : vérifier la disponibilité en France.",
+   "verifie": "",
+   "cree": "2026-12-08",
+   "maj": "2026-12-08"
+  },
+  {
+   "id": "hormann-portes-industrielles",
+   "lot": "L08",
+   "sous": "Portes et cloisons acier",
+   "nom": "Portes industrielles Hörmann (sectionnelles, rapides, rideaux, coulissantes coupe-feu)",
+   "fabricant": "Hörmann",
+   "reference": "Portes industrielles",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "porte sectionnelle",
+    "porte rapide",
+    "porte industrielle"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.hormann.fr/industrie-logistique-tertiaire-commerce/portes-industrielles/",
+     "titre": "Portes industrielles"
+    },
+    {
+     "type": "site",
+     "url": "https://www.hormann.fr/industrie-logistique-tertiaire-commerce/equipements-de-quai/",
+     "titre": "Équipements de quai"
+    }
+   ],
+   "perf": "",
+   "projets": "",
+   "notes": "",
+   "verifie": "",
+   "cree": "2026-12-08",
+   "maj": "2026-12-08"
+  },
+  {
+   "id": "hormann-portes-garage",
+   "lot": "L08",
+   "sous": "Portes et cloisons acier",
+   "nom": "Portes de garage et motorisations Hörmann (individuel et collectif)",
+   "fabricant": "Hörmann",
+   "reference": "Portes de garage",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "porte de garage",
+    "porte sectionnelle",
+    "motorisation",
+    "parking"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.hormann.fr/habitat-maitre-doeuvre-marche-residentiel/portes-de-garage/",
+     "titre": "Portes de garage"
+    },
+    {
+     "type": "site",
+     "url": "https://www.hormann.fr/habitat-maitre-doeuvre-marche-residentiel/motorisations/",
+     "titre": "Motorisations"
+    }
+   ],
+   "perf": "",
+   "projets": "",
+   "notes": "",
+   "verifie": "",
+   "cree": "2026-12-08",
+   "maj": "2026-12-08"
+  },
+  {
+   "id": "hormann-portes-entree",
+   "lot": "L07",
+   "sous": "Portes et coulissants aluminium",
+   "nom": "Portes d'entrée acier et aluminium Hörmann",
+   "fabricant": "Hörmann",
+   "reference": "Portes d'entrée",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "porte d'entrée",
+    "acier",
+    "aluminium"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.hormann.fr/habitat-maitre-doeuvre-marche-residentiel/portes/",
+     "titre": "Portes d'entrée et d'intérieur"
+    }
+   ],
+   "perf": "",
+   "projets": "",
+   "notes": "",
+   "verifie": "",
+   "cree": "2026-12-08",
+   "maj": "2026-12-08"
+  },
+  {
+   "id": "hormann-portails",
+   "lot": "L08",
+   "sous": "Grilles, clôtures, portails",
+   "nom": "Portails, clôtures et brise-vue Hörmann",
+   "fabricant": "Hörmann",
+   "reference": "Portails",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "portail",
+    "clôture",
+    "brise-vue"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.hormann.fr/habitat-maitre-doeuvre-marche-residentiel/portails-clotures-et-protection-pare-vue/",
+     "titre": "Portails, clôtures et brise-vue"
+    }
+   ],
+   "perf": "",
+   "projets": "",
+   "notes": "",
+   "verifie": "",
+   "cree": "2026-12-08",
+   "maj": "2026-12-08"
+  },
+  {
+   "id": "huet-portes-palieres",
+   "lot": "L10",
+   "sous": "Portes intérieures",
+   "nom": "Blocs-portes palières Huet (acoustiques, anti-effraction, coupe-feu)",
+   "fabricant": "Huet",
+   "reference": "Portes palières",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "porte palière",
+    "bloc-porte",
+    "logement collectif"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.huet.fr/les-produits/les-produits-portes/portes-palieres",
+     "titre": "Portes palières"
+    }
+   ],
+   "perf": "",
+   "projets": "",
+   "notes": "",
+   "verifie": "",
+   "cree": "2026-12-08",
+   "maj": "2026-12-08"
+  },
+  {
+   "id": "huet-portes-communication",
+   "lot": "L10",
+   "sous": "Portes intérieures",
+   "nom": "Blocs-portes de communication Huet",
+   "fabricant": "Huet",
+   "reference": "Portes de communication",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "bloc-porte",
+    "porte intérieure"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.huet.fr/les-produits/les-produits-portes/portes-de-communication",
+     "titre": "Portes de communication"
+    },
+    {
+     "type": "site",
+     "url": "https://www.huet.fr/les-produits/les-produits-portes/huisseries",
+     "titre": "Huisseries"
+    }
+   ],
+   "perf": "",
+   "projets": "",
+   "notes": "",
+   "verifie": "",
+   "cree": "2026-12-08",
+   "maj": "2026-12-08"
+  },
+  {
+   "id": "huet-portes-entree",
+   "lot": "L07",
+   "sous": "",
+   "nom": "Portes d'entrée Huet",
+   "fabricant": "Huet",
+   "reference": "Portes d'entrée",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "porte d'entrée"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.huet.fr/les-produits/les-produits-portes/portes-d-entree",
+     "titre": "Portes d'entrée"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.huet.fr/catalogue/catalogue-portes-entree",
+     "titre": "Catalogue portes d'entrée"
+    }
+   ],
+   "perf": "",
+   "projets": "",
+   "notes": "",
+   "verifie": "",
+   "cree": "2026-12-08",
+   "maj": "2026-12-08"
+  },
+  {
+   "id": "huet-fenetres",
+   "lot": "L07",
+   "sous": "Aluminium",
+   "nom": "Fenêtres aluminium Stylium et Sensalium, PVC Zendow (Huet)",
+   "fabricant": "Huet",
+   "reference": "Stylium, Sensalium, Zendow",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "fenêtre",
+    "aluminium",
+    "PVC"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.huet.fr/les-produits/les-produits-fenetres/menuiseries-aluminium",
+     "titre": "Stylium aluminium"
+    },
+    {
+     "type": "site",
+     "url": "https://www.huet.fr/les-produits/les-produits-fenetres/menuiseries-aluminium-2",
+     "titre": "Sensalium aluminium"
+    },
+    {
+     "type": "site",
+     "url": "https://www.huet.fr/les-produits/les-produits-fenetres/menuiseries-pvc",
+     "titre": "Zendow PVC"
+    }
+   ],
+   "perf": "",
+   "projets": "",
+   "notes": "",
+   "verifie": "",
+   "cree": "2026-12-08",
+   "maj": "2026-12-08"
+  },
+  {
+   "id": "dalsouple-dalles-caoutchouc",
+   "lot": "L12",
+   "sous": "Sols caoutchouc",
+   "fabricant": "Dalsouple",
+   "nom": "Dalles et plaques caoutchouc Dalsouple (Uni lisse, Reliefs, Micro-reliefs)",
+   "reference": "Uni (2, 2,5 et 3 mm), Reliefs (17 modèles : Alpha, Delta, Marina, Omega, Hêta…, 2,5 ou 3,5 mm), Micro-reliefs (6 modèles)",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "caoutchouc",
+    "dalle",
+    "relief",
+    "antidérapant",
+    "fabriqué en France"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.batiproduits.com/fiche/produits/dalles-ou-plaques-lisses-dans-un-nombre-infini-de-p68921413.html",
+     "titre": "Uni, dalles ou plaques lisses (fiche)"
+    },
+    {
+     "type": "site",
+     "url": "https://www.batiproduits.com/fiche/produits/dalles-a-relief-en-17-modeles-p68921433.html",
+     "titre": "Reliefs, 17 modèles (fiche)"
+    },
+    {
+     "type": "site",
+     "url": "https://www.batiproduits.com/fiche/produits/plaques-caoutchouc-en-six-modeles-micro-relief-p68921423.html",
+     "titre": "Micro-reliefs, 6 modèles (fiche)"
+    },
+    {
+     "type": "cat",
+     "url": "https://pdf.archiexpo.com/pdf/dalsouple/unismooth/89958-437668.html",
+     "titre": "Catalogues Dalsouple (Uni, Reliefs, Micro-reliefs, Dallastic, nuancier)"
+    }
+   ],
+   "perf": "Caoutchouc synthétique renforcé de silice, teinté dans la masse, traité anti-UV",
+   "projets": "",
+   "notes": "Fabricant français (Bouchemaine, 49). 80 teintes standard, teintes Pantone sur commande. Le classement feu cité sur Batiproduits (M2, PV LNE ancien) est à faire actualiser en euroclasse (Bfl-s1 attendu en ERP) avant prescription.",
+   "verifie": "2026-12-04",
+   "cree": "2026-12-04",
+   "maj": "2026-12-04"
+  },
+  {
+   "id": "dalsouple-dalsport",
+   "lot": "L12",
+   "sous": "Sols caoutchouc",
+   "fabricant": "Dalsouple",
+   "nom": "Dalles caoutchouc à embrèvement Dalsouple Dalsport (salles de sport)",
+   "reference": "Dalsport 60 x 60 cm, 7 ou 10 mm, lisse ou granité",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "caoutchouc",
+    "sport",
+    "dalle",
+    "embrèvement"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.batiproduits.com/fiche/produits/dalles-a-embrevement-dalsport-p68921448.html",
+     "titre": "Dalsport (fiche)"
+    }
+   ],
+   "perf": "Garantie 10 ans",
+   "projets": "",
+   "notes": "",
+   "verifie": "2026-12-04",
+   "cree": "2026-12-04",
+   "maj": "2026-12-04"
+  },
+  {
+   "id": "dalsouple-pmr",
+   "lot": "L12",
+   "sous": "Sols caoutchouc",
+   "fabricant": "Dalsouple",
+   "nom": "Dalles caoutchouc d'accessibilité Dalsouple (Euprosodos rampes, Praxis pastillée, Agora éveil de vigilance)",
+   "reference": "Euprosodos, Praxis, Agora",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "caoutchouc",
+    "PMR",
+    "podotactile",
+    "rampe",
+    "extérieur"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.batiproduits.com/fiche/produits/dalles-caoutchouc-pour-rampes-handicapees-eupro-p68921468.html",
+     "titre": "Euprosodos, rampes (fiche)"
+    },
+    {
+     "type": "site",
+     "url": "https://www.batiproduits.com/fiche/produits/dalle-caoutchouc-a-surface-pastillee-praxis-p68921453.html",
+     "titre": "Praxis, surface pastillée (fiche)"
+    },
+    {
+     "type": "site",
+     "url": "https://www.batiproduits.com/fiche/produits/dalle-caoutchouc-pour-prevention-des-obstacles-p68921458.html",
+     "titre": "Agora, prévention des obstacles (fiche)"
+    }
+   ],
+   "perf": "",
+   "projets": "",
+   "notes": "Pose collée, intérieur ou extérieur. Pour les bandes d'éveil de vigilance, vérifier la conformité à la NF P98-351 sur la fiche du modèle retenu.",
+   "verifie": "2026-12-04",
+   "cree": "2026-12-04",
+   "maj": "2026-12-04"
+  },
+  {
+   "id": "gerflor-mipolam",
+   "lot": "L12",
+   "sous": "Sols PVC",
+   "fabricant": "Gerflor",
+   "nom": "Sols PVC homogènes Gerflor Mipolam (Affinity, Accord, Elegance, Symbioz, Biocontrol, EL conducteurs)",
+   "reference": "Mipolam Affinity, Accord, Elegance, Cosmo, Troplan, Symbioz, Biocontrol Performance, Technic EL5, Accord EL7",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "sol PVC",
+    "homogène",
+    "santé",
+    "enseignement",
+    "Mipolam",
+    "conducteur"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.gerflor.fr/produits/mipolam-affinity-4426-baltic-86804426",
+     "titre": "Mipolam Affinity (exemple de coloris, documents techniques)"
+    },
+    {
+     "type": "site",
+     "url": "https://www.batiproduits.com/fiche/produits/revetements-de-sol-en-pvc-homogene-mipolam-p68904183.html",
+     "titre": "Gamme Mipolam (UPEC, fiche)"
+    },
+    {
+     "type": "site",
+     "url": "https://www.batiproduits.com/fiche/produits/revetement-de-sol-pvc-avec-plastifiant-vegetal-p68903913.html",
+     "titre": "Mipolam Symbioz, plastifiant végétal"
+    },
+    {
+     "type": "site",
+     "url": "https://www.batiproduits.com/fiche/produits/revetements-de-sol-en-pvc-homogene-conducteur-ou-p68904178.html",
+     "titre": "Mipolam EL, conducteurs et dissipateurs"
+    },
+    {
+     "type": "site",
+     "url": "https://www.batiproduits.com/fiche/produits/sol-pvc-hautes-performances-pour-salles-propres-p166986005.html",
+     "titre": "Mipolam Biocontrol Performance, salles propres"
+    }
+   ],
+   "perf": "Affinity : 2 mm, groupe T, Bfl-s1, R9 (R10 disponible), classes 23/34/43, ΔLw 5 dB ; UPEC U4P3E2/3C2",
+   "projets": "",
+   "notes": "Marque historique de Gerflor (premier sol vinylique homogène). Traitement Evercare, sans métallisation. Rouleaux de 2 m, dalles sur quantité.",
+   "verifie": "2026-12-04",
+   "cree": "2026-12-04",
+   "maj": "2026-12-04"
+  },
+  {
+   "id": "gerflor-gti-max",
+   "lot": "L12",
+   "sous": "Sols PVC",
+   "fabricant": "Gerflor",
+   "nom": "Dalles PVC plombantes Gerflor GTI Max (Connect à queues d'aronde, Cleantech soudées)",
+   "reference": "GTI Max Connect, GTI Max Cleantech",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "dalle PVC",
+    "plombante",
+    "industriel",
+    "fort trafic",
+    "rénovation en site occupé",
+    "amiante"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.gerflor.fr/produits/gti-max-connect",
+     "titre": "GTI Max Connect"
+    },
+    {
+     "type": "site",
+     "url": "https://www.gerflor.fr/produits/gti-max-cleantech",
+     "titre": "GTI Max Cleantech"
+    },
+    {
+     "type": "site",
+     "url": "https://www.batiproduits.com/fiche/produits/dalle-vinyle-amovible-resistant-au-trafic-intense-p134965915.html",
+     "titre": "GTI Max (fiche, brochure, avis technique)"
+    }
+   ],
+   "perf": "6 mm, groupe T, Bfl-s1, R10, UPEC U4P4S E2C2",
+   "projets": "",
+   "notes": "Pose libre sans colle sur supports existants, y compris amiantés ou humides. Avis technique cité par Batiproduits : 12/14-1673, validité à contrôler sur evaluation.cstb.fr. Voir aussi la GTI EL5 citée au CCTP CTN.",
+   "verifie": "2026-12-04",
+   "cree": "2026-12-04",
+   "maj": "2026-12-04"
+  },
+  {
+   "id": "gerflor-tarasafe",
+   "lot": "L12",
+   "sous": "Sols PVC",
+   "fabricant": "Gerflor",
+   "nom": "Sols PVC de sécurité Gerflor Tarasafe (Standard, Plus spécial cuisines)",
+   "reference": "Tarasafe Standard, Tarasafe Plus",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "sol PVC",
+    "antidérapant",
+    "R10",
+    "cuisine",
+    "douche"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.gerflor.fr/zones/cuisine-collective.html",
+     "titre": "Tarasafe Plus, cuisines collectives (sous avis technique)"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.gerflor.co.uk/media/tarasafe-standard-carte-uk.pdf",
+     "titre": "Tarasafe Standard, carte coloris (édition UK)"
+    }
+   ],
+   "perf": "R10, Bfl-s1, UPEC U4P3E2/3C2, classes 34/43 ; Plus : 2,5 mm sur envers textile",
+   "projets": "",
+   "notes": "Particules antidérapantes dans la masse, sans carborundum. Complète la fiche Taralay (Taralay Sécurité Compact).",
+   "verifie": "2026-12-04",
+   "cree": "2026-12-04",
+   "maj": "2026-12-04"
+  },
+  {
+   "id": "gerflor-gerflex",
+   "lot": "L12",
+   "sous": "Sols PVC",
+   "fabricant": "Gerflor",
+   "nom": "Dalles PVC auto-adhésives Gerflor Gerflex (marque historique)",
+   "reference": "Gerflex",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "dalle PVC",
+    "auto-adhésif",
+    "Gerflex",
+    "résidentiel"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.batiproduits.com/fiche/fabricant/gerflor-60253/offre-ct13818.html",
+     "titre": "Gerflor, historique des marques (Mipolam, Taraflex, Gerflex)"
+    }
+   ],
+   "perf": "",
+   "projets": "",
+   "notes": "Dalles auto-adhésives lancées par Gerflor en 1985 sous la marque Gerflex. Les dalles auto-adhésives actuelles de Gerflor sont diffusées en négoce grand public sous d'autres noms : vérifier la gamme en vigueur avant prescription (usage résidentiel, U2S).",
+   "verifie": "2026-12-04",
+   "cree": "2026-12-04",
+   "maj": "2026-12-04"
+  },
+  {
+   "id": "wattelez-sols-amortissants",
+   "lot": "L12",
+   "sous": "Sols caoutchouc",
+   "fabricant": "Wattelez",
+   "nom": "Sols amortissants Wattelez pour aires de jeux (dalles Dallochut et Garochut, sol coulé Garochut)",
+   "reference": "Dallochut 500 x 500 mm (30, 40, 70 mm), Garochut 250 x 250 x 40 mm à cavaliers, Garochut coulé",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "caoutchouc recyclé",
+    "aire de jeux",
+    "amortissant",
+    "HIC",
+    "extérieur"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://wattelez.com/categorie-produit/collectivite/protection_des_personnes_3/sol_amortissant_et_aire_de_jeu/dalles_amortissantes/",
+     "titre": "Dalles amortissantes (site du fabricant)"
+    },
+    {
+     "type": "site",
+     "url": "https://wattelez.com/categorie-produit/collectivite/protection_des_personnes_3/sol_amortissant_et_aire_de_jeu/sol_amortissant_coule/",
+     "titre": "Sol amortissant coulé (site du fabricant)"
+    },
+    {
+     "type": "site",
+     "url": "https://www.batiproduits.com/fiche/produits/dalle-amortissante-dallochut-wattelez-p487618375.html",
+     "titre": "Dallochut (fiche)"
+    },
+    {
+     "type": "site",
+     "url": "https://www.batiproduits.com/fiche/produits/sol-coule-anti-derapant-et-amortissant-pour-aire-p487171747.html",
+     "titre": "Garochut coulé (fiche)"
+    }
+   ],
+   "perf": "Épaisseur adaptée à la hauteur de chute critique : HIC 1000 jusqu'à 2,10 m (Dallochut 70 mm)",
+   "projets": "",
+   "notes": "Caoutchouc recyclé. Hauteur de chute à justifier selon NF EN 1177 pour chaque équipement.",
+   "verifie": "2026-12-04",
+   "cree": "2026-12-04",
+   "maj": "2026-12-04"
+  },
+  {
+   "id": "wattelez-resiliant",
+   "lot": "L12",
+   "sous": "Sous-couches acoustiques",
+   "fabricant": "Wattelez",
+   "nom": "Matelas acoustique et antivibratoire Wattelez Résiliant (sous chape, sous carrelage)",
+   "reference": "Résiliant acoustique 3, 5, 8 mm ; antivibratoire 10 à 25 mm ; Résiliant Fenix",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "sous-couche",
+    "acoustique",
+    "antivibratoire",
+    "caoutchouc recyclé",
+    "chape flottante"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://wattelez.com/categorie-produit/industrie-et-batiment/antivibratoire_et_desolidarisation/desolidarisation_de_la_structure_1/sous_chape/",
+     "titre": "Sous chape (site du fabricant)"
+    },
+    {
+     "type": "site",
+     "url": "https://wattelez.com/categorie-produit/industrie-et-batiment/antivibratoire_et_desolidarisation/isolation_phonique/",
+     "titre": "Isolation phonique (site du fabricant)"
+    },
+    {
+     "type": "site",
+     "url": "https://www.archiexpo.com/prod/wattelez/product-2948-1203481.html",
+     "titre": "Résiliant Fenix"
+    }
+   ],
+   "perf": "",
+   "projets": "",
+   "notes": "Granulats de caoutchouc vulcanisé liés par résine. Fiche Batiproduits signalée « plus commercialisé » : vérifier la référence en cours et demander le PV ΔLw sous chape (NF DTU 52.10).",
+   "verifie": "2026-12-04",
+   "cree": "2026-12-04",
+   "maj": "2026-12-04"
+  },
+  {
+   "id": "wattelez-solclip",
+   "lot": "L12",
+   "sous": "Sols PVC",
+   "fabricant": "Wattelez",
+   "nom": "Dalles anti-fatigue emboîtables Wattelez Solclip (postes de travail debout)",
+   "reference": "Solclip 18, Solclip Evolution 500 x 500 x 18 mm",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "anti-fatigue",
+    "dalle",
+    "queue d'aronde",
+    "industriel",
+    "atelier"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://wattelez.com/categorie-produit/industrie-et-batiment/ergonomie_du_poste_de_travail_1/tapis_antifatigue/",
+     "titre": "Tapis anti-fatigue (site du fabricant)"
+    },
+    {
+     "type": "site",
+     "url": "https://www.batiproduits.com/fiche/produits/dalle-solclip-evolution-500mm-x-500mm-ep-18mm-noir-p487309716.html",
+     "titre": "Solclip Evolution (fiche)"
+    }
+   ],
+   "perf": "",
+   "projets": "",
+   "notes": "Assemblage par queues d'aronde au maillet, bords droits et d'angle. Ateliers, locaux techniques.",
+   "verifie": "2026-12-04",
+   "cree": "2026-12-04",
+   "maj": "2026-12-04"
+  },
+  {
+   "id": "locktile-lock-mat",
+   "lot": "L12",
+   "sous": "Sols PVC",
+   "fabricant": "Lock-Tile",
+   "nom": "Dalles caillebotis PVC emboîtables Lock-Mat (Comfort, Open drainante)",
+   "reference": "Lock-Mat Comfort, Lock-Mat Open, 500 x 500 mm, 14 ou 17 mm",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "dalle PVC",
+    "caillebotis",
+    "emboîtable",
+    "anti-fatigue",
+    "drainant",
+    "Lock-Mat"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.batiproduits.com/fiche/produits/dalles-caillebotis-en-pvc-a-assemblage-par-emboi-p69092283.html",
+     "titre": "Lock-Mat (fiche)"
+    },
+    {
+     "type": "ft",
+     "url": "https://pdf.directindustry.com/pdf/ecoloc-pvc-interlocking-floor-tiles/ecoloc-comfort/26189-1086357.html",
+     "titre": "Lock-Mat Comfort 14, fiche de spécification"
+    },
+    {
+     "type": "ft",
+     "url": "https://pdf.directindustry.com/pdf/ecoloc-pvc-interlocking-floor-tiles/ecoloc-open/26189-1086358.html",
+     "titre": "Lock-Mat Open 14, fiche de spécification"
+    },
+    {
+     "type": "ft",
+     "url": "https://pdf.directindustry.com/pdf/ecoloc/lock-mat-fact-sheet/26189-225501.html",
+     "titre": "Lock-Mat, fiche produit (dimensions, dureté)"
+    }
+   ],
+   "perf": "Open 14 mm env. 8,5 kg/m² ; Comfort 17 mm env. 9 kg/m² ; 87 à 96 Shore A",
+   "projets": "",
+   "notes": "Pose libre sans colle, Comfort et Open combinables. Marque Lock-Tile (groupe Ecoloc / Unicorn).",
+   "verifie": "2026-12-04",
+   "cree": "2026-12-04",
+   "maj": "2026-12-04"
+  },
+  {
+   "id": "locktile-lock-tile",
+   "lot": "L12",
+   "sous": "Sols PVC",
+   "fabricant": "Lock-Tile",
+   "nom": "Dalles PVC emboîtables Lock-Tile (Color, Constat ESD, Pictotile)",
+   "reference": "Lock-Tile 50 x 50 cm env. 7 mm, Constat (conducteur), Pictotile (signalétique photoluminescente), Multi-Tile",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "dalle PVC",
+    "clipsable",
+    "industriel",
+    "ESD",
+    "rénovation"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.batiweb.com/fabricant/lock-tile-france-802",
+     "titre": "Lock-Tile France (Batiweb)"
+    },
+    {
+     "type": "site",
+     "url": "https://www.batiproduits.com/fiche/produits/dalle-pvc-pour-sol-antistatique-et-conducteur-perm-p69092273.html",
+     "titre": "Lock-Tile Constat, antistatique et conducteur"
+    },
+    {
+     "type": "site",
+     "url": "https://www.batiproduits.com/fiche/produits/dalles-antiderapantes-pvc-a-assemblage-par-embo-p69092278.html",
+     "titre": "Lock-Tile / Pictotile (fiche)"
+    }
+   ],
+   "perf": "Env. 8 kg/m² ; Constat conforme EN 61340-5-1",
+   "projets": "",
+   "notes": "Queues d'aronde, pose libre sans préparation du support. Lock-Tile France, Bidart (64).",
+   "verifie": "2026-12-04",
+   "cree": "2026-12-04",
+   "maj": "2026-12-04"
   }
  ],
  "complements": [
@@ -46610,6 +48053,18 @@ window.TD_DONNEES = {
    "tags": [
     "retenu à l'offre"
    ]
+  },
+  {
+   "id": "3m-fasara-dichroic",
+   "notes": "Bulletins FASARA et Dichroïque (français) ajoutés le 07/12/2026."
+  },
+  {
+   "id": "3m-di-noc",
+   "notes": "Bulletin DI-NOC, DoP et nuancier ajoutés le 07/12/2026."
+  },
+  {
+   "id": "3m-films-solaires-securite",
+   "notes": "Fiches par série ajoutées le 07/12/2026 (Prestige, Night Vision, Neutral/Silver, Thinsulate, Scotchshield, anti-graffiti, Daylight Redirecting)."
   }
  ],
  "societes": {
@@ -47031,7 +48486,8 @@ window.TD_DONNEES = {
    "site": "watts.eu/fr"
   },
   "huet": {
-   "site": "huet.fr"
+   "site": "huet.fr",
+   "docs": "https://www.huet.fr/documentation"
   },
   "jeld-wen": {
    "site": "jeld-wen.fr"
@@ -47046,7 +48502,8 @@ window.TD_DONNEES = {
    "site": "bubendorff.com"
   },
   "hormann": {
-   "site": "hormann.fr"
+   "site": "hormann.fr",
+   "docs": "https://www.hormann.fr/mediacenter/"
   },
   "sikkens": {
    "site": "sikkens.fr",
@@ -47345,7 +48802,9 @@ window.TD_DONNEES = {
    "site": "kawneer.fr"
   },
   "3m": {
-   "site": "3mfrance.fr"
+   "site": "3mfrance.fr",
+   "docs": "https://www.3mfrance.fr/3M/fr_FR/films-pour-vitrages-fr/",
+   "notes": "3M France, 1 parvis de l'Innovation, CS 20203, 95006 Cergy-Pontoise Cedex. Films pour vitrages posés par un réseau d'applicateurs agréés (garantie premium 3M). Bulletins produits et fiches techniques sur multimedia.3m.com, souvent en anglais ; FDS sur 3m.com/SDS."
   },
   "egger": {
    "site": "egger.com/fr"
@@ -47382,16 +48841,6 @@ window.TD_DONNEES = {
    },
    "notes": "Fundermax France, 29 rue Maurice Flandrin, 69003 Lyon (adresse de la FDES 2026 ; ancienne adresse 3 cours Albert Thomas). Assistance technique : support@fundermax.biz. Fabrication en Autriche (Wiener Neudorf, St. Veit an der Glan)."
   },
-  "dalsouple": {
-   "notes": "Dalsouple SN, Bouchemaine (49). Sols caoutchouc fabriqués en France depuis 1966. contactfrance@dalsouple.fr"
-  },
-  "wattelez": {
-   "site": "wattelez.com",
-   "notes": "Caoutchouc recyclé : sols amortissants, sous-couches antivibratoires et acoustiques, anti-fatigue. Tél. 01 30 74 02 07."
-  },
-  "lock-tile": {
-   "notes": "Lock-Tile France, 617 avenue de Bayonne, 64210 Bidart. Dalles PVC emboîtables Lock-Tile et Lock-Mat."
-  },
   "ceramiche piemme": {
    "site": "ceramiche-piemme.com",
    "docs": "https://www.ceramiche-piemme.com/fr/download-2/",
@@ -47424,6 +48873,30 @@ window.TD_DONNEES = {
     "url": "https://www.horizal.com/prescripteurs-0"
    },
    "notes": "Horizal, 174 route de Lyon, Domarin, 38300 Bourgoin-Jallieu. Réseau commercial par région : horizal.com/reseau-commercial-france. Fabricant de garde-corps aluminium depuis 1969 ; portails et clôtures via le réseau Les Portaliers."
+  },
+  "heinen doors": {
+   "site": "heinen-doors.com",
+   "docs": "https://www.heinen-doors.com/fr/telechargements-heinen/",
+   "notes": "Heinen Doors Belgium, rue de la Buse 7, 4950 Waimes (Belgique). Fabricant de portes et huisseries acier et inox depuis 1947 (concept Metal+)."
+  },
+  "coferming": {
+   "site": "coferming.fr",
+   "notes": "Coferming, 91 rue du Patisseau, ZA des 4 Routes, 85530 La Bruffière. 02 51 48 82 28. Fabricant de coffres bois sur mesure avec fermetures intégrées (VR, VRO, BSO, zip)."
+  },
+  "hunter douglas": {
+   "site": "hunterdouglasarchitectural.eu",
+   "docs": "https://www.hunterdouglasarchitectural.eu/fr-fr/downloads/",
+   "notes": "Hunter Douglas Produits Architecturaux France, 66 rue Marceau, 93100 Montreuil. Marques Luxalon (métal), HeartFelt (feutre), Derako (bois)."
+  },
+  "dalsouple": {
+   "notes": "Dalsouple SN, Bouchemaine (49). Sols caoutchouc fabriqués en France depuis 1966. contactfrance@dalsouple.fr"
+  },
+  "wattelez": {
+   "site": "wattelez.com",
+   "notes": "Caoutchouc recyclé : sols amortissants, sous-couches antivibratoires et acoustiques, anti-fatigue. Tél. 01 30 74 02 07."
+  },
+  "lock-tile": {
+   "notes": "Lock-Tile France, 617 avenue de Bayonne, 64210 Bidart. Dalles PVC emboîtables Lock-Tile et Lock-Mat."
   }
  },
  "liensRemplaces": {
