@@ -1490,7 +1490,7 @@ function levelNum(t) { t = String(t || '').toLowerCase().replace(/\s/g, ''); if 
 
 </script>
 <script>
-const APP_VERSION = '0.51';
+const APP_VERSION = '0.51.1';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const NF2 = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 /* unités : la maquette est en mètres ; les longueurs s'affichent et se saisissent dans l'unité choisie (m, cm, mm) ; surfaces en m², volumes en m³ */
@@ -4023,6 +4023,8 @@ async function ctxLoad(R, quiet) {
   let z0 = M.geo && isFinite(+M.geo.z) ? +M.geo.z : Zp.length ? Math.min(...Zp) : null;
   if (z0 == null) { const cP = P ? [P.reduce((a, v) => a + v[0], 0) / P.length, P.reduce((a, v) => a + v[1], 0) / P.length] : [0, 0], nz = L.filter(b => b.z != null).sort((a, b) => Math.hypot(a.c[0] - cP[0], a.c[1] - cP[1]) - Math.hypot(b.c[0] - cP[0], b.c[1] - cP[1])).slice(0, 5).map(b => b.z).sort((a, b) => a - b); if (nz.length) z0 = nz[nz.length >> 1]; }
   L.forEach(b => { b.dz = rel && z0 != null && b.z != null ? Math.max(-40, Math.min(40, Math.round((b.z - z0) * 10) / 10)) : 0; });
+  /* altitude aberrante (0.51.1 : un bâtiment à −40 m relevé sur le projet exemple) : écart de plus de 12 m à la médiane des voisins, posé à la médiane */
+  { const Dz = L.filter(b => b.z != null).map(b => b.dz).sort((a, b) => a - b), md = Dz.length ? Dz[Dz.length >> 1] : 0; L.forEach(b => { if (Math.abs(b.dz - md) > 12) b.dz = md; }); }
   ST.sysOp = true; try { doOp(m => { m.G = m.G || {}; for (const g in m.G) if (m.G[g].ctx) delete m.G[g]; matEnsure(m, 'existant'); m.tags = m.tags || {}; if (!m.tags.Existant) m.tags.Existant = { vis: true };
     L.forEach((b, i) => { let mm; try { mm = prismModel(b.Q, b.dz, b.h); } catch (e) { return; } const V = Object.values(mm.v); if (!V.length) return; const t = [0, 1, 2].map(k => Math.min(...V.map(v => v[k]))), sub = shiftModel(mm, vmul(t, -1)); sub.l = sub.l || {};
       m.G['g' + (m.n++)] = { nom: 'Voisin ' + (i + 1) + (b.us ? ' · ' + b.us.toLowerCase() : '') + ' · ' + String(b.h).replace('.', ',') + ' m' + (b.dz ? ' · pied à ' + (b.dz > 0 ? '+' : '') + String(b.dz).replace('.', ',') + ' m' : ''), t, m: sub, tag: 'Existant', mat: 'existant', lock: true, ctx: 1 }; });
