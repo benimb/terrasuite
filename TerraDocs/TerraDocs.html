@@ -221,6 +221,10 @@ dialog .act{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
 .ex-type.z svg{opacity:.55}
 .ex-fabs{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px}
 .ex-fab{display:flex;flex-direction:column;align-items:center;gap:4px;border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:8px 4px;cursor:pointer;color:inherit;font-size:12px;text-align:center}
+.ex-crit{display:flex;flex-wrap:wrap;gap:5px;margin:2px 0 8px}
+.ex-chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:999px;background:var(--panel);padding:3px 9px;font-size:12px;cursor:pointer;color:inherit}
+.ex-chip:hover{border-color:var(--accent)} .ex-chip.on{border-color:var(--accent);background:var(--accent-soft);font-weight:600}
+.ex-chip .n{font-family:var(--f-mono);font-size:11px;color:var(--muted)} .ex-chip.clr{border-style:dashed;color:var(--muted)}
 .ex-fab:hover{border-color:var(--accent)} .ex-fab.on{border-color:var(--accent);background:var(--accent-soft)}
 .ex-fab .lg{width:40px;height:40px;border-radius:7px;object-fit:contain;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font-weight:600;font-size:13px;color:#555}
 .ex-fab .t{line-height:1.2} .ex-fab .n{font-family:var(--f-mono);font-size:11px;color:var(--muted)} .ex-fab.z{opacity:.7}
@@ -287,7 +291,7 @@ dialog .act{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
 <div id="app">
   <header class="top">
     <a class="btn sm" id="back" href="../terrasuite.html" title="Page d'accueil TerraSuite">← TerraSuite</a>
-    <div class="brand">TerraDocs <span class="ver">v0.16.1</span><small>Produits et documentation par lot</small></div>
+    <div class="brand">TerraDocs <span class="ver">v0.17</span><small>Produits et documentation par lot</small></div>
     <nav class="tabs" role="tablist">
       <button role="tab" data-tab="accueil" aria-selected="false">Accueil</button>
       <button role="tab" data-tab="explorer" aria-selected="false">Explorer</button>
@@ -1280,12 +1284,14 @@ const Ori = (() => {
 
 
 /* ---------- explorer : la maison (choix du lot), puis le schéma de détail du lot (choix de la sous-catégorie) ---------- */
-const EX = { lot:null, sous:undefined, type:null, fab:null };
+const EX = { lot:null, sous:undefined, type:null, fab:null, crit:[] };
 /* 3e niveau : types de matériaux d'une sous-catégorie (TerraDocs-types.js) ; un produit relève d'un type par son nom, sa référence, ses mots-clés, ses performances */
 const exText = p => norm([p.nom, p.reference, (p.tags||[]).join(' '), p.perf].join(' '));
 const exTypes = (l, s) => s ? ((window.TD_TYPES||{})[l.code]||[]).filter(t=>t.s.test(norm(s))) : [];
 const exType = (l, s) => EX.type ? exTypes(l, s).find(t=>t.id===EX.type) || null : null;
 const exOfType = (t, p) => t.k.test(exText(p));
+/* 4e niveau : critères cumulables du lot (TD_CRITERES), en pastilles au-dessus des produits */
+const exCrits = (l, s) => s===undefined ? [] : ((window.TD_CRITERES||{})[l.code]||[]).filter(c=>!c.s || c.s.test(norm(s)));
 /* fabricants d'un type : ceux de la base qui en ont des produits, puis les fabricants de référence */
 function exFabs(t, ps){
   const m = new Map();
@@ -1303,7 +1309,7 @@ function exPlace(l){
   if(sch) sch.zones.forEach(z=>{ if(!z.pin) return; const s = l.sous.find(x=>!used.has(x) && z.k.test(norm(x))); if(s===undefined) return; used.add(s); place.push({ z, s, n: place.length+1 }); });
   return { sch, place, free: l.sous.filter(x=>!used.has(x)) };
 }
-function exGo(lid, s, t){ if(lid!==EX.lot || s!==EX.sous || (t||null)!==EX.type) EX.fab = null; EX.lot = lid; EX.sous = s; EX.type = t||null; renderExplorer(); }
+function exGo(lid, s, t){ if(lid!==EX.lot || s!==EX.sous || (t||null)!==EX.type) EX.fab = null; if(lid!==EX.lot || s!==EX.sous) EX.crit = []; EX.lot = lid; EX.sous = s; EX.type = t||null; renderExplorer(); }
 function exOpen(lid, s, pid){ goProduits(()=>{ F.lot = lid; F.sous = s===undefined ? null : s; if(pid) sel = pid; }); }
 function renderExplorer(){
   const fig = $('#exFig'), side = $('#exSide'), crumb = $('#exCrumb'), S = window.TD_SCHEMAS;
@@ -1343,14 +1349,19 @@ function renderExplorer(){
         return `<button class="ex-type ${EX.type===t.id?'on':''} ${n?'':'z'}" data-type="${esc(t.id)}" role="listitem"><svg viewBox="0 0 160 100" aria-hidden="true">${t.sw}</svg><span class="t">${esc(t.nom)}</span><span class="n">${n?exPlural(n):'à référencer'}</span></button>`; }).join('')}</div>`;
     }
     if(cur!==undefined){
-      const ps = D.produits.filter(p=>p.lot===l.id && sousOf(p)===cur && (!ty || exOfType(ty,p)) && (!EX.fab || fabKey(p)===EX.fab)).sort((a,b)=>fabKey(a).localeCompare(fabKey(b),'fr')||String(a.nom).localeCompare(String(b.nom),'fr'));
+      const CR = exCrits(l, cur), crOn = CR.filter(c=>EX.crit.includes(c.id));
+      const base = D.produits.filter(p=>p.lot===l.id && sousOf(p)===cur && (!ty || exOfType(ty,p)) && (!EX.fab || fabKey(p)===EX.fab));
+      const ps = base.filter(p=>crOn.every(c=>c.k.test(exText(p)))).sort((a,b)=>fabKey(a).localeCompare(fabKey(b),'fr')||String(a.nom).localeCompare(String(b.nom),'fr'));
+      /* pastilles : nombre de produits obtenus en ajoutant le critère à ceux déjà choisis ; critères sans produit masqués */
+      const crHTML = CR.length && base.length ? `<div class="ex-crit" role="group" aria-label="Critères">${CR.map(c=>{ const on = EX.crit.includes(c.id); const n = base.filter(p=>crOn.concat(on?[]:[c]).every(x=>x.k.test(exText(p)))).length;
+          return (n || on) ? `<button class="ex-chip ${on?'on':''}" data-crit="${esc(c.id)}" aria-pressed="${on}">${esc(c.nom)}<span class="n">${n}</span></button>` : ''; }).join('')}${crOn.length?`<button class="ex-chip clr" data-crit="">Effacer</button>`:''}</div>` : '';
       const fb = ty ? exFabs(ty, D.produits.filter(p=>p.lot===l.id && sousOf(p)===cur)) : [];
       const fbHTML = ty ? `<h3 style="margin-top:6px">Fabricants : ${esc(ty.nom)}</h3><div class="ex-fabs">${fb.map(f=>`<button class="ex-fab ${EX.fab===f.k?'on':''} ${f.n?'':'z'}" data-fab="${esc(f.k)}" title="${esc(f.n ? f.nom+' : '+exPlural(f.n)+' de ce type dans la base' : f.nom+' : fabricant de référence, pas encore de produit dans la base')}">${exLogo(f)}<span class="t">${esc(f.nom)}</span><span class="n">${f.n||''}</span></button>`).join('')}</div>
         ${EX.fab && !fb.find(f=>f.k===EX.fab && f.n) ? (()=>{ const f = fb.find(x=>x.k===EX.fab); return f ? `<p class="hint">Aucun produit ${esc(f.nom)} de ce type dans la base. ${f.site?`<a href="https://${esc(f.site)}" target="_blank" rel="noopener">Site du fabricant ↗</a> · `:''}<button class="btn sm" data-ex="newfab">+ Produit ${esc(f.nom)}</button></p>` : ''; })() : ''}` : '';
-      prods = `${fbHTML}<h3 style="margin-top:6px">${esc(ty ? ty.nom : cur||'Sans sous-catégorie')}${EX.fab?` · ${esc((fb.find(f=>f.k===EX.fab)||{}).nom||'')}`:''}<span class="grow"></span><button class="btn sm" data-ex="list">Dans la liste ›</button></h3>
+      prods = `${fbHTML}<h3 style="margin-top:6px">${esc(ty ? ty.nom : cur||'Sans sous-catégorie')}${EX.fab?` · ${esc((fb.find(f=>f.k===EX.fab)||{}).nom||'')}`:''}${crOn.length?` · ${ps.length}/${base.length}`:''}<span class="grow"></span><button class="btn sm" data-ex="list">Dans la liste ›</button></h3>${crHTML}
         ${ps.length?`<div class="ex-prods">${ps.map(p=>{ const src = p.fabricant ? fabLogoSrc(norm(p.fabricant.trim())) : '';
           return `<button class="ex-prod" data-pid="${esc(p.id)}">${src?`<img class="lg" src="${esc(src)}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'lg',textContent:'${esc(initials(p.fabricant))}'}))">`:`<span class="lg">${esc(initials(p.fabricant))}</span>`}<span class="t">${p.fav?'★ ':''}${esc(p.nom||'(sans nom)')}</span><span class="s">${esc(p.fabricant||'Sans société')}${p.reference?' · '+esc(p.reference):''} ${docBadges(p,false)}</span></button>`; }).join('')}</div>`
-          : `<p class="hint">Aucun produit dans cette sous-catégorie. <button class="btn sm" data-ex="new">+ Produit</button></p>`}`;
+          : crOn.length ? `<p class="hint">Aucun produit ne réunit ces critères.</p>` : `<p class="hint">Aucun produit dans cette sous-catégorie. <button class="btn sm" data-ex="new">+ Produit</button></p>`}`;
     }
     side.innerHTML = `<h3><span class="c">${esc(l.code)}</span>${esc(l.nom)}</h3>
       <div class="row" style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm" data-ex="home">‹ Maison</button><button class="btn sm pri" data-ex="all">Tout le lot (${nAll})</button></div>
@@ -1383,6 +1394,7 @@ function renderExplorer(){
   side.querySelectorAll('.ex-prod').forEach(b=>b.onclick = ()=>exOpen(l.id, EX.sous, b.dataset.pid));
   fig.querySelectorAll('.ex-type').forEach(b=>b.onclick = ()=>exGo(l.id, EX.sous, EX.type===b.dataset.type ? null : b.dataset.type));
   side.querySelectorAll('.ex-fab').forEach(b=>b.onclick = ()=>{ EX.fab = EX.fab===b.dataset.fab ? null : b.dataset.fab; renderExplorer(); });
+  side.querySelectorAll('.ex-chip').forEach(b=>b.onclick = ()=>{ const id = b.dataset.crit; EX.crit = !id ? [] : EX.crit.includes(id) ? EX.crit.filter(x=>x!==id) : EX.crit.concat(id); renderExplorer(); });
   if(typeof exS!=='undefined' && exS.q) exMark(exSearch(exS.q));
   document.querySelectorAll('#v-explorer [data-ex]').forEach(b=>b.onclick = ()=>{ const a = b.dataset.ex;
     if(a==='home') exGo(null, undefined); else if(a==='lot') exGo(l.id, undefined); else if(a==='all') exOpen(l.id, undefined); else if(a==='list') exOpen(l.id, EX.sous);

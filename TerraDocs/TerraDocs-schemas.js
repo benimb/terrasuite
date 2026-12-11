@@ -108,7 +108,8 @@
       { k: /mixte/, d: WIN(440, 80, 70, 90, 'c-wood') + R(440, 80, 70, 6, 'c-alu') + R(440, 164, 70, 6, 'c-alu'), pin: [475, 66] },
       { k: /pvc/, d: WIN(520, 80, 56, 90, 'c-white'), pin: [548, 66] },
       { k: /coulissant|porte/, d: R(170, 196, 150, 100, 'c-alu') + R(176, 202, 70, 88, 'c-glass') + R(244, 202, 70, 88, 'c-glass') + L(250, 246, 260, 246, 'rail2'), pin: [245, 186] },
-      { k: /occult|volet|store|brise/, d: R(340, 190, 90, 18, 'c-alu') + rep(8, i => R(342, 208 + i * 10, 86, 8, 'c-alu')), pin: [385, 180] },
+      { k: /occult|volet|store/, d: R(340, 190, 44, 18, 'c-alu') + rep(8, i => R(342, 208 + i * 10, 40, 8, 'c-alu')), pin: [362, 180] },
+      { k: /brise|pergola|protections? solaires?/, d: R(392, 190, 4, 106, 'c-alu') + rep(9, i => P(`396,${200 + i * 11} 432,${194 + i * 11} 432,${198 + i * 11} 396,${204 + i * 11}`, 'c-alu')), pin: [414, 180] },
       { k: /desenfumage|ouvrant|aeration/, d: R(450, 196, 60, 50, 'c-frame') + P('454,200 506,200 498,232 462,232', 'c-glass2') + L(480, 232, 480, 246, 'rail2'), pin: [480, 184] },
       { k: /vitrage|controle solaire|isolant/, d: R(526, 196, 8, 100, 'c-glass') + R(534, 200, 14, 92, 'c-void2') + R(548, 196, 8, 100, 'c-glass') + R(534, 196, 14, 4, 'c-dark') + R(534, 292, 14, 4, 'c-dark'), pin: [541, 184] },
       { k: /feuillete|securite|acoustique/, d: R(450, 262, 60, 34, 'c-glass') + L(450, 279, 510, 279, 'pvb'), pin: [480, 256] }

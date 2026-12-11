@@ -1,8 +1,8 @@
 window.TD_DONNEES = {
  "app": "TerraDocs",
  "format": 1,
- "stamp": "base-publique-2026-12-08a",
- "label": "base publique : Heinen Doors, Coferming, Hunter Douglas Architectural, compléments Hörmann et Huet ; films pour vitrages 3M ; sols souples Gerflor, Dalsouple, Wattelez, Lock-Tile",
+ "stamp": "base-publique-2026-12-11a",
+ "label": "base publique : gamme Technal (menuiseries, façades TENTAL, volets NOTEAL, brise-soleil et pergolas SUNEAL)",
  "lots": [
   {
    "id": "L00",
@@ -85,7 +85,9 @@ window.TD_DONNEES = {
     "Isolation thermique par l'extérieur",
     "Façades à ossature bois préfabriquées",
     "Verre de façade (allèges émaillées, bardage verre)",
-    "Verre profilé en U"
+    "Verre profilé en U",
+    "Membranes et textiles de façade",
+    "Écrans pare-pluie (façades ventilées)"
    ]
   },
   {
@@ -95,6 +97,7 @@ window.TD_DONNEES = {
    "sous": [
     "Aluminium",
     "Occultations",
+    "Brise-soleil, pergolas, protections solaires",
     "Ouvrants de façade de désenfumage et d'aération",
     "Murs-rideaux et verrières",
     "Vitrages isolants, contrôle solaire et isolation",
@@ -110,7 +113,8 @@ window.TD_DONNEES = {
     "Grilles, clôtures, portails",
     "Portes et cloisons acier",
     "Remplissages de garde-corps, brise-vue",
-    "Garde-corps, escaliers, passerelles"
+    "Garde-corps, escaliers, passerelles",
+    "Structures textiles tendues, ombrières"
    ]
   },
   {
@@ -123,7 +127,8 @@ window.TD_DONNEES = {
     "Plaques de plâtre",
     "Panneaux et baffles acoustiques",
     "Isolants",
-    "Protection passive incendie (plaques, enduits, calfeutrements)"
+    "Protection passive incendie (plaques, enduits, calfeutrements)",
+    "Cloisons amovibles (démontables)"
    ]
   },
   {
@@ -15741,39 +15746,6 @@ window.TD_DONNEES = {
     }
    ],
    "sous": "Portes intérieures",
-   "perf": "",
-   "projets": "",
-   "notes": "",
-   "verifie": "",
-   "cree": "2026-11-04",
-   "maj": "2026-11-04"
-  },
-  {
-   "id": "technal-fenetres",
-   "lot": "L07",
-   "nom": "Fenêtres, portes-fenêtres et portes en aluminium Technal (Soleal)",
-   "fabricant": "Technal",
-   "reference": "Soleal",
-   "statut": "ref",
-   "fav": false,
-   "tags": [
-    "fenêtre",
-    "aluminium",
-    "porte"
-   ],
-   "liens": [
-    {
-     "type": "site",
-     "url": "https://www.technal.com/fr-fr/professionnels/produits/fenetres-portes-fenetres",
-     "titre": "Fenêtres et portes-fenêtres"
-    },
-    {
-     "type": "site",
-     "url": "https://www.technal.com/fr-fr/particuliers/produits/portes",
-     "titre": "Portes"
-    }
-   ],
-   "sous": "Aluminium",
    "perf": "",
    "projets": "",
    "notes": "",
@@ -46629,7 +46601,7 @@ window.TD_DONNEES = {
   {
    "id": "coferming-cofrastyl-bso",
    "lot": "L07",
-   "sous": "Occultations",
+   "sous": "Brise-soleil, pergolas, protections solaires",
    "nom": "Coffre bois Cofrastyl avec brise-soleil orientable intégré",
    "fabricant": "Coferming",
    "reference": "Cofrastyl BSO intégré",
@@ -46881,7 +46853,7 @@ window.TD_DONNEES = {
   {
    "id": "hunterdouglas-brise-soleil",
    "lot": "L07",
-   "sous": "Occultations",
+   "sous": "Brise-soleil, pergolas, protections solaires",
    "nom": "Brise-soleil extérieurs Luxalon SunLouvre (70S, 132S, 84R)",
    "fabricant": "Hunter Douglas",
    "reference": "SunLouvre",
@@ -47638,6 +47610,2420 @@ window.TD_DONNEES = {
    "verifie": "2026-12-04",
    "cree": "2026-12-04",
    "maj": "2026-12-04"
+  },
+  {
+   "id": "ferrari-soltis-92",
+   "lot": "L07",
+   "sous": "Occultations",
+   "fabricant": "Serge Ferrari",
+   "nom": "Toile Soltis 92 (Color, Alu, Opaque Alu)",
+   "reference": "Soltis 92, laizes 177 et 267 cm",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "toile",
+    "store",
+    "screen",
+    "protection solaire",
+    "façade",
+    "Précontraint"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.sergeferrari.com/?p=5652",
+     "titre": "Soltis 92 (Serge Ferrari)"
+    },
+    {
+     "type": "site",
+     "url": "https://www.batiproduits.com/fiche/produits/screen-de-protection-solaire-p69085663.html",
+     "titre": "Soltis 92 (Batiproduits)"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.profalux-pro.com/download/1.%20Notices,%20Plans,%20Technique/5.%20Stores/3.%20Documentations%20techniques/Brochure-Soltis-92.pdf",
+     "titre": "Brochure Soltis 92 FR, 12/2023"
+    }
+   ],
+   "perf": "Coefficient d'ouverture 4 % (Opaque Alu 0 %) ; 420 g/m² (Opaque Alu 650 g/m²) ; ép. 0,45 mm ; jusqu'à 97 % de la chaleur bloquée ; B-s2,d0 ; env. 50 coloris",
+   "projets": "",
+   "notes": "Stores de façade, de verrière et de véranda, voiles d'ombrage. Coloris coordonnés avec Soltis 86. NF Toiles, FDES. Recyclable (Texyloop).",
+   "verifie": "2026-12-09",
+   "cree": "2026-12-09",
+   "maj": "2026-12-09"
+  },
+  {
+   "id": "ferrari-soltis-86",
+   "lot": "L07",
+   "sous": "Occultations",
+   "fabricant": "Serge Ferrari",
+   "nom": "Toile Soltis 86 (Color, Alu)",
+   "reference": "Soltis 86 (ex Horizon 86), laizes 177 et 267 cm",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "toile",
+    "store",
+    "screen",
+    "protection solaire",
+    "transparence"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.batiproduits.com/fiche/produits/screen-micro-aere-pour-protection-solaire-des-fa-p69085683.html",
+     "titre": "Soltis 86 (Batiproduits)"
+    },
+    {
+     "type": "cat",
+     "url": "https://boutique.sergeferrari.com/shop/soltis-86-color-alu-51176-noir-profond-177cm-choix-1-1807/document/911",
+     "titre": "Brochure Soltis 86 FR (boutique Serge Ferrari)"
+    }
+   ],
+   "perf": "Coefficient d'ouverture 14 % ; 380 g/m² ; ép. 0,45 mm ; jusqu'à 93 % de la chaleur bloquée en extérieur",
+   "projets": "",
+   "notes": "Priorité à la vue et à la lumière naturelle : façades et toitures peu exposées, verrières, pergolas. Coloris coordonnés avec Soltis 92.",
+   "verifie": "2026-12-09",
+   "cree": "2026-12-09",
+   "maj": "2026-12-09"
+  },
+  {
+   "id": "ferrari-soltis-88",
+   "lot": "L07",
+   "sous": "Occultations",
+   "fabricant": "Serge Ferrari",
+   "nom": "Toile Soltis 88 (Color, Alu, Proof)",
+   "reference": "Soltis 88, version Proof étanche",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "toile",
+    "store",
+    "screen",
+    "pergola",
+    "protection solaire"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.sergeferrari.com/en/products/soltis/88-color-alu-proof/",
+     "titre": "Soltis 88 (Serge Ferrari)"
+    }
+   ],
+   "perf": "Coefficient d'ouverture 8 % ; jusqu'à 95 % de la chaleur filtrée",
+   "projets": "",
+   "notes": "Stores de façade et pergolas ; version Proof étanche pour toitures de pergola.",
+   "verifie": "2026-12-09",
+   "cree": "2026-12-09",
+   "maj": "2026-12-09"
+  },
+  {
+   "id": "ferrari-soltis-veozip",
+   "lot": "L07",
+   "sous": "Occultations",
+   "fabricant": "Serge Ferrari",
+   "nom": "Toile Soltis Veozip pour stores zip",
+   "reference": "Soltis Veozip Color, 15 coloris",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "toile",
+    "store zip",
+    "screen",
+    "pergola",
+    "protection solaire"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.sergeferrari.com/soltis-veozip",
+     "titre": "Soltis Veozip (Serge Ferrari)"
+    },
+    {
+     "type": "site",
+     "url": "https://www.batiproduits.com/fiche/produits/ecran-solaire-en-toile-pour-store-exterieur-a-zi-p380284745.html",
+     "titre": "Soltis Veozip (Batiproduits)"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.profalux-pro.com/download/1.%20Notices,%20Plans,%20Technique/5.%20Stores/3.%20Documentations%20techniques/Brochure-Soltis-Veozip.pdf",
+     "titre": "Brochure Soltis Veozip FR"
+    }
+   ],
+   "perf": "Coefficient d'ouverture 5 % ; 580 g/m² ; ép. 0,90 mm ; B-s2,d0 ; 95 à 97 % de la chaleur bloquée (gtot 0,03 à 0,05, vitrage D)",
+   "projets": "",
+   "notes": "Optimisée pour stores zip de façade et de pergola, stores verticaux de véranda. Aspect mat, composition à base de chanvre.",
+   "verifie": "2026-12-09",
+   "cree": "2026-12-09",
+   "maj": "2026-12-09"
+  },
+  {
+   "id": "ferrari-soltis-502-proof",
+   "lot": "L07",
+   "sous": "Occultations",
+   "fabricant": "Serge Ferrari",
+   "nom": "Membrane Soltis 502 Proof (pergolas, velums, bannes)",
+   "reference": "Soltis 502 Proof, polyester 100 % recyclé",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "toile",
+    "pergola",
+    "étanche",
+    "velum",
+    "recyclé"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.sergeferrari.com/?p=5634",
+     "titre": "Soltis 502 Proof (Serge Ferrari)"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.hella.info/media/14168/download/SAMPLE-CARD-Soltis-502-Proof-FR%20neu.pdf",
+     "titre": "Carte coloris Soltis 502 Proof FR"
+    }
+   ],
+   "perf": "Membrane étanche, finition satinée ; garantie 5 ans",
+   "projets": "",
+   "notes": "Toitures de pergola, stores bannes, velums et voiles. Technologie Précontraint.",
+   "verifie": "2026-12-09",
+   "cree": "2026-12-09",
+   "maj": "2026-12-09"
+  },
+  {
+   "id": "ferrari-soltis-liris",
+   "lot": "L07",
+   "sous": "Occultations",
+   "fabricant": "Serge Ferrari",
+   "nom": "Toile Soltis Liris à ouverture variable",
+   "reference": "Soltis Liris (technologie Smart Yarn)",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "toile",
+    "store",
+    "protection solaire",
+    "RE2020",
+    "innovation"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.batiproduits.com/fiche/produits/toile-de-protection-solaire-a-coefficient-d-ouver-p483356395.html",
+     "titre": "Soltis Liris (Batiproduits)"
+    }
+   ],
+   "perf": "Coefficient d'ouverture variable selon l'ensoleillement",
+   "projets": "",
+   "notes": "Lancement annoncé en 2026 : vérifier la disponibilité. Fabriquée en France.",
+   "verifie": "2026-12-09",
+   "cree": "2026-12-09",
+   "maj": "2026-12-09"
+  },
+  {
+   "id": "ferrari-soltis-99",
+   "lot": "L20",
+   "sous": "Rideaux, voilages, stores intérieurs",
+   "fabricant": "Serge Ferrari",
+   "nom": "Toile Soltis 99 pour stores intérieurs",
+   "reference": "Soltis 99 (ex Master 99)",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "toile",
+    "store intérieur",
+    "screen",
+    "éblouissement",
+    "bureaux"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.sergeferrari.com/en/products/soltis/",
+     "titre": "Gamme Soltis (Serge Ferrari)"
+    }
+   ],
+   "perf": "Coupe l'éblouissement et la chaleur derrière le vitrage",
+   "projets": "",
+   "notes": "Stores intérieurs de bureaux et d'établissements d'enseignement.",
+   "verifie": "2026-12-09",
+   "cree": "2026-12-09",
+   "maj": "2026-12-09"
+  },
+  {
+   "id": "ferrari-soltis-touch",
+   "lot": "L20",
+   "sous": "Rideaux, voilages, stores intérieurs",
+   "fabricant": "Serge Ferrari",
+   "nom": "Toile Soltis Touch pour stores intérieurs",
+   "reference": "Soltis Touch 1 %, 3 %",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "toile",
+    "store intérieur",
+    "screen tissé"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.sergeferrari.com/?p=5352",
+     "titre": "Soltis Touch (Serge Ferrari)"
+    }
+   ],
+   "perf": "Coefficients d'ouverture 1 % et 3 %",
+   "projets": "",
+   "notes": "Premier screen tissé Serge Ferrari : stores enrouleurs, bandes verticales, panneaux japonais.",
+   "verifie": "2026-12-09",
+   "cree": "2026-12-09",
+   "maj": "2026-12-09"
+  },
+  {
+   "id": "ferrari-soltis-b28100",
+   "lot": "L06",
+   "sous": "Membranes et textiles de façade",
+   "fabricant": "Serge Ferrari",
+   "nom": "Membrane Soltis B28100 Safe Color (façades textiles)",
+   "reference": "Soltis B28100 Safe Color",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "membrane",
+    "façade textile",
+    "protection solaire"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.sergeferrari.com/en/products/soltis/b28100-safe-color/",
+     "titre": "Soltis B28100 Safe Color (Serge Ferrari)"
+    }
+   ],
+   "perf": "",
+   "projets": "",
+   "notes": "Façades textiles et habillages, y compris rétroéclairés.",
+   "verifie": "2026-12-09",
+   "cree": "2026-12-09",
+   "maj": "2026-12-09"
+  },
+  {
+   "id": "ferrari-frontside",
+   "lot": "L06",
+   "sous": "Membranes et textiles de façade",
+   "fabricant": "Serge Ferrari",
+   "nom": "Membranes de façade Tenseo Frontside (381, Print 371, TXM 50, GFM)",
+   "reference": "Frontside 381, Print 371, TXM 50, GFM 21 et GFM 52",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "membrane",
+    "façade textile",
+    "résille",
+    "brise-soleil",
+    "impression"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.sergeferrari.com/en/products/tenseo/frontside-381/",
+     "titre": "Frontside 381 : résille de façade, vue préservée"
+    },
+    {
+     "type": "site",
+     "url": "https://www.sergeferrari.com/en/products/tenseo/frontside-371/",
+     "titre": "Frontside Print 371 : façades imprimées"
+    },
+    {
+     "type": "site",
+     "url": "https://www.sergeferrari.com/en/products/tenseo/frontside-txm-50/",
+     "titre": "Frontside TXM 50 : protection solaire"
+    },
+    {
+     "type": "site",
+     "url": "https://www.sergeferrari.com/en/products/tenseo/frontside-gfm-21-gfm-52/",
+     "titre": "Frontside GFM 21 et GFM 52"
+    }
+   ],
+   "perf": "",
+   "projets": "",
+   "notes": "Résilles et toiles tendues en double peau de façade, brise-soleil, façades imprimées.",
+   "verifie": "2026-12-09",
+   "cree": "2026-12-09",
+   "maj": "2026-12-09"
+  },
+  {
+   "id": "ferrari-stamisol-facade",
+   "lot": "L06",
+   "sous": "Écrans pare-pluie (façades ventilées)",
+   "fabricant": "Serge Ferrari",
+   "nom": "Écrans de façade ventilée Stamisol (Advanced FA, FA POP, Extreme Color, Extreme DW, Perform FI, Safe One)",
+   "reference": "Stamisol, fabrication suisse",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "écran pare-pluie",
+    "façade ventilée",
+    "bardage ajouré",
+    "membrane respirante"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.sergeferrari.com/en/products/stamisol/advanced-fa/",
+     "titre": "Stamisol Advanced FA : joints 50 mm ou ajour 50 %"
+    },
+    {
+     "type": "site",
+     "url": "https://www.sergeferrari.com/?p=20203",
+     "titre": "Stamisol Advanced FA POP (coloris)"
+    },
+    {
+     "type": "site",
+     "url": "https://www.sergeferrari.com/?p=20838",
+     "titre": "Stamisol Extreme Color : joints 100 mm ou ajour 70 %"
+    },
+    {
+     "type": "site",
+     "url": "https://www.sergeferrari.com/en/products/stamisol/extreme-dw-facade/",
+     "titre": "Stamisol Extreme DW Facade : joints 100 mm ou ajour 50 %"
+    },
+    {
+     "type": "site",
+     "url": "https://www.sergeferrari.com/en/products/stamisol/perform-fi/",
+     "titre": "Stamisol Perform FI : bardage bois, joints 30 mm"
+    },
+    {
+     "type": "site",
+     "url": "https://www.sergeferrari.com/en/products/stamisol/safe-one/",
+     "titre": "Stamisol Safe One : incombustible"
+    },
+    {
+     "type": "ft",
+     "url": "https://prd-media.crb.ch/media/54219/Fiche-Technique-Stamisol-Advanced-FA-2020-FR.pdf",
+     "titre": "Fiche technique Stamisol Advanced FA FR (2020)"
+    }
+   ],
+   "perf": "Safe One A2-s1,d0 ; Advanced FA -40 / +80 °C",
+   "projets": "",
+   "notes": "Choisir selon l'ouverture du bardage. Accessoires Stamcoll Tape assortis.",
+   "verifie": "2026-12-09",
+   "cree": "2026-12-09",
+   "maj": "2026-12-09"
+  },
+  {
+   "id": "ferrari-stamisol-toiture",
+   "lot": "L04",
+   "sous": "Écrans de sous-toiture",
+   "fabricant": "Serge Ferrari",
+   "nom": "Écrans de sous-toiture Stamisol (Extreme DW Roof, Extreme Pack 500, Advanced Eco)",
+   "reference": "Stamisol",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "écran de sous-toiture",
+    "HPV",
+    "membrane respirante"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.sergeferrari.com/en/products/stamisol/extreme-dw-roof/",
+     "titre": "Stamisol Extreme DW Roof"
+    },
+    {
+     "type": "site",
+     "url": "https://www.sergeferrari.com/en/products/stamisol/extreme-pack-500/",
+     "titre": "Stamisol Extreme Pack 500"
+    },
+    {
+     "type": "site",
+     "url": "https://www.sergeferrari.com/en/products/stamisol/advanced-eco/",
+     "titre": "Stamisol Advanced Eco"
+    }
+   ],
+   "perf": "",
+   "projets": "",
+   "notes": "",
+   "verifie": "2026-12-09",
+   "cree": "2026-12-09",
+   "maj": "2026-12-09"
+  },
+  {
+   "id": "ferrari-tenseo-advanced-s2",
+   "lot": "L08",
+   "sous": "Structures textiles tendues, ombrières",
+   "fabricant": "Serge Ferrari",
+   "nom": "Membranes Tenseo Advanced S2 (PES/PVC, ex Précontraint)",
+   "reference": "Advanced 902, 1002, 1202, 1302, 1502 S2, 1002 S2 HTL",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "membrane",
+    "architecture textile",
+    "structure tendue",
+    "couverture",
+    "Précontraint"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.sergeferrari.com/en/products/tenseo/advanced-s2-series/",
+     "titre": "Tenseo Advanced S2 Series (Serge Ferrari)"
+    },
+    {
+     "type": "site",
+     "url": "https://www.batiproduits.com/fiche/produits/membrane-composite-souple-pour-structure-d-ombrage-p444394507.html",
+     "titre": "Advanced 902 S2, structures d'ombrage (Batiproduits)"
+    }
+   ],
+   "perf": "Laizes soudables 267 cm",
+   "projets": "",
+   "notes": "Couvertures et structures tendues durables. 1002 S2 HTL très translucide.",
+   "verifie": "2026-12-09",
+   "cree": "2026-12-09",
+   "maj": "2026-12-09"
+  },
+  {
+   "id": "ferrari-tenseo-xtrem",
+   "lot": "L08",
+   "sous": "Structures textiles tendues, ombrières",
+   "fabricant": "Serge Ferrari",
+   "nom": "Membranes Tenseo Xtrem (TX30, GF-EC4 fibre de verre, STFE 50)",
+   "reference": "TX30-II à V, TX30-III HTL ; GF 4500 à 8000 ; STFE 50",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "membrane",
+    "architecture textile",
+    "structure tendue",
+    "PTFE",
+    "longue durée"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.sergeferrari.com/en/products/tenseo/xtrem-tx30-series/",
+     "titre": "Tenseo Xtrem TX30 Series"
+    },
+    {
+     "type": "site",
+     "url": "https://www.sergeferrari.com/en/products/tenseo/xtrem-gf-ec4-series/",
+     "titre": "Tenseo Xtrem GF-EC4 Series"
+    },
+    {
+     "type": "site",
+     "url": "https://www.sergeferrari.com/en/products/tenseo/xtrem-stfe-50/",
+     "titre": "Tenseo Xtrem STFE 50 (peau structurelle transparente)"
+    },
+    {
+     "type": "site",
+     "url": "https://www.sergeferrari.com/en/products/tenseo/advanced-gf-ec6-series/",
+     "titre": "Tenseo Advanced GF-EC6 Series"
+    }
+   ],
+   "perf": "",
+   "projets": "",
+   "notes": "Grandes couvertures permanentes : stades, halles, façades tendues.",
+   "verifie": "2026-12-09",
+   "cree": "2026-12-09",
+   "maj": "2026-12-09"
+  },
+  {
+   "id": "ferrari-flexlight",
+   "lot": "L08",
+   "sous": "Structures textiles tendues, ombrières",
+   "fabricant": "Serge Ferrari",
+   "nom": "Membranes Flexlight (structures modulaires et événementielles)",
+   "reference": "Flexlight 402, 502 S2, 602, 702 S2, 832 S2",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "membrane",
+    "structure tendue",
+    "halle",
+    "chapiteau"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.sergeferrari.com/en/products/flexlight/",
+     "titre": "Gamme Flexlight (Serge Ferrari)"
+    },
+    {
+     "type": "site",
+     "url": "https://www.sergeferrari.com/en/products/flexlight/702-s2-translucent-opaque-opaque-alu/",
+     "titre": "Flexlight 702 S2"
+    },
+    {
+     "type": "site",
+     "url": "https://www.sergeferrari.com/?p=5412",
+     "titre": "Flexlight 832 S2 et HT"
+    }
+   ],
+   "perf": "",
+   "projets": "",
+   "notes": "Halles modulaires, tentes et structures temporaires ou semi-permanentes.",
+   "verifie": "2026-12-09",
+   "cree": "2026-12-09",
+   "maj": "2026-12-09"
+  },
+  {
+   "id": "ferrari-tenseo-comfort-sw",
+   "lot": "L08",
+   "sous": "Structures textiles tendues, ombrières",
+   "fabricant": "Serge Ferrari",
+   "nom": "Membrane acoustique extérieure Tenseo Comfort SW",
+   "reference": "Comfort SW",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "membrane",
+    "acoustique",
+    "extérieur"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.sergeferrari.com/en/products/tenseo/comfort-sw/",
+     "titre": "Tenseo Comfort SW (Serge Ferrari)"
+    }
+   ],
+   "perf": "",
+   "projets": "",
+   "notes": "Absorbant acoustique pour voiles et sous-faces extérieures.",
+   "verifie": "2026-12-09",
+   "cree": "2026-12-09",
+   "maj": "2026-12-09"
+  },
+  {
+   "id": "ferrari-tenseo-comfort-aw",
+   "lot": "L09",
+   "sous": "Plafonds",
+   "fabricant": "Serge Ferrari",
+   "nom": "Membrane acoustique Tenseo Comfort AW (ex Batyline Aw, Aw Lux)",
+   "reference": "Comfort AW, Aw Lux",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "plafond tendu",
+    "acoustique",
+    "baffle",
+    "membrane"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.sergeferrari.com/?p=5358",
+     "titre": "Tenseo Comfort AW (Serge Ferrari)"
+    },
+    {
+     "type": "site",
+     "url": "https://www.batiproduits.com/fiche/produits/matiere-composite-souple-pour-plafond-acoustique-p69085728.html",
+     "titre": "Batyline Aw / Aw Lux (Batiproduits)"
+    }
+   ],
+   "perf": "B-s2,d0 ; version Lux translucide",
+   "projets": "",
+   "notes": "Plafonds tendus, îlots, baffles, revêtements muraux ; piscines, halls, bureaux.",
+   "verifie": "2026-12-09",
+   "cree": "2026-12-09",
+   "maj": "2026-12-09"
+  },
+  {
+   "id": "ferrari-tenseo-comfort-gf",
+   "lot": "L09",
+   "sous": "Plafonds",
+   "fabricant": "Serge Ferrari",
+   "nom": "Membrane translucide de plafond Tenseo Comfort GF i4000",
+   "reference": "Comfort GF i4000",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "plafond tendu",
+    "translucide",
+    "fibre de verre"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.sergeferrari.com/en/products/tenseo/comfort-gf-i4000/",
+     "titre": "Tenseo Comfort GF i4000 (Serge Ferrari)"
+    }
+   ],
+   "perf": "",
+   "projets": "",
+   "notes": "Plafonds intérieurs lumineux, rétroéclairage.",
+   "verifie": "2026-12-09",
+   "cree": "2026-12-09",
+   "maj": "2026-12-09"
+  },
+  {
+   "id": "ferrari-batyline",
+   "lot": "L20",
+   "sous": "Assises, espaces de convivialité",
+   "fabricant": "Serge Ferrari",
+   "nom": "Toiles d'assise Batyline (mobilier extérieur)",
+   "reference": "Batyline Color, Chill, Perform, Origin, Skin",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "toile",
+    "mobilier",
+    "extérieur",
+    "assise"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.sergeferrari.com/en/products/batyline/",
+     "titre": "Gamme Batyline (Serge Ferrari)"
+    }
+   ],
+   "perf": "",
+   "projets": "",
+   "notes": "Tissus techniques pour transats, chaises et assises extérieures ; Skin : simili cuir.",
+   "verifie": "2026-12-09",
+   "cree": "2026-12-09",
+   "maj": "2026-12-09"
+  },
+  {
+   "id": "alumil-supreme-s91",
+   "lot": "L07",
+   "nom": "Fenêtres et portes-fenêtres à frappe SUPREME S91 (certifiées maison passive)",
+   "fabricant": "Alumil",
+   "reference": "SUPREME S91",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "fenêtre",
+    "aluminium",
+    "passif",
+    "RPT"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.alumil.com/uk/fabricators/products/windows-doors/hinged-insulated-system-supreme-s91",
+     "titre": "SUPREME S91, page système"
+    },
+    {
+     "type": "cert",
+     "url": "https://database.passivehouse.com/fr/components/details/window/alumil-sa-supreme-s91-0777wi03",
+     "titre": "Certificat Passivhaus S91, Uw 0,79"
+    },
+    {
+     "type": "bim",
+     "url": "https://www.bimobject.com/fr/alumil/product/supreme_s91_series",
+     "titre": "Objet BIM S91 (archivé)"
+    }
+   ],
+   "sous": "Aluminium",
+   "perf": "Uw 0,79 W/m².K (PHI, 1,23 x 1,48 m, triple vitrage Ug 0,7) ; vitrage 37 à 81 mm ; barrettes polyamide 54 mm ; étanchéité 3 niveaux EPDM ; eau E1650, air classe 4 ; seuil 13 mm",
+   "projets": "",
+   "notes": "Gamme SUPREME diffusée uniquement par le réseau de fabricants agréés Alumil. Adresses relevées le 10/12/2026 dans l'index de recherche et sur le site du fabricant, à vérifier.",
+   "verifie": "",
+   "cree": "2026-12-10",
+   "maj": "2026-12-10"
+  },
+  {
+   "id": "alumil-supreme-s77",
+   "lot": "L07",
+   "nom": "Fenêtres à frappe S77 et portes SD77 (gamme SUPREME, renommée SMARTIA sur les sites récents)",
+   "fabricant": "Alumil",
+   "reference": "S77, SD77",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "fenêtre",
+    "porte",
+    "aluminium",
+    "RPT"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.alumil.com/uae/fabricators/products/windows-doors/hinged-insulated-system-supreme-s77",
+     "titre": "SUPREME S77, page système"
+    },
+    {
+     "type": "cert",
+     "url": "https://database.passivehouse.com/fr/components/details/window/alumil-sa-s77-passive-1149wi04",
+     "titre": "Certificat Passivhaus S77 Passive, Uw 1,00"
+    },
+    {
+     "type": "cat",
+     "url": "https://pdf.archiexpo.com/pdf/alumil/supreme-systems/66438-290451.html",
+     "titre": "Catalogue SUPREME Systems (Archiexpo)"
+    }
+   ],
+   "sous": "Aluminium",
+   "perf": "Profondeur 77 mm ; Uf dès 0,85 W/m².K ; vitrage jusqu'à 72 mm ; vantail jusqu'à 150 kg ; ouvrant caché possible (vue 67 mm) ; certifié CSTB et IFT Rosenheim",
+   "projets": "",
+   "notes": "Alumil présente aujourd'hui S77 sous la marque SMARTIA : vérifier la désignation exacte au CCTP. Adresses relevées le 10/12/2026 dans l'index de recherche et sur le site du fabricant, à vérifier.",
+   "verifie": "",
+   "cree": "2026-12-10",
+   "maj": "2026-12-10"
+  },
+  {
+   "id": "alumil-supreme-coulissants",
+   "lot": "L07",
+   "nom": "Coulissants SUPREME : levant-coulissant S700, minimal S650 PHOS (Eclipse, e-Motion), magnétique S500 PHOS",
+   "fabricant": "Alumil",
+   "reference": "S700, S650 PHOS, S500 PHOS",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "coulissant",
+    "levant-coulissant",
+    "minimal",
+    "aluminium",
+    "baie"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.alumil.com/france/en/specifiers/products/windows-doors",
+     "titre": "Alumil France, fenêtres et portes"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.alumil.com/docs/default-source/brochures-sharepoint/supreme-brochure-gr-en.pdf",
+     "titre": "Brochure SUPREME (GR/EN)"
+    },
+    {
+     "type": "bim",
+     "url": "https://www.alumil.com/france/specifiers/service-support/knowledgebase/1",
+     "titre": "Base de connaissances, fichiers BIM"
+    }
+   ],
+   "sous": "Portes et coulissants aluminium",
+   "perf": "S700 : grandes ouvertures, sécurité renforcée ; S650 PHOS : cadres à vue réduite pour très grandes portées, version Eclipse (rail inox affleurant) et e-Motion (motorisée) ; S500 PHOS : fermeture magnétique",
+   "projets": "",
+   "notes": "Gamme SUPREME diffusée uniquement par le réseau de fabricants agréés Alumil. Adresses relevées le 10/12/2026 dans l'index de recherche et sur le site du fabricant, à vérifier.",
+   "verifie": "",
+   "cree": "2026-12-10",
+   "maj": "2026-12-10"
+  },
+  {
+   "id": "alumil-supreme-portes",
+   "lot": "L07",
+   "nom": "Portes SUPREME : accordéon SF85, porte d'entrée SD95, porte pivot SD115",
+   "fabricant": "Alumil",
+   "reference": "SF85, SD95, SD115",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "porte",
+    "porte accordéon",
+    "pivot",
+    "aluminium"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.alumil.com/france/en/specifiers/products/windows-doors",
+     "titre": "Alumil France, fenêtres et portes"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.alumil.com/docs/default-source/brochures-sharepoint/supreme-brochure-gr-en.pdf",
+     "titre": "Brochure SUPREME (GR/EN)"
+    }
+   ],
+   "sous": "Portes et coulissants aluminium",
+   "perf": "SF85 : étanchéité à l'eau 600 Pa (9A) avec seuil ; ouverture intérieure ou extérieure",
+   "projets": "",
+   "notes": "Gamme SUPREME diffusée uniquement par le réseau de fabricants agréés Alumil. Adresses relevées le 10/12/2026 dans l'index de recherche et sur le site du fabricant, à vérifier.",
+   "verifie": "",
+   "cree": "2026-12-10",
+   "maj": "2026-12-10"
+  },
+  {
+   "id": "hoyez-h5",
+   "lot": "L09",
+   "nom": "Cloisons amovibles H5 (60 mm) : H5 à parcloses, H5T vitrée bord à bord, H5JC joints creux grande hauteur",
+   "fabricant": "Hoyez",
+   "reference": "H5, H5T, H5JC",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "cloison amovible",
+    "aluminium",
+    "vitrée",
+    "bureaux"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.hoyez.com/solutions/cloisons-de-bureaux/cloisons-amovibles-h5/cloison-amovible-h5/",
+     "titre": "Cloison H5"
+    },
+    {
+     "type": "site",
+     "url": "https://www.hoyez.com/solutions/cloisons-de-bureaux/cloisons-amovibles-h5/cloison-vitree-h5-transparence/",
+     "titre": "Cloison H5T"
+    },
+    {
+     "type": "site",
+     "url": "https://www.hoyez.com/solutions/cloisons-de-bureaux/cloisons-amovibles-h5/cloison-grande-hauteur-h5-joints-creux/",
+     "titre": "Cloison H5JC"
+    },
+    {
+     "type": "bim",
+     "url": "https://www.bimobject.com/fr/hoyez",
+     "titre": "Objets BIM hOyez"
+    }
+   ],
+   "sous": "Cloisons amovibles (démontables)",
+   "perf": "Épaisseur 60 mm ; H5T : Rw 35 dB ; essais CERFF et garde-corps",
+   "projets": "",
+   "notes": "Adresses relevées le 10/12/2026 dans l'index de recherche et sur le site du fabricant, à vérifier.",
+   "verifie": "",
+   "cree": "2026-12-10",
+   "maj": "2026-12-10"
+  },
+  {
+   "id": "hoyez-h7",
+   "lot": "L09",
+   "nom": "Cloisons modulaires H7 (75 mm) : H7 à couvre-joints, H7T vitrée, H7B pleine bord à bord, H7 Smart-Wall",
+   "fabricant": "Hoyez",
+   "reference": "H7, H7T, H7B",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "cloison amovible",
+    "aluminium",
+    "vitrée",
+    "bord à bord"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.hoyez.com/solutions/cloisons-de-bureaux/cloisons-modulaires-h7/cloison-modulaire-h7-standard/",
+     "titre": "Cloison H7"
+    },
+    {
+     "type": "site",
+     "url": "https://www.hoyez.com/solutions/cloisons-de-bureaux/cloisons-modulaires-h7/cloison-vitree-h7-transparence/",
+     "titre": "Cloison H7T"
+    },
+    {
+     "type": "site",
+     "url": "https://www.hoyez.com/solutions/cloisons-de-bureaux/cloisons-modulaires-h7/cloison-demontable-h7b/",
+     "titre": "Cloison H7B"
+    },
+    {
+     "type": "site",
+     "url": "https://www.batiproduits.com/fiche/produits/cloison-a-panneaux-bord-a-bord-et-jonction-invis-p69044528.html",
+     "titre": "H7 Smart-Wall (Batiproduits)"
+    }
+   ],
+   "sous": "Cloisons amovibles (démontables)",
+   "perf": "Épaisseur 75 mm ; simple ou double vitrage ; Smart-Wall : panneaux clipsés, âme acoustique 60 mm, Rw 41 dB",
+   "projets": "",
+   "notes": "Adresses relevées le 10/12/2026 dans l'index de recherche et sur le site du fabricant, à vérifier.",
+   "verifie": "",
+   "cree": "2026-12-10",
+   "maj": "2026-12-10"
+  },
+  {
+   "id": "hoyez-h10",
+   "lot": "L09",
+   "nom": "Cloisons acoustiques H10 (106 mm) : H10, H10T vitrée, H10B bord à bord (suite des H9)",
+   "fabricant": "Hoyez",
+   "reference": "H10, H10T, H10B",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "cloison amovible",
+    "acoustique",
+    "double vitrage"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.hoyez.com/solutions/cloisons-de-bureaux/cloisons-acoustiques-h10/cloison-acoustique-h10-standard/",
+     "titre": "Cloison H10"
+    },
+    {
+     "type": "site",
+     "url": "https://www.hoyez.com/solutions/cloisons-de-bureaux/cloisons-acoustiques-h10/cloison-vitree-h10-transparence/",
+     "titre": "Cloison H10T"
+    },
+    {
+     "type": "site",
+     "url": "https://www.hoyez.com/solutions/cloisons-de-bureaux/cloisons-acoustiques-h10/cloison-bord-a-bord-h10b/",
+     "titre": "Cloison H10B"
+    },
+    {
+     "type": "site",
+     "url": "https://www.batiproduits.com/fiche/produits/cloison-amovible-a-isolement-acoustique-jusqu-a-p69044488.html",
+     "titre": "H9 jusqu'à 50 dB (Batiproduits)"
+    }
+   ],
+   "sous": "Cloisons amovibles (démontables)",
+   "perf": "Épaisseur 106 mm ; ancienne gamme H9 (96 mm) : Rw 32 à 50 dB",
+   "projets": "",
+   "notes": "Adresses relevées le 10/12/2026 dans l'index de recherche et sur le site du fabricant, à vérifier.",
+   "verifie": "",
+   "cree": "2026-12-10",
+   "maj": "2026-12-10"
+  },
+  {
+   "id": "hoyez-ht",
+   "lot": "L09",
+   "nom": "Cloison vitrée HT (H Transparence) à ossature affinée",
+   "fabricant": "Hoyez",
+   "reference": "HT",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "cloison vitrée",
+    "bord à bord",
+    "aluminium"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.hoyez.com/solutions/cloisons-de-bureaux/cloison-vitree-h-transparence/",
+     "titre": "Cloison HT"
+    },
+    {
+     "type": "site",
+     "url": "https://www.batiproduits.com/fiche/produits/cloison-vitree-a-ossature-aluminium-affinee-h-p69044568.html",
+     "titre": "H Transparence (Batiproduits)"
+    }
+   ],
+   "sous": "Cloisons amovibles (démontables)",
+   "perf": "Épaisseur 30 mm ; jonc vertical aluminium anodisé (7 mm vu) ou polycarbonate (5 mm vu) ; portes battantes ou coulissantes",
+   "projets": "",
+   "notes": "Adresses relevées le 10/12/2026 dans l'index de recherche et sur le site du fabricant, à vérifier.",
+   "verifie": "",
+   "cree": "2026-12-10",
+   "maj": "2026-12-10"
+  },
+  {
+   "id": "hoyez-hf10",
+   "lot": "L09",
+   "nom": "Cloison coupe-feu HF10",
+   "fabricant": "Hoyez",
+   "reference": "HF10",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "cloison amovible",
+    "coupe-feu",
+    "incendie"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.hoyez.com/solutions/tous-les-produits/cloison-coupe-feu-hf10/",
+     "titre": "Cloison coupe-feu HF10"
+    }
+   ],
+   "sous": "Cloisons amovibles (démontables)",
+   "perf": "Degré coupe-feu à relever sur le PV d'essai",
+   "projets": "",
+   "notes": "Adresses relevées le 10/12/2026 dans l'index de recherche et sur le site du fabricant, à vérifier.",
+   "verifie": "",
+   "cree": "2026-12-10",
+   "maj": "2026-12-10"
+  },
+  {
+   "id": "hoyez-industrielles",
+   "lot": "L09",
+   "nom": "Cloisons industrielles H5, H7 et H10 grande hauteur",
+   "fabricant": "Hoyez",
+   "reference": "H5, H7, H10 industrielles",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "cloison amovible",
+    "industrie",
+    "grande hauteur"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.hoyez.com/solutions/cloisons-industrielles/cloison-industrielle-h5/",
+     "titre": "Cloison industrielle H5"
+    },
+    {
+     "type": "site",
+     "url": "https://www.hoyez.com/solutions/cloisons-industrielles/cloison-industrielle-h7/",
+     "titre": "Cloison industrielle H7"
+    },
+    {
+     "type": "site",
+     "url": "https://www.hoyez.com/solutions/cloisons-industrielles/cloison-grande-hauteur-h10/",
+     "titre": "Cloison industrielle H10"
+    }
+   ],
+   "sous": "Cloisons amovibles (démontables)",
+   "perf": "",
+   "projets": "",
+   "notes": "Adresses relevées le 10/12/2026 dans l'index de recherche et sur le site du fabricant, à vérifier.",
+   "verifie": "",
+   "cree": "2026-12-10",
+   "maj": "2026-12-10"
+  },
+  {
+   "id": "hoyez-portes",
+   "lot": "L10",
+   "nom": "Portes de cloison hOyez : Lineal, Tertial vitrée, Aérial coulissante, H'flush 71 alu ou bois, H3, bois, verre",
+   "fabricant": "Hoyez",
+   "reference": "Lineal, Tertial, Aérial, H'flush 71",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "porte",
+    "cloison amovible",
+    "porte vitrée",
+    "coulissante"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.hoyez.com/solutions/cloisons-de-bureaux/portes/porte-lineal/",
+     "titre": "Porte Lineal"
+    },
+    {
+     "type": "site",
+     "url": "https://www.hoyez.com/solutions/cloisons-de-bureaux/portes/porte-vitree-tertial/",
+     "titre": "Porte Tertial"
+    },
+    {
+     "type": "site",
+     "url": "https://www.hoyez.com/solutions/porte-coulissante-aerial/",
+     "titre": "Porte coulissante Aérial"
+    },
+    {
+     "type": "site",
+     "url": "https://www.hoyez.com/solutions/cloisons-de-bureaux/portes/porte-hflush-71-aluminium/",
+     "titre": "Porte H'flush 71 aluminium"
+    },
+    {
+     "type": "site",
+     "url": "https://www.hoyez.com/solutions/cloisons-de-bureaux/portes/porte-pleine-hflush-71-bois/",
+     "titre": "Porte H'flush 71 bois"
+    }
+   ],
+   "sous": "Portes intérieures",
+   "perf": "",
+   "projets": "",
+   "notes": "Adresses relevées le 10/12/2026 dans l'index de recherche et sur le site du fabricant, à vérifier.",
+   "verifie": "",
+   "cree": "2026-12-10",
+   "maj": "2026-12-10"
+  },
+  {
+   "id": "someta-arpege",
+   "lot": "L09",
+   "nom": "Cloisons amovibles Arpège : couvre-joints, pleine ou vitrée bord à bord",
+   "fabricant": "Someta",
+   "reference": "Arpège",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "cloison amovible",
+    "vitrée",
+    "bord à bord",
+    "bureaux"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://cerenn.com/collections/arpege/",
+     "titre": "Collection Arpège"
+    },
+    {
+     "type": "cat",
+     "url": "https://cerenn.com/wp-content/uploads/2023/06/DOC_Arpege-plaquette-web.pdf",
+     "titre": "Plaquette Arpège"
+    },
+    {
+     "type": "ft",
+     "url": "https://cerenn.com/wp-content/uploads/2023/06/DOC_Arpege-tech-web.pdf",
+     "titre": "Fiche technique Arpège"
+    },
+    {
+     "type": "ft",
+     "url": "https://cerenn.com/wp-content/uploads/2023/03/CERENN-DOC-TECHNIQUE-ARPEGE-16-9-PDF.pdf",
+     "titre": "Documentation technique Arpège"
+    },
+    {
+     "type": "bim",
+     "url": "https://cerenn.com/wp-content/themes/exponent_child/bim/Walls_Internal-Walls_CERENN_Arpege.rvt",
+     "titre": "Objet BIM Revit Arpège"
+    },
+    {
+     "type": "ft",
+     "url": "https://cerenn.com/wp-content/uploads/2023/05/portes-technique-web.pdf",
+     "titre": "Portes associées, documentation technique"
+    }
+   ],
+   "sous": "Cloisons amovibles (démontables)",
+   "perf": "Épaisseur 74 mm ; 3 configurations, 6 variantes ; parements bois, verre, revêtements",
+   "projets": "",
+   "notes": "Collection Cerenn (fabricant issu de Someta et Matfor, groupe Saphyr). Adresses relevées le 10/12/2026 dans l'index de recherche et sur le site du fabricant, à vérifier.",
+   "verifie": "",
+   "cree": "2026-12-10",
+   "maj": "2026-12-10"
+  },
+  {
+   "id": "someta-emergence",
+   "lot": "L09",
+   "nom": "Cloisons amovibles Émergence",
+   "fabricant": "Someta",
+   "reference": "Émergence",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "cloison amovible",
+    "bureaux"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://cerenn.com/collections/emergence/",
+     "titre": "Collection Émergence"
+    },
+    {
+     "type": "cat",
+     "url": "https://cerenn.com/wp-content/uploads/2023/05/Cerenn-Brochure.pdf",
+     "titre": "Brochure générale Cerenn"
+    }
+   ],
+   "sous": "Cloisons amovibles (démontables)",
+   "perf": "",
+   "projets": "",
+   "notes": "Collection Cerenn (fabricant issu de Someta et Matfor, groupe Saphyr). Adresses relevées le 10/12/2026 dans l'index de recherche et sur le site du fabricant, à vérifier.",
+   "verifie": "",
+   "cree": "2026-12-10",
+   "maj": "2026-12-10"
+  },
+  {
+   "id": "someta-ulteem",
+   "lot": "L09",
+   "nom": "Cloisons amovibles Ulteem",
+   "fabricant": "Someta",
+   "reference": "Ulteem",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "cloison amovible",
+    "bureaux"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://cerenn.com/collections/ulteem/",
+     "titre": "Collection Ulteem"
+    },
+    {
+     "type": "bim",
+     "url": "https://www.bimobject.com/fr/cerenn",
+     "titre": "Objet BIM Ulteem (BIMobject)"
+    }
+   ],
+   "sous": "Cloisons amovibles (démontables)",
+   "perf": "",
+   "projets": "",
+   "notes": "Collection Cerenn (fabricant issu de Someta et Matfor, groupe Saphyr). Adresses relevées le 10/12/2026 dans l'index de recherche et sur le site du fabricant, à vérifier.",
+   "verifie": "",
+   "cree": "2026-12-10",
+   "maj": "2026-12-10"
+  },
+  {
+   "id": "someta-atol",
+   "lot": "L09",
+   "nom": "Cloisons Atol (espaces de confidentialité)",
+   "fabricant": "Someta",
+   "reference": "Atol",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "cloison amovible",
+    "acoustique",
+    "confidentialité"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://cerenn.com/collections/atol/",
+     "titre": "Collection Atol"
+    }
+   ],
+   "sous": "Cloisons amovibles (démontables)",
+   "perf": "",
+   "projets": "",
+   "notes": "Collection Cerenn (fabricant issu de Someta et Matfor, groupe Saphyr). Adresses relevées le 10/12/2026 dans l'index de recherche et sur le site du fabricant, à vérifier.",
+   "verifie": "",
+   "cree": "2026-12-10",
+   "maj": "2026-12-10"
+  },
+  {
+   "id": "someta-cekens",
+   "lot": "L09",
+   "nom": "Cloisons coupe-feu Cekens",
+   "fabricant": "Someta",
+   "reference": "Cekens",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "cloison amovible",
+    "coupe-feu",
+    "incendie"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://cerenn.com/collections/cekens/",
+     "titre": "Collection Cekens"
+    }
+   ],
+   "sous": "Cloisons amovibles (démontables)",
+   "perf": "Degré coupe-feu à relever sur le PV d'essai",
+   "projets": "",
+   "notes": "Collection Cerenn (fabricant issu de Someta et Matfor, groupe Saphyr). Adresses relevées le 10/12/2026 dans l'index de recherche et sur le site du fabricant, à vérifier.",
+   "verifie": "",
+   "cree": "2026-12-10",
+   "maj": "2026-12-10"
+  },
+  {
+   "id": "technal-fenetres",
+   "lot": "L07",
+   "nom": "Fenêtres et portes-fenêtres à frappe SOLEAL Next 65 / 75, ouvrant apparent",
+   "fabricant": "Technal",
+   "reference": "SOLEAL Next",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "fenêtre",
+    "porte-fenêtre",
+    "aluminium",
+    "RPT",
+    "frappe",
+    "oscillo-battant",
+    "acoustique",
+    "anti-effraction"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.technal.com/fr-fr/professionnels/produits/fenetres-portes-fenetres/soleal-next-65-75-ouvrant-apparent",
+     "titre": "SOLEAL Next, ouvrant apparent"
+    },
+    {
+     "type": "site",
+     "url": "https://www.technal.com/fr-fr/professionnels/produits/fenetres-portes-fenetres/details-fenetre-aluminium-anti-effraction",
+     "titre": "Fenêtre anti-effraction"
+    },
+    {
+     "type": "site",
+     "url": "https://www.technal.com/fr-fr/professionnels/produits/fenetres-portes-fenetres/details-chassis-soufflet-aluminium",
+     "titre": "Châssis à soufflet"
+    },
+    {
+     "type": "site",
+     "url": "https://www.technal.com/fr-fr/professionnels/produits/fenetres-portes-fenetres/details-ouvrant-pompier",
+     "titre": "Ouvrant pompier"
+    },
+    {
+     "type": "autre",
+     "url": "https://techtip.technal.com/fr/fr/search?query=&type=tender-text",
+     "titre": "Descriptifs techniques (TechTip)"
+    }
+   ],
+   "sous": "Aluminium",
+   "perf": "Rupture de pont thermique, modules 65 et 75 mm ; AEV (module 65) A4, E1050 à E1800, V C5 ; acoustique jusqu'à Ra,tr 45 dB ; grands formats jusqu'à 3 m ; ouvrants à la française, oscillo-battants, à soufflet, à l'italienne, ouverture intérieure ou extérieure ; anti-effraction jusqu'à RC3 (annonce Technal UK) ; aluminium recyclé Hydro CIRCAL",
+   "projets": "",
+   "notes": "Uw et épaisseur de vitrage non publiés sur la page : à demander (fiche du menuisier). Relevé le 11/12/2026 sur technal.com (pages produits sans documents en téléchargement direct : brochures et descriptifs sur l'espace Téléchargements et TechTip). Fabrication et pose par le réseau des menuisiers agréés Technal.",
+   "verifie": "",
+   "cree": "2026-11-04",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "technal-soleal-next-minimal",
+   "lot": "L07",
+   "nom": "Fenêtres et portes-fenêtres SOLEAL Next 65 / 75, ouvrant minimal (caché)",
+   "fabricant": "Technal",
+   "reference": "SOLEAL Next minimal",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "fenêtre",
+    "aluminium",
+    "RPT",
+    "minimal",
+    "ouvrant caché",
+    "grand format"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.technal.com/fr-fr/professionnels/produits/fenetres-portes-fenetres/soleal-next-65-75-ouvrant-minimal",
+     "titre": "SOLEAL Next, ouvrant minimal"
+    },
+    {
+     "type": "autre",
+     "url": "https://techtip.technal.com/fr/fr/search?query=&type=tender-text",
+     "titre": "Descriptifs techniques (TechTip)"
+    }
+   ],
+   "sous": "Aluminium",
+   "perf": "Rupture de pont thermique, modules 65 et 75 mm ; ouvrant caché derrière le dormant (vue minimale) ; mêmes ouvertures et accessoires que la version apparente ; aluminium recyclé Hydro CIRCAL",
+   "projets": "",
+   "notes": "Relevé le 11/12/2026 sur technal.com (pages produits sans documents en téléchargement direct : brochures et descriptifs sur l'espace Téléchargements et TechTip). Fabrication et pose par le réseau des menuisiers agréés Technal.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "technal-soleal-evolution-55",
+   "lot": "L07",
+   "nom": "Fenêtres à frappe SOLEAL EVOLUTION 55",
+   "fabricant": "Technal",
+   "reference": "SOLEAL EVOLUTION 55",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "fenêtre",
+    "aluminium",
+    "RPT",
+    "frappe",
+    "rénovation"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.technal.com/fr-fr/professionnels/produits/fenetres-portes-fenetres/frappe-soleal-evolution-55",
+     "titre": "Frappe SOLEAL EVOLUTION"
+    },
+    {
+     "type": "autre",
+     "url": "https://techtip.technal.com/fr/fr/search?query=&type=tender-text",
+     "titre": "Descriptifs techniques (TechTip)"
+    }
+   ],
+   "sous": "Aluminium",
+   "perf": "Rupture de pont thermique, module 55 mm ; gamme à frappe d'entrée de la marque, neuf et rénovation",
+   "projets": "",
+   "notes": "Relevé le 11/12/2026 sur technal.com (pages produits sans documents en téléchargement direct : brochures et descriptifs sur l'espace Téléchargements et TechTip). Fabrication et pose par le réseau des menuisiers agréés Technal.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "technal-lumeal",
+   "lot": "L07",
+   "nom": "Coulissant minimal LUMEAL (ouvrant caché), version motorisée LUMEAL Move",
+   "fabricant": "Technal",
+   "reference": "LUMEAL",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "coulissant",
+    "aluminium",
+    "RPT",
+    "minimal",
+    "ouvrant caché",
+    "grand format",
+    "motorisé",
+    "seuil encastré"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.technal.com/fr-fr/professionnels/produits/baies-coulissantes/coulissant-minimal-lumeal",
+     "titre": "Coulissant minimal LUMEAL"
+    },
+    {
+     "type": "at",
+     "url": "https://technal.com/link/9864e4ad0d6f42e7a4d7f3788eee9f96.aspx",
+     "titre": "Avis technique LUMEAL minimal GA (GS 6, 2019)"
+    },
+    {
+     "type": "cat",
+     "url": "https://pdf.archiexpo.com/pdf/technal/lumeal-minimalist-horizontal-slider/3108-99167.html",
+     "titre": "Brochure LUMEAL (ArchiExpo, 2018)"
+    },
+    {
+     "type": "autre",
+     "url": "https://techtip.technal.com/fr/fr/search?query=&type=tender-text",
+     "titre": "Descriptifs techniques (TechTip)"
+    }
+   ],
+   "sous": "Portes et coulissants aluminium",
+   "perf": "Ouvrant caché, seul le dormant est visible (68 / 77 mm), module 100 mm ; jusqu'à L 5,30 x H 2,70 m et 300 kg par vantail (brochure 2018) ; Uw 1,5 W/m².K et Ra,tr 35 dB (2 vantaux, 2 rails, 2,30 x 2,18 m, fiche d'un menuisier agréé) ; LUMEAL Move : motorisation intégrée, Uw 1,2 annoncé, AEV A4 E9 V*B3",
+   "projets": "",
+   "notes": "Validité de l'avis technique à contrôler sur le site du CSTB. Relevé le 11/12/2026 sur technal.com (pages produits sans documents en téléchargement direct : brochures et descriptifs sur l'espace Téléchargements et TechTip). Fabrication et pose par le réseau des menuisiers agréés Technal.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "technal-soleal-coulissant",
+   "lot": "L07",
+   "nom": "Coulissant universel SOLEAL",
+   "fabricant": "Technal",
+   "reference": "SOLEAL coulissant",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "coulissant",
+    "aluminium",
+    "RPT",
+    "galandage"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.technal.com/fr-fr/professionnels/produits/baies-coulissantes/coulissant-universel-soleal",
+     "titre": "Coulissant universel SOLEAL"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.technal.com/globalassets/medias/france/produits/baies-coulissantes/soleal-55-65/brochure/fiche-produit-grand-public-soleal-coulissant.pdf",
+     "titre": "Fiche produit SOLEAL coulissant"
+    },
+    {
+     "type": "autre",
+     "url": "https://techtip.technal.com/fr/fr/search?query=&type=tender-text",
+     "titre": "Descriptifs techniques (TechTip)"
+    }
+   ],
+   "sous": "Portes et coulissants aluminium",
+   "perf": "Rupture de pont thermique, modules 55 et 65 mm ; 2 ou 3 rails, galandage, angle à 90° sans poteau",
+   "projets": "",
+   "notes": "Relevé le 11/12/2026 sur technal.com (pages produits sans documents en téléchargement direct : brochures et descriptifs sur l'espace Téléchargements et TechTip). Fabrication et pose par le réseau des menuisiers agréés Technal.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "technal-esbeltal",
+   "lot": "L07",
+   "nom": "Coulissant à levage ESBELTAL (levant-coulissant modulaire)",
+   "fabricant": "Technal",
+   "reference": "ESBELTAL",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "coulissant",
+    "levant-coulissant",
+    "aluminium",
+    "RPT",
+    "minimal",
+    "grand format",
+    "seuil encastré",
+    "triple vitrage"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.technal.com/fr-fr/professionnels/produits/baies-coulissantes/coulissant-a-levage-esbeltal",
+     "titre": "Coulissant à levage ESBELTAL"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.batiproduits.com/fiche/produits/coulissant-a-levage-sur-module-160-mm-a-montant-p491468965.html",
+     "titre": "Fiche Batiproduits ESBELTAL"
+    },
+    {
+     "type": "autre",
+     "url": "https://techtip.technal.com/fr/fr/search?query=&type=tender-text",
+     "titre": "Descriptifs techniques (TechTip)"
+    }
+   ],
+   "sous": "Portes et coulissants aluminium",
+   "perf": "Module 160 mm, montant central de 36 mm ; 1, 2 ou 3 rails inox, jusqu'à 6 vantaux et 10 m de longueur ; jusqu'à 420 kg par vantail sans motorisation ; Uw 1,4 à 1,2 en double vitrage, jusqu'à 1,0 en triple ; AEV A4 E900 VC3 ; seuil encastré",
+   "projets": "",
+   "notes": "Commercialisé depuis le 01/12/2025. Relevé le 11/12/2026 sur technal.com (pages produits sans documents en téléchargement direct : brochures et descriptifs sur l'espace Téléchargements et TechTip). Fabrication et pose par le réseau des menuisiers agréés Technal.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "technal-artline-xl",
+   "lot": "L07",
+   "nom": "Coulissant grandes dimensions ARTLINE XL",
+   "fabricant": "Technal",
+   "reference": "ARTLINE XL",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "coulissant",
+    "aluminium",
+    "RPT",
+    "minimal",
+    "grand format",
+    "motorisé"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.technal.com/fr-fr/professionnels/produits/baies-coulissantes/coulissant-grandes-dimensions-artline-xl",
+     "titre": "Coulissant ARTLINE XL"
+    },
+    {
+     "type": "cat",
+     "url": "https://pdf.archiexpo.com/pdf/technal/soleal-gy/3108-391033.html",
+     "titre": "Catalogues Technal (ArchiExpo, dont ARTLINE)"
+    },
+    {
+     "type": "autre",
+     "url": "https://techtip.technal.com/fr/fr/search?query=&type=tender-text",
+     "titre": "Descriptifs techniques (TechTip)"
+    }
+   ],
+   "sous": "Portes et coulissants aluminium",
+   "perf": "Baies coulissantes de très grandes dimensions, vantaux lourds, profils fins",
+   "projets": "",
+   "notes": "Relevé le 11/12/2026 sur technal.com (pages produits sans documents en téléchargement direct : brochures et descriptifs sur l'espace Téléchargements et TechTip). Fabrication et pose par le réseau des menuisiers agréés Technal.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "technal-tigal",
+   "lot": "L07",
+   "nom": "Coulissant à frappe TIGAL",
+   "fabricant": "Technal",
+   "reference": "TIGAL",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "coulissant",
+    "aluminium",
+    "RPT",
+    "étanchéité"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.technal.com/fr-fr/professionnels/produits/baies-coulissantes/coulissant-a-frappe-tigal",
+     "titre": "Coulissant à frappe TIGAL"
+    },
+    {
+     "type": "autre",
+     "url": "https://techtip.technal.com/fr/fr/search?query=&type=tender-text",
+     "titre": "Descriptifs techniques (TechTip)"
+    }
+   ],
+   "sous": "Portes et coulissants aluminium",
+   "perf": "Coulissant dont les vantaux viennent se plaquer en fermeture (étanchéité renforcée)",
+   "projets": "",
+   "notes": "Relevé le 11/12/2026 sur technal.com (pages produits sans documents en téléchargement direct : brochures et descriptifs sur l'espace Téléchargements et TechTip). Fabrication et pose par le réseau des menuisiers agréés Technal.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "technal-portes-soleal-next",
+   "lot": "L07",
+   "nom": "Portes SOLEAL Next : battante, va-et-vient, pivot",
+   "fabricant": "Technal",
+   "reference": "SOLEAL Next portes",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "porte",
+    "aluminium",
+    "RPT",
+    "pivot",
+    "va-et-vient",
+    "tertiaire",
+    "anti-effraction"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.technal.com/fr-fr/professionnels/produits/portes/porte-soleal-next-battante",
+     "titre": "Porte SOLEAL Next battante"
+    },
+    {
+     "type": "site",
+     "url": "https://www.technal.com/fr-fr/professionnels/produits/portes/porte-soleal-next-va-et-vient",
+     "titre": "Porte va-et-vient"
+    },
+    {
+     "type": "site",
+     "url": "https://www.technal.com/fr-fr/professionnels/produits/portes/porte-pivot-soleal-next",
+     "titre": "Porte pivot SOLEAL Next"
+    },
+    {
+     "type": "autre",
+     "url": "https://techtip.technal.com/fr/fr/search?query=&type=tender-text",
+     "titre": "Descriptifs techniques (TechTip)"
+    }
+   ],
+   "sous": "Portes et coulissants aluminium",
+   "perf": "Rupture de pont thermique ; portes battantes, va-et-vient, à pivot ; anti-pince-doigts ; anti-effraction jusqu'à RC3 (annonce Technal UK) ; compatible façade TENTAL",
+   "projets": "",
+   "notes": "Relevé le 11/12/2026 sur technal.com (pages produits sans documents en téléchargement direct : brochures et descriptifs sur l'espace Téléchargements et TechTip). Fabrication et pose par le réseau des menuisiers agréés Technal.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "technal-soleal-monobloc",
+   "lot": "L07",
+   "nom": "Porte d'entrée SOLEAL MONOBLOC",
+   "fabricant": "Technal",
+   "reference": "SOLEAL MONOBLOC",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "porte",
+    "porte d'entrée",
+    "aluminium",
+    "RPT",
+    "résidentiel"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.technal.com/fr-fr/professionnels/produits/portes/porte-entree-soleal-monobloc",
+     "titre": "Porte d'entrée SOLEAL MONOBLOC"
+    },
+    {
+     "type": "autre",
+     "url": "https://techtip.technal.com/fr/fr/search?query=&type=tender-text",
+     "titre": "Descriptifs techniques (TechTip)"
+    }
+   ],
+   "sous": "Portes et coulissants aluminium",
+   "perf": "Porte d'entrée à panneau monobloc (ouvrant recouvert), résidentiel",
+   "projets": "",
+   "notes": "Relevé le 11/12/2026 sur technal.com (pages produits sans documents en téléchargement direct : brochures et descriptifs sur l'espace Téléchargements et TechTip). Fabrication et pose par le réseau des menuisiers agréés Technal.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "technal-titane",
+   "lot": "L07",
+   "nom": "Porte à usage intensif TITANE (TITANE Next)",
+   "fabricant": "Technal",
+   "reference": "TITANE",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "porte",
+    "aluminium",
+    "usage intensif",
+    "tertiaire",
+    "ERP",
+    "anti-effraction"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.technal.com/fr-fr/professionnels/produits/portes/porte-a-usage-intensif-titane",
+     "titre": "Porte à usage intensif TITANE"
+    },
+    {
+     "type": "autre",
+     "url": "https://techtip.technal.com/fr/fr/search?query=&type=tender-text",
+     "titre": "Descriptifs techniques (TechTip)"
+    }
+   ],
+   "sous": "Portes et coulissants aluminium",
+   "perf": "Porte tertiaire à trafic intense (ERP, halls) ; anti-pince-doigts ; version TITANE Next 75 annoncée",
+   "projets": "",
+   "notes": "Relevé le 11/12/2026 sur technal.com (pages produits sans documents en téléchargement direct : brochures et descriptifs sur l'espace Téléchargements et TechTip). Fabrication et pose par le réseau des menuisiers agréés Technal.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "technal-ambial",
+   "lot": "L07",
+   "nom": "Porte repliable AMBIAL (accordéon)",
+   "fabricant": "Technal",
+   "reference": "AMBIAL",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "porte",
+    "repliable",
+    "accordéon",
+    "aluminium",
+    "RPT",
+    "grand format"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.technal.com/fr-fr/professionnels/produits/portes/porte-repliable-ambial",
+     "titre": "Porte repliable AMBIAL"
+    },
+    {
+     "type": "autre",
+     "url": "https://techtip.technal.com/fr/fr/search?query=&type=tender-text",
+     "titre": "Descriptifs techniques (TechTip)"
+    }
+   ],
+   "sous": "Portes et coulissants aluminium",
+   "perf": "Vantaux repliables en accordéon, ouverture totale de la baie",
+   "projets": "",
+   "notes": "Relevé le 11/12/2026 sur technal.com (pages produits sans documents en téléchargement direct : brochures et descriptifs sur l'espace Téléchargements et TechTip). Fabrication et pose par le réseau des menuisiers agréés Technal.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "technal-porte-incendie",
+   "lot": "L07",
+   "nom": "Porte sécurité incendie SOLEAL Next (pare-flamme, coupe-feu)",
+   "fabricant": "Technal",
+   "reference": "SOLEAL Next incendie",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "porte",
+    "aluminium",
+    "coupe-feu",
+    "pare-flamme",
+    "sécurité incendie",
+    "ERP"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.technal.com/fr-fr/professionnels/produits/portes/soleal-next-porte-securite-incendie",
+     "titre": "Porte sécurité incendie SOLEAL Next"
+    },
+    {
+     "type": "site",
+     "url": "https://www.technal.com/fr-fr/professionnels/produits/securite-incendie",
+     "titre": "Offre sécurité incendie"
+    },
+    {
+     "type": "autre",
+     "url": "https://techtip.technal.com/fr/fr/search?query=&type=tender-text",
+     "titre": "Descriptifs techniques (TechTip)"
+    }
+   ],
+   "sous": "Portes et coulissants aluminium",
+   "perf": "Offre incendie Technal : pare-flamme E30, coupe-feu EI30 et EI60",
+   "projets": "",
+   "notes": "Classement exact de la porte (E ou EI, durée, PV) à demander : la page ne le précise pas. Relevé le 11/12/2026 sur technal.com (pages produits sans documents en téléchargement direct : brochures et descriptifs sur l'espace Téléchargements et TechTip). Fabrication et pose par le réseau des menuisiers agréés Technal.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "technal-tental",
+   "lot": "L07",
+   "nom": "Murs-rideaux TENTAL 50 / 60 : grille, tramé, capot plat",
+   "fabricant": "Technal",
+   "reference": "TENTAL",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "mur-rideau",
+    "façade",
+    "aluminium",
+    "RPT",
+    "grille",
+    "trame",
+    "capot",
+    "passif",
+    "bas carbone"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.technal.com/fr-fr/professionnels/produits/facades/facade-tental-grille",
+     "titre": "Façade TENTAL grille"
+    },
+    {
+     "type": "site",
+     "url": "https://www.technal.com/fr-fr/professionnels/produits/facades/facade-tental-trame",
+     "titre": "Façade TENTAL tramé"
+    },
+    {
+     "type": "site",
+     "url": "https://www.technal.com/fr-fr/professionnels/produits/facades/facade-tental-capot-plat",
+     "titre": "Façade TENTAL capot plat"
+    },
+    {
+     "type": "cert",
+     "url": "https://database.passivehouse.com/components/details/curtain_wall_system/hydro-building-systems-france-technal-tental-50-2525cw03",
+     "titre": "Certificat Passivhaus TENTAL 50 (froid, Uw 0,79)"
+    },
+    {
+     "type": "cert",
+     "url": "https://database.passivehouse.com/components/details/window/hydro-building-systems-france-technal-tental-50-2529cw04",
+     "titre": "Certificat Passivhaus TENTAL 50 (tempéré, Uw 1,00)"
+    },
+    {
+     "type": "cat",
+     "url": "https://technal.com/link/ccc2de1a645c4c91bd13e1b91c4505d3.aspx",
+     "titre": "Brochure TENTAL, la façade circulaire"
+    },
+    {
+     "type": "autre",
+     "url": "https://technal.com/link/8b0d44392bdf4a94b2d042f0723c858e.aspx",
+     "titre": "Descriptif type trame verticale TENTAL 50"
+    },
+    {
+     "type": "autre",
+     "url": "https://techtip.technal.com/fr/fr/search?query=&type=tender-text",
+     "titre": "Descriptifs techniques (TechTip)"
+    }
+   ],
+   "sous": "Murs-rideaux et verrières",
+   "perf": "Face visible 50 ou 60 mm ; aspects grille, trame horizontale ou verticale, capot plat ; facettes jusqu'à ±10°, poteau d'angle 90° ; remplissages jusqu'à 6 m², 500 kg (EN 13830), épaisseur 62 mm ; serreur filant, ponctuel ou vitrage structurel ; Passivhaus phA, Uw 0,79 W/m².K (climat froid) ; 75 % de matériaux recyclés, 95 % recyclables, Hydro CIRCAL",
+   "projets": "",
+   "notes": "Remplace la gamme GEODE. Relevé le 11/12/2026 sur technal.com (pages produits sans documents en téléchargement direct : brochures et descriptifs sur l'espace Téléchargements et TechTip). Fabrication et pose par le réseau des menuisiers agréés Technal.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "technal-tental-vec-vep",
+   "lot": "L07",
+   "nom": "Façade TENTAL VEC-VEP (vitrage extérieur collé ou parclosé)",
+   "fabricant": "Technal",
+   "reference": "TENTAL VEC-VEP",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "mur-rideau",
+    "façade",
+    "aluminium",
+    "VEC",
+    "VEP",
+    "aspect lisse",
+    "vitrage structurel"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.technal.com/fr-fr/professionnels/produits/facades/facade-tental-vec-vep",
+     "titre": "Façade TENTAL VEC-VEP"
+    },
+    {
+     "type": "autre",
+     "url": "https://techtip.technal.com/fr/fr/search?query=&type=tender-text",
+     "titre": "Descriptifs techniques (TechTip)"
+    }
+   ],
+   "sous": "Murs-rideaux et verrières",
+   "perf": "Aspect lisse : vitrage extérieur collé (VEC) ou parclosé (VEP), ouvrants cachés",
+   "projets": "",
+   "notes": "Relevé le 11/12/2026 sur technal.com (pages produits sans documents en téléchargement direct : brochures et descriptifs sur l'espace Téléchargements et TechTip). Fabrication et pose par le réseau des menuisiers agréés Technal.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "technal-tental-incendie",
+   "lot": "L07",
+   "nom": "Façade sécurité incendie TENTAL 50 (pare-flamme, coupe-feu)",
+   "fabricant": "Technal",
+   "reference": "TENTAL 50 incendie",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "mur-rideau",
+    "façade",
+    "aluminium",
+    "pare-flamme",
+    "coupe-feu",
+    "sécurité incendie",
+    "C+D"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.technal.com/fr-fr/professionnels/produits/facades/facade-securite-incendie-tental",
+     "titre": "Façade sécurité incendie TENTAL 50"
+    },
+    {
+     "type": "autre",
+     "url": "https://techtip.technal.com/fr/fr/search?query=&type=tender-text",
+     "titre": "Descriptifs techniques (TechTip)"
+    }
+   ],
+   "sous": "Murs-rideaux et verrières",
+   "perf": "Offre incendie Technal : pare-flamme E30, coupe-feu EI30 et EI60",
+   "projets": "",
+   "notes": "Classement et configuration testée à demander (PV de résistance au feu). Relevé le 11/12/2026 sur technal.com (pages produits sans documents en téléchargement direct : brochures et descriptifs sur l'espace Téléchargements et TechTip). Fabrication et pose par le réseau des menuisiers agréés Technal.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "technal-verriere-tental",
+   "lot": "L07",
+   "nom": "Verrière TENTAL",
+   "fabricant": "Technal",
+   "reference": "Verrière TENTAL",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "verrière",
+    "aluminium",
+    "RPT",
+    "toiture vitrée"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.technal.com/fr-fr/professionnels/produits/facades/verriere-tental",
+     "titre": "Verrière TENTAL"
+    },
+    {
+     "type": "autre",
+     "url": "https://techtip.technal.com/fr/fr/search?query=&type=tender-text",
+     "titre": "Descriptifs techniques (TechTip)"
+    }
+   ],
+   "sous": "Murs-rideaux et verrières",
+   "perf": "Verrière sur ossature aluminium TENTAL, pentes et formes à étudier",
+   "projets": "",
+   "notes": "Relevé le 11/12/2026 sur technal.com (pages produits sans documents en téléchargement direct : brochures et descriptifs sur l'espace Téléchargements et TechTip). Fabrication et pose par le réseau des menuisiers agréés Technal.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "technal-renouveler",
+   "lot": "L07",
+   "nom": "RE-NOUVELER la façade (rénovation de murs-rideaux)",
+   "fabricant": "Technal",
+   "reference": "RE-NOUVELER",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "mur-rideau",
+    "façade",
+    "rénovation",
+    "réemploi"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.technal.com/fr-fr/professionnels/produits/facades/renouveler-la-facade",
+     "titre": "RE-NOUVELER la façade"
+    },
+    {
+     "type": "autre",
+     "url": "https://techtip.technal.com/fr/fr/search?query=&type=tender-text",
+     "titre": "Descriptifs techniques (TechTip)"
+    }
+   ],
+   "sous": "Murs-rideaux et verrières",
+   "perf": "Solution de rénovation de façades vitrées existantes",
+   "projets": "",
+   "notes": "Relevé le 11/12/2026 sur technal.com (pages produits sans documents en téléchargement direct : brochures et descriptifs sur l'espace Téléchargements et TechTip). Fabrication et pose par le réseau des menuisiers agréés Technal.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "technal-geode",
+   "lot": "L07",
+   "nom": "Murs-rideaux et verrières GEODE (gamme précédente : MX, 62, acoustique, VEC)",
+   "fabricant": "Technal",
+   "reference": "GEODE",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "mur-rideau",
+    "façade",
+    "verrière",
+    "aluminium",
+    "grille",
+    "trame",
+    "VEC",
+    "VEP",
+    "acoustique"
+   ],
+   "liens": [
+    {
+     "type": "cat",
+     "url": "https://pdf.archiexpo.com/pdf/technal/geode/3108-377663.html",
+     "titre": "Brochure GEODE (ArchiExpo)"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.batiproduits.com/fiche/produits/facades-et-verrieres-a-ossature-aluminium-de-52-p68897303.html",
+     "titre": "GEODE 52 (Batiproduits)"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.batiproduits.com/fiche/produits/facade-rideau-bouclier-acoustique-geode-acousti-p150188965.html",
+     "titre": "GEODE Acoustique (Batiproduits)"
+    },
+    {
+     "type": "autre",
+     "url": "https://technal.com/link/2d8bcce62142445f8479895d1ebaf812.aspx",
+     "titre": "Descriptif type grille GEODE MX"
+    }
+   ],
+   "sous": "Murs-rideaux et verrières",
+   "perf": "Face 52 mm (GEODE MX) ou 62 mm (grands volumes) ; grille, trame horizontale ou verticale, VEC, VEP, vitrage structurel, verrières ; remplissage 6 à 42 mm ; option acoustique",
+   "projets": "",
+   "notes": "N'apparaît plus dans la gamme du site français (remplacée par TENTAL) : utile pour les existants et les DCE en cours. Relevé le 11/12/2026 sur technal.com (pages produits sans documents en téléchargement direct : brochures et descriptifs sur l'espace Téléchargements et TechTip). Fabrication et pose par le réseau des menuisiers agréés Technal.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "technal-verandas",
+   "lot": "L07",
+   "nom": "Vérandas TOURMALINE (chevrons en épine, toiture plate) et JADE (chevrons tubulaires)",
+   "fabricant": "Technal",
+   "reference": "TOURMALINE, JADE",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "véranda",
+    "verrière",
+    "aluminium",
+    "RPT",
+    "extension"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.technal.com/fr-fr/professionnels/produits/verandas/veranda-chevrons-en-epine-tourmaline",
+     "titre": "Véranda TOURMALINE chevrons en épine"
+    },
+    {
+     "type": "site",
+     "url": "https://www.technal.com/fr-fr/professionnels/produits/verandas/veranda-toiture-plate-tourmaline",
+     "titre": "Véranda TOURMALINE toiture plate"
+    },
+    {
+     "type": "site",
+     "url": "https://www.technal.com/fr-fr/professionnels/produits/verandas/veranda-chevrons-tubulaires-jade",
+     "titre": "Véranda JADE chevrons tubulaires"
+    }
+   ],
+   "sous": "Murs-rideaux et verrières",
+   "perf": "Vérandas aluminium sur mesure ; toiture à chevrons ou toiture plate",
+   "projets": "",
+   "notes": "Relevé le 11/12/2026 sur technal.com (pages produits sans documents en téléchargement direct : brochures et descriptifs sur l'espace Téléchargements et TechTip). Fabrication et pose par le réseau des menuisiers agréés Technal.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "technal-noteal-battants",
+   "lot": "L07",
+   "nom": "Volets battants NOTEAL (pleins, persiennés, mixtes)",
+   "fabricant": "Technal",
+   "reference": "NOTEAL battants",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "volet",
+    "volet battant",
+    "persienne",
+    "aluminium",
+    "rénovation"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.technal.com/fr-fr/professionnels/produits/occultations/noteal-volets-battants",
+     "titre": "Volets battants NOTEAL"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.technal.com/globalassets/technal-public/catalogue-produits/sunreal-brise-soleil/occultations-et-protections-solaires.pdf",
+     "titre": "Brochure Occultations et protections solaires"
+    },
+    {
+     "type": "cat",
+     "url": "https://pdf.archiexpo.com/pdf/technal/noteal-shutters/3108-99199.html",
+     "titre": "Brochure NOTEAL (ArchiExpo, 2018)"
+    },
+    {
+     "type": "autre",
+     "url": "https://techtip.technal.com/fr/fr/search?query=&type=tender-text",
+     "titre": "Descriptifs techniques (TechTip)"
+    }
+   ],
+   "sous": "Occultations",
+   "perf": "Remplissages plein, persienné (lames fixes ou orientables) ou mixte, toute hauteur ou avec traverse ; 1 à 3 vantaux, cintrés possibles ; style niçois ; pose en applique ou en tableau ; laquage Qualicoat classe 2",
+   "projets": "",
+   "notes": "Relevé le 11/12/2026 sur technal.com (pages produits sans documents en téléchargement direct : brochures et descriptifs sur l'espace Téléchargements et TechTip). Fabrication et pose par le réseau des menuisiers agréés Technal.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "technal-noteal-coulissants",
+   "lot": "L07",
+   "nom": "Volets coulissants et panneaux d'occultation NOTEAL, motorisation NOTEAL Move",
+   "fabricant": "Technal",
+   "reference": "NOTEAL coulissants",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "volet",
+    "volet coulissant",
+    "panneau d'occultation",
+    "persienne",
+    "aluminium",
+    "motorisé",
+    "rénovation"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.technal.com/fr-fr/professionnels/produits/occultations/noteal-volets-coulissants",
+     "titre": "Volets coulissants NOTEAL"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.technal.com/globalassets/technal-public/catalogue-produits/sunreal-brise-soleil/occultations-et-protections-solaires.pdf",
+     "titre": "Brochure Occultations et protections solaires"
+    },
+    {
+     "type": "autre",
+     "url": "https://techtip.technal.com/fr/fr/search?query=&type=tender-text",
+     "titre": "Descriptifs techniques (TechTip)"
+    }
+   ],
+   "sous": "Occultations",
+   "perf": "1 ou 2 vantaux suspendus, jusqu'à 2,4 x 1,4 m et 80 kg par vantail ; lames orientables ou fixes, tous remplissages ; résistance au vent C6 ; verrouillage breveté, anti-pince-doigts ; motorisation NOTEAL Move (filaire ou radio, domotique) ; Hydro CIRCAL 89 % recyclé",
+   "projets": "",
+   "notes": "Relevé le 11/12/2026 sur technal.com (pages produits sans documents en téléchargement direct : brochures et descriptifs sur l'espace Téléchargements et TechTip). Fabrication et pose par le réseau des menuisiers agréés Technal.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "technal-suneal-fixes",
+   "lot": "L07",
+   "nom": "Brise-soleil SUNEAL à lames fixes (sur façade, auvent, verrière, ossature indépendante)",
+   "fabricant": "Technal",
+   "reference": "SUNEAL",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "brise-soleil",
+    "lames fixes",
+    "protection solaire",
+    "aluminium",
+    "mur-rideau",
+    "auvent",
+    "photovoltaïque"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.technal.com/fr-fr/professionnels/produits/occultations/suneal-brise-soleil",
+     "titre": "Brise-soleil SUNEAL"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.technal.com/globalassets/technal-public/catalogue-produits/sunreal-brise-soleil/occultations-et-protections-solaires.pdf",
+     "titre": "Brochure Occultations et protections solaires"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.batiproduits.com/fiche/produits/brise-soleil-a-lames-aluminium-suneal-p68897248.html",
+     "titre": "Fiche Batiproduits SUNEAL"
+    },
+    {
+     "type": "autre",
+     "url": "https://technal.com/link/b4aef1f2de8e481eab8e7dca575f19a9.aspx",
+     "titre": "Descriptif type SUNEAL TL"
+    },
+    {
+     "type": "autre",
+     "url": "https://techtip.technal.com/fr/fr/search?query=&type=tender-text",
+     "titre": "Descriptifs techniques (TechTip)"
+    }
+   ],
+   "sous": "Brise-soleil, pergolas, protections solaires",
+   "perf": "Lames de 100 à 150 mm fixées sur le mur-rideau, inclinées à 15, 30, 45 ou 60° ; lames de 103 à 600 mm de largeur, 23 à 75 mm d'épaisseur (monobloc, composées, semi-elliptiques) ; pose sur structure décalée, en auvent sur haubans, sur verrière ou sur ossature indépendante ; lames avec cellules photovoltaïques en option ; essais au vent jusqu'à 210 km/h ; laquage Qualicoat classe 2, bicoloration",
+   "projets": "",
+   "notes": "Prix public indicatif 200 à 1 000 € HT/m² selon configuration (Batiproduits). Relevé le 11/12/2026 sur technal.com (pages produits sans documents en téléchargement direct : brochures et descriptifs sur l'espace Téléchargements et TechTip). Fabrication et pose par le réseau des menuisiers agréés Technal.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "technal-suneal-orientables",
+   "lot": "L07",
+   "nom": "Brise-soleil SUNEAL à lames orientables, manuelles ou motorisées",
+   "fabricant": "Technal",
+   "reference": "SUNEAL orientable",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "brise-soleil",
+    "lames orientables",
+    "protection solaire",
+    "aluminium",
+    "motorisé"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.technal.com/fr-fr/professionnels/produits/occultations/suneal-brise-soleil",
+     "titre": "Brise-soleil SUNEAL"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.technal.com/globalassets/technal-public/catalogue-produits/sunreal-brise-soleil/occultations-et-protections-solaires.pdf",
+     "titre": "Brochure Occultations et protections solaires"
+    },
+    {
+     "type": "autre",
+     "url": "https://techtip.technal.com/fr/fr/search?query=&type=tender-text",
+     "titre": "Descriptifs techniques (TechTip)"
+    }
+   ],
+   "sous": "Brise-soleil, pergolas, protections solaires",
+   "perf": "Lames orientables en façade, verticales ou horizontales, orientation manuelle ou motorisée ; dimensionnement au vent et à la neige par abaques issues d'essais en soufflerie",
+   "projets": "",
+   "notes": "Relevé le 11/12/2026 sur technal.com (pages produits sans documents en téléchargement direct : brochures et descriptifs sur l'espace Téléchargements et TechTip). Fabrication et pose par le réseau des menuisiers agréés Technal.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "technal-suneal-pergola",
+   "lot": "L07",
+   "nom": "Pergola bioclimatique SUNEAL à lames orientables motorisées",
+   "fabricant": "Technal",
+   "reference": "SUNEAL pergola",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "pergola",
+    "bioclimatique",
+    "lames orientables",
+    "protection solaire",
+    "aluminium",
+    "motorisé"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.technal.com/fr-fr/professionnels/produits/occultations/suneal-pergola",
+     "titre": "Pergola SUNEAL"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.technal.com/globalassets/technal-public/catalogue-produits/sunreal-brise-soleil/occultations-et-protections-solaires.pdf",
+     "titre": "Brochure Occultations et protections solaires"
+    }
+   ],
+   "sous": "Brise-soleil, pergolas, protections solaires",
+   "perf": "1 module jusqu'à 4,5 x 6,5 m, ou 7 x 4 m avec poutre, hauteur sous poteaux 3,5 m ; poteaux 140 x 140 mm ; lames motorisées silencieuses, compatibles domotique ; gestion de l'ombre, de la ventilation et de l'eau de pluie",
+   "projets": "",
+   "notes": "Relevé le 11/12/2026 sur technal.com (pages produits sans documents en téléchargement direct : brochures et descriptifs sur l'espace Téléchargements et TechTip). Fabrication et pose par le réseau des menuisiers agréés Technal.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "technal-suneal-carport",
+   "lot": "L07",
+   "nom": "Carport SUNEAL (abri à lames fixes ou orientables)",
+   "fabricant": "Technal",
+   "reference": "SUNEAL carport",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "carport",
+    "ombrière",
+    "lames orientables",
+    "protection solaire",
+    "aluminium"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.technal.com/fr-fr/professionnels/produits/occultations/carport-suneal",
+     "titre": "Carport SUNEAL"
+    }
+   ],
+   "sous": "Brise-soleil, pergolas, protections solaires",
+   "perf": "Ossature aluminium et toiture à lames fixes ou orientables ; autoportant, adossé, d'angle ou entre murs ; évacuation des eaux de pluie",
+   "projets": "",
+   "notes": "Panneaux photovoltaïques non mentionnés par le fabricant pour le carport. Relevé le 11/12/2026 sur technal.com (pages produits sans documents en téléchargement direct : brochures et descriptifs sur l'espace Téléchargements et TechTip). Fabrication et pose par le réseau des menuisiers agréés Technal.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "technal-gypse",
+   "lot": "L08",
+   "nom": "Garde-corps GYPSE (simple ou double poteau)",
+   "fabricant": "Technal",
+   "reference": "GYPSE",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "garde-corps",
+    "aluminium",
+    "verre",
+    "barreaudage",
+    "tôle perforée"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.technal.com/fr-fr/professionnels/produits/garde-corps/garde-corps-gypse",
+     "titre": "Garde-corps GYPSE"
+    },
+    {
+     "type": "autre",
+     "url": "https://techtip.technal.com/fr/fr/search?query=&type=tender-text",
+     "titre": "Descriptifs techniques (TechTip)"
+    }
+   ],
+   "sous": "Garde-corps, escaliers, passerelles",
+   "perf": "Poteau aluminium symétrique 50 x 24 mm, simple ou double poteau, fixations cachées ; remplissages verre, composite, tôle perforée, motifs décoratifs, barreaudage ; pose sur dalle, en nez de dalle, en applique, en tableau ou sur muret ; essais selon la norme de 2024 validés par le CEBTP",
+   "projets": "",
+   "notes": "Relevé le 11/12/2026 sur technal.com (pages produits sans documents en téléchargement direct : brochures et descriptifs sur l'espace Téléchargements et TechTip). Fabrication et pose par le réseau des menuisiers agréés Technal.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "technal-graphite",
+   "lot": "L08",
+   "nom": "Portail et clôture GRAPHITE",
+   "fabricant": "Technal",
+   "reference": "GRAPHITE",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "portail",
+    "clôture",
+    "aluminium"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.technal.com/fr-fr/professionnels/produits/portails-et-clotures/portail-et-cloture-graphite",
+     "titre": "Portail et clôture GRAPHITE"
+    }
+   ],
+   "sous": "Grilles, clôtures, portails",
+   "perf": "Portails battants ou coulissants et clôtures aluminium",
+   "projets": "",
+   "notes": "Relevé le 11/12/2026 sur technal.com (pages produits sans documents en téléchargement direct : brochures et descriptifs sur l'espace Téléchargements et TechTip). Fabrication et pose par le réseau des menuisiers agréés Technal.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
   }
  ],
  "complements": [
@@ -48493,7 +50879,9 @@ window.TD_DONNEES = {
    "site": "jeld-wen.fr"
   },
   "technal": {
-   "site": "technal.com/fr-fr"
+   "site": "technal.com/fr-fr",
+   "docs": "https://techtip.technal.com/fr/fr/search?query=&type=tender-text",
+   "notes": "Hydro Building Systems France, marque Technal, 270 rue Léon-Joulin, BP 63709, 31037 Toulouse Cedex 1, tél. 05 61 31 25 25. Systèmes aluminium (fenêtres, coulissants, portes, façades TENTAL, occultations NOTEAL, brise-soleil et pergolas SUNEAL, garde-corps, vérandas) fabriqués et posés par le réseau des menuisiers agréés. Descriptifs techniques sur TechTip, brochures dans l'espace Téléchargements du site."
   },
   "schuco": {
    "site": "schueco.com"
@@ -48897,6 +51285,28 @@ window.TD_DONNEES = {
   },
   "lock-tile": {
    "notes": "Lock-Tile France, 617 avenue de Bayonne, 64210 Bidart. Dalles PVC emboîtables Lock-Tile et Lock-Mat."
+  },
+  "serge ferrari": {
+   "site": "sergeferrari.com",
+   "docs": "https://www.sergeferrari.com/en/products/"
+  },
+  "alumil": {
+   "site": "alumil.com",
+   "docs": "https://www.alumil.com/france/specifiers/service-support/knowledgebase/1",
+   "notes": "Alumil S.A., 8 Iatrou Gogousi, 54629 Efkarpia, Thessalonique (Grèce). Systèmes aluminium ; gamme haut de gamme SUPREME (S91, S700, S650 PHOS, S500 PHOS, SF85, SD95, SD115) via fabricants agréés."
+  },
+  "hoyez": {
+   "site": "hoyez.com",
+   "commercial": {
+    "nom": "hOyez, contact",
+    "fonction": "formulaire du site",
+    "url": "https://www.hoyez.com/contact/"
+   },
+   "notes": "hOyez PartitionSystems, Cappelle-en-Pévèle (59). Cloisons amovibles et portes à ossature aluminium depuis 1953 ; pose par un réseau d'installateurs partenaires ; ISO 9001 et 14001."
+  },
+  "someta": {
+   "site": "cerenn.com",
+   "notes": "Marque historique (fondée en 1898) reprise par Cerenn, groupe Saphyr, avec Matfor. Siège : 134 rue Danton, 92593 Levallois-Perret, 01 41 40 91 00. Usine : ZI route de Joinville, 52700 Rimaucourt, 03 25 01 32 57. Collections Arpège, Émergence, Ulteem, Atol, Cekens."
   }
  },
  "liensRemplaces": {

@@ -3,6 +3,7 @@
      id, nom, k : motif cherché dans le nom, la référence, les mots-clés et les performances du produit (sans accents) ;
      fabs : fabricants de référence pour ce type, [nom, site] (le site sert au logo quand la société n'est pas encore dans la base) ;
      sw : vignette dessinée (viewBox 0 0 160 100), couleurs par les classes c-… des schémas.
+   TD_CRITERES (en fin de fichier) : critères cumulables par lot, affichés en pastilles au-dessus des produits.
    Un produit peut relever de plusieurs types (carrelage « sol et mur »). */
 (() => {
   const R = (x, y, w, h, c, rx) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" class="${c}"${rx ? ` rx="${rx}"` : ''}/>`;
@@ -87,24 +88,71 @@
         sw: R(10, 6, 140, 88, 'c-void2') + P('10,94 150,34 150,46 10,94', 'c-tile') + rep(2, i => P(`${40 + i * 44},84 ${78 + i * 44},68 ${80 + i * 44},84 ${42 + i * 44},94`, 'c-glass')) + rep(2, i => R(40 + i * 44, 84, 38, 10, 'c-glass')) }
     ],
     '07': [
-      { s: /^aluminium$|^acier|^bois$|mixte|pvc/, id: 'fen', nom: 'Fenêtres, portes-fenêtres', k: /fenetre|porte-fenetre|ouvrant|kalory|kassiopee|soleal|star65/,
-        fabs: [['Technal'], ['Schüco'], ['Kawneer'], ['Reynaers', 'reynaers.fr'], ['K-Line', 'k-line.fr']],
-        sw: R(10, 6, 140, 88, 'c-render') + R(40, 14, 80, 72, 'c-frame') + R(46, 20, 32, 60, 'c-glass') + R(82, 20, 32, 60, 'c-glass') + R(76, 46, 3, 10, 'c-dark') },
-      { s: /^aluminium$|^acier|^bois$|mixte|pvc|portes et coulissants/, id: 'coul', nom: 'Coulissants, portes, entrées automatiques', k: /coulissant|porte automatique|\bsas\b|porte\b/,
-        fabs: [['Technal'], ['Schüco'], ['Gretsch-Unitas (GU)'], ['Kawneer']],
-        sw: R(10, 6, 140, 88, 'c-render') + R(20, 14, 120, 76, 'c-frame') + R(26, 20, 56, 70, 'c-glass') + R(70, 20, 64, 70, 'c-glass2') + L(70, 20, 70, 90, 'rail') },
+      /* menuiseries : par ouvrage */
+      { s: /^aluminium$|^acier|^bois$|mixte|pvc|portes et coulissants/, id: 'fen', nom: 'Fenêtres à frappe, oscillo-battants, soufflets', k: /fenetre|oscillo|soufflet|a l.italienne|kalory|kassiopee|star65|\bs9[01]\b|\bs77\b|soleal (next|evolution)/,
+        fabs: [['Technal'], ['Schüco'], ['Kawneer'], ['Reynaers', 'reynaers.fr'], ['Alumil'], ['K-Line', 'k-line.fr']],
+        sw: R(10, 6, 140, 88, 'c-render') + R(40, 14, 80, 72, 'c-frame') + R(46, 20, 32, 60, 'c-glass') + R(82, 20, 32, 60, 'c-glass') + R(76, 46, 3, 10, 'c-dark') + PL('82,20 114,50 82,80', 'ln-l') },
+      { s: /^aluminium$|^acier|^bois$|mixte|pvc|portes et coulissants/, id: 'coul', nom: 'Coulissants, galandages', k: /coulissant|galandage|kasting/,
+        fabs: [['Technal'], ['Schüco'], ['Kawneer'], ['Alumil'], ['Reynaers', 'reynaers.fr']],
+        sw: R(10, 6, 140, 88, 'c-render') + R(20, 14, 120, 76, 'c-frame') + R(26, 20, 56, 70, 'c-glass') + R(70, 20, 64, 70, 'c-glass2') + L(70, 20, 70, 90, 'rail') + PL('96,55 112,55', 'ln') + PL('106,50 112,55 106,60', 'ln') },
+      { s: /^aluminium$|^acier|^bois$|mixte|pvc|portes et coulissants/, id: 'min', nom: 'Levants-coulissants, profils minimaux, grands formats', k: /levant|a levage|minimal|ouvrant cache|grand format|grandes dimensions|\bxxl?\b|esbeltal|lumeal|artline|s650|s700/,
+        fabs: [['Technal'], ['Schüco'], ['Alumil'], ['Kawneer'], ['Panoramah', 'panoramah.com'], ['Vitrocsa', 'vitrocsa.com']],
+        sw: R(10, 6, 140, 88, 'c-green') + R(10, 6, 140, 6, 'c-dark') + R(10, 88, 140, 6, 'c-dark') + R(14, 12, 64, 76, 'c-glass') + R(80, 12, 66, 76, 'c-glass2') + R(78, 12, 2, 76, 'c-dark') },
+      { s: /^aluminium$|^acier|^bois$|mixte|pvc|portes et coulissants/, id: 'porte', nom: 'Portes d\'entrée, pivot, va-et-vient, repliables', k: /\bportes?\b(?!-fenetre)|pivot|va-et-vient|repliable|accordeon|usage intensif|grand trafic|monobloc/,
+        fabs: [['Technal'], ['Schüco'], ['Kawneer'], ['Hörmann'], ['Alumil']],
+        sw: R(10, 6, 140, 88, 'c-render') + R(52, 10, 56, 84, 'c-frame') + R(58, 16, 44, 78, 'c-alu') + R(64, 22, 32, 40, 'c-glass') + R(94, 58, 3, 18, 'c-dark') + R(10, 92, 140, 2, 'c-dark') },
+      { s: /^aluminium$|^acier|^bois$|mixte|pvc|portes et coulissants/, id: 'auto', nom: 'Portes automatiques, sas d\'entrée', k: /porte automatique|automatic|\bsas\b/,
+        fabs: [['Gretsch-Unitas (GU)'], ['dormakaba', 'dormakaba.com'], ['Portalp', 'portalp.com'], ['Technal']],
+        sw: R(10, 6, 140, 88, 'c-render') + R(26, 14, 108, 10, 'c-metal') + R(30, 24, 48, 68, 'c-glass') + R(82, 24, 48, 68, 'c-glass') + PL('70,58 58,58', 'ln') + PL('90,58 102,58', 'ln') + C(80, 19, 3, 'c-light') },
+      { s: /^aluminium$|^acier|^bois$|mixte|pvc|portes et coulissants/, id: 'secu', nom: 'Sécurité : effraction, coupe-feu, pare-flamme', k: /effraction|\brc[1-4]\b|coupe-feu|pare-flamme|\bei ?[0-9]|\be ?30\b|pare-balles|incendie/,
+        fabs: [['Technal'], ['Schüco'], ['Jansen'], ['Kawneer']],
+        sw: R(10, 6, 140, 88, 'c-render') + R(40, 14, 80, 76, 'c-frame') + R(46, 20, 68, 64, 'c-glass') + P('80,28 98,36 98,52 80,64 62,52 62,36', 'c-fire') + PL('72,46 78,52 90,38', 'ln-w') },
       { s: /^aluminium$|^acier|^bois$|mixte|pvc/, id: 'acc', nom: 'Vitrages, quincaillerie, accessoires', k: /vitrage|intercalaire|cremone|butoir|desenfumage|verre/,
         fabs: [['Saint-Gobain'], ['Vachette'], ['Swisspacer']],
         sw: R(10, 6, 140, 88, 'c-void2') + R(30, 14, 16, 76, 'c-glass') + R(46, 14, 6, 76, 'c-dark') + R(52, 14, 16, 76, 'c-glass') + R(100, 30, 10, 40, 'c-metal', 3) + R(84, 46, 24, 7, 'c-metal', 3) },
-      { s: /occultation/, id: 'vr', nom: 'Volets roulants', k: /volet roulant/,
-        fabs: [['Bubendorff'], ['VELUX'], ['FAKRO'], ['Somfy', 'somfy.fr']],
+      /* murs-rideaux : par aspect */
+      { s: /mur-rideau|murs-rideaux|verriere/, id: 'grille', nom: 'Aspect grille, trame, capot plat', k: /grille|trame|capot|serreur|aa100|\b1202\b/,
+        fabs: [['Technal'], ['Schüco'], ['Kawneer'], ['Reynaers', 'reynaers.fr'], ['Wicona', 'wicona.com']],
+        sw: R(10, 6, 140, 88, 'c-void2') + rep(3, r => rep(4, c => R(16 + c * 33, 10 + r * 28, 30, 25, 'c-glass'))) + rep(5, i => R(13 + i * 33, 8, 4, 84, 'c-alu')) + rep(4, i => R(13, 8 + i * 28, 136, 3, 'c-alu')) },
+      { s: /mur-rideau|murs-rideaux|verriere/, id: 'lisse', nom: 'Aspect lisse : VEC, VEP, vitrage structurel', k: /\bvec\b|\bvep\b|structurel|exterieur colle|aspect lisse/,
+        fabs: [['Technal'], ['Schüco'], ['Kawneer'], ['Wicona', 'wicona.com']],
+        sw: R(10, 6, 140, 88, 'c-void2') + rep(3, r => rep(4, c => R(14 + c * 34, 10 + r * 28, 33, 27, 'c-glass2'))) + PA('M20 80 l30 -60 M70 84 l26 -52', 'ln-w') },
+      { s: /mur-rideau|murs-rideaux|verriere/, id: 'verr', nom: 'Verrières, vérandas', k: /verriere|veranda/,
+        fabs: [['Technal'], ['Schüco'], ['Kawneer'], ['Reynaers', 'reynaers.fr']],
+        sw: R(10, 6, 140, 88, 'c-void2') + R(10, 60, 140, 34, 'c-render') + P('20,60 80,18 140,60', 'c-glass') + L(80, 18, 80, 60, 'ln') + L(50, 39, 50, 60, 'ln') + L(110, 39, 110, 60, 'ln') + PL('20,60 80,18 140,60', 'ln2') },
+      { s: /mur-rideau|murs-rideaux|verriere/, id: 'tech', nom: 'Acoustique, incendie, rénovation', k: /acousti|incendie|pare-flamme|coupe-feu|renov|re-nouveler/,
+        fabs: [['Technal'], ['Schüco'], ['Kawneer']],
+        sw: R(10, 6, 140, 88, 'c-void2') + rep(2, c => R(20 + c * 62, 12, 56, 76, 'c-glass')) + R(76, 10, 6, 80, 'c-alu') + rep(3, i => PA(`M${30 + i * 10} 50 q4 -8 0 -16 M${30 + i * 10} 50 q4 8 0 16`, 'ln-l')) + P('110,30 124,38 124,54 110,64 96,54 96,38', 'c-fire') },
+      /* occultations : par mouvement */
+      { s: /occultation/, id: 'vr', nom: 'Volets roulants', k: /volet roulant|volets roulants|bloc-baie/,
+        fabs: [['Bubendorff'], ['Franciaflex'], ['Coferming'], ['VELUX'], ['FAKRO'], ['Somfy', 'somfy.fr']],
         sw: R(10, 6, 140, 88, 'c-render') + R(40, 10, 80, 12, 'c-frame') + rep(8, i => R(42, 22 + i * 6, 76, 5, 'c-metal2')) + R(42, 70, 76, 16, 'c-glass') },
-      { s: /occultation/, id: 'store', nom: 'Stores extérieurs, screens', k: /store|screen|toile|pare-soleil/,
-        fabs: [['Griesser'], ['Franciaflex'], ['Mermet'], ['Somfy', 'somfy.fr']],
+      { s: /occultation/, id: 'battant', nom: 'Volets battants, persiennes', k: /volets? battants?|persienn|nicois/,
+        fabs: [['Technal'], ['Griesser'], ['Thiebaut', 'volets-thiebaut.fr'], ['Profils Systèmes', 'profils-systemes.com']],
+        sw: R(10, 6, 140, 88, 'c-render') + R(52, 14, 56, 76, 'c-glass') + rep(2, s => R(s ? 108 : 22, 14, 30, 76, 'c-alu') + rep(9, i => L(s ? 110 : 24, 20 + i * 8, s ? 136 : 50, 22 + i * 8, 'ln'))) },
+      { s: /occultation/, id: 'vcoul', nom: 'Volets coulissants, panneaux d\'occultation', k: /volets? coulissants?|panneaux? d.occultation/,
+        fabs: [['Technal'], ['Griesser'], ['Profils Systèmes', 'profils-systemes.com']],
+        sw: R(10, 6, 140, 88, 'c-render') + R(16, 10, 128, 4, 'c-metal') + R(28, 16, 50, 74, 'c-glass') + R(70, 16, 44, 74, 'c-alu') + rep(9, i => L(72, 22 + i * 8, 112, 24 + i * 8, 'ln')) + PL('120,52 136,52', 'ln') + PL('130,47 136,52 130,57', 'ln') },
+      { s: /occultation/, id: 'store', nom: 'Stores extérieurs, screens, toiles', k: /store|screen|toile|pare-soleil|soltis|\bzip\b/,
+        fabs: [['Griesser'], ['Franciaflex'], ['Mermet'], ['Serge Ferrari'], ['Somfy', 'somfy.fr']],
         sw: R(10, 6, 140, 88, 'c-render') + R(30, 10, 100, 10, 'c-frame') + P('34,20 126,20 140,60 20,60', 'c-fabric') + rep(6, i => L(34 + i * 18, 20, 20 + i * 24, 60, 'ln-l')) + R(40, 60, 80, 28, 'c-glass') },
       { s: /occultation/, id: 'int', nom: 'Stores intérieurs, moustiquaires', k: /interieur|moustiquaire|occultant|plisse|venitien/,
         fabs: [['VELUX'], ['FAKRO']],
         sw: R(10, 6, 140, 88, 'c-void2') + R(40, 12, 80, 76, 'c-glass') + rep(10, i => R(42, 14 + i * 5, 76, 3, 'c-fabric2')) },
+      /* brise-soleil, pergolas : par dispositif */
+      { s: /brise-soleil|pergola|protections? solaires?/, id: 'fixe', nom: 'Brise-soleil à lames fixes', k: /lames? fixes?|sunlouvre|\bfixe/,
+        fabs: [['Technal'], ['Hunter Douglas'], ['Renson', 'renson.net'], ['Schüco'], ['Kawneer']],
+        sw: R(10, 6, 140, 88, 'c-void2') + R(20, 10, 70, 84, 'c-glass') + R(90, 6, 4, 88, 'c-alu') + rep(8, i => P(`94,${12 + i * 10} 140,${8 + i * 10} 140,${12 + i * 10} 94,${16 + i * 10}`, 'c-alu')) },
+      { s: /brise-soleil|pergola|protections? solaires?/, id: 'orient', nom: 'Lames orientables, BSO, motorisés', k: /orientable|motoris|\bbso\b/,
+        fabs: [['Technal'], ['Griesser'], ['Renson', 'renson.net'], ['Coferming'], ['Somfy', 'somfy.fr']],
+        sw: R(10, 6, 140, 88, 'c-render') + R(40, 10, 80, 8, 'c-frame') + rep(9, i => P(`42,${22 + i * 8} 118,${18 + i * 8} 118,${21 + i * 8} 42,${25 + i * 8}`, 'c-alu')) + PA('M130 40 a10 10 0 1 1 -4 -8', 'ln') + PL('126,26 126,32 132,32', 'ln') },
+      { s: /brise-soleil|pergola|protections? solaires?/, id: 'pergola', nom: 'Pergolas bioclimatiques', k: /pergola|bioclimatique/,
+        fabs: [['Technal'], ['Renson', 'renson.net'], ['Biossun', 'biossun.com']],
+        sw: R(10, 6, 140, 88, 'c-void2') + C(130, 16, 8, 'c-light') + R(20, 30, 120, 8, 'c-alu') + rep(9, i => P(`${24 + i * 13},38 ${32 + i * 13},30 ${35 + i * 13},32 ${27 + i * 13},40`, 'c-metal')) + R(22, 38, 7, 56, 'c-alu') + R(131, 38, 7, 56, 'c-alu') + R(10, 90, 140, 4, 'c-pave') },
+      { s: /brise-soleil|pergola|protections? solaires?/, id: 'carport', nom: 'Carports, ombrières, photovoltaïque', k: /carport|ombriere|photovolta/,
+        fabs: [['Technal'], ['Renson', 'renson.net']],
+        sw: R(10, 6, 140, 88, 'c-void2') + C(28, 18, 8, 'c-light') + P('16,30 144,22 144,30 16,38', 'c-spandrel') + rep(6, i => L(16 + i * 21, 30 - i * 1.3, 16 + i * 21, 38 - i * 1.3, 'ln-l')) + R(20, 36, 6, 58, 'c-alu') + R(134, 28, 6, 66, 'c-alu') + R(48, 70, 60, 18, 'c-metal2', 6) + C(60, 88, 6, 'c-dark') + C(96, 88, 6, 'c-dark') },
+      /* vitrages */
       { s: /vitrages? isolants|controle solaire/, id: 'ctl', nom: 'Contrôle solaire', k: /controle solaire|selectivite|cool-lite|stopray|suncool/,
         fabs: [['Saint-Gobain'], ['AGC'], ['Pilkington'], ['Guardian', 'guardianglass.com']],
         sw: R(10, 6, 140, 88, 'c-void2') + C(28, 22, 10, 'c-light') + R(70, 10, 12, 80, 'c-glass2') + R(84, 10, 12, 80, 'c-glass') + rep(3, i => L(36 + i * 8, 28 + i * 8, 70, 46 + i * 6, 'water')) },
@@ -298,4 +346,21 @@
     ]
   };
   window.TD_TYPES = T;
+  /* critères (4e niveau) : pastilles cumulables qui restreignent la liste des produits d'un lot ;
+     k : motif cherché comme pour les types (nom, référence, mots-clés, performances, sans accents) ; s (facultatif) : sous-catégories concernées */
+  window.TD_CRITERES = {
+    '07': [
+      { id: 'rpt', nom: 'Rupture de pont thermique', k: /\brpt\b|rupture de pont/, s: /^aluminium$|^acier|mixte|portes et coulissants|mur-rideau|murs-rideaux/ },
+      { id: 'isol', nom: 'Très isolant (passif, Uw ≤ 1,0, triple)', k: /passi|\buw ?(0[,.]\d|1[,.]0\b)|triple/ },
+      { id: 'min', nom: 'Profils minimaux, ouvrant caché', k: /minimal|ouvrant cache|aspect lisse|\bvec\b/ },
+      { id: 'gf', nom: 'Grands formats', k: /grand format|grandes dimensions|\bxxl?\b|levant|a levage/ },
+      { id: 'acou', nom: 'Acoustique', k: /acousti|ra,? ?tr/ },
+      { id: 'effr', nom: 'Anti-effraction', k: /effraction|\brc[1-4]\b/ },
+      { id: 'feu', nom: 'Coupe-feu, pare-flamme', k: /coupe-feu|pare-flamme|\bei ?[0-9]|\be ?30\b|incendie/ },
+      { id: 'moto', nom: 'Motorisé, domotique', k: /motoris|domotique|electrique|\bmove\b|automati/ },
+      { id: 'pv', nom: 'Solaire, photovoltaïque', k: /photovolta|(?<!controle |protections? |apports )\bsolaires?\b/ },
+      { id: 'reno', nom: 'Rénovation', k: /renov/ },
+      { id: 'bc', nom: 'Aluminium recyclé, bas carbone', k: /recycl|circal|bas carbone|low carbon/ }
+    ]
+  };
 })();
