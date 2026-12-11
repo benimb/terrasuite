@@ -1,8 +1,8 @@
 window.TD_DONNEES = {
  "app": "TerraDocs",
  "format": 1,
- "stamp": "base-publique-2026-12-11b",
- "label": "base publique : menuiseries et façades Technal, Kawneer, Schüco, Jansen, Secco Sistemi, Reynaers, SAMIC Production",
+ "stamp": "base-publique-2026-12-11d",
+ "label": "base publique : menuiseries et façades (Technal, Kawneer, Schüco, Jansen, Secco Sistemi, Reynaers, panoramah!, Sunflex, Alphacan…)",
  "lots": [
   {
    "id": "L00",
@@ -99,6 +99,7 @@ window.TD_DONNEES = {
     "Acier",
     "Bois",
     "Mixtes bois-aluminium",
+    "PVC",
     "Occultations",
     "Brise-soleil, pergolas, protections solaires",
     "Ouvrants de façade de désenfumage et d'aération",
@@ -118,7 +119,8 @@ window.TD_DONNEES = {
     "Remplissages de garde-corps, brise-vue",
     "Garde-corps, escaliers, passerelles",
     "Structures textiles tendues, ombrières",
-    "Portes coupe-feu, coupe-fumée"
+    "Portes coupe-feu, coupe-fumée",
+    "Équipements de sécurité, guichets, transfert de fonds"
    ]
   },
   {
@@ -52260,6 +52262,611 @@ window.TD_DONNEES = {
    "cree": "2026-10-23",
    "maj": "2026-12-11",
    "sous": "Murs-rideaux et verrières"
+  },
+  {
+   "id": "midiprot-passe-monnaie",
+   "lot": "L08",
+   "nom": "Passe-monnaie et passe-documents de guichet (PMA, PMD, PMS, PMCB, PMCD, DPM1 à DPM4 PMR)",
+   "fabricant": "Midi Protection",
+   "reference": "PMA, PMS, DPM",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "guichet",
+    "passe-monnaie",
+    "passe-documents",
+    "sécurité",
+    "PMR",
+    "banque",
+    "ERP"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.midi-protection.com/project/passe-monnaie-fixe-pma/",
+     "titre": "Passe-monnaie fixe PMA"
+    },
+    {
+     "type": "site",
+     "url": "https://www.midi-protection.com/project/passe-monnaie-coulissant-pms/",
+     "titre": "Passe-monnaie coulissant PMS"
+    },
+    {
+     "type": "site",
+     "url": "https://www.midi-protection.com/project/passe-monnaie-carte-bleue-pmcb/",
+     "titre": "Passe-monnaie carte bleue PMCB"
+    },
+    {
+     "type": "site",
+     "url": "https://www.midi-protection.com/project/passe-monnaie-de-facade-pmcd/",
+     "titre": "Passe-monnaie de façade PMCD"
+    },
+    {
+     "type": "site",
+     "url": "https://www.midi-protection.com/project/passe-document-avec-passe-monnaie-coulissant-dpm1/",
+     "titre": "Passe-document DPM1"
+    }
+   ],
+   "sous": "Équipements de sécurité, guichets, transfert de fonds",
+   "perf": "Passe-monnaie fixes (PMA, PMD), coulissant (PMS), pour terminal de paiement (PMCB), de façade (PMCD) ; passe-documents avec passe-monnaie coulissant DPM1, DPM2, DPM4 et DPM4 PMR (accessible)",
+   "projets": "",
+   "notes": "Midi Protection, Athélia 4, 296 avenue de la Tramontane, 13600 La Ciotat, tél. 04 42 84 29 99, infos@midi-protection.com. Fabricant et installateur local (Marseille, pays d'Aubagne), plus de 40 ans d'activité. Relevé le 11/12/2026 sur midi-protection.com : pas de fiches techniques ni de classements (pare-balles, effraction) publiés, à demander.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "midiprot-passe-paquets",
+   "lot": "L08",
+   "nom": "Passe-paquets et passe-colis (rotatifs PPB2 à PPB12, coulissant DPS, électrique PSI, PC2 / PC3)",
+   "fabricant": "Midi Protection",
+   "reference": "PPB, DPS, PSI, PC",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "guichet",
+    "passe-paquet",
+    "passe-colis",
+    "sécurité",
+    "motorisé",
+    "banque",
+    "pharmacie"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.midi-protection.com/project/passe-paquet-rotatif-ppb/",
+     "titre": "Passe-paquet rotatif PPB"
+    },
+    {
+     "type": "site",
+     "url": "https://www.midi-protection.com/project/passe-paquet-coulissant-dps/",
+     "titre": "Passe-paquet coulissant DPS"
+    },
+    {
+     "type": "site",
+     "url": "https://www.midi-protection.com/project/passe-paquet-electrique-psi/",
+     "titre": "Passe-paquet électrique PSI"
+    },
+    {
+     "type": "site",
+     "url": "https://www.midi-protection.com/project/passe-colis-pc2-pc3/",
+     "titre": "Passe-colis PC2 / PC3"
+    }
+   ],
+   "sous": "Équipements de sécurité, guichets, transfert de fonds",
+   "perf": "Passe-paquets rotatifs PPB2, PPB4, PPB5, PPB10, PPB12 ; coulissant DPS ; électrique PSI ; passe-colis PC2 et PC3, à intégrer dans une paroi ou un vitrage de guichet",
+   "projets": "",
+   "notes": "Midi Protection, Athélia 4, 296 avenue de la Tramontane, 13600 La Ciotat, tél. 04 42 84 29 99, infos@midi-protection.com. Fabricant et installateur local (Marseille, pays d'Aubagne), plus de 40 ans d'activité. Relevé le 11/12/2026 sur midi-protection.com : pas de fiches techniques ni de classements (pare-balles, effraction) publiés, à demander.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "midiprot-transfert-fonds",
+   "lot": "L08",
+   "nom": "Dépôts de nuit, coffres de transfert de fonds (trappons blindés TM1, TM3, TM3 TA), colonnes caissières",
+   "fabricant": "Midi Protection",
+   "reference": "TM1, TM3",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "transfert de fonds",
+    "dépôt de nuit",
+    "blindé",
+    "sécurité",
+    "banque",
+    "parking"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.midi-protection.com/project/depot-de-nuit/",
+     "titre": "Dépôt de nuit"
+    },
+    {
+     "type": "site",
+     "url": "https://www.midi-protection.com/project/coffre-de-transfert-de-fonds-trappons-blindes/",
+     "titre": "Coffres de transfert de fonds"
+    },
+    {
+     "type": "site",
+     "url": "https://www.midi-protection.com/project/colonne-caissiere-personnalisee/",
+     "titre": "Colonne caissière personnalisée"
+    }
+   ],
+   "sous": "Équipements de sécurité, guichets, transfert de fonds",
+   "perf": "Dépôt de nuit en façade ; trappons blindés TM1, TM3, TM3 TA pour transfert de fonds ; colonnes caissières sur mesure (caisses de parking)",
+   "projets": "",
+   "notes": "Midi Protection, Athélia 4, 296 avenue de la Tramontane, 13600 La Ciotat, tél. 04 42 84 29 99, infos@midi-protection.com. Fabricant et installateur local (Marseille, pays d'Aubagne), plus de 40 ans d'activité. Relevé le 11/12/2026 sur midi-protection.com : pas de fiches techniques ni de classements (pare-balles, effraction) publiés, à demander.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "midiprot-dab-bornes",
+   "lot": "L08",
+   "nom": "Ouïes et abris de DAB, caches magnétiques, protection de bornes (tôles galvanisées)",
+   "fabricant": "Midi Protection",
+   "reference": "DAB",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "DAB",
+    "distributeur",
+    "sécurité",
+    "tôle galvanisée",
+    "sur mesure",
+    "banque"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.midi-protection.com/project/abris-sur-mesure/",
+     "titre": "Ouïes de DAB, abris sur mesure"
+    },
+    {
+     "type": "site",
+     "url": "https://www.midi-protection.com/project/cache-magnetique/",
+     "titre": "Cache magnétique"
+    },
+    {
+     "type": "site",
+     "url": "https://www.midi-protection.com/project/pose-toles-metalliques-galvanisees-sur-mesure/",
+     "titre": "Protection de bornes"
+    }
+   ],
+   "sous": "Équipements de sécurité, guichets, transfert de fonds",
+   "perf": "Ouïes et abris sur mesure pour distributeurs, caches magnétiques, protections de bornes en tôle galvanisée",
+   "projets": "",
+   "notes": "Midi Protection, Athélia 4, 296 avenue de la Tramontane, 13600 La Ciotat, tél. 04 42 84 29 99, infos@midi-protection.com. Fabricant et installateur local (Marseille, pays d'Aubagne), plus de 40 ans d'activité. Relevé le 11/12/2026 sur midi-protection.com : pas de fiches techniques ni de classements (pare-balles, effraction) publiés, à demander.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "midiprot-menuiseries-bso",
+   "lot": "L07",
+   "nom": "Fourniture et pose : menuiseries aluminium et PVC, volets roulants, brise-soleil orientables, marquises, auvents",
+   "fabricant": "Midi Protection",
+   "reference": "Pose locale",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "brise-soleil",
+    "BSO",
+    "lames orientables",
+    "volet roulant",
+    "fenêtre",
+    "aluminium",
+    "PVC",
+    "marquise",
+    "auvent",
+    "entreprise locale"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.midi-protection.com/project/installation-brise-soleil-orientable/",
+     "titre": "Installation de brise-soleil orientables"
+    },
+    {
+     "type": "site",
+     "url": "https://www.midi-protection.com/project/volets-roulants/",
+     "titre": "Volets roulants"
+    },
+    {
+     "type": "site",
+     "url": "https://www.midi-protection.com/project/fenetre-baies-vitrees-chassis/",
+     "titre": "Fenêtres, baies vitrées, châssis"
+    },
+    {
+     "type": "site",
+     "url": "https://www.midi-protection.com/project/marquises/",
+     "titre": "Marquises"
+    },
+    {
+     "type": "site",
+     "url": "https://www.midi-protection.com/project/auvents/",
+     "titre": "Auvents"
+    },
+    {
+     "type": "site",
+     "url": "https://www.midi-protection.com/project/paroi-vitree/",
+     "titre": "Parois vitrées"
+    }
+   ],
+   "sous": "Brise-soleil, pergolas, protections solaires",
+   "perf": "Entreprise de fourniture et pose (pas de système propre) : menuiseries aluminium et PVC, volets roulants, brise-soleil orientables motorisables, marquises, auvents, parois vitrées, miroiterie ; aussi garde-corps, escaliers, portails",
+   "projets": "",
+   "notes": "Midi Protection, Athélia 4, 296 avenue de la Tramontane, 13600 La Ciotat, tél. 04 42 84 29 99, infos@midi-protection.com. Fabricant et installateur local (Marseille, pays d'Aubagne), plus de 40 ans d'activité. Relevé le 11/12/2026 sur midi-protection.com : pas de fiches techniques ni de classements (pare-balles, effraction) publiés, à demander.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "panoramah-ah38",
+   "lot": "L07",
+   "nom": "Châssis minimal ah!38 : coulissant, galandage, angle, pivot, oscillo-battant, à guillotine",
+   "fabricant": "panoramah!",
+   "reference": "ah!38",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "coulissant",
+    "minimal",
+    "grand format",
+    "galandage",
+    "aluminium",
+    "RPT",
+    "motorisé",
+    "anti-effraction",
+    "acoustique"
+   ],
+   "liens": [
+    {
+     "type": "cat",
+     "url": "https://www.architonic.com/fr/b/panoramah/3102706",
+     "titre": "Catalogue 2023 et gamme (Architonic)"
+    },
+    {
+     "type": "site",
+     "url": "https://www.archdaily.com/catalog/us/products/9846/minimal-frame-window-ph-38-flexibility-panoramah",
+     "titre": "ah!38 (ArchDaily)"
+    },
+    {
+     "type": "site",
+     "url": "https://archello.com/fr/product/ah38-minimalist-large-format-fixed-and-sliding-aluminum-windows",
+     "titre": "ah!38 (Archello)"
+    }
+   ],
+   "sous": "Portes et coulissants aluminium",
+   "perf": "Profils verticaux visibles de 20 mm ; vitrage 38 mm ; vantaux jusqu'à 6 x 6 m et 2 000 kg ; double vitrage jusqu'à 19 m², triple jusqu'à 6 m² ; Uw jusqu'à 0,816 à 1,165 W/m².K selon source ; 41 dB ; RC2 ; mono, bi ou multi-rails, angle sans poteau, galandage, cintré, cadre invisible ; motorisable (150 mm au-dessus du dormant)",
+   "projets": "",
+   "notes": "panoramah! (Unlimited Perspective SA, Genève), système de châssis minimal conçu en 2008 ; fabrication par des partenaires agréés. Relevé le 11/12/2026 par recherche (ArchDaily, Architonic, Archello, catalogue 2023), liens non ouverts un à un.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "panoramah-ah60",
+   "lot": "L07",
+   "nom": "Châssis minimal ah!60 haute performance (Passivhaus, Minergie-P)",
+   "fabricant": "panoramah!",
+   "reference": "ah!60",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "coulissant",
+    "minimal",
+    "grand format",
+    "aluminium",
+    "RPT",
+    "passif",
+    "triple vitrage",
+    "motorisé",
+    "anti-effraction",
+    "acoustique"
+   ],
+   "liens": [
+    {
+     "type": "cat",
+     "url": "https://www.architonic.com/fr/b/panoramah/3102706",
+     "titre": "Catalogue 2023 et gamme (Architonic)"
+    },
+    {
+     "type": "site",
+     "url": "https://www.archdaily.com/catalog/us/products/9849/minimal-frame-window-ph-60-performance-panoramah",
+     "titre": "ah!60 (ArchDaily)"
+    }
+   ],
+   "sous": "Portes et coulissants aluminium",
+   "perf": "Profils de 20 à 23 mm ; vitrage 60 mm ; double vitrage jusqu'à 29 m², triple jusqu'à 19 m² ; Uw jusqu'à 0,7 à 0,8 W/m².K ; 44 dB ; RC4 ; niveaux Minergie-P et Passivhaus ; vitrage chauffant, entièrement automatisable",
+   "projets": "",
+   "notes": "panoramah! (Unlimited Perspective SA, Genève), système de châssis minimal conçu en 2008 ; fabrication par des partenaires agréés. Relevé le 11/12/2026 par recherche (ArchDaily, Architonic, Archello, catalogue 2023), liens non ouverts un à un.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "panoramah-ahum",
+   "lot": "L07",
+   "nom": "Châssis ultra-minimal ah!UM et ah!SW (coulissants, cadre invisible)",
+   "fabricant": "panoramah!",
+   "reference": "ah!UM, ah!SW",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "coulissant",
+    "minimal",
+    "ouvrant caché",
+    "grand format",
+    "aluminium"
+   ],
+   "liens": [
+    {
+     "type": "cat",
+     "url": "https://www.architonic.com/fr/b/panoramah/3102706",
+     "titre": "Catalogue 2023 et gamme (Architonic)"
+    }
+   ],
+   "sous": "Portes et coulissants aluminium",
+   "perf": "Variantes ultra-minimales de la gamme ah! Sliding ; cadre encastré invisible",
+   "projets": "",
+   "notes": "panoramah! (Unlimited Perspective SA, Genève), système de châssis minimal conçu en 2008 ; fabrication par des partenaires agréés. Relevé le 11/12/2026 par recherche (ArchDaily, Architonic, Archello, catalogue 2023), liens non ouverts un à un.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "sunflex-sf55",
+   "lot": "L07",
+   "nom": "Baies pliantes-coulissantes en accordéon SF 55",
+   "fabricant": "Sunflex",
+   "reference": "SF 55",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "porte",
+    "repliable",
+    "accordéon",
+    "aluminium",
+    "RPT",
+    "anti-effraction"
+   ],
+   "liens": [
+    {
+     "type": "ft",
+     "url": "https://www.batiproduits.com/fiche/produits/systeme-pliant-coulissant-a-double-vitrage-sf-p69134753.html",
+     "titre": "SF 55 (Batiproduits)"
+    },
+    {
+     "type": "site",
+     "url": "https://source.thenbs.com/product/sunflex-sf55-bifold-doors/dqKsJmMS52MAGHttqYskGD/anvcsXMCknGubDsxYZqdwk",
+     "titre": "SF55 (NBS)"
+    }
+   ],
+   "sous": "Portes et coulissants aluminium",
+   "perf": "Profondeur 55 mm, rupture de pont thermique polyamide 24 mm ; vitrage 6 à 38 mm ; ouverture intérieure ou extérieure, sur un ou deux côtés ; anti-effraction intégré ; version SF 55c avec parement bois intérieur",
+   "projets": "",
+   "notes": "Sunflex Aluminiumsysteme (Allemagne), plus de 35 ans de recherche sur les baies pliantes. Relevé le 11/12/2026 par recherche (Batiproduits, ArchiExpo, NBS), liens non ouverts un à un.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "sunflex-sf75",
+   "lot": "L07",
+   "nom": "Baies pliantes en accordéon à triple vitrage SF 75 / SF 75C",
+   "fabricant": "Sunflex",
+   "reference": "SF 75",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "porte",
+    "repliable",
+    "accordéon",
+    "aluminium",
+    "RPT",
+    "triple vitrage"
+   ],
+   "liens": [
+    {
+     "type": "ft",
+     "url": "https://www.batiproduits.com/fiche/produits/baies-vitrees-pliantes-a-triple-vitrage-sf-75-p69134743.html",
+     "titre": "SF 75 (Batiproduits)"
+    }
+   ],
+   "sous": "Portes et coulissants aluminium",
+   "perf": "Vantaux à triple vitrage, rails de guidage et de roulement haut et bas, joints EPDM sur deux niveaux ; version SF 75C bois/aluminium",
+   "projets": "",
+   "notes": "Sunflex Aluminiumsysteme (Allemagne), plus de 35 ans de recherche sur les baies pliantes. Relevé le 11/12/2026 par recherche (Batiproduits, ArchiExpo, NBS), liens non ouverts un à un.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "sunflex-sf75h",
+   "lot": "L07",
+   "nom": "Baies pliantes en bois lamellé-collé SF 75H",
+   "fabricant": "Sunflex",
+   "reference": "SF 75H",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "porte",
+    "repliable",
+    "accordéon",
+    "bois",
+    "acoustique"
+   ],
+   "liens": [
+    {
+     "type": "ft",
+     "url": "https://www.batiproduits.com/fiche/produits/menuiserie-pliante-en-lamelle-colle-sf-75h-p69134768.html",
+     "titre": "SF 75H (Batiproduits)"
+    }
+   ],
+   "sous": "Bois",
+   "perf": "Bois lamellé-collé, plusieurs essences ; Rw 36 dB ; couleurs RAL",
+   "projets": "",
+   "notes": "Sunflex Aluminiumsysteme (Allemagne), plus de 35 ans de recherche sur les baies pliantes. Relevé le 11/12/2026 par recherche (Batiproduits, ArchiExpo, NBS), liens non ouverts un à un.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "sunflex-sf20",
+   "lot": "L07",
+   "nom": "Système coulissant-pivotant tout verre SF 20 (sans cadre)",
+   "fabricant": "Sunflex",
+   "reference": "SF 20",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "coulissant",
+    "pivot",
+    "tout verre",
+    "non isolé",
+    "véranda",
+    "terrasse"
+   ],
+   "liens": [
+    {
+     "type": "ft",
+     "url": "https://www.batiproduits.com/fiche/produits/systeme-coulissant-pivotant-entierement-vitre-p69134758.html",
+     "titre": "Coulissant-pivotant tout verre (Batiproduits)"
+    }
+   ],
+   "sous": "Portes et coulissants aluminium",
+   "perf": "Vantaux en verre trempé de sécurité 6 à 12 mm, sans montant ; rails haut et bas ; étanchéité par double joint brosse ; fermeture de terrasses et loggias, non isolant",
+   "projets": "",
+   "notes": "Sunflex Aluminiumsysteme (Allemagne), plus de 35 ans de recherche sur les baies pliantes. Relevé le 11/12/2026 par recherche (Batiproduits, ArchiExpo, NBS), liens non ouverts un à un.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "starwood-alu-bois",
+   "lot": "L07",
+   "nom": "Fenêtres et portes aluminium/bois Starwood (Starpur)",
+   "fabricant": "Starwood",
+   "reference": "Starwood",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "fenêtre",
+    "porte",
+    "mixte",
+    "bois-aluminium",
+    "RPT"
+   ],
+   "liens": [
+    {
+     "type": "cat",
+     "url": "https://issuu.com/stefanobalbo/docs/starwood_catalogo",
+     "titre": "Catalogue Starwood (Issuu, IT-EN-FR)"
+    }
+   ],
+   "sous": "Mixtes bois-aluminium",
+   "perf": "Menuiseries à structure aluminium à rupture de pont thermique et parement bois intérieur, résidentiel et tertiaire",
+   "projets": "",
+   "notes": "Starpur (Italie), marque Starwood : menuiseries aluminium/bois. Relevé le 11/12/2026 par recherche (catalogue Starwood), à compléter : site, performances, distributeur en France.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "alphacan-alpha70",
+   "lot": "L07",
+   "nom": "Profilés PVC multi-chambres Alpha 70",
+   "fabricant": "Alphacan",
+   "reference": "Alpha 70",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "fenêtre",
+    "PVC",
+    "NF"
+   ],
+   "liens": [
+    {
+     "type": "ft",
+     "url": "https://www.batiproduits.com/amp/fiche/produits/profile-multi-chambre-de-70-mm-pour-fenetres-et-p69053908.html",
+     "titre": "Alpha 70 (Batiproduits)"
+    }
+   ],
+   "sous": "PVC",
+   "perf": "Profondeur 70 mm, multi-chambres ; vitrage jusqu'à 44 mm ; fenêtres jusqu'à 2,45 m de haut et 1,8 m de large ; marque NF Profilés PVC",
+   "projets": "",
+   "notes": "Alphacan, ZI de l'Aubrée, 72300 Sablé-sur-Sarthe, profilés PVC depuis 1962 (fenêtres, portes, volets, habillages de façade) ; profilés transformés par des menuisiers fabricants. Relevé le 11/12/2026 par recherche (Batiproduits, Batiweb, BIMobject), liens non ouverts un à un.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "alphacan-inalpha70",
+   "lot": "L07",
+   "nom": "Profilés PVC renforcés fibre de verre In'Alpha 70 (couleurs)",
+   "fabricant": "Alphacan",
+   "reference": "In'Alpha 70",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "fenêtre",
+    "PVC",
+    "triple vitrage",
+    "couleur"
+   ],
+   "liens": [
+    {
+     "type": "ft",
+     "url": "https://www.batiproduits.com/fiche/produits/profile-de-couleur-en-pvc-renforce-pour-menuiser-p69053953.html",
+     "titre": "In'Alpha 70 (Batiproduits)"
+    },
+    {
+     "type": "bim",
+     "url": "https://www.bimobject.com/fr/alphacan",
+     "titre": "Objets BIM Alphacan"
+    }
+   ],
+   "sous": "PVC",
+   "perf": "Ouvrant 70 mm, dormant 80 mm ; renfort par joncs en fibre de verre (sans renfort acier) ; double ou triple vitrage ; finitions différentes intérieur et extérieur",
+   "projets": "",
+   "notes": "Alphacan, ZI de l'Aubrée, 72300 Sablé-sur-Sarthe, profilés PVC depuis 1962 (fenêtres, portes, volets, habillages de façade) ; profilés transformés par des menuisiers fabricants. Relevé le 11/12/2026 par recherche (Batiproduits, Batiweb, BIMobject), liens non ouverts un à un.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "alphacan-perspective",
+   "lot": "L07",
+   "nom": "Capotage aluminium extérieur Alphacan Perspective (dormant caché, gamme In'Alpha)",
+   "fabricant": "Alphacan",
+   "reference": "Perspective",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "fenêtre",
+    "PVC",
+    "capotage aluminium",
+    "minimal",
+    "fabriqué en France"
+   ],
+   "liens": [
+    {
+     "type": "ft",
+     "url": "https://www.batiproduits.com/amp/fiche/produits/capotage-aluminium-exterieur-sur-menuiserie-pvc-p387426080.html",
+     "titre": "Alphacan Perspective (Batiproduits)"
+    }
+   ],
+   "sous": "PVC",
+   "perf": "Dormant caché : épaisseur vue des montants et de la traverse haute réduite de 50 %, clair de jour + 12 % ; commercialisé en 2021 (fiche Batiproduits au nom de Profialis)",
+   "projets": "",
+   "notes": "Alphacan, ZI de l'Aubrée, 72300 Sablé-sur-Sarthe, profilés PVC depuis 1962 (fenêtres, portes, volets, habillages de façade) ; profilés transformés par des menuisiers fabricants. Relevé le 11/12/2026 par recherche (Batiproduits, Batiweb, BIMobject), liens non ouverts un à un.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
   }
  ],
  "complements": [
@@ -53564,6 +54171,25 @@ window.TD_DONNEES = {
    "site": "jansen.com",
    "docs": "https://docucenter.jansen.com",
    "notes": "Jansen AG (Oberriet, Suisse), profilés acier et inox (Janisol, Economy, VISS) ; documentation sur le Jansen Docu Center ; diffusé en France avec Schüco."
+  },
+  "midi protection": {
+   "site": "midi-protection.com",
+   "notes": "Midi Protection, Athélia 4, 296 avenue de la Tramontane, 13600 La Ciotat, tél. 04 42 84 29 99, infos@midi-protection.com. Fabricant et installateur local (Marseille, pays d'Aubagne), plus de 40 ans d'activité. Relevé le 11/12/2026 sur midi-protection.com : pas de fiches techniques ni de classements (pare-balles, effraction) publiés, à demander."
+  },
+  "panoramah!": {
+   "site": "panoramah.com",
+   "notes": "panoramah! (Unlimited Perspective SA, Genève), système de châssis minimal conçu en 2008 ; fabrication par des partenaires agréés. Relevé le 11/12/2026 par recherche (ArchDaily, Architonic, Archello, catalogue 2023), liens non ouverts un à un."
+  },
+  "sunflex": {
+   "site": "sunflex.de",
+   "notes": "Sunflex Aluminiumsysteme (Allemagne), plus de 35 ans de recherche sur les baies pliantes. Relevé le 11/12/2026 par recherche (Batiproduits, ArchiExpo, NBS), liens non ouverts un à un."
+  },
+  "starwood": {
+   "notes": "Starpur (Italie), marque Starwood : menuiseries aluminium/bois. Relevé le 11/12/2026 par recherche (catalogue Starwood), à compléter : site, performances, distributeur en France."
+  },
+  "alphacan": {
+   "site": "alphacan.fr",
+   "notes": "Alphacan, ZI de l'Aubrée, 72300 Sablé-sur-Sarthe, profilés PVC depuis 1962 (fenêtres, portes, volets, habillages de façade) ; profilés transformés par des menuisiers fabricants. Relevé le 11/12/2026 par recherche (Batiproduits, Batiweb, BIMobject), liens non ouverts un à un."
   }
  },
  "liensRemplaces": {
