@@ -1,7 +1,7 @@
 window.TD_DONNEES = {
  "app": "TerraDocs",
  "format": 1,
- "stamp": "base-publique-2026-12-11d",
+ "stamp": "base-publique-2026-12-11e",
  "label": "base publique : menuiseries et façades (Technal, Kawneer, Schüco, Jansen, Secco Sistemi, Reynaers, panoramah!, Sunflex, Alphacan…)",
  "lots": [
   {
@@ -52867,6 +52867,290 @@ window.TD_DONNEES = {
    "verifie": "",
    "cree": "2026-12-11",
    "maj": "2026-12-11"
+  },
+  {
+   "id": "minco-hybride",
+   "lot": "L07",
+   "nom": "Fenêtres et portes-fenêtres hybrides bois-aluminium (dont EXTREM 66 triple vitrage, option rénovation R++)",
+   "fabricant": "Minco",
+   "reference": "Fenêtre hybride, EXTREM 66",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "fenêtre",
+    "porte-fenêtre",
+    "mixte",
+    "bois-aluminium",
+    "triple vitrage",
+    "rénovation",
+    "bas carbone",
+    "fabriqué en France"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.minco.fr/produits/fenetre-bois-alu/fenetre-performante-2/",
+     "titre": "Fenêtres bois-alu hybrides"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.batiproduits.com/fiche/fabricant/minco-45898/",
+     "titre": "Produits Minco (Batiproduits)"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.minco.fr/fabricant-fenetre/fiche-technique-minco/",
+     "titre": "Fiches techniques Minco"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.minco.fr/fabricant-fenetre/catalogues/",
+     "titre": "Catalogues Minco"
+    },
+    {
+     "type": "bim",
+     "url": "https://www.minco.fr/objets-bim/",
+     "titre": "Objets BIM Minco"
+    },
+    {
+     "type": "cert",
+     "url": "https://www.minco.fr/fabricant-fenetre/performances-certifications/",
+     "titre": "Performances et certifications"
+    }
+   ],
+   "sous": "Mixtes bois-aluminium",
+   "perf": "Bois lamellé-collé intérieur, plaqué de même essence (pin ou chêne) ; aluminium laqué extérieur en 19 teintes ; double ou triple vitrage (EXTREM 66) ; option rénovation R++ avec dormant conservé ; impact carbone annoncé de 61 kg CO2 éq. par unité fonctionnelle ; Qualicoat, Qualimarine ; formes possibles (cintres, losanges)",
+   "projets": "",
+   "notes": "Minco, 4 rue Lavoisier, ZA du Haut Coin, 44140 Aigrefeuille-sur-Maine, tél. 02 40 33 56 56, contact@minco.fr. Menuiseries hybrides bois intérieur / aluminium extérieur fabriquées en Loire-Atlantique depuis 30 ans ; bois d'origine France certifié PEFC, qualité de l'air A+, menuiseries démontables en fin de vie. Relevé le 11/12/2026 sur minco.fr et par recherche (Batiproduits) : fiches techniques, catalogues et objets BIM sur le site.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "minco-lumia",
+   "lot": "L07",
+   "nom": "Menuiseries passives LUMIA : fenêtres, baies à translation, levants-coulissants, portes d'entrée (Passivhaus phA)",
+   "fabricant": "Minco",
+   "reference": "LUMIA",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "fenêtre",
+    "levant-coulissant",
+    "oscillo-coulissant",
+    "porte",
+    "porte d'entrée",
+    "mixte",
+    "bois-aluminium",
+    "passif",
+    "triple vitrage",
+    "grand format"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.minco.fr/produits/fenetres-ultra-performantes/",
+     "titre": "Menuiseries certifiées passives LUMIA"
+    },
+    {
+     "type": "site",
+     "url": "https://www.minco.fr/produits/fenetres-ultra-performantes/levant-coulissant-passif/",
+     "titre": "Levant-coulissant passif"
+    },
+    {
+     "type": "site",
+     "url": "https://www.minco.fr/maison-passive/",
+     "titre": "Guide habitat passif"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.minco.fr/fabricant-fenetre/fiche-technique-minco/",
+     "titre": "Fiches techniques Minco"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.minco.fr/fabricant-fenetre/catalogues/",
+     "titre": "Catalogues Minco"
+    },
+    {
+     "type": "bim",
+     "url": "https://www.minco.fr/objets-bim/",
+     "titre": "Objets BIM Minco"
+    },
+    {
+     "type": "cert",
+     "url": "https://www.minco.fr/fabricant-fenetre/performances-certifications/",
+     "titre": "Performances et certifications"
+    }
+   ],
+   "sous": "Mixtes bois-aluminium",
+   "perf": "Certifiées Passivhaus Institute, classe phA (fenêtres et translations) ; triple vitrage ; Uw 0,63 W/m².K (fenêtre), 0,62 (baie à translation), 0,65 (levant-coulissant) ; Ud 0,47 (porte pleine) et 0,50 W/m².K (vitrée) ; translation jusqu'à 3,20 x 2,35 m, levant-coulissant jusqu'à 5,6 m de large",
+   "projets": "",
+   "notes": "Minco, 4 rue Lavoisier, ZA du Haut Coin, 44140 Aigrefeuille-sur-Maine, tél. 02 40 33 56 56, contact@minco.fr. Menuiseries hybrides bois intérieur / aluminium extérieur fabriquées en Loire-Atlantique depuis 30 ans ; bois d'origine France certifié PEFC, qualité de l'air A+, menuiseries démontables en fin de vie. Relevé le 11/12/2026 sur minco.fr et par recherche (Batiproduits) : fiches techniques, catalogues et objets BIM sur le site.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "minco-vegetale",
+   "lot": "L07",
+   "nom": "Fenêtre végétale en bambou (bambou à la place du bois, aluminium extérieur)",
+   "fabricant": "Minco",
+   "reference": "Fenêtre végétale",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "fenêtre",
+    "bambou",
+    "biosourcé",
+    "mixte",
+    "bas carbone",
+    "rénovation",
+    "fabriqué en France"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.minco.fr/fenetre-vegetale-hybride/",
+     "titre": "Fenêtre végétale hybride"
+    },
+    {
+     "type": "autre",
+     "url": "https://minco.fr/wp-content/uploads/2024/10/VPM147_Minco.pdf",
+     "titre": "Article Verre et Protections Mag n° 147"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.minco.fr/fabricant-fenetre/fiche-technique-minco/",
+     "titre": "Fiches techniques Minco"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.minco.fr/fabricant-fenetre/catalogues/",
+     "titre": "Catalogues Minco"
+    },
+    {
+     "type": "bim",
+     "url": "https://www.minco.fr/objets-bim/",
+     "titre": "Objets BIM Minco"
+    },
+    {
+     "type": "cert",
+     "url": "https://www.minco.fr/fabricant-fenetre/performances-certifications/",
+     "titre": "Performances et certifications"
+    }
+   ],
+   "sous": "Mixtes bois-aluminium",
+   "perf": "Bambou en lieu et place du bois (présentée en 2023 comme première fenêtre au monde à base de plante, plusieurs récompenses) ; indice de réchauffement global de 61 kg CO2 annoncé ; COV A+ ; Qualicoat, Qualimarine",
+   "projets": "",
+   "notes": "Uw et vitrage non publiés : sur demande. Minco, 4 rue Lavoisier, ZA du Haut Coin, 44140 Aigrefeuille-sur-Maine, tél. 02 40 33 56 56, contact@minco.fr. Menuiseries hybrides bois intérieur / aluminium extérieur fabriquées en Loire-Atlantique depuis 30 ans ; bois d'origine France certifié PEFC, qualité de l'air A+, menuiseries démontables en fin de vie. Relevé le 11/12/2026 sur minco.fr et par recherche (Batiproduits) : fiches techniques, catalogues et objets BIM sur le site.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "minco-baies",
+   "lot": "L07",
+   "nom": "Baies coulissantes (2, 3 ou 4 vantaux) et levants-coulissants hybrides bois-aluminium",
+   "fabricant": "Minco",
+   "reference": "Baies Minco",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "coulissant",
+    "levant-coulissant",
+    "mixte",
+    "bois-aluminium",
+    "grand format"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.minco.fr/produits/baie-vitree/coulissant-2-3-ou-4-vantaux-2/",
+     "titre": "Coulissant 2, 3 ou 4 vantaux"
+    },
+    {
+     "type": "site",
+     "url": "https://www.minco.fr/produits/baie-vitree/levant-coulissant-2/",
+     "titre": "Levant-coulissant"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.minco.fr/fabricant-fenetre/fiche-technique-minco/",
+     "titre": "Fiches techniques Minco"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.minco.fr/fabricant-fenetre/catalogues/",
+     "titre": "Catalogues Minco"
+    },
+    {
+     "type": "bim",
+     "url": "https://www.minco.fr/objets-bim/",
+     "titre": "Objets BIM Minco"
+    },
+    {
+     "type": "cert",
+     "url": "https://www.minco.fr/fabricant-fenetre/performances-certifications/",
+     "titre": "Performances et certifications"
+    }
+   ],
+   "sous": "Mixtes bois-aluminium",
+   "perf": "Coulissants 2, 3 ou 4 vantaux et levants-coulissants, bois intérieur et aluminium extérieur",
+   "projets": "",
+   "notes": "Minco, 4 rue Lavoisier, ZA du Haut Coin, 44140 Aigrefeuille-sur-Maine, tél. 02 40 33 56 56, contact@minco.fr. Menuiseries hybrides bois intérieur / aluminium extérieur fabriquées en Loire-Atlantique depuis 30 ans ; bois d'origine France certifié PEFC, qualité de l'air A+, menuiseries démontables en fin de vie. Relevé le 11/12/2026 sur minco.fr et par recherche (Batiproduits) : fiches techniques, catalogues et objets BIM sur le site.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "minco-portes",
+   "lot": "L07",
+   "nom": "Portes d'entrée hybrides bois-aluminium (Authentique, Esthétique, Iconique)",
+   "fabricant": "Minco",
+   "reference": "Portes Minco",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "porte",
+    "porte d'entrée",
+    "mixte",
+    "bois-aluminium"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.minco.fr/produits/porte-entree-bois-alu/",
+     "titre": "Portes d'entrée bois-alu"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.minco.fr/fabricant-fenetre/fiche-technique-minco/",
+     "titre": "Fiches techniques Minco"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.minco.fr/fabricant-fenetre/catalogues/",
+     "titre": "Catalogues Minco"
+    },
+    {
+     "type": "bim",
+     "url": "https://www.minco.fr/objets-bim/",
+     "titre": "Objets BIM Minco"
+    },
+    {
+     "type": "cert",
+     "url": "https://www.minco.fr/fabricant-fenetre/performances-certifications/",
+     "titre": "Performances et certifications"
+    }
+   ],
+   "sous": "Mixtes bois-aluminium",
+   "perf": "Trois collections : Authentique, Esthétique, Iconique",
+   "projets": "",
+   "notes": "Minco, 4 rue Lavoisier, ZA du Haut Coin, 44140 Aigrefeuille-sur-Maine, tél. 02 40 33 56 56, contact@minco.fr. Menuiseries hybrides bois intérieur / aluminium extérieur fabriquées en Loire-Atlantique depuis 30 ans ; bois d'origine France certifié PEFC, qualité de l'air A+, menuiseries démontables en fin de vie. Relevé le 11/12/2026 sur minco.fr et par recherche (Batiproduits) : fiches techniques, catalogues et objets BIM sur le site.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
   }
  ],
  "complements": [
@@ -54190,6 +54474,11 @@ window.TD_DONNEES = {
   "alphacan": {
    "site": "alphacan.fr",
    "notes": "Alphacan, ZI de l'Aubrée, 72300 Sablé-sur-Sarthe, profilés PVC depuis 1962 (fenêtres, portes, volets, habillages de façade) ; profilés transformés par des menuisiers fabricants. Relevé le 11/12/2026 par recherche (Batiproduits, Batiweb, BIMobject), liens non ouverts un à un."
+  },
+  "minco": {
+   "site": "minco.fr",
+   "docs": "https://www.minco.fr/fabricant-fenetre/fiche-technique-minco/",
+   "notes": "Minco, 4 rue Lavoisier, ZA du Haut Coin, 44140 Aigrefeuille-sur-Maine, tél. 02 40 33 56 56, contact@minco.fr. Menuiseries hybrides bois intérieur / aluminium extérieur fabriquées en Loire-Atlantique depuis 30 ans ; bois d'origine France certifié PEFC, qualité de l'air A+, menuiseries démontables en fin de vie. Relevé le 11/12/2026 sur minco.fr et par recherche (Batiproduits) : fiches techniques, catalogues et objets BIM sur le site."
   }
  },
  "liensRemplaces": {

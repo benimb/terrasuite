@@ -89,8 +89,8 @@
     ],
     '07': [
       /* menuiseries : par ouvrage */
-      { s: /^aluminium$|^acier|^bois$|mixte|pvc|portes et coulissants/, id: 'fen', nom: 'Fenêtres à frappe, oscillo-battants, soufflets', k: /fenetre|oscillo|soufflet|a l.italienne|kalory|kassiopee|kaptiv|star65|\bs9[01]\b|\bs77\b|soleal (next|evolution)|janisol|\baws\b|masterline|slimline|\bos2\b|\bebe\b|alpha 70|starwood/,
-        fabs: [['Technal'], ['Schüco'], ['Kawneer'], ['Reynaers'], ['Jansen'], ['Secco Sistemi'], ['Alumil'], ['Alphacan'], ['Starwood'], ['SAMIC Production']],
+      { s: /^aluminium$|^acier|^bois$|mixte|pvc|portes et coulissants/, id: 'fen', nom: 'Fenêtres à frappe, oscillo-battants, soufflets', k: /fenetre|oscillo|soufflet|a l.italienne|kalory|kassiopee|kaptiv|star65|\bs9[01]\b|\bs77\b|soleal (next|evolution)|janisol|\baws\b|masterline|slimline|\bos2\b|\bebe\b|alpha 70|starwood|hybride|lumia|vegetale/,
+        fabs: [['Technal'], ['Schüco'], ['Kawneer'], ['Reynaers'], ['Jansen'], ['Secco Sistemi'], ['Alumil'], ['Alphacan'], ['Minco'], ['Starwood'], ['SAMIC Production']],
         sw: R(10, 6, 140, 88, 'c-render') + R(40, 14, 80, 72, 'c-frame') + R(46, 20, 32, 60, 'c-glass') + R(82, 20, 32, 60, 'c-glass') + R(76, 46, 3, 10, 'c-dark') + PL('82,20 114,50 82,80', 'ln-l') },
       { s: /^aluminium$|^acier|^bois$|mixte|pvc|portes et coulissants/, id: 'coul', nom: 'Coulissants, galandages', k: /coulissant|galandage|kasting/,
         fabs: [['Technal'], ['Schüco'], ['Kawneer'], ['Alumil'], ['Reynaers', 'reynaers.fr']],
