@@ -1,7 +1,7 @@
 window.TD_DONNEES = {
  "app": "TerraDocs",
  "format": 1,
- "stamp": "base-publique-2026-12-11e",
+ "stamp": "base-publique-2026-12-11f",
  "label": "base publique : menuiseries et façades (Technal, Kawneer, Schüco, Jansen, Secco Sistemi, Reynaers, panoramah!, Sunflex, Alphacan…)",
  "lots": [
   {
@@ -53151,6 +53151,48 @@ window.TD_DONNEES = {
    "verifie": "",
    "cree": "2026-12-11",
    "maj": "2026-12-11"
+  },
+  {
+   "id": "pechiney-batiment",
+   "lot": "L07",
+   "nom": "Menuiseries, façades et bardages aluminium Pechiney Bâtiment (gammes historiques, années 1970 à 1990)",
+   "fabricant": "Pechiney Bâtiment",
+   "reference": "Alunion, Intercal, Alfal",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "aluminium",
+    "historique",
+    "réhabilitation",
+    "diagnostic",
+    "mur-rideau",
+    "bardage",
+    "fenêtre"
+   ],
+   "liens": [
+    {
+     "type": "autre",
+     "url": "https://www.lemoniteur.fr/article/bardage-pechiney-cede-ses-derniers-materiaux-de-construction.1541874",
+     "titre": "Pechiney cède ses derniers matériaux de construction (Le Moniteur)"
+    },
+    {
+     "type": "autre",
+     "url": "https://www.persee.fr/doc/geoca_0035-113x_1993_num_68_1_5837",
+     "titre": "Le cas de Pechiney (Revue de géographie alpine, 1993)"
+    },
+    {
+     "type": "autre",
+     "url": "https://www.pappers.fr/entreprise/pechiney-batiment-870500691",
+     "titre": "Fiche société Pechiney Bâtiment"
+    }
+   ],
+   "sous": "Aluminium",
+   "perf": "Fabricant disparu : plus de documentation commerciale ni de pièces. Fiche utile pour identifier des menuiseries, murs-rideaux et bardages existants (repérage en diagnostic, réhabilitation, réemploi) ; remplacement par des systèmes actuels compatibles à étudier au cas par cas",
+   "projets": "",
+   "notes": "Pechiney Bâtiment : ancien département du groupe Pechiney (profilés extrudés, menuiseries et produits aluminium pour le bâtiment), démantelé dans les années 1990 (cession d'Alunion, d'Intercal puis du bardage Alfal à Hoogovens, devenu Hoogovens Aluminium Bâtiment, gamme Kalzip). Pechiney appartient à Rio Tinto depuis 2007 ; la société Pechiney Bâtiment (SIREN 870 500 691) existe encore juridiquement, sans offre commerciale. Relevé le 11/12/2026 par recherche (Le Moniteur, Persée, annuaires d'entreprises).",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
   }
  ],
  "complements": [
@@ -54479,6 +54521,9 @@ window.TD_DONNEES = {
    "site": "minco.fr",
    "docs": "https://www.minco.fr/fabricant-fenetre/fiche-technique-minco/",
    "notes": "Minco, 4 rue Lavoisier, ZA du Haut Coin, 44140 Aigrefeuille-sur-Maine, tél. 02 40 33 56 56, contact@minco.fr. Menuiseries hybrides bois intérieur / aluminium extérieur fabriquées en Loire-Atlantique depuis 30 ans ; bois d'origine France certifié PEFC, qualité de l'air A+, menuiseries démontables en fin de vie. Relevé le 11/12/2026 sur minco.fr et par recherche (Batiproduits) : fiches techniques, catalogues et objets BIM sur le site."
+  },
+  "pechiney batiment": {
+   "notes": "Pechiney Bâtiment : ancien département du groupe Pechiney (profilés extrudés, menuiseries et produits aluminium pour le bâtiment), démantelé dans les années 1990 (cession d'Alunion, d'Intercal puis du bardage Alfal à Hoogovens, devenu Hoogovens Aluminium Bâtiment, gamme Kalzip). Pechiney appartient à Rio Tinto depuis 2007 ; la société Pechiney Bâtiment (SIREN 870 500 691) existe encore juridiquement, sans offre commerciale. Relevé le 11/12/2026 par recherche (Le Moniteur, Persée, annuaires d'entreprises)."
   }
  },
  "liensRemplaces": {
