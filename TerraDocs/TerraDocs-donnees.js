@@ -1,7 +1,7 @@
 window.TD_DONNEES = {
  "app": "TerraDocs",
  "format": 1,
- "stamp": "base-publique-2026-12-11f",
+ "stamp": "base-publique-2026-12-11g",
  "label": "base publique : menuiseries et façades (Technal, Kawneer, Schüco, Jansen, Secco Sistemi, Reynaers, panoramah!, Sunflex, Alphacan…)",
  "lots": [
   {
@@ -53193,6 +53193,383 @@ window.TD_DONNEES = {
    "verifie": "",
    "cree": "2026-12-11",
    "maj": "2026-12-11"
+  },
+  {
+   "id": "kline-kl-fp",
+   "lot": "L07",
+   "nom": "Fenêtres et portes-fenêtres à frappe à ouvrant caché KL-FP",
+   "fabricant": "K-Line",
+   "reference": "KL-FP",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "fenêtre",
+    "porte-fenêtre",
+    "aluminium",
+    "RPT",
+    "ouvrant caché",
+    "minimal",
+    "rénovation",
+    "bas carbone",
+    "frappe"
+   ],
+   "liens": [
+    {
+     "type": "ft",
+     "url": "https://www.pro.k-line.fr/pdf/Documentation_commerciale/Produit/Frappe_a_ouvrant_cache_kline.pdf",
+     "titre": "Fiche frappe à ouvrant caché"
+    },
+    {
+     "type": "at",
+     "url": "https://www.pro.k-line.fr/pdf/Attestations-Avis_technique/Avis_Techniques_K_Line/Avis_technique_KL_FP_Frappe_a_ouvrant_cache.pdf",
+     "titre": "Avis technique KL-FP"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.pro.k-line.fr/pdf/Documentation_commerciale/Catalogues/Catalogue_Fenetres_kline.pdf",
+     "titre": "Catalogue fenêtres K•LINE"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.pro.k-line.fr/pdf/Cahier-decouverte-Technique.pdf",
+     "titre": "Cahier découverte technique K•LINE"
+    },
+    {
+     "type": "fdes",
+     "url": "https://www.batiweb.com/actualites/industrie/k-line-veut-faire-de-la-fenetre-alu-bas-carbone-son-nouveau-standard-48660",
+     "titre": "Fenêtre alu bas carbone (Batiweb, 2026)"
+    }
+   ],
+   "sous": "Aluminium",
+   "perf": "Ouvrant caché, surface vitrée annoncée supérieure de 15 % à une fenêtre à ouvrant apparent ; ouvrant carré ou galbé, drainages cachés ; Uw 1,4 W/m².K avec Ug 1,1 (étude RT 2012) ; AEV A*4 E*7B V*A3 ; certificat fenêtres aluminium RPT n° 284-152 ; pose neuf, rénovation sur dormant existant ; aluminium bas carbone depuis mai 2026",
+   "projets": "",
+   "notes": "K•LINE (groupe Liébot), BP 129, 85501 Les Herbiers, tél. 02 51 66 70 00 ; 1er fabricant français de fenêtres aluminium, vente exclusive aux professionnels installateurs ; offre tertiaire K•LINE CITY issue de Ouest Alu. Depuis mai 2026, toutes les fenêtres et baies passent en aluminium bas carbone (fonderie Coralium, Sainte-Hermine) et verre recyclé. Relevé le 11/12/2026 sur l'espace professionnel pro.k-line.fr (documentation, avis techniques) et la presse ; performances à recalculer aux dimensions réelles (configurateur Thermo-luminosité).",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "kline-kl-air",
+   "lot": "L07",
+   "nom": "Fenêtre respirante à ouvrant caché et store vénitien intégré KL-AIR",
+   "fabricant": "K-Line",
+   "reference": "KL-AIR",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "fenêtre",
+    "aluminium",
+    "RPT",
+    "ouvrant caché",
+    "store",
+    "store intégré",
+    "protection solaire"
+   ],
+   "liens": [
+    {
+     "type": "ft",
+     "url": "https://www.pro.k-line.fr/pdf/Documentation_commerciale/Produit/KlineAir.pdf",
+     "titre": "Fiche KL-AIR"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.batiproduits.com/amp/fiche/produits/fenetre-a-ouvrant-cache-respirant-et-store-int-p68880933.html",
+     "titre": "KL-AIR (Batiproduits)"
+    }
+   ],
+   "sous": "Aluminium",
+   "perf": "Store vénitien intégré entre vitrages ; Uw 1,4 W/m².K ; Scw 0,44 ; SEws été jusqu'à 0,13 ; TLw 55 % ; certificat fenêtres aluminium RPT n° 281-174",
+   "projets": "",
+   "notes": "K•LINE (groupe Liébot), BP 129, 85501 Les Herbiers, tél. 02 51 66 70 00 ; 1er fabricant français de fenêtres aluminium, vente exclusive aux professionnels installateurs ; offre tertiaire K•LINE CITY issue de Ouest Alu. Depuis mai 2026, toutes les fenêtres et baies passent en aluminium bas carbone (fonderie Coralium, Sainte-Hermine) et verre recyclé. Relevé le 11/12/2026 sur l'espace professionnel pro.k-line.fr (documentation, avis techniques) et la presse ; performances à recalculer aux dimensions réelles (configurateur Thermo-luminosité).",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "kline-coulissants",
+   "lot": "L07",
+   "nom": "Coulissants KL-BC, galandages KL-BG, coulissant piloté (motorisé)",
+   "fabricant": "K-Line",
+   "reference": "KL-BC, KL-BG",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "coulissant",
+    "galandage",
+    "aluminium",
+    "RPT",
+    "motorisé",
+    "bas carbone"
+   ],
+   "liens": [
+    {
+     "type": "ft",
+     "url": "https://www.pro.k-line.fr/pdf/Documentation_commerciale/Produit/Synoptique_Fenetres.pdf",
+     "titre": "Synoptique fenêtres et baies"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.pro.k-line.fr/pdf/Documentation_commerciale/Catalogues/Catalogue_Fenetres_kline.pdf",
+     "titre": "Catalogue fenêtres K•LINE"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.pro.k-line.fr/pdf/Cahier-decouverte-Technique.pdf",
+     "titre": "Cahier découverte technique K•LINE"
+    },
+    {
+     "type": "fdes",
+     "url": "https://www.batiweb.com/actualites/industrie/k-line-veut-faire-de-la-fenetre-alu-bas-carbone-son-nouveau-standard-48660",
+     "titre": "Fenêtre alu bas carbone (Batiweb, 2026)"
+    }
+   ],
+   "sous": "Portes et coulissants aluminium",
+   "perf": "Uw 1,4 W/m².K avec Ug 1,1 (étude RT 2012) ; AEV A*4 E*6B V*A3 ; coulissant piloté à ouverture automatique avec position d'aération sécurisée de 3 cm",
+   "projets": "",
+   "notes": "K•LINE (groupe Liébot), BP 129, 85501 Les Herbiers, tél. 02 51 66 70 00 ; 1er fabricant français de fenêtres aluminium, vente exclusive aux professionnels installateurs ; offre tertiaire K•LINE CITY issue de Ouest Alu. Depuis mai 2026, toutes les fenêtres et baies passent en aluminium bas carbone (fonderie Coralium, Sainte-Hermine) et verre recyclé. Relevé le 11/12/2026 sur l'espace professionnel pro.k-line.fr (documentation, avis techniques) et la presse ; performances à recalculer aux dimensions réelles (configurateur Thermo-luminosité).",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "kline-bloc-baie",
+   "lot": "L07",
+   "nom": "Bloc-baie : fenêtre aluminium et volet roulant pré-réglé en un seul élément",
+   "fabricant": "K-Line",
+   "reference": "Bloc-Baie",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "fenêtre",
+    "volet roulant",
+    "bloc-baie",
+    "aluminium",
+    "motorisé",
+    "domotique"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.usinenouvelle.com/expo/le-bloc-baie-p10855.html",
+     "titre": "Le Bloc-Baie (L'Usine Nouvelle)"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.pro.k-line.fr/pdf/Documentation_commerciale/Catalogues/Catalogue_Fenetres_kline.pdf",
+     "titre": "Catalogue fenêtres K•LINE"
+    }
+   ],
+   "sous": "Aluminium",
+   "perf": "Fenêtre et volet roulant livrés assemblés et réglés ; compatible domotique K•LINE Smart Home ; volets disponibles sur toute la gamme, tous types de pose",
+   "projets": "",
+   "notes": "K•LINE (groupe Liébot), BP 129, 85501 Les Herbiers, tél. 02 51 66 70 00 ; 1er fabricant français de fenêtres aluminium, vente exclusive aux professionnels installateurs ; offre tertiaire K•LINE CITY issue de Ouest Alu. Depuis mai 2026, toutes les fenêtres et baies passent en aluminium bas carbone (fonderie Coralium, Sainte-Hermine) et verre recyclé. Relevé le 11/12/2026 sur l'espace professionnel pro.k-line.fr (documentation, avis techniques) et la presse ; performances à recalculer aux dimensions réelles (configurateur Thermo-luminosité).",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "kline-portes",
+   "lot": "L07",
+   "nom": "Portes d'entrée monobloc KL-PL (85 mm) et portes de service KL-PS",
+   "fabricant": "K-Line",
+   "reference": "KL-PL, KL-PS",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "porte",
+    "porte d'entrée",
+    "monobloc",
+    "aluminium",
+    "RPT",
+    "résidentiel"
+   ],
+   "liens": [
+    {
+     "type": "ft",
+     "url": "https://www.pro.k-line.fr/pdf/Cahier-decouverte-Technique.pdf",
+     "titre": "Cahier découverte technique K•LINE"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.pro.k-line.fr/pdf/Documentation_commerciale/Catalogues/Catalogue_Fenetres_kline.pdf",
+     "titre": "Catalogue fenêtres K•LINE"
+    }
+   ],
+   "sous": "Portes et coulissants aluminium",
+   "perf": "Porte d'entrée à ouvrant monobloc de 85 mm ; porte de service",
+   "projets": "",
+   "notes": "K•LINE (groupe Liébot), BP 129, 85501 Les Herbiers, tél. 02 51 66 70 00 ; 1er fabricant français de fenêtres aluminium, vente exclusive aux professionnels installateurs ; offre tertiaire K•LINE CITY issue de Ouest Alu. Depuis mai 2026, toutes les fenêtres et baies passent en aluminium bas carbone (fonderie Coralium, Sainte-Hermine) et verre recyclé. Relevé le 11/12/2026 sur l'espace professionnel pro.k-line.fr (documentation, avis techniques) et la presse ; performances à recalculer aux dimensions réelles (configurateur Thermo-luminosité).",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "kline-city",
+   "lot": "L07",
+   "nom": "K•LINE CITY tertiaire : portes grand trafic KL-GT, bandes et ensembles composés KL-T",
+   "fabricant": "K-Line",
+   "reference": "KL-GT, KL-T",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "porte",
+    "usage intensif",
+    "grand trafic",
+    "tertiaire",
+    "ERP",
+    "aluminium",
+    "RPT",
+    "châssis composé"
+   ],
+   "liens": [
+    {
+     "type": "cat",
+     "url": "https://www.pro.k-line.fr/pdf/Documentation_commerciale/Produit/Catalogue_KLINE_CITY_PLAQUETTE.pdf",
+     "titre": "Plaquette K•LINE CITY"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.pro.k-line.fr/pdf/Documentation_commerciale/Produit/KLINE_CITY_bandes_et_ensemble_compose.pdf",
+     "titre": "Bandes et ensembles composés KL-T"
+    }
+   ],
+   "sous": "Portes et coulissants aluminium",
+   "perf": "Système prêt-à-poser sur mesure pour le tertiaire ; portes grand trafic KL-GT ; bandes filantes et ensembles composés KL-T à dormants et traverses réduits, paumelles invisibles, bicoloration",
+   "projets": "",
+   "notes": "K•LINE (groupe Liébot), BP 129, 85501 Les Herbiers, tél. 02 51 66 70 00 ; 1er fabricant français de fenêtres aluminium, vente exclusive aux professionnels installateurs ; offre tertiaire K•LINE CITY issue de Ouest Alu. Depuis mai 2026, toutes les fenêtres et baies passent en aluminium bas carbone (fonderie Coralium, Sainte-Hermine) et verre recyclé. Relevé le 11/12/2026 sur l'espace professionnel pro.k-line.fr (documentation, avis techniques) et la presse ; performances à recalculer aux dimensions réelles (configurateur Thermo-luminosité).",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "meo-fenetres",
+   "lot": "L07",
+   "nom": "Fenêtres et portes-fenêtres bois-aluminium MéO (ouvrants 81 mm Inspiration, Audace, Harmonie, Privilège ; 67 mm Éclat, Légende, Essentielle)",
+   "fabricant": "MéO (ex-MC France)",
+   "reference": "MéO",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "fenêtre",
+    "porte-fenêtre",
+    "mixte",
+    "bois-aluminium",
+    "triple vitrage",
+    "rénovation",
+    "fabriqué en France",
+    "PEFC"
+   ],
+   "liens": [
+    {
+     "type": "cat",
+     "url": "https://fenetremeo.com/sites/default/files/liste-contenu//Depliant%20General_juin2019.pdf",
+     "titre": "Dépliant général MéO (2019)"
+    },
+    {
+     "type": "autre",
+     "url": "https://www.batiweb.com/actualites/nouveaux-produits-du-btp/mc-france-lance-une-nouvelle-generation-de-fenetre-a-frappe-2017-02-17-29912",
+     "titre": "Nouvelle génération de fenêtre à frappe (Batiweb, 2017)"
+    }
+   ],
+   "sous": "Mixtes bois-aluminium",
+   "perf": "Ouvrant monobloc bois-aluminium de 81 mm, plein ou à triple vitrage feuilleté (gammes Inspiration, Audace, Harmonie, Privilège) ; ouvrant isolant de 67 mm à double vitrage (Éclat, Légende, Essentielle) ; Uw 1,2 W/m².K en double vitrage (2017) ; bois PEFC, finitions sans solvant ; cintres possibles",
+   "projets": "",
+   "notes": "MéO, ex-MC France (devenue MéO en 2020, groupe Liébot), usine à Cugand (85) ; créateur du concept de menuiserie bois-aluminium en 1983, 1er fabricant français de fenêtres et portes d'entrée bois-aluminium, vente aux professionnels installateurs. Relevé le 11/12/2026 par recherche (dépliant général 2019, dossier de presse 2020, Batiweb) : gammes à vérifier sur fenetremeo.com.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "meo-baies",
+   "lot": "L07",
+   "nom": "Baies coulissantes bois-aluminium MéO",
+   "fabricant": "MéO (ex-MC France)",
+   "reference": "MéO coulissants",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "coulissant",
+    "mixte",
+    "bois-aluminium"
+   ],
+   "liens": [
+    {
+     "type": "cat",
+     "url": "https://fenetremeo.com/sites/default/files/liste-contenu//Depliant%20General_juin2019.pdf",
+     "titre": "Dépliant général MéO (2019)"
+    }
+   ],
+   "sous": "Mixtes bois-aluminium",
+   "perf": "Baies coulissantes bois intérieur et aluminium extérieur",
+   "projets": "",
+   "notes": "MéO, ex-MC France (devenue MéO en 2020, groupe Liébot), usine à Cugand (85) ; créateur du concept de menuiserie bois-aluminium en 1983, 1er fabricant français de fenêtres et portes d'entrée bois-aluminium, vente aux professionnels installateurs. Relevé le 11/12/2026 par recherche (dépliant général 2019, dossier de presse 2020, Batiweb) : gammes à vérifier sur fenetremeo.com.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "meo-portes",
+   "lot": "L07",
+   "nom": "Portes d'entrée bois-aluminium MéO (collection dessinée par François Buron)",
+   "fabricant": "MéO (ex-MC France)",
+   "reference": "MéO portes",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "porte",
+    "porte d'entrée",
+    "mixte",
+    "bois-aluminium",
+    "Qualimarine"
+   ],
+   "liens": [
+    {
+     "type": "cat",
+     "url": "https://fenetremeo.com/sites/default/files/liste-contenu//Depliant%20General_juin2019.pdf",
+     "titre": "Dépliant général MéO (2019)"
+    },
+    {
+     "type": "autre",
+     "url": "https://www.batiweb.com/actualites/nouveaux-produits-du-btp/portes-decoratives-bois-alu-avec-incrustation-de-marqueterie-18819",
+     "titre": "Portes décoratives à marqueterie (Batiweb)"
+    }
+   ],
+   "sous": "Mixtes bois-aluminium",
+   "perf": "Collection de 57 portes dessinée avec François Buron, incrustations de marqueterie possibles ; aluminium thermolaqué Qualicoat, gamme Qualimarine",
+   "projets": "",
+   "notes": "MéO, ex-MC France (devenue MéO en 2020, groupe Liébot), usine à Cugand (85) ; créateur du concept de menuiserie bois-aluminium en 1983, 1er fabricant français de fenêtres et portes d'entrée bois-aluminium, vente aux professionnels installateurs. Relevé le 11/12/2026 par recherche (dépliant général 2019, dossier de presse 2020, Batiweb) : gammes à vérifier sur fenetremeo.com.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "meo-verrieres",
+   "lot": "L07",
+   "nom": "Verrières et vérandas bois-aluminium MéO",
+   "fabricant": "MéO (ex-MC France)",
+   "reference": "MéO verrières",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "verrière",
+    "véranda",
+    "mixte",
+    "bois-aluminium"
+   ],
+   "liens": [
+    {
+     "type": "cat",
+     "url": "https://fenetremeo.com/sites/default/files/liste-contenu//Depliant%20General_juin2019.pdf",
+     "titre": "Dépliant général MéO (2019)"
+    }
+   ],
+   "sous": "Murs-rideaux et verrières",
+   "perf": "Verrières et vérandas bois intérieur et aluminium extérieur",
+   "projets": "",
+   "notes": "MéO, ex-MC France (devenue MéO en 2020, groupe Liébot), usine à Cugand (85) ; créateur du concept de menuiserie bois-aluminium en 1983, 1er fabricant français de fenêtres et portes d'entrée bois-aluminium, vente aux professionnels installateurs. Relevé le 11/12/2026 par recherche (dépliant général 2019, dossier de presse 2020, Batiweb) : gammes à vérifier sur fenetremeo.com.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
   }
  ],
  "complements": [
@@ -54524,6 +54901,15 @@ window.TD_DONNEES = {
   },
   "pechiney batiment": {
    "notes": "Pechiney Bâtiment : ancien département du groupe Pechiney (profilés extrudés, menuiseries et produits aluminium pour le bâtiment), démantelé dans les années 1990 (cession d'Alunion, d'Intercal puis du bardage Alfal à Hoogovens, devenu Hoogovens Aluminium Bâtiment, gamme Kalzip). Pechiney appartient à Rio Tinto depuis 2007 ; la société Pechiney Bâtiment (SIREN 870 500 691) existe encore juridiquement, sans offre commerciale. Relevé le 11/12/2026 par recherche (Le Moniteur, Persée, annuaires d'entreprises)."
+  },
+  "k-line": {
+   "site": "k-line.fr",
+   "docs": "https://www.pro.k-line.fr",
+   "notes": "K•LINE (groupe Liébot), BP 129, 85501 Les Herbiers, tél. 02 51 66 70 00 ; 1er fabricant français de fenêtres aluminium, vente exclusive aux professionnels installateurs ; offre tertiaire K•LINE CITY issue de Ouest Alu. Depuis mai 2026, toutes les fenêtres et baies passent en aluminium bas carbone (fonderie Coralium, Sainte-Hermine) et verre recyclé. Relevé le 11/12/2026 sur l'espace professionnel pro.k-line.fr (documentation, avis techniques) et la presse ; performances à recalculer aux dimensions réelles (configurateur Thermo-luminosité)."
+  },
+  "meo (ex-mc france)": {
+   "site": "fenetremeo.com",
+   "notes": "MéO, ex-MC France (devenue MéO en 2020, groupe Liébot), usine à Cugand (85) ; créateur du concept de menuiserie bois-aluminium en 1983, 1er fabricant français de fenêtres et portes d'entrée bois-aluminium, vente aux professionnels installateurs. Relevé le 11/12/2026 par recherche (dépliant général 2019, dossier de presse 2020, Batiweb) : gammes à vérifier sur fenetremeo.com."
   }
  },
  "liensRemplaces": {
