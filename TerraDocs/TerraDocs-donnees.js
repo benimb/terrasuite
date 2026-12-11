@@ -1,8 +1,8 @@
 window.TD_DONNEES = {
  "app": "TerraDocs",
  "format": 1,
- "stamp": "base-publique-2026-12-11a",
- "label": "base publique : gamme Technal (menuiseries, façades TENTAL, volets NOTEAL, brise-soleil et pergolas SUNEAL)",
+ "stamp": "base-publique-2026-12-11b",
+ "label": "base publique : menuiseries et façades Technal, Kawneer, Schüco, Jansen, Secco Sistemi, Reynaers, SAMIC Production",
  "lots": [
   {
    "id": "L00",
@@ -96,6 +96,9 @@ window.TD_DONNEES = {
    "nom": "Menuiseries extérieures, occultations",
    "sous": [
     "Aluminium",
+    "Acier",
+    "Bois",
+    "Mixtes bois-aluminium",
     "Occultations",
     "Brise-soleil, pergolas, protections solaires",
     "Ouvrants de façade de désenfumage et d'aération",
@@ -114,7 +117,8 @@ window.TD_DONNEES = {
     "Portes et cloisons acier",
     "Remplissages de garde-corps, brise-vue",
     "Garde-corps, escaliers, passerelles",
-    "Structures textiles tendues, ombrières"
+    "Structures textiles tendues, ombrières",
+    "Portes coupe-feu, coupe-fumée"
    ]
   },
   {
@@ -50024,6 +50028,2238 @@ window.TD_DONNEES = {
    "verifie": "",
    "cree": "2026-12-11",
    "maj": "2026-12-11"
+  },
+  {
+   "id": "kawneer-kalumen",
+   "lot": "L07",
+   "nom": "Brise-soleil KALUMEN à lames fixes pour façades vitrées",
+   "fabricant": "Kawneer",
+   "reference": "KALUMEN",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "brise-soleil",
+    "lames fixes",
+    "protection solaire",
+    "aluminium",
+    "mur-rideau"
+   ],
+   "liens": [
+    {
+     "type": "ft",
+     "url": "https://www.batiproduits.com/fiche/produits/brise-soleil-aluminium-pour-facades-vitrees-br-p68926708.html",
+     "titre": "Fiche Batiproduits KALUMEN"
+    },
+    {
+     "type": "site",
+     "url": "https://www.batiweb.com/produit-btp/brise-soleil-kalumen-334651",
+     "titre": "Présentation Batiweb"
+    }
+   ],
+   "sous": "Brise-soleil, pergolas, protections solaires",
+   "perf": "Lames aluminium horizontales fixes, sur structure existante ou sur les murs-rideaux Kawneer ; projection jusqu'à 762 mm ; études sur mesure par le bureau d'études Kawneer",
+   "projets": "",
+   "notes": "Relevé le 11/12/2026 par recherche (fiches Batiproduits, Batiweb), liens non ouverts un à un ; documentation technique Kawneer sur demande (bureau d'études, projet@kawneer.com).",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "kawneer-aa110",
+   "lot": "L07",
+   "nom": "Mur-rideau grandes dimensions AA110",
+   "fabricant": "Kawneer",
+   "reference": "AA110",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "mur-rideau",
+    "façade",
+    "aluminium",
+    "RPT",
+    "grille",
+    "grand format"
+   ],
+   "liens": [
+    {
+     "type": "autre",
+     "url": "https://www.pilkington.com/-/media/pilkington/site-content/france/presse/paru-dans-la-presse/pdf/vma-mag-n-293--les-nouveaux-verres-pour-facades-pilkington--suncool-q--pyrostop--pyrodur.pdf",
+     "titre": "Article VMA (aéroport Lyon Saint-Exupéry)"
+    }
+   ],
+   "sous": "Murs-rideaux et verrières",
+   "perf": "Mur-rideau de 65 mm de face pour grands volumes vitrés",
+   "projets": "",
+   "notes": "Fiche technique à demander à Kawneer France. Relevé le 11/12/2026 par recherche (fiches Batiproduits, Batiweb), liens non ouverts un à un ; documentation technique Kawneer sur demande (bureau d'études, projet@kawneer.com).",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "kawneer-kaptiv",
+   "lot": "L07",
+   "nom": "Fenêtres modulables KAPTIV (72 mm)",
+   "fabricant": "Kawneer",
+   "reference": "KAPTIV",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "fenêtre",
+    "aluminium",
+    "RPT",
+    "frappe",
+    "oscillo-battant"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.batiweb.com/produit-btp/fenetre-respirante-kalory-r-335793",
+     "titre": "Gamme fenêtres Kawneer (Batiweb)"
+    }
+   ],
+   "sous": "Aluminium",
+   "perf": "Système de fenêtres en 72 mm à combinaisons multiples, hautes performances",
+   "projets": "",
+   "notes": "Relevé le 11/12/2026 par recherche (fiches Batiproduits, Batiweb), liens non ouverts un à un ; documentation technique Kawneer sur demande (bureau d'études, projet@kawneer.com).",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "kawneer-kastellane",
+   "lot": "L07",
+   "nom": "Façade compacte KASTELLANE",
+   "fabricant": "Kawneer",
+   "reference": "KASTELLANE",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "mur-rideau",
+    "façade",
+    "aluminium",
+    "RPT"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.batiweb.com/produit-btp/brise-soleil-kalumen-334651",
+     "titre": "Gamme Kawneer (Batiweb)"
+    }
+   ],
+   "sous": "Murs-rideaux et verrières",
+   "perf": "Façade aluminium à faible encombrement",
+   "projets": "",
+   "notes": "Nouveauté annoncée par Kawneer ; caractéristiques à demander. Relevé le 11/12/2026 par recherche (fiches Batiproduits, Batiweb), liens non ouverts un à un ; documentation technique Kawneer sur demande (bureau d'études, projet@kawneer.com).",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "kawneer-extensk",
+   "lot": "L07",
+   "nom": "Extensions bioclimatiques EXTENS'K (espaces à vivre vitrés)",
+   "fabricant": "Kawneer",
+   "reference": "EXTENS'K",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "véranda",
+    "verrière",
+    "extension",
+    "aluminium",
+    "RPT",
+    "bioclimatique"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.batiweb.com/produit-btp/brise-soleil-kalumen-334651",
+     "titre": "Gamme Kawneer (Batiweb)"
+    }
+   ],
+   "sous": "Murs-rideaux et verrières",
+   "perf": "Extensions vitrées à isolation thermique continue (toiture et parois)",
+   "projets": "",
+   "notes": "Relevé le 11/12/2026 par recherche (fiches Batiproduits, Batiweb), liens non ouverts un à un ; documentation technique Kawneer sur demande (bureau d'études, projet@kawneer.com).",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "schueco-aws-75-90",
+   "lot": "L07",
+   "nom": "Fenêtres AWS 75.SI+ et AWS 90.SI+ (frappe, oscillo-battantes)",
+   "fabricant": "Schüco",
+   "reference": "AWS 75.SI+, AWS 90.SI+",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "fenêtre",
+    "aluminium",
+    "RPT",
+    "oscillo-battant",
+    "passif",
+    "anti-effraction",
+    "motorisé"
+   ],
+   "liens": [
+    {
+     "type": "cert",
+     "url": "https://database.passivehouse.com/fr/components/details/window/schuco-international-kg-aws-75si-optimized-1682wi03",
+     "titre": "Certificat Passivhaus AWS 75.SI+ optimized"
+    },
+    {
+     "type": "bim",
+     "url": "https://www.bimobject.com/fr/schueco/product/schueco_window_aws_75_si_plus_easy_access",
+     "titre": "Objet BIM AWS 75.SI+ (archivé)"
+    },
+    {
+     "type": "cat",
+     "url": "https://live.cm-dev.azure.schueco.com/resource/blob/1365298/e80efe171eeec1bfc53087053c0238d8/P3933%20Sch%C3%83%C2%BCco%20AWS%2075%20NL-FR%2002.2014.pdf?domain=nl",
+     "titre": "Brochure AWS 75 (NL-FR, 2014)"
+    }
+   ],
+   "sous": "Aluminium",
+   "perf": "Profondeur 75 ou 90 mm ; Uf dès 0,92 W/m².K (AWS 75.SI+) ; AWS 75.SI+ optimized certifiée Passivhaus ; variantes ouvrant caché (BS), bandeau façade (WF), Residential Line et Soft Line ; ferrures cachées AvanTec, motorisation TipTronic",
+   "projets": "",
+   "notes": "Relevé le 11/12/2026 par recherche (documents Schüco, base Passivhaus, BIMobject), liens non ouverts un à un. Systèmes fabriqués par les menuisiers partenaires Schüco.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "schueco-aws-75-pd",
+   "lot": "L07",
+   "nom": "Fenêtre AWS 75 PD.SI Panorama Design (profils minimaux)",
+   "fabricant": "Schüco",
+   "reference": "AWS 75 PD.SI",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "fenêtre",
+    "aluminium",
+    "RPT",
+    "minimal",
+    "ouvrant caché",
+    "grand format"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.architonic.com/fr/b/schuco/3103085",
+     "titre": "Schüco sur Architonic"
+    }
+   ],
+   "sous": "Aluminium",
+   "perf": "Panorama Design : vues très fines, transparence maximale",
+   "projets": "",
+   "notes": "Relevé le 11/12/2026 par recherche (documents Schüco, base Passivhaus, BIMobject), liens non ouverts un à un. Systèmes fabriqués par les menuisiers partenaires Schüco.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "schueco-ase-ass",
+   "lot": "L07",
+   "nom": "Coulissants et levants-coulissants ASE 80.HI, ASE 67 PD, ASS 77 PD",
+   "fabricant": "Schüco",
+   "reference": "ASE 80.HI, ASE 67 PD, ASS 77 PD",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "coulissant",
+    "levant-coulissant",
+    "aluminium",
+    "RPT",
+    "minimal",
+    "grand format",
+    "seuil encastré"
+   ],
+   "liens": [
+    {
+     "type": "autre",
+     "url": "https://live.cm-dev.azure.schueco.com/resource/blob/2775510/e99d9ff6181276a5065ff081998f9a95/Exponatuebersicht_Showroom_Duesseldorf.pdf?domain=nl",
+     "titre": "Liste des systèmes exposés (showroom Düsseldorf)"
+    }
+   ],
+   "sous": "Portes et coulissants aluminium",
+   "perf": "ASE 80.HI : levant-coulissant à haute isolation (DesignLine) ; ASE 67 PD : coulissant Panorama Design, version Seamless avec la façade FWS 35 PD ; ASS 77 PD : coulissant à profils minimaux ; seuil plat possible (ASS 80 FD)",
+   "projets": "",
+   "notes": "Relevé le 11/12/2026 par recherche (documents Schüco, base Passivhaus, BIMobject), liens non ouverts un à un. Systèmes fabriqués par les menuisiers partenaires Schüco.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "schueco-ads",
+   "lot": "L07",
+   "nom": "Portes ADS 90.SI et AD UP (entrée, tertiaire)",
+   "fabricant": "Schüco",
+   "reference": "ADS 90.SI, AD UP",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "porte",
+    "porte d'entrée",
+    "aluminium",
+    "RPT",
+    "anti-effraction",
+    "tertiaire"
+   ],
+   "liens": [
+    {
+     "type": "autre",
+     "url": "https://www.schueco.com/resource/blob/2400900/ed72336decbae9454cd1bd3dd94bafab/schueco_showroom_ffm_floorplan.pdf?domain=nl",
+     "titre": "Liste des systèmes exposés (showroom Francfort)"
+    }
+   ],
+   "sous": "Portes et coulissants aluminium",
+   "perf": "Portes à rupture de pont thermique ; AD UP 90 et 75 (plateforme de portes, DesignLine) ; compatibles fenêtres AWS",
+   "projets": "",
+   "notes": "Relevé le 11/12/2026 par recherche (documents Schüco, base Passivhaus, BIMobject), liens non ouverts un à un. Systèmes fabriqués par les menuisiers partenaires Schüco.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "schueco-fws",
+   "lot": "L07",
+   "nom": "Façades FWS 50.SI, FWS 60 CV, FWS 50 SG, FWS 35 PD (montants-traverses)",
+   "fabricant": "Schüco",
+   "reference": "FWS",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "mur-rideau",
+    "façade",
+    "aluminium",
+    "RPT",
+    "grille",
+    "VEC",
+    "vitrage structurel",
+    "passif",
+    "ouvrant caché"
+   ],
+   "liens": [
+    {
+     "type": "autre",
+     "url": "https://metaltech.kesz.hu/sites/default/files/2024-02/Sch%C3%BCco%20BAU%202019%20Product-Highlights_2.pdf",
+     "titre": "Schüco, nouveautés BAU 2019"
+    }
+   ],
+   "sous": "Murs-rideaux et verrières",
+   "perf": "Face visible 50 ou 60 mm ; FWS 50.SI certifiée maison passive ; profondeurs de montants 50 à 250 mm ; FWS 50 SG vitrage structurel ; FWS 60 CV ouvrants cachés (TipTronic) ; FWS 35 PD : façade Panorama Design, angle tout verre",
+   "projets": "",
+   "notes": "Relevé le 11/12/2026 par recherche (documents Schüco, base Passivhaus, BIMobject), liens non ouverts un à un. Systèmes fabriqués par les menuisiers partenaires Schüco.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "schueco-ab-zds",
+   "lot": "L07",
+   "nom": "Stores à toile zippée AB ZDS (devant coulissants ASE)",
+   "fabricant": "Schüco",
+   "reference": "AB ZDS",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "store",
+    "screen",
+    "zip",
+    "toile",
+    "motorisé",
+    "aluminium"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.schueco.com/fr-lu/architectes/produits/protection-solaire/systeme-de-stores-textiles/ab-zds-in-front-of-ase-as",
+     "titre": "Schüco AB ZDS"
+    }
+   ],
+   "sous": "Occultations",
+   "perf": "Store textile extérieur à coulisses zippées, intégré de façon linéaire aux coulissants ASE 60, ASE 80.HI, ASE 67 PD et AS PD 75.HI ; coulisses très fines",
+   "projets": "",
+   "notes": "Relevé le 11/12/2026 par recherche (documents Schüco, base Passivhaus, BIMobject), liens non ouverts un à un. Systèmes fabriqués par les menuisiers partenaires Schüco.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "secco-os2",
+   "lot": "L07",
+   "nom": "Fenêtres et portes acier à profils minces OS2 (OS2 40, 65, 75)",
+   "fabricant": "Secco Sistemi",
+   "reference": "OS2",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "fenêtre",
+    "porte-fenêtre",
+    "minimal",
+    "monuments historiques",
+    "rénovation",
+    "laiton",
+    "corten",
+    "inox",
+    "RPT"
+   ],
+   "liens": [
+    {
+     "type": "cat",
+     "url": "https://seccosistemiaws.s3.eu-central-1.amazonaws.com/seccosistemi/wp-content/uploads/2023/07/23100913/CTGE-F.pdf",
+     "titre": "Catalogue général Secco Sistemi (FR)"
+    },
+    {
+     "type": "fdes",
+     "url": "https://www.environdec.com/library/epd16787",
+     "titre": "EPD profilés OS2 et EBE (EPD International)"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.batiproduits.com/fiche/produits/profile-adapte-a-la-renovation-de-monuments-hi-p69136713.html",
+     "titre": "Fiche Batiproduits OS2"
+    },
+    {
+     "type": "site",
+     "url": "https://architonic.com/en/product/secco-sistemi-os2-65/20052298",
+     "titre": "OS2 65 (Architonic)"
+    }
+   ],
+   "sous": "Acier",
+   "perf": "Épaisseur visible 46 mm ; fenêtres et portes-fenêtres jusqu'à 2,3 m de hauteur, cintres possibles ; Uw 1,4 W/m².K en double vitrage ; AEV classe B4 ; acier zingué laqué RAL, inox, corten, laiton ; anti-effraction RC2 à RC5 selon version ; Compasso d'Oro 2018",
+   "projets": "",
+   "notes": "Profil conçu pour remplacer les menuiseries métalliques du XIXe siècle au milieu du XXe : bâtiments classés. Secco Sistemi S.p.A. (Italie), profilés acier fabriqués par un réseau de plus de 500 menuisiers partenaires. Relevé le 11/12/2026 par recherche (catalogue général FR, Batiproduits, EPD), liens non ouverts un à un.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "secco-ebe",
+   "lot": "L07",
+   "nom": "Fenêtres, portes et levants-coulissants acier à rupture de pont thermique EBE 65, 75, 85",
+   "fabricant": "Secco Sistemi",
+   "reference": "EBE",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "fenêtre",
+    "porte",
+    "levant-coulissant",
+    "RPT",
+    "acoustique",
+    "anti-effraction",
+    "laiton",
+    "corten",
+    "inox"
+   ],
+   "liens": [
+    {
+     "type": "cat",
+     "url": "https://seccosistemiaws.s3.eu-central-1.amazonaws.com/seccosistemi/wp-content/uploads/2023/07/23100913/CTGE-F.pdf",
+     "titre": "Catalogue général Secco Sistemi (FR)"
+    },
+    {
+     "type": "fdes",
+     "url": "https://www.environdec.com/library/epd16787",
+     "titre": "EPD profilés OS2 et EBE (EPD International)"
+    },
+    {
+     "type": "site",
+     "url": "https://architonic.com/en/product/secco-sistemi-ebe-85/20052290",
+     "titre": "EBE 85 (Architonic)"
+    }
+   ],
+   "sous": "Acier",
+   "perf": "Rupture de pont thermique polyamide et polyuréthane, profils structurels de faible section ; profondeurs 65, 75 (vitrage jusqu'à 48 mm, affleurant) et 85 mm ; oscillo-battants, levant-coulissant EBE 85 ; anti-effraction RC2 à RC5 ; acier zingué, inox AISI 304 et 316, corten, laiton OT67",
+   "projets": "",
+   "notes": "Secco Sistemi S.p.A. (Italie), profilés acier fabriqués par un réseau de plus de 500 menuisiers partenaires. Relevé le 11/12/2026 par recherche (catalogue général FR, Batiproduits, EPD), liens non ouverts un à un.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "secco-sa",
+   "lot": "L07",
+   "nom": "Profilés tubulaires à ailettes sans rupture de pont thermique SA 15, SA 20 (intérieur, verrières)",
+   "fabricant": "Secco Sistemi",
+   "reference": "SA",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "verrière",
+    "intérieur",
+    "cloison",
+    "laiton",
+    "corten"
+   ],
+   "liens": [
+    {
+     "type": "cat",
+     "url": "https://seccosistemiaws.s3.eu-central-1.amazonaws.com/seccosistemi/wp-content/uploads/2023/07/23100913/CTGE-F.pdf",
+     "titre": "Catalogue général Secco Sistemi (FR)"
+    }
+   ],
+   "sous": "Acier",
+   "perf": "Profilés tubulaires à ailettes, non isolés : châssis intérieurs, verrières d'atelier, pare-feu (SA AF)",
+   "projets": "",
+   "notes": "Secco Sistemi S.p.A. (Italie), profilés acier fabriqués par un réseau de plus de 500 menuisiers partenaires. Relevé le 11/12/2026 par recherche (catalogue général FR, Batiproduits, EPD), liens non ouverts un à un.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "secco-4f",
+   "lot": "L07",
+   "nom": "Façades et revêtements acier 4F (4F 1, 4F 2, 4F AF)",
+   "fabricant": "Secco Sistemi",
+   "reference": "4F",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "mur-rideau",
+    "façade",
+    "acier",
+    "laiton",
+    "corten",
+    "pare-flamme"
+   ],
+   "liens": [
+    {
+     "type": "cat",
+     "url": "https://seccosistemiaws.s3.eu-central-1.amazonaws.com/seccosistemi/wp-content/uploads/2023/07/23100913/CTGE-F.pdf",
+     "titre": "Catalogue général Secco Sistemi (FR)"
+    }
+   ],
+   "sous": "Murs-rideaux et verrières",
+   "perf": "Façades montants-traverses et revêtements en acier, laiton ou corten ; version pare-feu 4F AF",
+   "projets": "",
+   "notes": "Secco Sistemi S.p.A. (Italie), profilés acier fabriqués par un réseau de plus de 500 menuisiers partenaires. Relevé le 11/12/2026 par recherche (catalogue général FR, Batiproduits, EPD), liens non ouverts un à un.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "reynaers-masterline",
+   "lot": "L07",
+   "nom": "Fenêtres et portes MasterLine 8 et MasterLine 10",
+   "fabricant": "Reynaers",
+   "reference": "MasterLine",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "fenêtre",
+    "porte",
+    "aluminium",
+    "RPT",
+    "passif",
+    "ouvrant caché",
+    "anti-effraction"
+   ],
+   "liens": [
+    {
+     "type": "cat",
+     "url": "https://www.reynaers.africa/sites/default/files/public/2023-04/reynaers-aluminium-product-overview-EN.pdf",
+     "titre": "Aperçu des produits Reynaers (EN, 2023)"
+    },
+    {
+     "type": "cat",
+     "url": "https://pdf.archiexpo.com/pdf/reynaers-aluminium/master-line-8/3519-321287.html",
+     "titre": "Brochure MasterLine 8 (ArchiExpo)"
+    },
+    {
+     "type": "cat",
+     "url": "https://pdf.archiexpo.com/pdf/reynaers-aluminium/masterline-10/3519-345699.html",
+     "titre": "Brochure MasterLine 10 (ArchiExpo)"
+    }
+   ],
+   "sous": "Aluminium",
+   "perf": "Gamme haut de gamme, versions haute isolation (HI, HI+) et composants certifiés Passivhaus ; designs Functional, ouvrant caché, Renaissance, Deco, Cubic, Ferro ; variantes anti-effraction",
+   "projets": "",
+   "notes": "Reynaers Aluminium (Belgique), systèmes fabriqués par les menuisiers partenaires. Relevé le 11/12/2026 par recherche (aperçu des produits Reynaers, catalogues ArchiExpo, Batiproduits), liens non ouverts un à un.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "reynaers-slimline",
+   "lot": "L07",
+   "nom": "Fenêtres SlimLine 38 (aspect acier) et SlimLine 68",
+   "fabricant": "Reynaers",
+   "reference": "SlimLine",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "fenêtre",
+    "aluminium",
+    "RPT",
+    "minimal",
+    "aspect acier",
+    "rénovation"
+   ],
+   "liens": [
+    {
+     "type": "cat",
+     "url": "https://www.reynaers.africa/sites/default/files/public/2023-04/reynaers-aluminium-product-overview-EN.pdf",
+     "titre": "Aperçu des produits Reynaers (EN, 2023)"
+    },
+    {
+     "type": "cat",
+     "url": "https://pdf.archiexpo.com/pdf/reynaers-aluminium/masterline/3519-345701.html",
+     "titre": "Catalogues Reynaers (ArchiExpo)"
+    }
+   ],
+   "sous": "Aluminium",
+   "perf": "SlimLine 38 : profils fins d'aspect acier (Ferro), haute isolation ; SlimLine 68 : profils minces",
+   "projets": "",
+   "notes": "Reynaers Aluminium (Belgique), systèmes fabriqués par les menuisiers partenaires. Relevé le 11/12/2026 par recherche (aperçu des produits Reynaers, catalogues ArchiExpo, Batiproduits), liens non ouverts un à un.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "reynaers-cs77",
+   "lot": "L07",
+   "nom": "Fenêtres et portes ConceptSystem 77 (dont coupe-feu CS 77-FP et pare-balles CS 77-BP), CS 68",
+   "fabricant": "Reynaers",
+   "reference": "ConceptSystem 77",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "fenêtre",
+    "porte",
+    "aluminium",
+    "RPT",
+    "coupe-feu",
+    "pare-balles",
+    "anti-effraction",
+    "tertiaire"
+   ],
+   "liens": [
+    {
+     "type": "cat",
+     "url": "https://www.reynaers.africa/sites/default/files/public/2023-04/reynaers-aluminium-product-overview-EN.pdf",
+     "titre": "Aperçu des produits Reynaers (EN, 2023)"
+    },
+    {
+     "type": "cat",
+     "url": "https://pdf.archiexpo.com/pdf/reynaers-aluminium/master-line-8/3519-321284.html",
+     "titre": "Fiches CS 77, CS 77-BP, CS 68-FP (ArchiExpo)"
+    }
+   ],
+   "sous": "Aluminium",
+   "perf": "Système polyvalent 77 mm ; variantes coupe-feu (FP), pare-fumée, pare-balles (BP), haute isolation (HI) ; CS 68 en 68 mm",
+   "projets": "",
+   "notes": "Reynaers Aluminium (Belgique), systèmes fabriqués par les menuisiers partenaires. Relevé le 11/12/2026 par recherche (aperçu des produits Reynaers, catalogues ArchiExpo, Batiproduits), liens non ouverts un à un.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "reynaers-hi-finity",
+   "lot": "L07",
+   "nom": "Coulissant minimal Hi-Finity",
+   "fabricant": "Reynaers",
+   "reference": "Hi-Finity",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "coulissant",
+    "aluminium",
+    "RPT",
+    "minimal",
+    "grand format",
+    "motorisé"
+   ],
+   "liens": [
+    {
+     "type": "cat",
+     "url": "https://www.reynaers.africa/sites/default/files/public/2023-04/reynaers-aluminium-product-overview-EN.pdf",
+     "titre": "Aperçu des produits Reynaers (EN, 2023)"
+    },
+    {
+     "type": "cat",
+     "url": "https://pdf.archiexpo.com/pdf/reynaers-aluminium/bespoke-glazing-solutions-world-s-finest-homes/3519-376681.html",
+     "titre": "Brochure Hi-Finity et réalisations (ArchiExpo)"
+    }
+   ],
+   "sous": "Portes et coulissants aluminium",
+   "perf": "Baies coulissantes à montants très fins, grands vitrages, poignée spécifique ; motorisation possible",
+   "projets": "",
+   "notes": "Reynaers Aluminium (Belgique), systèmes fabriqués par les menuisiers partenaires. Relevé le 11/12/2026 par recherche (aperçu des produits Reynaers, catalogues ArchiExpo, Batiproduits), liens non ouverts un à un.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "reynaers-patio",
+   "lot": "L07",
+   "nom": "Levants-coulissants et coulissants MasterPatio, ConceptPatio 130 / 155, SlimPatio 68, CP 50-HI",
+   "fabricant": "Reynaers",
+   "reference": "ConceptPatio",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "coulissant",
+    "levant-coulissant",
+    "galandage",
+    "aluminium",
+    "RPT",
+    "grand format"
+   ],
+   "liens": [
+    {
+     "type": "cat",
+     "url": "https://www.reynaers.africa/sites/default/files/public/2023-04/reynaers-aluminium-product-overview-EN.pdf",
+     "titre": "Aperçu des produits Reynaers (EN, 2023)"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.batiproduits.com/fiche/produits/fenetres-et-portes-fenetres-coulissantes-haute-i-p69083648.html",
+     "titre": "CP 50-HI (Batiproduits)"
+    }
+   ],
+   "sous": "Portes et coulissants aluminium",
+   "perf": "CP 130 et CP 155 : coulissants et levants-coulissants (LS) grandes dimensions ; MasterPatio ; SlimPatio 68 profils fins ; CP 50-HI : Uw jusqu'à 1,7 W/m².K",
+   "projets": "",
+   "notes": "Reynaers Aluminium (Belgique), systèmes fabriqués par les menuisiers partenaires. Relevé le 11/12/2026 par recherche (aperçu des produits Reynaers, catalogues ArchiExpo, Batiproduits), liens non ouverts un à un.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "reynaers-folding",
+   "lot": "L07",
+   "nom": "Portes repliables ConceptFolding 77 et 68",
+   "fabricant": "Reynaers",
+   "reference": "ConceptFolding",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "porte",
+    "repliable",
+    "accordéon",
+    "aluminium",
+    "RPT"
+   ],
+   "liens": [
+    {
+     "type": "cat",
+     "url": "https://www.reynaers.africa/sites/default/files/public/2023-04/reynaers-aluminium-product-overview-EN.pdf",
+     "titre": "Aperçu des produits Reynaers (EN, 2023)"
+    },
+    {
+     "type": "cat",
+     "url": "https://pdf.archiexpo.com/pdf/reynaers-aluminium/master-line-8/3519-321284.html",
+     "titre": "Catalogues Reynaers (ArchiExpo)"
+    }
+   ],
+   "sous": "Portes et coulissants aluminium",
+   "perf": "Vantaux repliables en accordéon, ouverture totale",
+   "projets": "",
+   "notes": "Reynaers Aluminium (Belgique), systèmes fabriqués par les menuisiers partenaires. Relevé le 11/12/2026 par recherche (aperçu des produits Reynaers, catalogues ArchiExpo, Batiproduits), liens non ouverts un à un.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "reynaers-cw50",
+   "lot": "L07",
+   "nom": "Murs-rideaux ConceptWall 50 (CW 50, -SC, -SG, -HI, -FP), CW 60, CW 86",
+   "fabricant": "Reynaers",
+   "reference": "ConceptWall",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "mur-rideau",
+    "façade",
+    "verrière",
+    "aluminium",
+    "RPT",
+    "grille",
+    "trame",
+    "VEC",
+    "vitrage structurel",
+    "pare-flamme",
+    "acoustique"
+   ],
+   "liens": [
+    {
+     "type": "cat",
+     "url": "https://www.reynaers.africa/sites/default/files/public/2023-04/reynaers-aluminium-product-overview-EN.pdf",
+     "titre": "Aperçu des produits Reynaers (EN, 2023)"
+    },
+    {
+     "type": "site",
+     "url": "https://www.reynaers.africa/fr/produits/murs-rideaux/conceptwall-50/slimline",
+     "titre": "ConceptWall 50 SlimLine"
+    }
+   ],
+   "sous": "Murs-rideaux et verrières",
+   "perf": "Montants-traverses 50 mm (variantes capot étroit SL, ligne horizontale HL, structurel SG, haute isolation HI, coupe-feu FP), 60 mm (CW 60, version Solar), CW 86 et CW 86-EF ; verrières",
+   "projets": "",
+   "notes": "Reynaers Aluminium (Belgique), systèmes fabriqués par les menuisiers partenaires. Relevé le 11/12/2026 par recherche (aperçu des produits Reynaers, catalogues ArchiExpo, Batiproduits), liens non ouverts un à un.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "reynaers-brise-soleil",
+   "lot": "L07",
+   "nom": "Brise-soleil BS 100 / 30 / 20 et BS 40",
+   "fabricant": "Reynaers",
+   "reference": "BS 100, BS 40",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "brise-soleil",
+    "lames fixes",
+    "protection solaire",
+    "aluminium",
+    "mur-rideau"
+   ],
+   "liens": [
+    {
+     "type": "cat",
+     "url": "https://www.reynaers.africa/sites/default/files/public/2023-04/reynaers-aluminium-product-overview-EN.pdf",
+     "titre": "Aperçu des produits Reynaers (EN, 2023)"
+    },
+    {
+     "type": "cat",
+     "url": "https://pdf.archiexpo.com/pdf/reynaers-aluminium/master-line-8/3519-321287.html",
+     "titre": "Fiches BS 100/30/20 et BS 40 (ArchiExpo)"
+    }
+   ],
+   "sous": "Brise-soleil, pergolas, protections solaires",
+   "perf": "Systèmes de lames aluminium à fixer sur façade ou mur-rideau Reynaers",
+   "projets": "",
+   "notes": "Reynaers Aluminium (Belgique), systèmes fabriqués par les menuisiers partenaires. Relevé le 11/12/2026 par recherche (aperçu des produits Reynaers, catalogues ArchiExpo, Batiproduits), liens non ouverts un à un.",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "samic-portes",
+   "lot": "L07",
+   "nom": "Portes d'entrée bois, mixtes bois-aluminium et acier",
+   "fabricant": "SAMIC Production",
+   "reference": "Portes d'entrée SAMIC",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "porte",
+    "porte d'entrée",
+    "bois",
+    "mixte",
+    "acier",
+    "résidentiel",
+    "sur mesure"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.samic-production.com",
+     "titre": "Site SAMIC Production"
+    },
+    {
+     "type": "autre",
+     "url": "https://www.batiweb.com/actualites/vie-des-societes/nouveaux-profils-de-dormants-bois-pour-fenetres-16435",
+     "titre": "SAMIC Production (Batiweb)"
+    }
+   ],
+   "sous": "Bois",
+   "perf": "Portes d'entrée sur mesure en bois, mixte bois-aluminium et acier ; plus de 15 000 portes fabriquées par an (2010)",
+   "projets": "",
+   "notes": "SAMIC Production, Beaupréau-en-Mauges (49), entreprise familiale fondée en 1860 ; tél. 02 41 56 64 26 (annuaire). Site samic-production.com non lisible par l'outil : gammes relevées dans la presse professionnelle, à compléter (catalogue, fiches techniques).",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "samic-diameline",
+   "lot": "L07",
+   "nom": "Fenêtres bois et mixtes bois-aluminium Diameline",
+   "fabricant": "SAMIC Production",
+   "reference": "Diameline",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "fenêtre",
+    "bois",
+    "mixte",
+    "bois-aluminium",
+    "sur mesure",
+    "rénovation"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.samic-production.com",
+     "titre": "Site SAMIC Production"
+    },
+    {
+     "type": "autre",
+     "url": "https://www.batiweb.com/actualites/vie-des-societes/nouveaux-profils-de-dormants-bois-pour-fenetres-16435",
+     "titre": "Nouveaux dormants Diameline 2 (Batiweb)"
+    }
+   ],
+   "sous": "Mixtes bois-aluminium",
+   "perf": "Fenêtres et portes-fenêtres bois et mixtes ; dormants adaptés à tous les types de pose (neuf, rénovation)",
+   "projets": "",
+   "notes": "SAMIC Production, Beaupréau-en-Mauges (49), entreprise familiale fondée en 1860 ; tél. 02 41 56 64 26 (annuaire). Site samic-production.com non lisible par l'outil : gammes relevées dans la presse professionnelle, à compléter (catalogue, fiches techniques).",
+   "verifie": "",
+   "cree": "2026-12-11",
+   "maj": "2026-12-11"
+  },
+  {
+   "id": "jansen-1ff2ca0fb9",
+   "lot": "L07",
+   "nom": "Fenêtres Janisol (acier et acier inoxydable)",
+   "fabricant": "Jansen",
+   "reference": "Janisol",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "fenêtre",
+    "rupture de pont thermique",
+    "inox"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://jansen.com/fr-be/produits/detail/fenetres-janisol-en-acier-et-acier-inoxydable.html",
+     "titre": "Page produit Jansen"
+    },
+    {
+     "type": "cat",
+     "url": "https://docucenter.jansen.com/jansen/main/OuterCatLink.php?NID=477325",
+     "titre": "Programme de livraison"
+    },
+    {
+     "type": "pose",
+     "url": "https://docucenter.jansen.com/jansen/main/OuterCatLink.php?NID=477326",
+     "titre": "Montage des ferrures et usinage"
+    },
+    {
+     "type": "cat",
+     "url": "https://docucenter.jansen.com/jansen/main/OuterCatLink.php?NID=477541",
+     "titre": "Programme de livraison RC/FB"
+    },
+    {
+     "type": "pose",
+     "url": "https://docucenter.jansen.com/jansen/main/OuterCatLink.php?NID=515258",
+     "titre": "Montage et usinage RC/FB"
+    },
+    {
+     "type": "cat",
+     "url": "https://docucenter.jansen.com/jansen/main/OuterCatLink.php?NID=661177",
+     "titre": "Catalogue d'architecture"
+    },
+    {
+     "type": "bim",
+     "url": "https://productsite.bimobject.com/jansen/product/Jansen_Janisol_window/bimcloud",
+     "titre": "Objets BIM (BIMobject)"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.jansen.com/fileadmin/Downloadcenter/BuildingSystems/Prospekte_Informationen/Broschuere_building-systems-Profilsysteme_FR.pdf",
+     "titre": "Brochure Systèmes de profilés acier (portes, fenêtres, façades)"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.jansen.com/fileadmin/Downloadcenter/BuildingSystems/Prospekte_Informationen/TuereFenster_waermegedaemmt/Prospekt_Sondergeometrien_fr.pdf",
+     "titre": "Brochure Géométries spéciales"
+    },
+    {
+     "type": "cat",
+     "url": "https://docucenter.jansen.com/jansen/main/OuterCatLink.php?NID=661560",
+     "titre": "Catalogue d'architecture : objets réalisés"
+    }
+   ],
+   "perf": "Profondeur 60/64 mm ; Uw > 1,5 W/m²K selon vitrage ; anti-effraction jusqu'à RC 3, pare-balles FB4 à FB6 ; vantail jusqu'à 180 kg",
+   "projets": "",
+   "notes": "Profilés acier Jansen (Suisse). Documentation complète (programmes de livraison, usinage, détails) sur le Jansen Docu Center ; pages produits de la version belge du site.",
+   "verifie": "2026-10-23",
+   "cree": "2026-10-23",
+   "maj": "2026-12-11",
+   "sous": "Acier"
+  },
+  {
+   "id": "jansen-0e14ea4291",
+   "lot": "L07",
+   "nom": "Fenêtre Janisol Primo",
+   "fabricant": "Jansen",
+   "reference": "Janisol Primo",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "fenêtre",
+    "rupture de pont thermique"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://jansen.com/fr-be/produits/detail/janisol-primo.html",
+     "titre": "Page produit Jansen"
+    },
+    {
+     "type": "cat",
+     "url": "https://docucenter.jansen.com/jansen/main/OuterCatLink.php?NID=477325",
+     "titre": "Programme de livraison"
+    },
+    {
+     "type": "pose",
+     "url": "https://docucenter.jansen.com/jansen/main/OuterCatLink.php?NID=477326",
+     "titre": "Montage et usinage"
+    },
+    {
+     "type": "cat",
+     "url": "https://docucenter.jansen.com/jansen/main/OuterCatLink.php?NID=661177",
+     "titre": "Catalogue d'architecture"
+    },
+    {
+     "type": "bim",
+     "url": "https://productsite.bimobject.com/fr/jansen/product/Jansen_Janisol_Primo_window/bimcloud",
+     "titre": "Objets BIM (BIMobject)"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.jansen.com/fileadmin/Downloadcenter/BuildingSystems/Prospekte_Informationen/Broschuere_building-systems-Profilsysteme_FR.pdf",
+     "titre": "Brochure Systèmes de profilés acier (portes, fenêtres, façades)"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.jansen.com/fileadmin/Downloadcenter/BuildingSystems/Prospekte_Informationen/TuereFenster_waermegedaemmt/Prospekt_Sondergeometrien_fr.pdf",
+     "titre": "Brochure Géométries spéciales"
+    }
+   ],
+   "perf": "Profondeur 60 mm ; Uw > 1,0 W/m²K ; Rw jusqu'à 45 dB ; AEV jusqu'à A4 / E8A / VC4 (EN 14351-1) ; RC 3 ; vantail jusqu'à 180 kg",
+   "projets": "",
+   "notes": "Profilés acier Jansen (Suisse). Documentation complète (programmes de livraison, usinage, détails) sur le Jansen Docu Center ; pages produits de la version belge du site.",
+   "verifie": "2026-10-23",
+   "cree": "2026-10-23",
+   "maj": "2026-12-11",
+   "sous": "Acier"
+  },
+  {
+   "id": "jansen-3098d6776b",
+   "lot": "L07",
+   "nom": "Fenêtres Janisol HI",
+   "fabricant": "Jansen",
+   "reference": "Janisol HI",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "fenêtre",
+    "haute isolation",
+    "triple vitrage"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.jansen.com/fr-be/produits/detail/fenetres-janisol-hi.html",
+     "titre": "Page produit Jansen"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.jansen.com/fileadmin/Downloadcenter/BuildingSystems/Prospekte_Informationen/Broschuere_building-systems-Profilsysteme_FR.pdf",
+     "titre": "Brochure Systèmes de profilés acier (portes, fenêtres, façades)"
+    }
+   ],
+   "perf": "Haute isolation thermique, double ou triple vitrage",
+   "projets": "",
+   "notes": "Profilés acier Jansen (Suisse). Documentation complète (programmes de livraison, usinage, détails) sur le Jansen Docu Center ; pages produits de la version belge du site.",
+   "verifie": "2026-10-23",
+   "cree": "2026-10-23",
+   "maj": "2026-12-11",
+   "sous": "Acier"
+  },
+  {
+   "id": "jansen-7848e5f99a",
+   "lot": "L07",
+   "nom": "Fenêtre Janisol Arte 2.0",
+   "fabricant": "Jansen",
+   "reference": "Janisol Arte 2.0",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "fenêtre",
+    "profils fins",
+    "rénovation",
+    "patrimoine"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://jansen.com/fr-be/produits/detail/janisol-arte-20.html",
+     "titre": "Page produit Jansen"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.jansen.com/fileadmin/Downloadcenter/BuildingSystems/Prospekte_Informationen/TuereFenster_waermegedaemmt/Janisol_Arte-2.0_fr.pdf",
+     "titre": "Brochure Janisol Arte 2.0"
+    },
+    {
+     "type": "cat",
+     "url": "https://docucenter.jansen.com/jansen/main/OuterCatLink.php?NID=477327",
+     "titre": "Programme de livraison"
+    },
+    {
+     "type": "cat",
+     "url": "https://docucenter.jansen.com/jansen/main/OuterCatLink.php?NID=652293",
+     "titre": "Programme de livraison RC"
+    },
+    {
+     "type": "pose",
+     "url": "https://docucenter.jansen.com/jansen/main/SinglePageApp.php?PN=1&LID=de&fwd=true#1194915",
+     "titre": "Montage et usinage"
+    },
+    {
+     "type": "pose",
+     "url": "https://docucenter.jansen.com/jansen/main/OuterCatLink.php?NID=652294",
+     "titre": "Montage des ferrures et usinage RC"
+    },
+    {
+     "type": "cat",
+     "url": "https://docucenter.jansen.com/jansen/main/OuterCatLink.php?NID=661180",
+     "titre": "Catalogue d'architecture"
+    },
+    {
+     "type": "fdes",
+     "url": "https://docucenter.jansen.com/de/categories/147187/documents/204651/en",
+     "titre": "EPD (déclaration environnementale)"
+    },
+    {
+     "type": "cert",
+     "url": "https://docucenter.jansen.com/de/categories/147187/documents/423986/en",
+     "titre": "LEED product verification"
+    },
+    {
+     "type": "bim",
+     "url": "https://productsite.bimobject.com/fr/jansen/product/Jansen_Janisol_Arte_2_0_window/bimcloud",
+     "titre": "Objets BIM fenêtre (BIMobject)"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.jansen.com/fileadmin/Downloadcenter/BuildingSystems/Prospekte_Informationen/Broschuere_building-systems-Profilsysteme_FR.pdf",
+     "titre": "Brochure Systèmes de profilés acier (portes, fenêtres, façades)"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.jansen.com/fileadmin/Downloadcenter/BuildingSystems/Prospekte_Informationen/TuereFenster_waermegedaemmt/Prospekt_Sondergeometrien_fr.pdf",
+     "titre": "Brochure Géométries spéciales"
+    },
+    {
+     "type": "cat",
+     "url": "https://docucenter.jansen.com/jansen/main/OuterCatLink.php?NID=661560",
+     "titre": "Catalogue d'architecture : objets réalisés"
+    }
+   ],
+   "perf": "Profils fins, grande part de vitrage ; performances AEV, acoustique et anti-effraction certifiées (CE)",
+   "projets": "",
+   "notes": "Profilés acier Jansen (Suisse). Documentation complète (programmes de livraison, usinage, détails) sur le Jansen Docu Center ; pages produits de la version belge du site.",
+   "verifie": "2026-10-23",
+   "cree": "2026-10-23",
+   "maj": "2026-12-11",
+   "sous": "Acier"
+  },
+  {
+   "id": "jansen-46c80bfe6b",
+   "lot": "L07",
+   "nom": "Fenêtre Janisol Arte 66",
+   "fabricant": "Jansen",
+   "reference": "Janisol Arte 66",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "fenêtre",
+    "profils fins"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://jansen.com/fr-be/produits/detail/janisol-arte-66.html",
+     "titre": "Page produit Jansen"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.jansen.com/fileadmin/Downloadcenter/BuildingSystems/Prospekte_Informationen/Broschuere_building-systems-Profilsysteme_FR.pdf",
+     "titre": "Brochure Systèmes de profilés acier (portes, fenêtres, façades)"
+    }
+   ],
+   "perf": "Fenêtre isolée à ouverture intérieure, complète Janisol Arte 2.0",
+   "projets": "",
+   "notes": "Profilés acier Jansen (Suisse). Documentation complète (programmes de livraison, usinage, détails) sur le Jansen Docu Center ; pages produits de la version belge du site.",
+   "verifie": "2026-10-23",
+   "cree": "2026-10-23",
+   "maj": "2026-12-11",
+   "sous": "Acier"
+  },
+  {
+   "id": "jansen-17e4b0a2fd",
+   "lot": "L07",
+   "nom": "Fenêtres Jansen-Economy 50 (acier et acier inoxydable)",
+   "fabricant": "Jansen",
+   "reference": "Economy 50",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "fenêtre",
+    "non isolé",
+    "inox"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://jansen.com/fr-be/produits/detail/fenetres-jansen-economy-50-en-acier-et-acier-inoxydable.html",
+     "titre": "Page produit Jansen"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.jansen.com/fileadmin/Downloadcenter/BuildingSystems/Prospekte_Informationen/Broschuere_building-systems-Profilsysteme_FR.pdf",
+     "titre": "Brochure Systèmes de profilés acier (portes, fenêtres, façades)"
+    }
+   ],
+   "perf": "Non isolé ; profils fins ; options anti-effraction et pare-balles",
+   "projets": "",
+   "notes": "Profilés acier Jansen (Suisse). Documentation complète (programmes de livraison, usinage, détails) sur le Jansen Docu Center ; pages produits de la version belge du site.",
+   "verifie": "2026-10-23",
+   "cree": "2026-10-23",
+   "maj": "2026-12-11",
+   "sous": "Acier"
+  },
+  {
+   "id": "jansen-cb3644467a",
+   "lot": "L07",
+   "nom": "Fenêtre Jansen Art'System",
+   "fabricant": "Jansen",
+   "reference": "Art'System",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "fenêtre",
+    "non isolé",
+    "patrimoine"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://jansen.com/fr/building-systems-systems-de-profiles-acier/produits/detail/jansen-artsystem.html",
+     "titre": "Page produit Jansen"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.jansen.com/fileadmin/Downloadcenter/BuildingSystems/Prospekte_Informationen/Broschuere_building-systems-Profilsysteme_FR.pdf",
+     "titre": "Brochure Systèmes de profilés acier (portes, fenêtres, façades)"
+    }
+   ],
+   "perf": "Non isolé ; vantaux de 25 mm de vue, pour le patrimoine",
+   "projets": "",
+   "notes": "Profilés acier Jansen (Suisse). Documentation complète (programmes de livraison, usinage, détails) sur le Jansen Docu Center ; pages produits de la version belge du site.",
+   "verifie": "2026-10-23",
+   "cree": "2026-10-23",
+   "maj": "2026-12-11",
+   "sous": "Acier"
+  },
+  {
+   "id": "jansen-95cb7beb1d",
+   "lot": "L07",
+   "nom": "Portes Janisol (acier et acier inoxydable)",
+   "fabricant": "Jansen",
+   "reference": "Janisol",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "porte",
+    "rupture de pont thermique",
+    "inox"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://jansen.com/fr-be/produits/detail/portes-janisol-en-acier-et-acier-inoxydable.html",
+     "titre": "Page produit Jansen"
+    },
+    {
+     "type": "cat",
+     "url": "https://docucenter.jansen.com/jansen/main/SinglePageApp.php?LID=en&fwd=true#1194859",
+     "titre": "Programme de livraison"
+    },
+    {
+     "type": "cat",
+     "url": "https://docucenter.jansen.com/jansen/main/OuterCatLink.php?NID=688409",
+     "titre": "Programme de livraison RC/FB"
+    },
+    {
+     "type": "pose",
+     "url": "https://docucenter.jansen.com/jansen/main/OuterCatLink.php?NID=688410",
+     "titre": "Montage et usinage RC/FB"
+    },
+    {
+     "type": "cat",
+     "url": "https://docucenter.jansen.com/jansen/main/OuterCatLink.php?NID=690032",
+     "titre": "Articles spéciaux portes RC (têtière plate)"
+    },
+    {
+     "type": "cat",
+     "url": "https://docucenter.jansen.com/jansen/main/OuterCatLink.php?NID=661176",
+     "titre": "Catalogue d'architecture"
+    },
+    {
+     "type": "cert",
+     "url": "https://docucenter.jansen.com/de/categories/147187/documents/453340/fr",
+     "titre": "Ecobau CertifiCat"
+    },
+    {
+     "type": "bim",
+     "url": "https://productsite.bimobject.com/fr/jansen/product/Jansen_janisol_60_door/bimcloud",
+     "titre": "Objets BIM (BIMobject)"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.jansen.com/fileadmin/Downloadcenter/BuildingSystems/Prospekte_Informationen/Broschuere_building-systems-Profilsysteme_FR.pdf",
+     "titre": "Brochure Systèmes de profilés acier (portes, fenêtres, façades)"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.jansen.com/fileadmin/Downloadcenter/BuildingSystems/Prospekte_Informationen/Brandschutztueren/RC2-portes_protection-anti-effraction-%C3%A9l%C3%A9gante-et-durable_FR_MP.pdf",
+     "titre": "Brochure Portes RC2 anti-effraction"
+    },
+    {
+     "type": "cat",
+     "url": "https://docucenter.jansen.com/jansen/main/OuterCatLink.php?NID=661560",
+     "titre": "Catalogue d'architecture : objets réalisés"
+    }
+   ],
+   "perf": "Porte isolée pour bâtiments très fréquentés ; anti-effraction jusqu'à RC 3 ; variantes coupe-feu (CE)",
+   "projets": "",
+   "notes": "Profilés acier Jansen (Suisse). Documentation complète (programmes de livraison, usinage, détails) sur le Jansen Docu Center ; pages produits de la version belge du site.",
+   "verifie": "2026-10-23",
+   "cree": "2026-10-23",
+   "maj": "2026-12-11",
+   "sous": "Acier"
+  },
+  {
+   "id": "jansen-3e5f09dbdc",
+   "lot": "L07",
+   "nom": "Porte Janisol HI",
+   "fabricant": "Jansen",
+   "reference": "Janisol HI",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "porte",
+    "haute isolation"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://jansen.com/fr-be/produits/detail/porte-janisol-hi.html",
+     "titre": "Page produit Jansen"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.jansen.com/fileadmin/Downloadcenter/BuildingSystems/Prospekte_Informationen/Broschuere_building-systems-Profilsysteme_FR.pdf",
+     "titre": "Brochure Systèmes de profilés acier (portes, fenêtres, façades)"
+    }
+   ],
+   "perf": "Porte très isolée pour bâtiments publics très fréquentés",
+   "projets": "",
+   "notes": "Profilés acier Jansen (Suisse). Documentation complète (programmes de livraison, usinage, détails) sur le Jansen Docu Center ; pages produits de la version belge du site.",
+   "verifie": "2026-10-23",
+   "cree": "2026-10-23",
+   "maj": "2026-12-11",
+   "sous": "Acier"
+  },
+  {
+   "id": "jansen-6f7a64accc",
+   "lot": "L07",
+   "nom": "Porte Janisol Arte 2.0",
+   "fabricant": "Jansen",
+   "reference": "Janisol Arte 2.0",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "porte",
+    "profils fins"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://jansen.com/fr-be/produits/detail/porte-janisol-arte-20.html",
+     "titre": "Page produit Jansen"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.jansen.com/fileadmin/Downloadcenter/BuildingSystems/Prospekte_Informationen/Broschuere_building-systems-Profilsysteme_FR.pdf",
+     "titre": "Brochure Systèmes de profilés acier (portes, fenêtres, façades)"
+    }
+   ],
+   "perf": "Porte à profils fins, certifiée CE",
+   "projets": "",
+   "notes": "Profilés acier Jansen (Suisse). Documentation complète (programmes de livraison, usinage, détails) sur le Jansen Docu Center ; pages produits de la version belge du site.",
+   "verifie": "2026-10-23",
+   "cree": "2026-10-23",
+   "maj": "2026-12-11",
+   "sous": "Acier"
+  },
+  {
+   "id": "jansen-0e83ea4ab3",
+   "lot": "L07",
+   "nom": "Porte levante-coulissante Janisol",
+   "fabricant": "Jansen",
+   "reference": "Janisol",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "coulissant",
+    "porte"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://jansen.com/fr-be/produits/detail/porte-coulissante-basculante-janisol.html",
+     "titre": "Page produit Jansen"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.jansen.com/fileadmin/Downloadcenter/BuildingSystems/Prospekte_Informationen/Broschuere_building-systems-Profilsysteme_FR.pdf",
+     "titre": "Brochure Systèmes de profilés acier (portes, fenêtres, façades)"
+    }
+   ],
+   "perf": "Grande porte coulissante isolée, anti-effraction jusqu'à RC 2",
+   "projets": "",
+   "notes": "Profilés acier Jansen (Suisse). Documentation complète (programmes de livraison, usinage, détails) sur le Jansen Docu Center ; pages produits de la version belge du site.",
+   "verifie": "2026-10-23",
+   "cree": "2026-10-23",
+   "maj": "2026-12-11",
+   "sous": "Acier"
+  },
+  {
+   "id": "jansen-dbec0918b9",
+   "lot": "L07",
+   "nom": "Porte coulissante Janisol Arte 2.0",
+   "fabricant": "Jansen",
+   "reference": "Janisol Arte 2.0",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "coulissant",
+    "profils fins"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.jansen.com/fr-be/produits/detail/porte-coulissante-janisol-arte-20.html",
+     "titre": "Page produit Jansen"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.jansen.com/fileadmin/Downloadcenter/BuildingSystems/Prospekte_Informationen/Broschuere_building-systems-Profilsysteme_FR.pdf",
+     "titre": "Brochure Systèmes de profilés acier (portes, fenêtres, façades)"
+    }
+   ],
+   "perf": "Porte coulissante à profils fins pour grandes surfaces vitrées",
+   "projets": "",
+   "notes": "Profilés acier Jansen (Suisse). Documentation complète (programmes de livraison, usinage, détails) sur le Jansen Docu Center ; pages produits de la version belge du site.",
+   "verifie": "2026-10-23",
+   "cree": "2026-10-23",
+   "maj": "2026-12-11",
+   "sous": "Acier"
+  },
+  {
+   "id": "jansen-d26b7e736d",
+   "lot": "L07",
+   "nom": "Cloison accordéon Janisol",
+   "fabricant": "Jansen",
+   "reference": "Janisol",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "accordéon",
+    "pliant"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.jansen.com/fr-be/produits/detail/cloison-accordeon-janisol.html",
+     "titre": "Page produit Jansen"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.jansen.com/fileadmin/Downloadcenter/BuildingSystems/Prospekte_Informationen/Broschuere_building-systems-Profilsysteme_FR.pdf",
+     "titre": "Brochure Systèmes de profilés acier (portes, fenêtres, façades)"
+    }
+   ],
+   "perf": "Paroi pliante en accordéon",
+   "projets": "",
+   "notes": "Profilés acier Jansen (Suisse). Documentation complète (programmes de livraison, usinage, détails) sur le Jansen Docu Center ; pages produits de la version belge du site.",
+   "verifie": "2026-10-23",
+   "cree": "2026-10-23",
+   "maj": "2026-12-11",
+   "sous": "Acier"
+  },
+  {
+   "id": "jansen-0a3b2f3d8a",
+   "lot": "L08",
+   "nom": "Portes Jansen-Economy 50 (acier et acier inoxydable)",
+   "fabricant": "Jansen",
+   "reference": "Economy 50",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "porte",
+    "non isolé",
+    "inox"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://jansen.com/fr-be/produits/detail/portes-jansen-economy-50-en-acier-et-en-acier-inoxydable.html",
+     "titre": "Page produit Jansen"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.jansen.com/fileadmin/Downloadcenter/BuildingSystems/Prospekte_Informationen/Broschuere_building-systems-Profilsysteme_FR.pdf",
+     "titre": "Brochure Systèmes de profilés acier (portes, fenêtres, façades)"
+    }
+   ],
+   "perf": "Non isolé ; variantes coupe-feu, coupe-fumée et anti-effraction",
+   "projets": "",
+   "notes": "Profilés acier Jansen (Suisse). Documentation complète (programmes de livraison, usinage, détails) sur le Jansen Docu Center ; pages produits de la version belge du site.",
+   "verifie": "2026-10-23",
+   "cree": "2026-10-23",
+   "maj": "2026-12-11",
+   "sous": "Portes et cloisons acier"
+  },
+  {
+   "id": "jansen-639bb6e7ed",
+   "lot": "L08",
+   "nom": "Porte Jansen Art'15",
+   "fabricant": "Jansen",
+   "reference": "Art'15",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "porte intérieure",
+    "vitrage fixe",
+    "profils fins"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://jansen.com/fr-be/produits/detail/jansen-art15.html",
+     "titre": "Page produit Jansen"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.jansen.com/fileadmin/Downloadcenter/BuildingSystems/Prospekte_Informationen/Broschuere_building-systems-Profilsysteme_FR.pdf",
+     "titre": "Brochure Systèmes de profilés acier (portes, fenêtres, façades)"
+    }
+   ],
+   "perf": "Porte et vitrage fixe intérieurs à profils fins",
+   "projets": "",
+   "notes": "Profilés acier Jansen (Suisse). Documentation complète (programmes de livraison, usinage, détails) sur le Jansen Docu Center ; pages produits de la version belge du site.",
+   "verifie": "2026-10-23",
+   "cree": "2026-10-23",
+   "maj": "2026-12-11",
+   "sous": "Portes et cloisons acier"
+  },
+  {
+   "id": "jansen-a4e0a28396",
+   "lot": "L08",
+   "nom": "Portes coupe-feu et cloisons coupe-feu Janisol 2 EI30",
+   "fabricant": "Jansen",
+   "reference": "Janisol 2 EI30",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "coupe-feu",
+    "EI30",
+    "porte"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://jansen.com/fr-be/produits/detail/portes-coupe-feu-et-cloisons-coupe-feu-janisol-2-ei30.html",
+     "titre": "Page produit Jansen"
+    },
+    {
+     "type": "ft",
+     "url": "https://docucenter.jansen.com/jansen/main/OuterCatLink.php?NID=848985",
+     "titre": "Documentation technique Janisol 2 EI30"
+    },
+    {
+     "type": "cat",
+     "url": "https://docucenter.jansen.com/jansen/main/OuterCatLink.php?NID=677464",
+     "titre": "Programme de livraison portes RC"
+    },
+    {
+     "type": "pose",
+     "url": "https://docucenter.jansen.com/jansen/main/OuterCatLink.php?NID=677465",
+     "titre": "Montage et usinage portes RC"
+    },
+    {
+     "type": "cat",
+     "url": "https://docucenter.jansen.com/jansen/main/OuterCatLink.php?NID=690032",
+     "titre": "Articles spéciaux portes RC (têtière plate)"
+    },
+    {
+     "type": "cat",
+     "url": "https://docucenter.jansen.com/jansen/main/OuterCatLink.php?NID=765697",
+     "titre": "Articles spéciaux portes RC (têtière en U)"
+    },
+    {
+     "type": "cat",
+     "url": "https://docucenter.jansen.com/jansen/main/OuterCatLink.php?NID=661186",
+     "titre": "Catalogue d'architecture"
+    },
+    {
+     "type": "bim",
+     "url": "https://productsite.bimobject.com/jansen/product/Jansen_janisol_2_EI30_fire_protection_door/bimcloud",
+     "titre": "Objets BIM (BIMobject)"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.jansen.com/fileadmin/Downloadcenter/BuildingSystems/Prospekte_Informationen/Brandschutztueren/Protection-incendie-portes_fr.pdf",
+     "titre": "Brochure Portes et vitrages coupe-fumée et coupe-feu"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.jansen.com/fileadmin/Downloadcenter/BuildingSystems/Prospekte_Informationen/Brandschutztueren/RC2-portes_protection-anti-effraction-%C3%A9l%C3%A9gante-et-durable_FR_MP.pdf",
+     "titre": "Brochure Portes RC2 anti-effraction"
+    },
+    {
+     "type": "cat",
+     "url": "https://docucenter.jansen.com/jansen/main/OuterCatLink.php?NID=661561",
+     "titre": "Catalogue d'architecture : objets réalisés (protection incendie)"
+    }
+   ],
+   "perf": "EI30 ; anti-effraction RC1 à RC3 ; Rw jusqu'à 43 dB ; options anti-panique et coupe-fumée",
+   "projets": "",
+   "notes": "Profilés acier Jansen (Suisse). Documentation complète (programmes de livraison, usinage, détails) sur le Jansen Docu Center ; pages produits de la version belge du site.",
+   "verifie": "2026-10-23",
+   "cree": "2026-10-23",
+   "maj": "2026-12-11",
+   "sous": "Portes coupe-feu, coupe-fumée"
+  },
+  {
+   "id": "jansen-3df52fdea5",
+   "lot": "L08",
+   "nom": "Portes coulissantes coupe-feu Janisol 2",
+   "fabricant": "Jansen",
+   "reference": "Janisol 2 EI30",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "coupe-feu",
+    "EI30",
+    "coulissant"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://jansen.com/fr-be/produits/detail/portes-coulissantes-coupe-feu-janisol-2.html",
+     "titre": "Page produit Jansen"
+    },
+    {
+     "type": "cat",
+     "url": "https://jansen.com/fileadmin/Downloadcenter/BuildingSystems/Prospekte_Informationen/Brandschutztueren/Prospekt_Brandschutzschiebeture-f.pdf",
+     "titre": "Brochure Porte coulissante coupe-feu"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.jansen.com/fileadmin/Downloadcenter/BuildingSystems/Prospekte_Informationen/Brandschutztueren/Protection-incendie-portes_fr.pdf",
+     "titre": "Brochure Portes et vitrages coupe-fumée et coupe-feu"
+    }
+   ],
+   "perf": "Porte coulissante automatique coupe-feu EI30",
+   "projets": "",
+   "notes": "Profilés acier Jansen (Suisse). Documentation complète (programmes de livraison, usinage, détails) sur le Jansen Docu Center ; pages produits de la version belge du site.",
+   "verifie": "2026-10-23",
+   "cree": "2026-10-23",
+   "maj": "2026-12-11",
+   "sous": "Portes coupe-feu, coupe-fumée"
+  },
+  {
+   "id": "jansen-b2981d632b",
+   "lot": "L08",
+   "nom": "Portes anti-pince-doigts Janisol 2",
+   "fabricant": "Jansen",
+   "reference": "Janisol 2",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "porte",
+    "anti-pince-doigts",
+    "coupe-feu"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.jansen.com/fr-be/produits/detail/portes-anti-pince-doigts-janisol-2.html",
+     "titre": "Page produit Jansen"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.jansen.com/fileadmin/Downloadcenter/BuildingSystems/Prospekte_Informationen/Brandschutztueren/Protection-incendie-portes_fr.pdf",
+     "titre": "Brochure Portes et vitrages coupe-fumée et coupe-feu"
+    }
+   ],
+   "perf": "",
+   "projets": "",
+   "notes": "Profilés acier Jansen (Suisse). Documentation complète (programmes de livraison, usinage, détails) sur le Jansen Docu Center ; pages produits de la version belge du site.",
+   "verifie": "2026-10-23",
+   "cree": "2026-10-23",
+   "maj": "2026-12-11",
+   "sous": "Portes coupe-feu, coupe-fumée"
+  },
+  {
+   "id": "jansen-8f6b165b1e",
+   "lot": "L08",
+   "nom": "Combinaison coupe-feu Janisol 2 EI30 70 mm",
+   "fabricant": "Jansen",
+   "reference": "Janisol 2 EI30",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "coupe-feu",
+    "EI30"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.jansen.com/fr-be/produits/detail/combinaison-coupe-feu-janisol-2-ei30-70-mm.html",
+     "titre": "Page produit Jansen"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.jansen.com/fileadmin/Downloadcenter/BuildingSystems/Prospekte_Informationen/Brandschutztueren/Protection-incendie-portes_fr.pdf",
+     "titre": "Brochure Portes et vitrages coupe-fumée et coupe-feu"
+    }
+   ],
+   "perf": "EI30, profondeur 70 mm",
+   "projets": "",
+   "notes": "Profilés acier Jansen (Suisse). Documentation complète (programmes de livraison, usinage, détails) sur le Jansen Docu Center ; pages produits de la version belge du site.",
+   "verifie": "2026-10-23",
+   "cree": "2026-10-23",
+   "maj": "2026-12-11",
+   "sous": "Portes coupe-feu, coupe-fumée"
+  },
+  {
+   "id": "jansen-968255fcf1",
+   "lot": "L08",
+   "nom": "Portes coupe-feu et cloisons coupe-feu Janisol C4",
+   "fabricant": "Jansen",
+   "reference": "Janisol C4",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "coupe-feu",
+    "EI60",
+    "EI90"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.jansen.com/fr-be/produits/detail/portes-coupe-feu-et-cloisons-coupe-feu-janisol-c4.html",
+     "titre": "Page produit Jansen"
+    },
+    {
+     "type": "cat",
+     "url": "https://docucenter.jansen.com/jansen/main/SinglePageApp.php?PN=1&LID=de&fwd=true#1194870",
+     "titre": "Programme de livraison et usinage EI60/EI90"
+    },
+    {
+     "type": "cat",
+     "url": "https://docucenter.jansen.com/jansen/main/OuterCatLink.php?NID=661188",
+     "titre": "Catalogue d'architecture"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.jansen.com/fileadmin/Downloadcenter/BuildingSystems/Prospekte_Informationen/Brandschutztueren/Protection-incendie-portes_fr.pdf",
+     "titre": "Brochure Portes et vitrages coupe-fumée et coupe-feu"
+    },
+    {
+     "type": "cat",
+     "url": "https://docucenter.jansen.com/jansen/main/OuterCatLink.php?NID=661561",
+     "titre": "Catalogue d'architecture : objets réalisés (protection incendie)"
+    }
+   ],
+   "perf": "EI60 / EI90 (jusqu'à EI120 selon la brochure) ; profondeur 70 mm ; essais EN 1634-1, EN 1191",
+   "projets": "",
+   "notes": "Profilés acier Jansen (Suisse). Documentation complète (programmes de livraison, usinage, détails) sur le Jansen Docu Center ; pages produits de la version belge du site.",
+   "verifie": "2026-10-23",
+   "cree": "2026-10-23",
+   "maj": "2026-12-11",
+   "sous": "Portes coupe-feu, coupe-fumée"
+  },
+  {
+   "id": "jansen-3254709c3f",
+   "lot": "L08",
+   "nom": "Porte coupe-feu Jansen-Economy 50 E30/EW30/E60/EW60",
+   "fabricant": "Jansen",
+   "reference": "Economy 50",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "coupe-feu",
+    "E30",
+    "EW60",
+    "non isolé"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://jansen.com/fr-be/produits/detail/porte-protection-incendie-economy-50-e30-ew30-e60-ew60.html",
+     "titre": "Page produit Jansen"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.jansen.com/fileadmin/Downloadcenter/BuildingSystems/Prospekte_Informationen/Brandschutztueren/Protection-incendie-portes_fr.pdf",
+     "titre": "Brochure Portes et vitrages coupe-fumée et coupe-feu"
+    }
+   ],
+   "perf": "E30 / EW30 / E60 / EW60",
+   "projets": "",
+   "notes": "Profilés acier Jansen (Suisse). Documentation complète (programmes de livraison, usinage, détails) sur le Jansen Docu Center ; pages produits de la version belge du site.",
+   "verifie": "2026-10-23",
+   "cree": "2026-10-23",
+   "maj": "2026-12-11",
+   "sous": "Portes coupe-feu, coupe-fumée"
+  },
+  {
+   "id": "jansen-2dd387ccb9",
+   "lot": "L08",
+   "nom": "Porte coupe-feu Jansen-Economy 60 E30/EW30/E60/EW60",
+   "fabricant": "Jansen",
+   "reference": "Economy 60",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "coupe-feu",
+    "E30",
+    "EW60",
+    "non isolé"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://jansen.com/fr-be/produits/detail/porte-coupe-feu-jansen-economy-60-e30-ew30-e60-ew60.html",
+     "titre": "Page produit Jansen"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.jansen.com/fileadmin/Downloadcenter/BuildingSystems/Prospekte_Informationen/Brandschutztueren/Protection-incendie-portes_fr.pdf",
+     "titre": "Brochure Portes et vitrages coupe-fumée et coupe-feu"
+    }
+   ],
+   "perf": "E30 / EW30 / E60 / EW60",
+   "projets": "",
+   "notes": "Profilés acier Jansen (Suisse). Documentation complète (programmes de livraison, usinage, détails) sur le Jansen Docu Center ; pages produits de la version belge du site.",
+   "verifie": "2026-10-23",
+   "cree": "2026-10-23",
+   "maj": "2026-12-11",
+   "sous": "Portes coupe-feu, coupe-fumée"
+  },
+  {
+   "id": "jansen-b1a05f3624",
+   "lot": "L08",
+   "nom": "Porte coupe-fumée Jansen-Economy 60 RS",
+   "fabricant": "Jansen",
+   "reference": "Economy 60 RS",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "coupe-fumée",
+    "non isolé"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://jansen.com/fr-be/produits/detail/porte-coupe-fumee-jansen-economy-60-rs.html",
+     "titre": "Page produit Jansen"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.jansen.com/fileadmin/Downloadcenter/BuildingSystems/Prospekte_Informationen/Brandschutztueren/Protection-incendie-portes_fr.pdf",
+     "titre": "Brochure Portes et vitrages coupe-fumée et coupe-feu"
+    }
+   ],
+   "perf": "Porte coupe-fumée (RS)",
+   "projets": "",
+   "notes": "Profilés acier Jansen (Suisse). Documentation complète (programmes de livraison, usinage, détails) sur le Jansen Docu Center ; pages produits de la version belge du site.",
+   "verifie": "2026-10-23",
+   "cree": "2026-10-23",
+   "maj": "2026-12-11",
+   "sous": "Portes coupe-feu, coupe-fumée"
+  },
+  {
+   "id": "jansen-6f7700b09d",
+   "lot": "L07",
+   "nom": "Façade VISS (montants-traverses)",
+   "fabricant": "Jansen",
+   "reference": "VISS",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "mur-rideau",
+    "montants-traverses",
+    "maison passive"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://jansen.com/fr-be/produits/detail/facade-viss.html",
+     "titre": "Page produit Jansen"
+    },
+    {
+     "type": "cert",
+     "url": "https://www.jansen.com/fileadmin/Downloadcenter/BuildingSystems/Zertifikate/Passivhaus/Passivhaus_Zertifikat_Jansen_VISS_HI_50_Pfosten_Riegel_Fassade_FR.pdf",
+     "titre": "Certificat Maison passive VISS HI 50 mm"
+    },
+    {
+     "type": "cert",
+     "url": "https://www.jansen.com/fileadmin/Downloadcenter/BuildingSystems/Zertifikate/Passivhaus/Passivhaus_Zertifikat_Jansen_VISS_HI_60_Pfosten_Riegel_Fassade_FR.pdf",
+     "titre": "Certificat Maison passive VISS HI 60 mm"
+    },
+    {
+     "type": "cat",
+     "url": "https://docucenter.jansen.com/jansen/main/SinglePageApp.php?PN=1&LID=de&fwd=true#1194952",
+     "titre": "Programme de livraison façade"
+    },
+    {
+     "type": "pose",
+     "url": "https://docucenter.jansen.com/jansen/main/SinglePageApp.php?PN=1&LID=de&fwd=true#1194969",
+     "titre": "Montage et usinage façade"
+    },
+    {
+     "type": "cat",
+     "url": "https://docucenter.jansen.com/jansen/main/SinglePageApp.php?PN=1&LID=de&fwd=true#1194951",
+     "titre": "Programme de livraison construction porteuse"
+    },
+    {
+     "type": "pose",
+     "url": "https://docucenter.jansen.com/jansen/main/SinglePageApp.php?PN=1&LID=de&fwd=true#1194968",
+     "titre": "Montage et usinage construction porteuse"
+    },
+    {
+     "type": "pose",
+     "url": "https://docucenter.jansen.com/jansen/main/SinglePageApp.php?PN=1&LID=de&fwd=true#1194977",
+     "titre": "Montage et usinage VISS TV"
+    },
+    {
+     "type": "cat",
+     "url": "https://docucenter.jansen.com/jansen/main/OuterCatLink.php?NID=661169",
+     "titre": "Catalogue d'architecture"
+    },
+    {
+     "type": "fdes",
+     "url": "https://docucenter.jansen.com/de/categories/147187/documents/204665/en",
+     "titre": "EPD (déclaration environnementale)"
+    },
+    {
+     "type": "cert",
+     "url": "https://docucenter.jansen.com/de/categories/147187/documents/423987/en",
+     "titre": "LEED product verification"
+    },
+    {
+     "type": "bim",
+     "url": "https://productsite.bimobject.com/de/embed/jansen/privatecloud/bimcloud/?listorder=productname&productfamilyid=27597",
+     "titre": "Objets BIM (BIMobject)"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.jansen.com/fileadmin/Downloadcenter/BuildingSystems/Prospekte_Informationen/Broschuere_building-systems-Profilsysteme_FR.pdf",
+     "titre": "Brochure Systèmes de profilés acier (portes, fenêtres, façades)"
+    }
+   ],
+   "perf": "Façade montants-traverses à rupture de pont thermique ; Uf > 0,65 W/m²K ; certifiée Maison passive (VISS HI 50 et 60 mm) ; variantes HI, RC, pare-balles, feu, Structural Glazing",
+   "projets": "",
+   "notes": "Profilés acier Jansen (Suisse). Documentation complète (programmes de livraison, usinage, détails) sur le Jansen Docu Center ; pages produits de la version belge du site.",
+   "verifie": "2026-10-23",
+   "cree": "2026-10-23",
+   "maj": "2026-12-11",
+   "sous": "Murs-rideaux et verrières"
+  },
+  {
+   "id": "jansen-63f93223fc",
+   "lot": "L07",
+   "nom": "Façade VISS Basic",
+   "fabricant": "Jansen",
+   "reference": "VISS Basic",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "mur-rideau",
+    "sur structure indépendante"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://jansen.com/fr-be/produits/detail/facade-viss-basic.html",
+     "titre": "Page produit Jansen"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.jansen.com/fileadmin/Downloadcenter/BuildingSystems/Prospekte_Informationen/Broschuere_building-systems-Profilsysteme_FR.pdf",
+     "titre": "Brochure Systèmes de profilés acier (portes, fenêtres, façades)"
+    }
+   ],
+   "perf": "Façade fixée sur une structure porteuse indépendante ; variantes HI et anti-effraction",
+   "projets": "",
+   "notes": "Profilés acier Jansen (Suisse). Documentation complète (programmes de livraison, usinage, détails) sur le Jansen Docu Center ; pages produits de la version belge du site.",
+   "verifie": "2026-10-23",
+   "cree": "2026-10-23",
+   "maj": "2026-12-11",
+   "sous": "Murs-rideaux et verrières"
+  },
+  {
+   "id": "jansen-ac5d303712",
+   "lot": "L07",
+   "nom": "Façade VISS SG (Structural Glazing)",
+   "fabricant": "Jansen",
+   "reference": "VISS SG",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "mur-rideau",
+    "VEC",
+    "structural glazing"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://jansen.com/fr-be/produits/detail/facade-viss-sg.html",
+     "titre": "Page produit Jansen"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.jansen.com/fileadmin/Downloadcenter/BuildingSystems/Prospekte_Informationen/Broschuere_building-systems-Profilsysteme_FR.pdf",
+     "titre": "Brochure Systèmes de profilés acier (portes, fenêtres, façades)"
+    }
+   ],
+   "perf": "",
+   "projets": "",
+   "notes": "Profilés acier Jansen (Suisse). Documentation complète (programmes de livraison, usinage, détails) sur le Jansen Docu Center ; pages produits de la version belge du site.",
+   "verifie": "2026-10-23",
+   "cree": "2026-10-23",
+   "maj": "2026-12-11",
+   "sous": "Murs-rideaux et verrières"
+  },
+  {
+   "id": "jansen-fc0fb1ee89",
+   "lot": "L07",
+   "nom": "Façade VISS Fire EI30",
+   "fabricant": "Jansen",
+   "reference": "VISS Fire EI30",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "mur-rideau",
+    "coupe-feu",
+    "EI30"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://jansen.com/fr/building-systems-systems-de-profiles-acier/produits/detail/facade-jansen-viss-fire-ei30.html",
+     "titre": "Page produit Jansen"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.jansen.com/fileadmin/Downloadcenter/BuildingSystems/Prospekte_Informationen/Broschuere_building-systems-Profilsysteme_FR.pdf",
+     "titre": "Brochure Systèmes de profilés acier (portes, fenêtres, façades)"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.jansen.com/fileadmin/Downloadcenter/BuildingSystems/Prospekte_Informationen/Brandschutztueren/Protection-incendie-portes_fr.pdf",
+     "titre": "Brochure Portes et vitrages coupe-fumée et coupe-feu"
+    }
+   ],
+   "perf": "EI30",
+   "projets": "",
+   "notes": "Profilés acier Jansen (Suisse). Documentation complète (programmes de livraison, usinage, détails) sur le Jansen Docu Center ; pages produits de la version belge du site.",
+   "verifie": "2026-10-23",
+   "cree": "2026-10-23",
+   "maj": "2026-12-11",
+   "sous": "Murs-rideaux et verrières"
+  },
+  {
+   "id": "jansen-ca745c0f55",
+   "lot": "L07",
+   "nom": "Façade VISS Fire EI30 RC2/3",
+   "fabricant": "Jansen",
+   "reference": "VISS Fire EI30 RC",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "mur-rideau",
+    "coupe-feu",
+    "EI30",
+    "anti-effraction"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.jansen.com/fr/building-systems-systems-de-profiles-acier/produits/detail/facade-viss-fire-ei30-rc2-3.html",
+     "titre": "Page produit Jansen"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.jansen.com/fileadmin/Downloadcenter/BuildingSystems/Prospekte_Informationen/Broschuere_building-systems-Profilsysteme_FR.pdf",
+     "titre": "Brochure Systèmes de profilés acier (portes, fenêtres, façades)"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.jansen.com/fileadmin/Downloadcenter/BuildingSystems/Prospekte_Informationen/Brandschutztueren/Protection-incendie-portes_fr.pdf",
+     "titre": "Brochure Portes et vitrages coupe-fumée et coupe-feu"
+    }
+   ],
+   "perf": "EI30, anti-effraction RC 2 / RC 3",
+   "projets": "",
+   "notes": "Profilés acier Jansen (Suisse). Documentation complète (programmes de livraison, usinage, détails) sur le Jansen Docu Center ; pages produits de la version belge du site.",
+   "verifie": "2026-10-23",
+   "cree": "2026-10-23",
+   "maj": "2026-12-11",
+   "sous": "Murs-rideaux et verrières"
+  },
+  {
+   "id": "jansen-b234273003",
+   "lot": "L07",
+   "nom": "Façade VISS Fire EI60",
+   "fabricant": "Jansen",
+   "reference": "VISS Fire EI60",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "mur-rideau",
+    "coupe-feu",
+    "EI60"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.jansen.com/fr-be/produits/detail/facade-viss-fire-ei60.html",
+     "titre": "Page produit Jansen"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.jansen.com/fileadmin/Downloadcenter/BuildingSystems/Prospekte_Informationen/Broschuere_building-systems-Profilsysteme_FR.pdf",
+     "titre": "Brochure Systèmes de profilés acier (portes, fenêtres, façades)"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.jansen.com/fileadmin/Downloadcenter/BuildingSystems/Prospekte_Informationen/Brandschutztueren/Protection-incendie-portes_fr.pdf",
+     "titre": "Brochure Portes et vitrages coupe-fumée et coupe-feu"
+    }
+   ],
+   "perf": "EI60",
+   "projets": "",
+   "notes": "Profilés acier Jansen (Suisse). Documentation complète (programmes de livraison, usinage, détails) sur le Jansen Docu Center ; pages produits de la version belge du site.",
+   "verifie": "2026-10-23",
+   "cree": "2026-10-23",
+   "maj": "2026-12-11",
+   "sous": "Murs-rideaux et verrières"
+  },
+  {
+   "id": "jansen-40e98874f3",
+   "lot": "L07",
+   "nom": "Toit vitré VISS",
+   "fabricant": "Jansen",
+   "reference": "VISS",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "verrière",
+    "toiture vitrée"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://jansen.com/fr-be/produits/detail/toit-vitre-viss.html",
+     "titre": "Page produit Jansen"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.jansen.com/fileadmin/Downloadcenter/BuildingSystems/Prospekte_Informationen/Broschuere_building-systems-Profilsysteme_FR.pdf",
+     "titre": "Brochure Systèmes de profilés acier (portes, fenêtres, façades)"
+    }
+   ],
+   "perf": "Verrière dans la continuité de la façade VISS ; versions isolées et coupe-feu",
+   "projets": "",
+   "notes": "Profilés acier Jansen (Suisse). Documentation complète (programmes de livraison, usinage, détails) sur le Jansen Docu Center ; pages produits de la version belge du site.",
+   "verifie": "2026-10-23",
+   "cree": "2026-10-23",
+   "maj": "2026-12-11",
+   "sous": "Murs-rideaux et verrières"
+  },
+  {
+   "id": "jansen-8abebca0ae",
+   "lot": "L07",
+   "nom": "Verrière VISS Basic",
+   "fabricant": "Jansen",
+   "reference": "VISS Basic",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "verrière",
+    "toiture vitrée"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.jansen.com/fr-be/produits/detail/verriere-viss-basic.html",
+     "titre": "Page produit Jansen"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.jansen.com/fileadmin/Downloadcenter/BuildingSystems/Prospekte_Informationen/Broschuere_building-systems-Profilsysteme_FR.pdf",
+     "titre": "Brochure Systèmes de profilés acier (portes, fenêtres, façades)"
+    }
+   ],
+   "perf": "Verrière indépendante, chevrons libres",
+   "projets": "",
+   "notes": "Profilés acier Jansen (Suisse). Documentation complète (programmes de livraison, usinage, détails) sur le Jansen Docu Center ; pages produits de la version belge du site.",
+   "verifie": "2026-10-23",
+   "cree": "2026-10-23",
+   "maj": "2026-12-11",
+   "sous": "Murs-rideaux et verrières"
   }
  ],
  "complements": [
@@ -50884,7 +53120,8 @@ window.TD_DONNEES = {
    "notes": "Hydro Building Systems France, marque Technal, 270 rue Léon-Joulin, BP 63709, 31037 Toulouse Cedex 1, tél. 05 61 31 25 25. Systèmes aluminium (fenêtres, coulissants, portes, façades TENTAL, occultations NOTEAL, brise-soleil et pergolas SUNEAL, garde-corps, vérandas) fabriqués et posés par le réseau des menuisiers agréés. Descriptifs techniques sur TechTip, brochures dans l'espace Téléchargements du site."
   },
   "schuco": {
-   "site": "schueco.com"
+   "site": "schueco.com",
+   "notes": "Schüco International KG (Bielefeld), systèmes aluminium AWS, ASE / ASS, ADS / AD UP, FWS, protection solaire ; fabrication par les menuisiers partenaires. Profilés acier : voir Jansen (partenaire Schüco)."
   },
   "bubendorff": {
    "site": "bubendorff.com"
@@ -51187,7 +53424,8 @@ window.TD_DONNEES = {
    "site": "3-form.com"
   },
   "kawneer": {
-   "site": "kawneer.fr"
+   "site": "kawneer.fr",
+   "notes": "Kawneer France (groupe Arconic), 175 rue du Trident, 34740 Vendargues, tél. 04 67 87 77 77. Fenêtres KALORY, KASSIOPEE, KAPTIV, coulissants KASTING, portes KANADA et K190, façades AA100, AA110, 1202, KASTELLANE, brise-soleil KALUMEN. Études de brise-soleil sur mesure : projet@kawneer.com."
   },
   "3m": {
    "site": "3mfrance.fr",
@@ -51307,6 +53545,25 @@ window.TD_DONNEES = {
   "someta": {
    "site": "cerenn.com",
    "notes": "Marque historique (fondée en 1898) reprise par Cerenn, groupe Saphyr, avec Matfor. Siège : 134 rue Danton, 92593 Levallois-Perret, 01 41 40 91 00. Usine : ZI route de Joinville, 52700 Rimaucourt, 03 25 01 32 57. Collections Arpège, Émergence, Ulteem, Atol, Cekens."
+  },
+  "secco sistemi": {
+   "site": "seccosistemi.com",
+   "docs": "https://seccosistemiaws.s3.eu-central-1.amazonaws.com/seccosistemi/wp-content/uploads/2023/07/23100913/CTGE-F.pdf",
+   "notes": "Secco Sistemi S.p.A. (Italie) : profilés acier zingué, inox, corten et laiton pour fenêtres, portes et façades (OS2, EBE, SA, 4F, ØG) ; réseau de menuisiers partenaires."
+  },
+  "reynaers": {
+   "site": "reynaers.fr",
+   "docs": "https://www.reynaers.africa/sites/default/files/public/2023-04/reynaers-aluminium-product-overview-EN.pdf",
+   "notes": "Reynaers Aluminium (Duffel, Belgique) : fenêtres MasterLine, SlimLine, ConceptSystem ; coulissants Hi-Finity, ConceptPatio ; murs-rideaux ConceptWall ; brise-soleil BS ; menuisiers partenaires."
+  },
+  "samic production": {
+   "site": "samic-production.com",
+   "notes": "SAMIC Production, Beaupréau-en-Mauges (49), entreprise familiale fondée en 1860 ; tél. 02 41 56 64 26 (annuaire). Site samic-production.com non lisible par l'outil : gammes relevées dans la presse professionnelle, à compléter (catalogue, fiches techniques)."
+  },
+  "jansen": {
+   "site": "jansen.com",
+   "docs": "https://docucenter.jansen.com",
+   "notes": "Jansen AG (Oberriet, Suisse), profilés acier et inox (Janisol, Economy, VISS) ; documentation sur le Jansen Docu Center ; diffusé en France avec Schüco."
   }
  },
  "liensRemplaces": {
