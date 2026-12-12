@@ -1492,7 +1492,7 @@ function levelNum(t) { t = String(t || '').toLowerCase().replace(/\s/g, ''); if 
 
 </script>
 <script>
-const APP_VERSION = '0.51.2';
+const APP_VERSION = '0.51.3';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const NF2 = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 /* unités : la maquette est en mètres ; les longueurs s'affichent et se saisissent dans l'unité choisie (m, cm, mm) ; surfaces en m², volumes en m³ */
@@ -6128,7 +6128,7 @@ function pgPlace() {
   // dessin
   const cols = new Map(); const colOf = g => { if (!cols.has(g)) cols.set(g, PG_COL[cols.size % PG_COL.length]); return cols.get(g); };
   const res = { niv: [], over: over.length, overA: over.reduce((s, r) => s + r.a, 0), cores: cores.length, dMax, levels: LVs.length };
-  doOp(m => { for (const g in m.G || {}) if (m.G[g].prog) delete m.G[g]; for (const a in m.an || {}) if (m.an[a].prog) delete m.an[a]; m.tags = m.tags || {}; if (!m.tags.Programme) m.tags.Programme = { vis: true }; m.mat = m.mat || {};
+  doOp(m => { /* 0.51.3 : m.an créé si la maquette n'a encore ni cote ni texte (les étiquettes des locaux y vont) */ m.an = m.an || {}; for (const g in m.G || {}) if (m.G[g].prog) delete m.G[g]; for (const a in m.an || {}) if (m.an[a].prog) delete m.an[a]; m.tags = m.tags || {}; if (!m.tags.Programme) m.tags.Programme = { vis: true }; m.mat = m.mat || {};
     const add = (nom, mod, extra) => { const Qv = Object.values(mod.v); if (!Qv.length) return; const t = [0, 1, 2].map(i => Math.min(...Qv.map(p => p[i]))), sub = shiftModel(mod, vmul(t, -1)); sub.l = sub.l || {}; m.G['g' + (m.n++)] = { nom, t, m: sub, tag: 'Programme', prog: 1, ...extra }; };
     if (cores.length) { m.mat['prog:noyau'] = { nom: 'Programme : noyau', c: '#6E6E6E', a: 1 }; const z0 = LVs[0].z, z1 = LVs[LVs.length - 1].z + LVs[LVs.length - 1].h; cores.forEach((k, i) => add('Noyau ' + (i + 1), regionPrism([{ o: cleanPoly2(k.P), h: [] }], z0 + 0.01, z1 - z0 - 0.02), { mat: 'prog:noyau' })); }
     for (const C of cap) { const lv = C.lv, rooms = C.rooms, used = rooms.reduce((s, r) => s + r.a, 0), nv = { nom: lv.nom, prog: used, free: C.free, rooms: rooms.length }; res.niv.push(nv); if (!rooms.length) continue;
