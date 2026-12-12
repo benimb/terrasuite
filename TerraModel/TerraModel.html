@@ -1492,7 +1492,7 @@ function levelNum(t) { t = String(t || '').toLowerCase().replace(/\s/g, ''); if 
 
 </script>
 <script>
-const APP_VERSION = '0.51.4';
+const APP_VERSION = '0.51.5';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const NF2 = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 /* unités : la maquette est en mètres ; les longueurs s'affichent et se saisissent dans l'unité choisie (m, cm, mm) ; surfaces en m², volumes en m³ */
@@ -3847,6 +3847,7 @@ async function reliefFromGeo() {
     if (Object.keys(L.l).length) { const lv = Object.values(L.v), t2 = [0, 1, 2].map(i => Math.min(...lv.map(p => p[i]))), s2 = shiftModel(L, vmul(t2, -1)); m.G['g' + (m.n++)] = { nom: 'Limites de parcelle', t: t2, m: s2, tag: 'Terrain', relief: 1 }; } });
   if (r === false) { setStatus('Le terrain existant est verrouillé : déverrouillez-le pour le remplacer', 'err'); return; }
   clearSel(); frameView(bounds()); const lo = Math.min(...P.map(p => p[2])), hi = Math.max(...P.map(p => p[2]));
+  if (Object.values(M.G || {}).some(g => g && g.ctx)) ctxLoad(M.ctxR || 90, true); /* 0.51.5 : voisins reposés sur le relief chargé */
   setStatus(`Relief IGN : ${numL(2 * R)} × ${numL(2 * R)} ${UNIT}, de ${numL(lo)} à ${numL(hi)} ${UNIT} par rapport au niveau 0 (NGF ${(Math.round(z0 * 100) / 100).toLocaleString('fr-FR')} m)${Object.keys(L.l).length ? ', limites des parcelles' : ''} · calque « Terrain »`, 'ok');
 }
 
@@ -4010,7 +4011,8 @@ function envRemove() { ST.sysOp = true; try { doOp(m => { for (const g in m.G ||
    tombe dans la parcelle de l'enveloppe ne sont pas repris (la maquette les remplace). Hauteur BD TOPO, sinon altitudes, sinon étages × 3 + 1, sinon 6 m ; pied au niveau 0. */
 async function ctxOrigin() { if (M.geo && isFinite(+M.geo.x) && isFinite(+M.geo.y)) return { x: +M.geo.x, y: +M.geo.y, rot: +M.geo.rot || 0 }; const f = await geoSite(); return f ? f.site.mq : null; }
 async function ctxLoad(R, quiet) {
-  R = Math.max(30, Math.min(300, Math.round(+R || +M.ctxR || 90))); const rel = M.ctxRel !== false;
+  /* 0.51.5 : pieds sur le relief seulement si la maquette a un terrain (Relief du site, terrain modelé) ; sinon niveau 0, sans quoi les voisins flottent au-dessus du sol plat */
+  R = Math.max(30, Math.min(300, Math.round(+R || +M.ctxR || 90))); const relOpt = M.ctxRel !== false, rel = relOpt && ctxHasRelief();
   const q = await ctxOrigin(); if (!q) { if (!quiet) setStatus('Bâtiments voisins : placez d\'abord la maquette dans l\'étude de site (TerraGeo, Projet)', 'err'); return; }
   const X = geoXf({ site: { mq: q } }), bb = [q.x - R, q.y - R, q.x + R, q.y + R]; if (!quiet) setStatus('Bâtiments voisins : lecture de la BD TOPO…');
   let J; try { const r = await fetch(`https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=BDTOPO_V3:batiment&OUTPUTFORMAT=application/json&SRSNAME=EPSG:2154&COUNT=2000&BBOX=${bb.map(v => v.toFixed(1)).join(',')},urn:ogc:def:crs:EPSG::2154`); if (!r.ok) throw new Error('HTTP ' + r.status); J = await r.json(); }
@@ -4032,11 +4034,14 @@ async function ctxLoad(R, quiet) {
       m.G['g' + (m.n++)] = { nom: 'Voisin ' + (i + 1) + (b.us ? ' · ' + b.us.toLowerCase() : '') + ' · ' + String(b.h).replace('.', ',') + ' m' + (b.dz ? ' · pied à ' + (b.dz > 0 ? '+' : '') + String(b.dz).replace('.', ',') + ' m' : ''), t, m: sub, tag: 'Existant', mat: 'existant', lock: true, ctx: 1 }; });
     m.ctxAt = new Date().toISOString().slice(0, 10); m.ctxR = R; }); } finally { ST.sysOp = false; }
   const nz = L.filter(b => b.dz).length;
-  setStatus(`${L.length} bâtiment${L.length > 1 ? 's' : ''} voisin${L.length > 1 ? 's' : ''} (BD TOPO IGN, ${R} m autour), verrouillés, calque Existant${rel ? (z0 == null ? ' · altitudes absentes : posés au niveau 0' : nz ? ` · ${nz} posé${nz > 1 ? 's' : ''} sur le relief` : ' · terrain plat') : ' · posés au niveau 0'}`, 'ok');
+  setStatus(`${L.length} bâtiment${L.length > 1 ? 's' : ''} voisin${L.length > 1 ? 's' : ''} (BD TOPO IGN, ${R} m autour), verrouillés, calque Existant${rel ? (z0 == null ? ' · altitudes absentes : posés au niveau 0' : nz ? ` · ${nz} posé${nz > 1 ? 's' : ''} sur le relief` : ' · terrain plat') : relOpt ? ' · posés au niveau 0 (pas de relief dans la maquette : Plus › Relief du site pour les poser sur le terrain)' : ' · posés au niveau 0'}`, 'ok');
 }
 function ctxRemove() { ST.sysOp = true; try { doOp(m => { for (const g in m.G || {}) if (m.G[g].ctx) delete m.G[g]; m.ctxAt = 'retirés'; }); } finally { ST.sysOp = false; } setStatus('Bâtiments voisins retirés'); }
 /* maquette géoréférencée ouverte pour la première fois : voisins chargés d'office */
-function ctxAuto() { if (PR.rid === LIBRE || !M.geo || M.ctxAt) return; ctxLoad(M.ctxR || 90, true); }
+const ctxHasRelief = () => Object.values(M.G || {}).some(g => g && (g.relief || g.terrain) && g.m && Object.keys(g.m.f || {}).length);
+/* 0.51.5 : voisins posés en l'air par une version précédente (pied hors du niveau 0 sans terrain dans la maquette) : rechargés une fois à l'ouverture */
+const ctxFloat = () => !ctxHasRelief() && Object.values(M.G || {}).some(g => g && g.ctx && / · pied à /.test(g.nom || ''));
+function ctxAuto() { if (PR.rid === LIBRE || !M.geo || (M.ctxAt && !(M.ctxAt !== 'retirés' && ctxFloat()))) return; ctxLoad(M.ctxR || 90, true); }
 
 /* ---- panneau ---- */
 function envPanel() {
