@@ -383,7 +383,7 @@ function migrateLots(D) {
 }
 /* index par défaut de chaque lot (modifiable dans Indices et réglages) */
 const LOT_INDEX = Object.fromEntries(NOMENCLATURE.map(([c, , i]) => [c, i]));
-const APP_VERSION = '0.33';
+const APP_VERSION = '0.34';
 const LOTS_DEFAULT = NOMENCLATURE.map(([code, nom]) => ({ code, nom, indice: '' }));
 const SETTINGS_DEFAULT = { lots: LOTS_DEFAULT, stat: 'median', partFixe: 0, retenuesOnly: false, defIndex: 'BT01', tva: 20, aleas: 5, locNorm: true };
 
@@ -1853,7 +1853,8 @@ const mqDef = (d, e, b) => d.k === 'vitrage' && mqUnitU(e, b) ? { ...d, unit: 'u
 function mqCands(d) { const out = [];
   for (const [id, p] of st.data.prestations) { if (!String(p.lot || '').startsWith(d.lot) || normUnit(p.unite) !== d.unit) continue; const t = norm(p.designation || ''); if (!d.re.test(t) || (d.re2 && !d.re2.test(t)) || MQ_NO.test(t) || (d.no && d.no.test(t))) continue;
     const r = refPrice(id); if (!r || !(r.pu > 0)) continue; out.push({ id, p, pu: r.pu, n: r.stats ? r.stats.n : 0.5 }); }
-  return out.sort((a, b) => b.n - a.n || a.pu - b.pu).slice(0, 8); }
+  /* 0.34 : la prestation marquée pour ce métré (p.mq, prix indicatif neuf du fichier de données) passe d'office en tête ; les autres restent au choix */
+  return out.sort((a, b) => (b.p.mq === d.k) - (a.p.mq === d.k) || b.n - a.n || a.pu - b.pu).slice(0, 8); }
 /* prestation retenue pour un métré : celle choisie dans l'estimation, sinon la mieux fournie en prix */
 function mqMatch(d, e) { const C = mqCands(d), pk = e && e.mqPick && e.mqPick[d.k]; if (pk) { const c = C.find(x => x.id === pk); if (c) return c; const p = st.data.prestations.get(pk); if (p) { const r = refPrice(pk); return { id: pk, p, pu: r && r.pu }; } } return C[0] || null; }
 function estMqHtml(e, m) {
