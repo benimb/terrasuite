@@ -136,6 +136,8 @@ const TSX = (() => {
      deux comptes-rendus de chantier (questions reprises et réglées), réserves. Les phases ESQ à ACT sont passées : seules
      leurs pièces utiles au chantier sont saisies. */
   async function sample() {
+    /* 0.12.28 : un seul projet exemple ; s'il existe déjà (créé plus tôt ou reçu d'un autre appareil), on l'ouvre au lieu d'en créer un second */
+    try { const ex = (await TSP.all()).find(x => x.code === 'EXEMPLE' && x.nom === 'Maison de ville (exemple)'); if (ex) return ex; } catch (e) {}
     const u = () => DB.uid(), d0 = today(), mois = n => addD(d0, n).slice(0, 7), ent = (nom, contact, tel) => ({ cid: '', nom, contact, tel, email: '' });
     const ADR = 'Rue de Paris', CP = '93100', VILLE = 'Montreuil';
     /* lots du marché : entreprise retenue, lots de la nomenclature qui les composent */
