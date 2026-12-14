@@ -4,7 +4,7 @@
 
 TerraSuite réunit dans une seule application web tout le suivi d'un projet d'architecture, de l'esquisse à la fin de la garantie de parfait achèvement. Le projet est au centre : on le crée une fois, puis chaque phase reprend ses données (adresse, maître d'ouvrage, lots, entreprises).
 
-Adresse : [suite.terraform.archi](https://suite.terraform.archi/). Version décrite : TerraSuite 0.12.2 (bêta), décembre 2026.
+Adresse : [suite.terraform.archi](https://suite.terraform.archi/). Version décrite : TerraSuite 0.12.30 (bêta), décembre 2026.
 
 **Ce que contient la suite**
 
@@ -133,9 +133,9 @@ Autres commandes utiles : Grouper (Ctrl+G), Copier (Ctrl+C), Coller (Ctrl+V), Co
 **Fonctions d'étude**
 
 - **Enveloppe constructible** : parcelle, reculs, hauteur, emprise et pleine terre repris du PLU ; bandes principale et secondaire avec leur emprise propre, retrait des limites proportionnel à la hauteur (L ≥ H/2, en gradins d'un étage), attique en retrait sur voie, prospect sur voie H ≤ L + x (largeur de la voie mesurée sur le cadastre, modifiable).
-- **Bâtiments voisins** (panneau de l'enveloppe) : bâtiments existants autour de la parcelle (BD TOPO de l'IGN), en volumes gris verrouillés sur le calque Existant ; rayon réglable de 30 à 300 m, pied de chaque bâtiment posé sur le relief. Ils ne comptent pas dans les surfaces ni dans le cadrage de la vue (Zoom étendu cadre le projet).
+- **Bâtiments voisins** (panneau de l'enveloppe) : bâtiments existants autour de la parcelle (BD TOPO de l'IGN), en volumes gris verrouillés sur le calque Existant ; rayon réglable de 30 à 300 m. Leur pied est posé sur le relief quand la maquette a un terrain (Plus › Relief du site, ou terrain modelé) ; sinon au niveau 0, au même plan que le sol plat de la maquette. Sur un terrain en pente, chargez le Relief du site pour les voir à leur altitude. Ils ne comptent pas dans les surfaces ni dans le cadrage de la vue (Zoom étendu cadre le projet).
 - **Variantes de volumes** dans l'enveloppe (plot, barre, L, U, îlot, tours sur socle) : SDP, niveaux, emprise, rendement ; recoupées étage par étage par l'enveloppe (bandes, gradins, attique) ; tableau de comparaison, puis « Retenir ».
-- **Programme** : locaux comparés à la maquette, noyaux, locaux répartis étage par étage en blocs colorés.
+- **Programme** (Plus › Programme) : locaux du programme (nom, nombre, surface utile, niveau, exigences) comparés en direct à la maquette : surface utile, plancher à prévoir (SU ÷ 0,82, réglable), plancher brut et écart. « Répartir dans les volumes » (volumes sélectionnés, sinon tous) place les noyaux (escalier, ascenseur, gaines) aux mêmes places à tous les niveaux, puis les locaux niveau par niveau en blocs colorés étiquetés, au niveau demandé sinon de bas en haut ; le reste devient circulation, les locaux sans place sont signalés, la distance au noyau le plus proche est contrôlée (alerte au-delà de 40 m, indicatif). Les blocs sont sur le calque Programme, hors des surfaces, à reprendre à la main ; « Rayons X » les montre à travers les volumes, « Effacer les blocs » les retire.
 - **Du volume au bâtiment** : murs, planchers, toitures-terrasses et acrotères tirés des volumes ; les noyaux du programme deviennent des voiles en béton et percent les planchers (trémies).
 - **Mise à jour en chaîne** : programme, volumes, locaux, bâtiment et métrés de l'estimation, sans refaire les étapes validées.
 - **Ensoleillement** : heures de soleil sur les façades et au sol, voisins avec et sans le projet, planche des trois dates.
@@ -164,6 +164,7 @@ Rassemble les informations géographiques et urbanistiques d'une parcelle dans u
 - **Vue piéton** : marcher dans la rue avec les flèches du clavier ; photos de rue Panoramax ou Google Street View.
 - **Projet dans le site** : masquer des bâtiments existants et placer la maquette TerraModel ; caméras avant / après.
 - **Environnement** : équipements et services OpenStreetMap dans un rayon de 500 m.
+- **Export de la vue 3D** (bouton Exporter de la vue 3D) : DXF 3D en Lambert-93 et altitudes NGF (AutoCAD, ArchiCAD, Revit, SketchUp Pro), glTF .glb (Blender, Twinmotion, SketchUp 2024 et suivants), COLLADA .dae (SketchUp toutes versions, Fichier › Importer ; un groupe par calque), OBJ, image de la vue. glTF, COLLADA et OBJ sont en repère local en mètres, l'origine Lambert-93 est notée dans le fichier.
 - **Sorties** : imprimer les planches, imprimer la fiche en PDF, exporter ou importer les fiches (.json). « Reporter dans le projet » renvoie adresse, commune et parcelles vers la fiche du projet.
 
 ### 4.3 TerraEstim : estimation, DPGF, CCTP
@@ -179,7 +180,7 @@ Estimation par lot, DPGF pour les entreprises et CCTP reliés aux lignes. Les pr
 | Devis d'entreprises | DPGF reçues, comparées ligne à ligne à l'estimation |
 | Indices et réglages | Indice du lieu (1 = médiane des départements), revalorisation INSEE |
 
-- **Faire une estimation** : « Nouvelle estimation », puis ajoutez des prestations tirées de la base de prix (prix de vos DPGF importées, ou saisis). Les métrés de la maquette 3D se mettent à jour d'eux-mêmes ; une quantité saisie à la main est gardée, une ligne de métré supprimée ne revient pas (« Rétablir »), la prestation de chaque métré se choisit dans une liste et les menuiseries peuvent se compter à l'unité (nombre de baies) ; les acrotères donnent leur longueur (béton, relevés d'étanchéité, couvertines, en mètres linéaires).
+- **Faire une estimation** : « Nouvelle estimation », puis ajoutez des prestations tirées de la base de prix (prix de vos DPGF importées, ou saisis). Les métrés de la maquette 3D se mettent à jour d'eux-mêmes ; une quantité saisie à la main est gardée, une ligne de métré supprimée ne revient pas (« Rétablir »), la prestation de chaque métré se choisit dans une liste et les menuiseries peuvent se compter à l'unité (nombre de baies) ; les acrotères donnent leur longueur (béton, relevés d'étanchéité, couvertines, en mètres linéaires). Les voiles des noyaux et les murs extérieurs en béton armé reçoivent d'office un prix indicatif de construction neuve (marqué « réf. », environ 750 et 700 € HT/m³ tout compris, avant indice du lieu) ; ce sont des estimations de TerraSuite, pas des prix d'offres : les autres prestations restent au choix dans la liste, et vos devis les remplacent.
 - **Lieu du projet** : un indice de prix selon l'adresse s'applique aux prix de référence (environ 1,3 à Paris). Les prix saisis à la ligne ne changent pas.
 - **Lots du marché** : l'estimation suit la nomenclature commune (lots 00 à 20) ; les lots et sous-lots se regroupent ensuite en lots du marché pour obtenir le découpage réel du chantier.
 - **CCTP** : chaque ligne renvoie à un article de CCTP (plusieurs lignes peuvent partager un article). Le CCTP ne donne jamais de quantités, qui relèvent de la DPGF.
@@ -217,10 +218,11 @@ Catalogue des produits classés par lot (plâtrerie, façades, mobilier…), ave
 | Onglet | Contenu |
 | --- | --- |
 | Produits | Liste filtrable : fiches techniques, DoP, FDES, avis techniques |
-| Explorer | Schémas d'ouvrage : choisir un type de matériau pour trouver les produits |
+| Explorer | Schémas d'ouvrage : choisir un lot, une partie d'ouvrage puis un type de matériau pour trouver les produits et les fabricants |
 | Lots | Classement par lot de la nomenclature commune |
 | Ressources | Bases officielles (FDES et PEP, avis techniques…) |
 
+- **Critères** (Explorer) : au-dessus des produits d'un lot, des pastilles cumulables restreignent la liste (pour les menuiseries extérieures : rupture de pont thermique, très isolant, profils minimaux, grands formats, acoustique, anti-effraction, coupe-feu, motorisé, solaire, rénovation, bas carbone). Plusieurs pastilles allumées ne gardent que les produits qui les remplissent toutes.
 - Ajouter : coller un lien, créer une fiche avec « + Produit », « Importer un CSV » ou « Importer des favoris du navigateur ».
 - Dans un projet (PRO / DCE › Produits), la liste se limite aux produits prescrits pour ce projet.
 - Sorties : imprimer la liste par lot, exporter en CSV (Excel) ou JSON.
@@ -307,7 +309,7 @@ Pour ce qu'un programme ne voit pas (résultat faux, fonction qui manque, libell
 
 ### 6.4 Limites de la version bêta
 
-- La base publique fournit les prestations et les articles de CCTP types, sans prix : chaque agence construit ses prix de référence à partir de ses estimations et des devis importés.
+- Les prix de référence de la base publique (médianes de DPGF réelles, sinon prix indicatifs) sont des repères : beaucoup reposent sur une seule offre, et les prix indicatifs ne viennent pas d'offres. Vos propres devis importés les remplacent prestation par prestation.
 - Certaines fonctions dépendent de services publics français (cadastre, IGN, Géoportail de l'urbanisme, BOAMP) : hors de France, TerraGeo travaille sur un contour dessiné et la photo aérienne Esri.
 - La maquette 3D n'écrit pas le DWG (DXF à la place) ; la mise à jour en chaîne se lance au bouton.
 - Les appels d'offres privés ne sont pas encore couverts par TerraSourcing.
