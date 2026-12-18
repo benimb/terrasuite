@@ -216,7 +216,7 @@ textarea{width:100%;resize:vertical}
 <div id="app">
   <header class="top">
     <a class="btn" href="../terrasuite.html" style="text-decoration:none;color:inherit" id="homeLink">← TerraSuite</a>
-    <div class="brand">TerraPlanning <span class="ver" title="Version bêta">v0.15.5 bêta</span><small>Plannings de projet</small></div>
+    <div class="brand">TerraPlanning <span class="ver" title="Version bêta">v0.16 bêta</span><small>Plannings de projet</small></div>
     <button class="btn icon" id="btnMenu" aria-label="Menu">☰</button>
     <div class="projsel"><label for="projSel" class="lbl">Planning</label><select id="projSel"></select></div>
     <div class="topacts" style="display:flex;gap:6px;flex-wrap:wrap">
@@ -669,10 +669,21 @@ const Print = (() => {
   const FONT = 'Helvetica, Arial, sans-serif';
   const PT = 0.3528;
   /* Intervenants : qui réalise la tâche */
-  const RESP = [['moe', "Maîtrise d'œuvre", '#4F6D8A'], ['moa', "Maître d'ouvrage (validations)", '#D08B2C'], ['adm', 'Administrations et tiers', '#8A6FA8'], ['ent', 'Entreprises', '#6E8B5E']];
-  const RESPCOL = Object.fromEntries(RESP.map(r => [r[0], r[2]]));
+  const RESP0 = [['moe', "Maîtrise d'œuvre", '#4F6D8A'], ['moa', "Maître d'ouvrage (validations)", '#D08B2C'], ['adm', 'Administrations et tiers', '#8A6FA8'], ['ent', 'Entreprises', '#6E8B5E']];
+  const ROLECOL = ['#067DA0', '#D9622B', '#2E9D6A', '#8A6FA8', '#C9A227', '#C2456E', '#4F6D8A', '#8C6A55'];
+  const RESP = [], RESPCOL = {}; let ROLES = null;
+  /* Intervenants propres au planning (P.roles) ; sinon ceux du bâtiment, devinés d'après le nom des tâches */
+  function setRoles(P) {
+    ROLES = P && Array.isArray(P.roles) && P.roles.length ? P.roles : null;
+    RESP.length = 0; for (const k in RESPCOL) delete RESPCOL[k];
+    (ROLES ? ROLES.map((r, i) => [r.k, r.name || 'Intervenant', r.color || ROLECOL[i % ROLECOL.length]]) : RESP0).forEach(r => { RESP.push(r); RESPCOL[r[0]] = r[2]; });
+  }
+  setRoles(null);
+  const respKey = t => t.resp && RESPCOL[t.resp] ? t.resp : guessResp(t.name);
+  const respName = k => (RESP.find(r => r[0] === k) || RESP[0] || ['', '–'])[1];
   const strip = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/œ/g, 'oe');
   function guessResp(name) {
+    if (ROLES) return ROLES[0].k;
     const n = strip(name);
     if (/\bvisa\b|mise au point|analyse des offres|note de calcul|\bdce\b|rapport d.analyse|synthese/.test(n)) return 'moe';
     if (/notification|ordre de service|^os$/.test(n)) return 'moa';
@@ -746,7 +757,7 @@ const Print = (() => {
       const text = strip(t.name + ' ' + Object.values(t.f || {}).join(' '));
       if (q && !text.includes(q)) continue;
       if (r.summary) { if (q && !F.resp && !F.crit && !F.late && !fields.length) { addUp(t.uid); addDown(t.uid); } continue; }
-      if (F.resp && (t.resp || guessResp(t.name)) !== F.resp) continue;
+      if (F.resp && respKey(t) !== F.resp) continue;
       if (F.crit && !r.critical) continue;
       if (F.late) { const b = BL && BL.d[t.uid]; const late = (!t.aFinish && (t.pct || 0) < 100 && r.ef < now) || (b && r.ef > b[1] + 0.5); if (!late) continue; }
       if (fields.some(([id, v]) => ((t.f || {})[id] || '') !== v)) continue;
@@ -769,7 +780,7 @@ const Print = (() => {
       if (L.maxLevel && t.level > L.maxLevel) continue;
       const summary = r.summary && !(L.maxLevel && t.level >= L.maxLevel) ? true : r.summary;
       out.push({
-        kind: 'task', t, resp: t.resp || guessResp(t.name), uid: t.uid, id: r.id, name: t.name, depth: r.depth + (L.showProject ? 1 : 0), summary, ms: !!t.ms && !r.summary,
+        kind: 'task', t, resp: respKey(t), uid: t.uid, id: r.id, name: t.name, depth: r.depth + (L.showProject ? 1 : 0), summary, ms: !!t.ms && !r.summary,
         es: r.es, ef: r.ef, crit: r.critical && !r.summary, pct: t.aFinish ? 100 : t.pct || 0, done: !!t.aFinish, astart: t.aStart, afinish: t.aFinish, phase: ph, color: t.color,
         dur: Sch.frise ? Time.fdur(r.es, r.ef, t.ms && !r.summary) : r.summary || (t.dur && !t.dur.e) ? Engine.fmtNum(Math.round(Sch.cal.between(r.es, r.ef) * 10) / 10) + ' j' : Engine.durText(t.dur),
         preds: Sch.frise ? '' : Engine.predsText(t, idOf), level: t.level,
@@ -1108,10 +1119,10 @@ const Print = (() => {
     });
     // opération
     cell(wO, (cx, cw) => {
-      let s = lab(cx + 2.5, y + 4, 'Opération');
+      let s = lab(cx + 2.5, y + 4, M.labOperation || 'Opération');
       const big = Math.min(4.2, Math.max(2.8, hh * 0.15));
       s += lines([M.operation || P.title || ''], cx + 2.5, y + 4.6 + big, cw - 5, big, big * 1.1, true, 2);
-      if (M.moa) { s += lab(cx + 2.5, y + hh - 7.6, "Maître d'ouvrage"); s += lines([M.moa], cx + 2.5, y + hh - 3.4, cw - 5, 2.4, 2.6, false, 1); }
+      if (M.moa) { s += lab(cx + 2.5, y + hh - 7.6, M.labMoa || "Maître d'ouvrage"); s += lines([M.moa], cx + 2.5, y + hh - 3.4, cw - 5, 2.4, 2.6, false, 1); }
       if (M.address && hh > 22) { s += txt(cx + 2.5, y + 4.6 + big * 2.3, ellip(M.address, cw - 5, 2.1), 2.1, { fill: mute }); }
       return s;
     });
@@ -1180,7 +1191,7 @@ const Print = (() => {
     return s;
   }
 
-  return { build, PAPERS, PHASE, tw, RESP, RESPCOL, guessResp, friseprec, bvar, filterSet, strip };
+  return { build, PAPERS, PHASE, tw, RESP, RESPCOL, ROLECOL, setRoles, respKey, respName, guessResp, friseprec, bvar, filterSet, strip };
 })();
 
 /* Formats d'échange : MS Project XML (2003 à 365), MPX (Project 98/2000), GanttProject (.gan), CSV (Excel et outils en ligne) */
@@ -1401,7 +1412,7 @@ const Formats = (() => {
     const GT = { SS: 1, FS: 2, FF: 3, SF: 4 };
     const succ = new Map();
     for (const t of P.tasks) if (!t.blank) for (const p of t.preds || []) { if (!succ.has(p.uid)) succ.set(p.uid, []); succ.get(p.uid).push({ id: t.uid, p }); }
-    const colorOf = t => { const L = P.layout || {}; const k = t.resp || Print.guessResp(t.name); return (L.colors && L.colors['r_' + k]) || Print.RESPCOL[k] || '#4F6D8A'; };
+    const colorOf = t => { const L = P.layout || {}; const k = Print.respKey(t); return (L.colors && L.colors['r_' + k]) || Print.RESPCOL[k] || '#4F6D8A'; };
     const stack = [];
     for (const t of P.tasks) {
       if (t.blank) continue;
@@ -1470,7 +1481,7 @@ const Formats = (() => {
       if (t.blank) return;
       const r = R.get(t.uid); if (!r) return;
       num.length = t.level; num[t.level - 1] = (num[t.level - 1] || 0) + 1;
-      const resp = Print.RESP.find(x => x[0] === (t.resp || Print.guessResp(t.name)))[1];
+      const resp = Print.respName(Print.respKey(t));
       rows.push([i + 1, t.level, num.map(n => n || 1).join('.'), t.name, ...FL.map(x => (t.f || {})[x.id] || ''), r.summary ? 'Récapitulatif' : t.ms ? 'Jalon' : 'Tâche',
         r.summary ? '' : Engine.durText(t.dur), String(Math.round(Sch.cal.between(r.es, r.ef) * 10) / 10).replace('.', ','),
         Time.dmy(r.es, true), Time.dmy(r.ef, true), Engine.predsText(t, idOf), Math.round(t.pct || 0), r.summary ? '' : resp, r.critical && !r.summary ? 'Oui' : '', t.notes || '']);
@@ -1723,13 +1734,14 @@ function compose(P) {
       const ms = !!t.ms && !r.summary || r.ef - r.es < 1e-6;
       tasks.push({ uid: base + t.uid, name: t.name, level: t.level + 1, ro: true, src: s.id, ms, prec: SS.frise ? (t.prec || 'd') : 'd',
         start: Time.iso(r.es), end: Time.iso(ms ? r.es : Math.max(Math.floor(r.es), SS.frise ? Math.floor(r.ef - 1e-7) : endDay(r.ef, SS.cal))),
-        resp: t.resp || Print.guessResp(t.name), color: t.color, f: t.f, dur: { v: 0, u: 'd', e: false }, preds: [] });
+        resp: Print.respKey(t), color: t.color, f: t.f, dur: { v: 0, u: 'd', e: false }, preds: [] });
     }
   }
   for (const t of P.tasks || []) tasks.push(t);
   return { kind: 'frise', agence: true, title: P.title, meta: P.meta, layout: P.layout, calendar: P.calendar, hoursPerDay: P.hoursPerDay, fields: P.fields, baselines: P.baselines, tasks };
 }
 function recalc() {
+  Print.setRoles(st.P);
   if (st.P && st.P.kind === 'agence') { st.V = compose(st.P); st.Sch = Engine.schedule(st.V); }
   else { st.V = null; st.Sch = st.P ? Engine.schedule(st.P) : null; }
   st.phase = new Map(); let ph = -1; for (const t of viewP()?.tasks || []) { if (t.blank) continue; if (t.level === 1) ph++; st.phase.set(t.uid, ph); }
@@ -1787,7 +1799,7 @@ function renderView() {
   if (st.tab === 'home') return renderHome();
   if (!st.P) {
     v.innerHTML = `<div class="empty"><h2>${Store.kind === 'none' ? 'Ouverture…' : 'Aucun planning pour le moment'}</h2>
-      <p>Créez un planning à partir d'un modèle de chantier, ou importez un fichier (.json de cette application, ou .xml exporté de MS Project ou ProjectLibre).</p>
+      <p>Créez un planning à partir d'un modèle (études, chantier, travaux de maison, déménagement, événement, mémoire…), ou importez un fichier (.json de cette application, ou .xml exporté de MS Project ou ProjectLibre).</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button class="btn pri" data-act="new">Nouveau planning</button><button class="btn" data-act="import">Importer un fichier</button></div></div>`;
     return;
   }
@@ -1926,7 +1938,7 @@ function renderConsult() {
 function showInfo(uid) {
   const t = viewP().tasks.find(x => x.uid === uid), r = st.Sch.R.get(uid), box = $('#cinfo'); if (!t || !r || !box) return;
   const S = st.Sch, fmt = x => S.frise ? Time.fdate(x, t.prec || 'd') : Time.dmy(x, true);
-  const resp = !S.frise && !r.summary ? Print.RESP.find(x => x[0] === (t.resp || Print.guessResp(t.name)))[1] : '';
+  const resp = !S.frise && !r.summary ? Print.respName(Print.respKey(t)) : '';
   box.innerHTML = `<button class="btn icon cx" data-act="cinfox" aria-label="Fermer">×</button><b>${esc(t.name)}</b>
     <div>${t.ms || r.ef - r.es < 1e-6 ? 'Le ' + fmt(r.es) : 'Du ' + fmt(r.es) + ' au ' + fmt(r.ef) + ' · ' + (S.frise ? Time.fdur(r.es, r.ef) : Engine.fmtNum(Math.round(S.cal.between(r.es, r.ef) * 10) / 10) + ' j ouvrés')}</div>
     ${resp ? `<div class="hint">${resp}${r.critical && !r.summary ? ' · sur le chemin critique' : ''}${t.aFinish ? ' · terminée' : ''}</div>` : ''}
@@ -2143,7 +2155,7 @@ function startDrag(e) {
   document.addEventListener('pointermove', move); document.addEventListener('pointerup', up);
 }
 function selectRow(uid) { st.sel = uid; st.multi = new Set([uid]); $$('.tr.sel').forEach(r => r.classList.remove('sel')); const row = $(`.tr[data-uid="${uid}"]`); if (row) row.classList.add('sel'); const sd = $('#side'); if (sd) sd.innerHTML = sidePanel(); }
-function respOf(t) { return t.resp || Print.guessResp(t.name); }
+function respOf(t) { return Print.respKey(t); }
 function respColor(t) { const L = st.P.layout; if (L.colorBy === 'phase') return Print.PHASE[Math.max(0, st.phase?.get(t.uid) ?? 0) % Print.PHASE.length]; if (L.colorBy !== 'resp') return 'var(--bar)'; const k = respOf(t); return L.colors['r_' + k] || Print.RESPCOL[k]; }
 function sidePanel() {
   if (st.multi.size > 1) return bulkPanel();
@@ -2170,7 +2182,7 @@ function sidePanel() {
   return head + `<h3>Ligne ${r.id}</h3>
     <div class="fld"><label for="dName">Désignation</label><input type="text" id="dName" data-d="name" value="${esc(t.name)}"></div>
     ${r.summary ? '' : `<label class="chk"><input type="checkbox" id="dMs" data-d="ms"${t.ms ? ' checked' : ''}> Jalon (durée nulle)</label>`}
-    ${r.summary ? '' : `<div class="fld"><label for="dResp">Réalisé par</label><select id="dResp" data-d="resp"><option value="">Automatique : ${Print.RESP.find(x => x[0] === Print.guessResp(t.name))[1]}</option>${Print.RESP.map(([k, l]) => `<option value="${k}"${t.resp === k ? ' selected' : ''}>${l}</option>`).join('')}</select></div>`}
+    ${r.summary ? '' : `<div class="fld"><label for="dResp">Réalisé par</label><select id="dResp" data-d="resp"><option value="">Automatique : ${Print.respName(Print.guessResp(t.name))}</option>${Print.RESP.map(([k, l]) => `<option value="${k}"${t.resp === k ? ' selected' : ''}>${l}</option>`).join('')}</select></div>`}
     <dl class="kv"><dt>Début</dt><dd>${Time.dmy(r.es, true)}</dd><dt>Fin</dt><dd>${Time.dmy(r.ef, true)}</dd><dt>Marge totale</dt><dd>${Engine.fmtNum(Math.max(0, Math.round(r.float * 10) / 10))} j</dd>${(() => { const B = activeBaseline(), b = B && B.d[t.uid]; return b ? `<dt>Référence</dt><dd>${Time.dmy(b[0])} → ${Time.dmy(b[1])}</dd><dt>Écart fin</dt><dd>${Print.bvar(S, r, b)}</dd>` : ''; })()}</dl>
     <div>${r.critical && !r.summary ? '<span class="tag crit">Sur le chemin critique</span>' : r.summary ? '' : '<span class="tag free">Marge disponible</span>'}</div>
     ${r.summary ? '' : `<div class="fld"><label for="dCons">Contrainte</label><select id="dCons" data-d="cons">${Object.entries(CONS).map(([k, l]) => `<option value="${k}"${c.type === k ? ' selected' : ''}>${l}</option>`).join('')}</select>
@@ -2429,7 +2441,9 @@ function renderPrint() {
       <details><summary>Cartouche</summary><div class="body">
         <div class="fld"><span class="lbl">Position</span>${segb('cartouche', L.cartouche, [['bottom', 'En bas'], ['top', 'En haut'], ['none', 'Sans']])}</div>
         ${L.cartouche !== 'none' ? `${num('cartoucheH', 'Hauteur (mm)', 1, 18, 60)}${ck('legend', 'Légende dans le cartouche')}
-        ${text('operation', 'Opération', 'Nom de l\'opération')}${text('address', 'Adresse du site')}${text('moa', "Maître d'ouvrage")}
+        ${text('operation', M.labOperation || 'Opération', 'Nom de l\'opération')}${text('address', M.labAddress || 'Adresse du site')}${text('moa', M.labMoa || "Maître d'ouvrage")}
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">${text('labOperation', 'Intitulé', 'Opération')}${text('labAddress', 'Intitulé', 'Adresse du site')}${text('labMoa', 'Intitulé', "Maître d'ouvrage")}</div>
+        <p class="hint" style="margin:0">Les intitulés remplacent « Opération », « Adresse du site » et « Maître d'ouvrage » : par exemple Projet, Lieu, Pour.</p>
         ${text('document', 'Document')}${text('phase', 'Phase ou mention', 'Ex. : EXE, dossier marché')}
         <div class="row2">${text('indice', 'Indice')}<div class="fld"><label for="m_indiceDate">Date</label><input type="date" id="m_indiceDate" data-m="indiceDate" value="${M.indiceDate || ''}"></div></div>
         ${text('indiceNote', "Objet de l'indice", 'Ex. : décalage phase 2')}
@@ -2526,7 +2540,7 @@ function renderProj() {
   $('#view').innerHTML = `<div class="proj"><div class="cols">
     <section class="card"><h3>Projet</h3>
       <div class="fld"><label for="pTitle">Nom du fichier de planning</label><input type="text" id="pTitle" data-p="title" value="${esc(P.title || '')}"></div>
-      <div class="fld"><label for="pOp">Opération (cartouche)</label><input type="text" id="pOp" data-pm="operation" value="${esc(P.meta.operation || '')}"></div>
+      <div class="fld"><label for="pOp">${esc(P.meta.labOperation || 'Opération')} (cartouche)</label><input type="text" id="pOp" data-pm="operation" value="${esc(P.meta.operation || '')}"></div>
       <div class="row2"><div class="fld"><label for="pStart">Début du projet</label><input type="date" id="pStart" data-p="start" value="${(P.start || '').slice(0, 10)}"></div>
       <div class="fld"><label for="pStatus">Date d'état</label><input type="date" id="pStatus" data-p="statusDate" value="${(P.statusDate || '').slice(0, 10)}"></div></div>
       <p class="hint">Les tâches sans antécédent ni contrainte démarrent au début du projet. La date d'état peut apparaître sur l'impression sous forme de trait vertical.</p>
@@ -2539,6 +2553,12 @@ function renderProj() {
       ${(() => { const subs = P.subs || [], ids = subs.map(s => s.id); const others = st.list.filter(d => d.id !== st.curId && d.project.kind !== 'agence'); const ordered = [...subs.map(s => others.find(d => d.id === s.id)).filter(Boolean), ...others.filter(d => !ids.includes(d.id))];
         return ordered.map(d => { const s = subs.find(x => x.id === d.id); const i = subs.indexOf(s); return `<tr><td><input type="checkbox" data-sub="${esc(d.id)}"${s ? ' checked' : ''} aria-label="Inclure ${esc(d.name)}"></td><td>${esc(d.name)}${d.project.kind === 'frise' ? ' <span class="hint">(frise)</span>' : ''}</td><td>${s ? `<select data-subd="${esc(d.id)}" aria-label="Détail">${Object.entries(DETAIL).map(([k, l]) => `<option value="${k}"${s.detail === k ? ' selected' : ''}>${l}</option>`).join('')}</select>` : ''}</td><td style="white-space:nowrap">${s ? `<button class="btn icon" data-pact="subup" data-i="${i}" aria-label="Monter"${i === 0 ? ' disabled' : ''}>↑</button><button class="btn icon" data-pact="subdown" data-i="${i}" aria-label="Descendre"${i === subs.length - 1 ? ' disabled' : ''}>↓</button>` : ''}</td></tr>`; }).join('') || '<tr><td colspan="4" class="hint">Aucun autre planning.</td></tr>'; })()}
       </tbody></table></section>` : ''}
+    ${P.kind === 'agence' ? '' : `<section class="card"><h3>Intervenants</h3>
+      ${P.roles && P.roles.length ? `<p class="hint" style="margin:0">Qui réalise chaque tâche : choisi dans la fiche de la tâche, utilisé pour filtrer et colorer les barres. Les tâches sans intervenant vont au premier de la liste.</p>
+      ${P.roles.map((r, i) => `<div style="display:flex;gap:6px"><input type="color" data-rolec="${i}" value="${r.color || Print.ROLECOL[i % Print.ROLECOL.length]}" aria-label="Couleur" style="width:40px"><input type="text" data-role="${i}" value="${esc(r.name)}" aria-label="Nom de l'intervenant" style="flex:1"><button class="btn icon danger" data-pact="delrole" data-i="${i}" aria-label="Supprimer l'intervenant"${P.roles.length < 2 ? ' disabled' : ''}>×</button></div>`).join('')}
+      <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn" data-pact="addrole">+ Intervenant</button><button class="btn" data-pact="rolesbat">Intervenants du bâtiment</button></div>`
+      : `<p class="hint" style="margin:0">Intervenants du bâtiment : maîtrise d'œuvre, maître d'ouvrage, administrations, entreprises, devinés d'après le nom des tâches.</p>
+      <div><button class="btn" data-pact="rolesown">Définir mes propres intervenants</button></div>`}</section>`}
     <section class="card"><h3>Colonnes libres</h3>
       <p class="hint" style="margin:0">Colonnes de texte affichées dans la saisie et à l'impression : lot, entreprise, observations…</p>
       ${(P.fields || []).map((f, i) => `<div style="display:flex;gap:6px"><input type="text" data-fld="${i}" value="${esc(f.name)}" aria-label="Nom de la colonne" style="flex:1"><button class="btn icon danger" data-pact="delfld" data-i="${i}" aria-label="Supprimer la colonne">×</button></div>`).join('') || ''}
@@ -2697,7 +2717,94 @@ const TEMPLATES = {
     [2, 'jpic', 'PIC validé', '0', 'pic'],
     [2, 'jexe', "Plans d'exécution gros œuvre visés", '0', 'visago'],
     [2, 'jcc', 'Clos et couvert', '0', 'ccj'],
-    [2, 'jrec', 'Réception des travaux', '0', 'rcp']] }
+    [2, 'jrec', 'Réception des travaux', '0', 'rcp']] },
+  maison: { group: 'perso', name: 'Travaux dans la maison', desc: 'Devis et choix des artisans, déclaration préalable, commandes, travaux pièce par pièce, réception et emménagement.', doc: 'Planning des travaux', meta: { labOperation: 'Projet', labAddress: 'Lieu', labMoa: 'Pour', agencyRole: 'Établi par' },
+    roles: [{ k: 'moi', name: 'Moi' }, { k: 'art', name: 'Artisans' }, { k: 'adm', name: 'Mairie et fournisseurs' }], rows: [
+    [1, 'pre', 'Préparation', '', ''],
+    [2, 'dev', 'Demander les devis', '3sem', '', 'moi'],
+    [2, 'cho', 'Choisir les artisans', '0', 'dev', 'moi'],
+    [2, 'dp', 'Déposer la déclaration préalable en mairie', '1sem', 'dev:DD', 'moi'],
+    [2, 'ins', 'Instruction de la déclaration', '1moisé', 'dp', 'adm'],
+    [2, 'cmd', 'Commander les matériaux et équipements', '1sem', 'cho', 'moi'],
+    [2, 'liv', 'Livraison des commandes', '4semé', 'cmd', 'adm'],
+    [1, 'trv', 'Travaux', '', ''],
+    [2, 'dem', 'Démolition et évacuation', '1sem', 'cho;ins', 'art'],
+    [2, 'res', 'Plomberie et électricité', '2sem', 'dem', 'art'],
+    [2, 'pla', 'Cloisons et plâtrerie', '2sem', 'res:DD+1sem', 'art'],
+    [2, 'sol', 'Sols', '1sem', 'pla', 'art'],
+    [2, 'cui', 'Pose de la cuisine et de la salle de bains', '1sem', 'sol;liv', 'art'],
+    [2, 'pei', 'Peinture', '2sem', 'cui:DD', 'art'],
+    [1, 'fin', 'Fin des travaux', '', ''],
+    [2, 'rec', 'Visite de fin de travaux et réserves', '0', 'pei', 'moi'],
+    [2, 'ret', 'Reprise des réserves', '2sem', 'rec', 'art'],
+    [2, 'emm', 'Emménagement', '0', 'ret', 'moi']] },
+  demenagement: { group: 'perso', name: 'Déménagement', desc: 'Préavis, devis de déménageurs, changements d\'adresse, cartons, jour J et installation.', doc: 'Planning du déménagement', week7: true, meta: { labOperation: 'Projet', labAddress: 'Nouvelle adresse', labMoa: 'Pour', agencyRole: 'Établi par' },
+    roles: [{ k: 'moi', name: 'Moi' }, { k: 'dem', name: 'Déménageur' }, { k: 'adm', name: 'Organismes et bailleur' }], rows: [
+    [1, 'av', 'Trois mois avant', '', ''],
+    [2, 'pre', 'Envoyer le préavis au bailleur', '0', '', 'moi'],
+    [2, 'dev', 'Demander des devis de déménageurs', '2sem', 'pre', 'moi'],
+    [2, 'res', 'Réserver le déménageur', '0', 'dev', 'moi'],
+    [2, 'tri', 'Trier et donner ce qui ne part pas', '4sem', 'pre', 'moi'],
+    [1, 'mo', 'Le dernier mois', '', ''],
+    [2, 'adr', 'Changements d\'adresse (banque, assurances, impôts, poste)', '1sem', 'res', 'moi'],
+    [2, 'abo', 'Résilier ou transférer énergie et internet', '1sem', 'res', 'adm'],
+    [2, 'car', 'Faire les cartons', '3sem', 'tri', 'moi'],
+    [2, 'sta', 'Demander l\'autorisation de stationnement', '0', 'jj:DF-2sem', 'adm'],
+    [1, 'jo', 'Le jour du déménagement', '', ''],
+    [2, 'jj', 'Déménagement', '1j', 'car', 'dem'],
+    [2, 'edl', 'État des lieux de sortie', '0', 'jj', 'adm'],
+    [1, 'ap', 'Après', '', ''],
+    [2, 'ins', 'Déballer et s\'installer', '2sem', 'jj', 'moi'],
+    [2, 'cau', 'Restitution du dépôt de garantie', '0', 'edl+2moisé', 'adm']] },
+  evenement: { group: 'perso', name: 'Mariage ou grand événement', desc: 'Lieu, prestataires, invitations et réponses, derniers préparatifs, jour J et remerciements.', doc: 'Planning de l\'événement', week7: true, meta: { labOperation: 'Événement', labAddress: 'Lieu', labMoa: 'Pour', agencyRole: 'Établi par' },
+    roles: [{ k: 'org', name: 'Organisateurs' }, { k: 'pre', name: 'Prestataires' }, { k: 'inv', name: 'Invités' }], rows: [
+    [1, 'lan', 'Lancement', '', ''],
+    [2, 'bud', 'Fixer le budget et la liste des invités', '2sem', '', 'org'],
+    [2, 'lie', 'Visiter et réserver le lieu', '4sem', 'bud', 'org'],
+    [1, 'pst', 'Prestataires', '', ''],
+    [2, 'tra', 'Choisir le traiteur', '3sem', 'lie', 'org'],
+    [2, 'mus', 'Choisir la musique et le photographe', '3sem', 'lie', 'org'],
+    [2, 'tenu', 'Tenues', '8sem', 'lie', 'org'],
+    [1, 'inv', 'Invitations', '', ''],
+    [2, 'env', 'Envoyer les faire-part', '0', 'lie:FD+2sem', 'org'],
+    [2, 'rep', 'Réponses des invités', '6sem', 'env', 'inv'],
+    [2, 'tab', 'Plan de table et menu définitif', '1sem', 'rep;tra', 'org'],
+    [1, 'der', 'Derniers préparatifs', '', ''],
+    [2, 'deco', 'Décoration et accessoires', '2sem', 'tab', 'org'],
+    [2, 'conf', 'Confirmer les horaires avec les prestataires', '0', 'jj:DF-1sem', 'pre'],
+    [2, 'jj', 'Jour J', '1j', 'deco', 'org'],
+    [2, 'rem', 'Envoyer les remerciements', '2sem', 'jj', 'org']] },
+  memoire: { group: 'perso', name: 'Mémoire ou thèse', desc: 'Sujet, bibliographie, plan, rédaction par chapitre, relectures, dépôt et soutenance.', doc: 'Calendrier de rédaction', week7: true, meta: { labOperation: 'Titre', labAddress: 'Établissement', labMoa: 'Direction', agencyRole: 'Auteur' },
+    roles: [{ k: 'moi', name: 'Moi' }, { k: 'dir', name: 'Direction' }, { k: 'jury', name: 'Jury et établissement' }], rows: [
+    [1, 'cad', 'Cadrage', '', ''],
+    [2, 'suj', 'Définir le sujet', '2sem', '', 'moi'],
+    [2, 'val', 'Validation du sujet', '0', 'suj', 'dir'],
+    [2, 'bib', 'Bibliographie et lectures', '6sem', 'suj', 'moi'],
+    [2, 'pla', 'Plan détaillé', '2sem', 'bib:DF-2sem;val', 'moi'],
+    [1, 'red', 'Rédaction', '', ''],
+    [2, 'ch1', 'Chapitre 1', '4sem', 'pla', 'moi'],
+    [2, 'ch2', 'Chapitre 2', '4sem', 'ch1', 'moi'],
+    [2, 'ch3', 'Chapitre 3', '4sem', 'ch2', 'moi'],
+    [2, 'int', 'Introduction et conclusion', '2sem', 'ch3', 'moi'],
+    [1, 'fin', 'Finalisation', '', ''],
+    [2, 'rel', 'Relecture par la direction', '3sem', 'int', 'dir'],
+    [2, 'cor', 'Corrections et mise en page', '2sem', 'rel', 'moi'],
+    [2, 'dep', 'Dépôt', '0', 'cor', 'moi'],
+    [2, 'sou', 'Soutenance', '0', 'dep+6sem', 'jury']] },
+  activite: { group: 'perso', name: 'Lancement d\'une activité', desc: 'Étude de marché, statuts, immatriculation, banque et assurance, site et ouverture.', doc: 'Planning de lancement', meta: { labOperation: 'Projet', labAddress: 'Lieu', labMoa: 'Pour', agencyRole: 'Établi par' },
+    roles: [{ k: 'moi', name: 'Moi' }, { k: 'par', name: 'Partenaires' }, { k: 'adm', name: 'Administrations' }], rows: [
+    [1, 'etu', 'Étude', '', ''],
+    [2, 'mar', 'Étude de marché et concurrents', '4sem', '', 'moi'],
+    [2, 'pre', 'Prévisionnel et financement', '3sem', 'mar:DD+2sem', 'moi'],
+    [2, 'ban', 'Rendez-vous banque', '0', 'pre', 'par'],
+    [1, 'cre', 'Création', '', ''],
+    [2, 'sta', 'Choisir le statut et rédiger les statuts', '2sem', 'pre', 'moi'],
+    [2, 'imm', 'Immatriculation', '2semé', 'sta', 'adm'],
+    [2, 'cpt', 'Compte bancaire et assurance', '1sem', 'imm', 'par'],
+    [1, 'lan', 'Lancement', '', ''],
+    [2, 'id', 'Nom, logo et site internet', '4sem', 'sta', 'par'],
+    [2, 'com', 'Premiers contacts clients', '3sem', 'id', 'moi'],
+    [2, 'ouv', 'Ouverture', '0', 'cpt;com', 'moi']] }
 };
 const FRISE_DEMO = [
   [1, 'Histoire du site et du bâtiment', '', '', 'y'],
@@ -2720,14 +2827,14 @@ function buildFrise() {
 function buildTemplate(key) {
   const rows = TEMPLATES[key].rows, uidOf = new Map(); let u = 0;
   rows.forEach(r => uidOf.set(r[1], ++u));
-  return rows.map(([level, k, name, dur, preds]) => {
+  return rows.map(([level, k, name, dur, preds, resp]) => {
     const d = dur ? Engine.parseDur(dur) : { v: 0, u: 'd', e: false };
     const ps = String(preds || '').split(';').filter(Boolean).map(x => {
-      const m = x.match(/^([a-z0-9_]+)(?::(FD|DD|FF|DF)?([+-].+)?)?$/i);
+      const m = x.match(/^([a-z0-9_]+)(?::?(FD|DD|FF|DF)?([+-].+)?)?$/i);
       const lag = m[3] ? Engine.parseDur(m[3].replace('+', '')) : { v: 0, u: 'd', e: false };
       return { uid: uidOf.get(m[1]), type: { FD: 'FS', DD: 'SS', FF: 'FF', DF: 'SF' }[m[2] || 'FD'], lag };
     });
-    return { uid: uidOf.get(k), name, level, dur: d, ms: !!dur && d.v === 0, preds: ps, pct: 0 };
+    return { uid: uidOf.get(k), name, level, dur: d, ms: !!dur && d.v === 0, preds: ps, pct: 0, ...(resp ? { resp } : {}) };
   });
 }
 function newProject() { st.prevTab = st.tab === 'new' ? 'home' : st.tab; st.tab = 'new'; renderAll(); }
@@ -2736,10 +2843,10 @@ function renderNew() {
   $('#view').innerHTML = `<div class="newp">
     <h2>Nouveau planning</h2>
     ${TSP_OK() ? `<div class="fld"><label for="nProj">Projet de l'agence</label><select id="nProj">${TSP.options(st.newProjet || '', st.projets, { create: false })}</select></div>` : ''}
-    <div class="row2"><div class="fld"><label for="nOp">Opération</label><input type="text" id="nOp" placeholder="Ex. : Réhabilitation de la mairie annexe" value="${esc((st.projets.find(p => p.id === st.newProjet) || {}).nom || '')}"></div>
+    <div class="row2"><div class="fld"><label for="nOp">Opération ou titre</label><input type="text" id="nOp" placeholder="Ex. : Réhabilitation de la mairie annexe" value="${esc((st.projets.find(p => p.id === st.newProjet) || {}).nom || '')}"></div>
     <div class="fld"><label for="nStart">Date de début</label><input type="date" id="nStart" value="${Time.iso(D)}"></div></div>
     <div class="fld"><span class="lbl">Modèle</span><div class="tpls">
-      ${(() => { const ph = (st.projets.find(p => p.id === st.newProjet) || {}).phase || '', def = ['VISA', 'DET', 'AOR', 'GPA'].includes(ph) || !ph ? 'chantier' : 'etudes'; return Object.entries(TEMPLATES).map(([k, t], i) => `<label class="tpl"><input type="radio" name="tpl" value="${k}"${k === def ? ' checked' : ''}><div><b>${t.name}</b><span>${t.desc}</span><span style="display:block;margin-top:6px">${t.rows.filter(r => r[3] !== '').length} tâches et jalons</span></div></label>`).join(''); })()}
+      ${(() => { const ph = (st.projets.find(p => p.id === st.newProjet) || {}).phase || '', def = ['VISA', 'DET', 'AOR', 'GPA'].includes(ph) || !ph ? 'chantier' : 'etudes'; const card = ([k, t]) => `<label class="tpl"><input type="radio" name="tpl" value="${k}"${k === def ? ' checked' : ''}><div><b>${t.name}</b><span>${t.desc}</span><span style="display:block;margin-top:6px">${t.rows.filter(r => r[3] !== '').length} tâches et jalons</span></div></label>`, E = Object.entries(TEMPLATES); return E.filter(e => e[1].group !== 'perso').map(card).join('') + '<span class="lbl" style="grid-column:1/-1;margin-top:8px">Vie courante</span>' + E.filter(e => e[1].group === 'perso').map(card).join(''); })()}
       <label class="tpl"><input type="radio" name="tpl" value="agence"><div><b>Planning d'agence</b><span>Regroupe vos plannings de projet (une barre, les phases ou le détail) et des lignes propres à l'agence. Se met à jour quand un projet change.</span><span style="display:block;margin-top:6px">${st.list.filter(d => d.project.kind !== 'agence').length} plannings disponibles</span></div></label>
       <label class="tpl"><input type="radio" name="tpl" value="frise"><div><b>Frise chronologique</b><span>Périodes larges définies par une date de début et une date de fin, à l'année, au mois ou au jour, sans liens entre tâches. Échelles en années, décennies, siècles.</span><span style="display:block;margin-top:6px">Exemple : histoire d'un bâtiment et projet</span></div></label>
     </div></div>
@@ -2774,7 +2881,10 @@ function createFromForm() {
         cols: [{ k: 'id', on: false, w: 8 }, { k: 'name', on: true, w: 80 }, { k: 'dur', on: true, w: 16 }, { k: 'start', on: true, w: 18 }, { k: 'finish', on: true, w: 18 }, { k: 'preds', on: false, w: 22 }, { k: 'pct', on: false, w: 10 }] },
       meta: { operation: op, document: 'Frise chronologique', indiceDate: Time.iso(Date.now() / Time.MSD), ...pm }, projet: pj ? pj.id : '' });
   }
-  const P0 = { title: op, start: startD + 'T09:00', statusDate: null, hoursPerDay: 7, calendar: cal, tasks: buildTemplate(key), meta: { operation: op, document: key === 'etudes' ? 'Planning prévisionnel des études' : 'Planning prévisionnel des travaux', indiceDate: Time.iso(Date.now() / Time.MSD), ...pm }, projet: pj ? pj.id : '' };
+  const T = TEMPLATES[key] || {};
+  if (T.week7) cal.workdays = [0, 1, 2, 3, 4, 5, 6];
+  const P0 = { title: op, start: startD + 'T09:00', statusDate: null, hoursPerDay: 7, calendar: cal, tasks: buildTemplate(key), meta: { ...(T.meta || {}), operation: op, document: T.doc || (key === 'etudes' ? 'Planning prévisionnel des études' : 'Planning prévisionnel des travaux'), indiceDate: Time.iso(Date.now() / Time.MSD), ...pm }, projet: pj ? pj.id : '' };
+  if (T.roles) P0.roles = clone(T.roles);
   if (pj && (pj.lots || []).length) { normalize(P0); P0.lots = []; projLots(P0, pj); }
   addProject(P0);
 }
@@ -2929,6 +3039,10 @@ function bind() {
       }
       else if (k === 'subup' || k === 'subdown') { const i = +pa.dataset.i, j = k === 'subup' ? i - 1 : i + 1; mutate(P => { const s = P.subs; [s[i], s[j]] = [s[j], s[i]]; }); return; }
       else if (lotsAct(k, pa)) return;
+      else if (k === 'rolesown') { mutate(P => { P.roles = [{ k: 'r1', name: 'Moi' }, { k: 'r2', name: 'Autres intervenants' }]; P.tasks.forEach(t => { delete t.resp; }); }); return; }
+      else if (k === 'rolesbat') { mutate(P => { delete P.roles; P.tasks.forEach(t => { delete t.resp; }); }); return; }
+      else if (k === 'addrole') { mutate(P => { let n = P.roles.length + 1; while (P.roles.some(r => r.k === 'r' + n)) n++; P.roles.push({ k: 'r' + n, name: 'Intervenant ' + (P.roles.length + 1) }); }); return; }
+      else if (k === 'delrole') { mutate(P => { const r = P.roles.splice(+pa.dataset.i, 1)[0]; P.tasks.forEach(t => { if (t.resp === r.k) delete t.resp; }); }); return; }
       else if (k === 'addfld') { mutate(P => { const id = 'f' + Date.now().toString(36); P.fields.push({ id, name: pa.dataset.n }); const ni = P.layout.cols.findIndex(c => c.k === 'name') + 1 + P.fields.length - 1; P.layout.cols.splice(ni, 0, { k: 'x:' + id, on: true, w: pa.dataset.n === 'Observations' ? 40 : 26 }); }); return; }
       else if (k === 'delfld') { mutate(P => { const f = P.fields.splice(+pa.dataset.i, 1)[0]; P.layout.cols = P.layout.cols.filter(c => c.k !== 'x:' + f.id); P.tasks.forEach(t => { if (t.f) delete t.f[f.id]; }); }); return; }
       else if (k === 'addbl') { const name = ($('#blName')?.value || '').trim() || 'Référence'; mutate(P => { const id = 'b' + Date.now().toString(36); const d = {}; for (const [u, r] of st.Sch.R) d[u] = [Math.round(r.es * 1e5) / 1e5, Math.round(r.ef * 1e5) / 1e5]; P.baselines.push({ id, name, at: Date.now(), d }); P.layout.baseline = id; const c = P.layout.cols.find(c => c.k === 'bvar'); if (c) c.on = true; }); return; }
@@ -3021,6 +3135,8 @@ function bind() {
     }
     if (el.dataset.sub != null) { const id = el.dataset.sub; mutate(P => { P.subs = P.subs || []; if (el.checked) { if (!P.subs.some(s => s.id === id)) P.subs.push({ id, detail: 'l1' }); } else P.subs = P.subs.filter(s => s.id !== id); }); return; }
     if (el.dataset.subd != null) { const id = el.dataset.subd; mutate(P => { const s = P.subs.find(x => x.id === id); if (s) s.detail = el.value; }); return; }
+    if (el.dataset.role != null) { const i = +el.dataset.role; mutate(P => { P.roles[i].name = el.value.trim() || 'Intervenant'; }); return; }
+    if (el.dataset.rolec != null) { const i = +el.dataset.rolec; mutate(P => { P.roles[i].color = el.value; }); return; }
     if (el.dataset.fld != null) { const i = +el.dataset.fld; mutate(P => { P.fields[i].name = el.value.trim() || 'Colonne'; }); return; }
     if (el.dataset.blshow != null) { mutate(P => { P.layout.baseline = el.dataset.blshow; }); return; }
     if (el.dataset.wd != null) { const d = +el.dataset.wd; mutate(P => { const s = new Set(P.calendar.workdays); el.checked ? s.add(d) : s.delete(d); P.calendar.workdays = [...s].sort(); }); return; }
@@ -3616,7 +3732,7 @@ function renderHome() {
     lead: 'Plannings d\'études et de chantier, diagrammes de Gantt, mise en page imprimée, échanges avec MS Project. Choisissez ce que vous voulez faire, ou reprenez votre dernier planning.',
     reprendre: cur ? { t: cur.name || 'Planning', s: 'Modifié le ' + Ori.date(cur.updatedAt), go: () => { st.tab = 'edit'; renderAll(); } } : null,
     actions: [
-      { ic: 'plus', pri: true, t: 'Créer un planning', s: 'À partir d\'un modèle : études complètes, chantier complet, ou planning vierge.', go: () => newWith('chantier') },
+      { ic: 'plus', pri: true, t: 'Créer un planning', s: 'À partir d\'un modèle : études, chantier, travaux de maison, déménagement, événement, mémoire, ou planning vierge.', go: () => newWith('chantier') },
       { ic: 'up', t: 'Importer un fichier', s: 'MS Project (.mpp, .xml, .mpx), GanttProject, Excel, CSV ou JSON : ajouté à vos plannings.', go: () => $('#fileIn').click() },
       { ic: 'open', t: 'Ouvrir un planning existant', s: 'Dans la liste ci-dessous, ou avec le menu « Planning » en haut.', go: () => { const q = document.querySelector('.ori-q') || document.querySelector('.ori-ul button'); if (q) q.focus(); } },
       { ic: 'proj', t: 'Planning d\'un projet', s: 'Un planning rattaché à un projet de l\'agence, avec ses lots et ses entreprises.', go: () => { const b = document.querySelector('.ori-pj button'); if (b) b.focus(); else location.href = TSP_OK() ? TSP.hub('') : '#'; } },
