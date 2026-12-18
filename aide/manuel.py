@@ -38,32 +38,32 @@ APPS = [
         ('suite-projet', "Vue d'ensemble d'un projet : une carte par phase (badge : avancement de la mission ; ligne en gras : ce qui est saisi)."),
         ('suite-permis', 'AVP › PC, DP, modificatifs : dates, délais et état de chaque autorisation.'),
         ('suite-os', 'Chantier › Ordres de service : numérotation, nature, lot, montant et délai.')]),
-    ('TerraModel', 'Maquette 3D', '#7c3aed', ('### ', r'4\.1 ', 3), [
+    ('TerraModel', 'Maquette 3D', '#087BBD', ('### ', r'4\.1 ', 3), [
         ('model-ombres', 'Ombres du soleil au lieu du projet, à la date et à l\'heure choisies ; panneaux à droite.'),
         ('model-maquette', 'Outils de dessin à gauche, styles d\'affichage en haut, panneaux à droite.'),
         ('model-rendu', 'Rendu réaliste par lancer de rayons, calculé sur place.')]),
-    ('TerraGeo', 'Étude de parcelle', '#0e7490', ('### ', r'4\.2 ', 3), [
+    ('TerraGeo', 'Étude de parcelle', '#06854B', ('### ', r'4\.2 ', 3), [
         ('geo-parcelle', 'Parcelle sélectionnée sur le cadastre, avec la fiche : localisation, zonage, prescriptions, servitudes.'),
         ('geo-3d', 'Vue 3D du site : bâtiments, relief et photo aérienne de l\'IGN.')]),
-    ('TerraEstim', 'Estimation, DPGF, CCTP', '#2f8f5b', ('### ', r'4\.3 ', 3), [
+    ('TerraEstim', 'Estimation, DPGF, CCTP', '#108362', ('### ', r'4\.3 ', 3), [
         ('estim-estimation', 'Estimation PRO par lot du marché : chaque ligne est reliée à un article de CCTP et à ses produits.'),
         ('estim-cctp', 'Articles de CCTP types, avec les prestations et les produits rattachés.'),
         ('estim-offres', 'Devis d\'entreprises importés, rattachés au projet et aux lots, lignes rapprochées de la base de prix.')]),
-    ('TerraPlanning', 'Planning', '#be123c', ('### ', r'4\.4 ', 3), [
+    ('TerraPlanning', 'Planning', '#067DA0', ('### ', r'4\.4 ', 3), [
         ('planning-consultation', 'Consultation : le Gantt du chantier complet, tâches, liens et jalons.'),
         ('planning-saisie', 'Saisie : tâches, durées, dates et liens, avec le Gantt à côté.'),
         ('planning-mise-en-page', 'Mise en page : format, colonnes, cartouche, puis export PDF.')]),
-    ('TerraChantier', 'Visites, comptes-rendus, réserves', '#a16207', ('### ', r'4\.5 ', 3), [
+    ('TerraChantier', 'Visites, comptes-rendus, réserves', '#0D72DF', ('### ', r'4\.5 ', 3), [
         ('chantier-cr', 'Compte-rendu : réunion, approbation et présences repliables, boutons de présence larges pour le chantier.'),
         ('chantier-comptes-rendus', 'Chantier › Visites et CR : comptes-rendus numérotés, photos, plans, intervenants ; annuler, rétablir et réglages dans l\'en-tête.'),
         ('chantier-reserves', 'OPR › Réserves : par lot, filtrées par état et par phase ; export Excel et PDF.')]),
-    ('TerraDocs', 'Produits et fiches techniques', '#4338ca', ('### ', r'4\.6 ', 3), [
+    ('TerraDocs', 'Produits et fiches techniques', '#108372', ('### ', r'4\.6 ', 3), [
         ('docs-explorer', 'Explorer : cliquer une partie de la maison pour trouver les produits du lot.'),
         ('docs-produits', 'Produits classés par lot, avec leurs documents (fiches techniques, DoP, FDES, avis techniques).')]),
-    ('TerraContacts', 'Contacts et intervenants', '#9a3b6b', ('### ', r'4\.7 ', 3), [
+    ('TerraContacts', 'Contacts et intervenants', '#0A7F90', ('### ', r'4\.7 ', 3), [
         ('contacts-fiche', 'Fiche du projet : code, adresse, maître d\'ouvrage, dates, intervenants.'),
         ('contacts-accueil', 'Accueil : projets en cours, nouveau contact, carnet, profil de l\'agence.')]),
-    ('TerraSourcing', "Veille des appels d'offres", '#b45309', ('### ', r'4\.8 ', 3), [
+    ('TerraSourcing', "Veille des appels d'offres", '#0D8283', ('### ', r'4\.8 ', 3), [
         ('sourcing-recherche', 'Recherche : mots-clés, mots exclus, domaines, types de mission, départements.'),
         ('sourcing-accueil', 'Accueil : recherche, veilles, suivi des réponses, attributions.')]),
 ]

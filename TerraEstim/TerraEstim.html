@@ -6,23 +6,23 @@
 /* Bureau d'économiste : barre d'outils dense, base de prix en tableau, panneau de détail à droite. Même famille visuelle que TerraPlanning, accent vert TerraEstim. */
 :root{
   --bg:#EEF0EE; --panel:#FFFFFF; --sunk:#F5F7F5; --ink:#1C2422; --muted:#5E6B67; --line:#D3DAD6; --line2:#E5EAE7;
-  --accent:#23684A; --accent-ink:#FFFFFF; --accent-soft:#DCEDE3; --sel:#E4F1E9;
+  --accent:#108362; --accent-ink:#FFFFFF; --accent-soft:#DCFBF2; --sel:#E9FCF7;
   --warn:#9A5B00; --warn-bg:#FFF4DF; --err:#B3261E; --ok:#2E6B3F; --info:#24546E;
-  --dot:#23684A; --dot2:#9AA8A3; --med:#C2410C;
+  --dot:#108362; --dot2:#9AA8A3; --med:#C2410C;
   --f-ui:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
   --f-cond:"IBM Plex Sans Condensed","Arial Narrow","IBM Plex Sans",sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,"Cascadia Mono",monospace;
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
   --bg:#131817; --panel:#1B2120; --sunk:#171D1C; --ink:#E1E8E5; --muted:#96A39F; --line:#313B38; --line2:#27302E;
-  --accent:#7CC7A0; --accent-ink:#0D1B14; --accent-soft:#1E3A2D; --sel:#1D3229;
+  --accent:#22E4AC; --accent-ink:#05201B; --accent-soft:#1D4F44; --sel:#1C3D38;
   --warn:#E2B15A; --warn-bg:#2E2512; --err:#F08A80; --ok:#7CC48F; --info:#7DB4CF;
-  --dot:#7CC7A0; --dot2:#5D6B67; --med:#F0956A; color-scheme:dark }}
+  --dot:#22E4AC; --dot2:#5D6B67; --med:#F0956A; color-scheme:dark }}
 :root[data-theme="dark"]{
   --bg:#131817; --panel:#1B2120; --sunk:#171D1C; --ink:#E1E8E5; --muted:#96A39F; --line:#313B38; --line2:#27302E;
-  --accent:#7CC7A0; --accent-ink:#0D1B14; --accent-soft:#1E3A2D; --sel:#1D3229;
+  --accent:#22E4AC; --accent-ink:#05201B; --accent-soft:#1D4F44; --sel:#1C3D38;
   --warn:#E2B15A; --warn-bg:#2E2512; --err:#F08A80; --ok:#7CC48F; --info:#7DB4CF;
-  --dot:#7CC7A0; --dot2:#5D6B67; --med:#F0956A; color-scheme:dark }
+  --dot:#22E4AC; --dot2:#5D6B67; --med:#F0956A; color-scheme:dark }
 [hidden]{display:none!important}
 html,body{height:100%}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:13px;line-height:1.4}
@@ -2684,9 +2684,9 @@ function docxBlob(title, sub, bodyXml) {
   const sty = (id, name, ppr, r, outline) => `<w:style w:type="paragraph" w:styleId="${id}"><w:name w:val="${name}"/><w:basedOn w:val="Normal"/><w:next w:val="Corps"/><w:qFormat/><w:pPr>${ppr}${outline !== undefined ? `<w:outlineLvl w:val="${outline}"/>` : ''}</w:pPr>${r}</w:style>`;
   add('/word/styles.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault>${rpr(19)}</w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="80" w:line="264" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>
     <w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style>
-    ${sty('Titre', 'Title', '<w:spacing w:after="120"/>', rpr(36, '<w:b/><w:color w:val="23684A"/>'))}
+    ${sty('Titre', 'Title', '<w:spacing w:after="120"/>', rpr(36, '<w:b/><w:color w:val="108362"/>'))}
     ${sty('SousTitre', 'Subtitle', '<w:spacing w:after="360"/>', rpr(20, '<w:color w:val="5E6B67"/>'))}
-    ${sty('Heading1', 'heading 1', '<w:keepNext/><w:pageBreakBefore/><w:spacing w:before="0" w:after="200"/><w:pBdr><w:bottom w:val="single" w:sz="8" w:space="4" w:color="23684A"/></w:pBdr>', rpr(28, '<w:b/><w:caps/><w:color w:val="23684A"/>'), 0)}
+    ${sty('Heading1', 'heading 1', '<w:keepNext/><w:pageBreakBefore/><w:spacing w:before="0" w:after="200"/><w:pBdr><w:bottom w:val="single" w:sz="8" w:space="4" w:color="108362"/></w:pBdr>', rpr(28, '<w:b/><w:caps/><w:color w:val="108362"/>'), 0)}
     ${sty('Heading2', 'heading 2', '<w:keepNext/><w:spacing w:before="280" w:after="120"/>', rpr(23, '<w:b/><w:caps/>'), 1)}
     ${sty('Heading3', 'heading 3', '<w:keepNext/><w:spacing w:before="220" w:after="80"/>', rpr(21, '<w:b/>'), 2)}
     ${sty('Heading4', 'heading 4', '<w:keepNext/><w:spacing w:before="180" w:after="60"/>', rpr(20, '<w:b/><w:i/>'), 3)}

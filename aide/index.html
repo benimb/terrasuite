@@ -28,6 +28,7 @@ h1{font:700 28px 'Space Grotesk',sans-serif;margin:22px 0 4px}
 h2{font:700 22px 'Space Grotesk',sans-serif;margin:34px 0 8px;padding-top:12px;border-top:1px solid var(--l);color:var(--a)}
 h3{font:600 17px Inter,sans-serif;margin:26px 0 6px}
 h2,h3{scroll-margin-top:70px}
+h3.app{display:flex;align-items:center;gap:10px} h3.app img{flex:none;border-radius:7px}
 a{color:var(--a)}
 table{border-collapse:collapse;width:100%;margin:10px 0 16px;font-size:14px;display:block;overflow-x:auto}
 th,td{border:1px solid var(--l);padding:6px 10px;text-align:left;vertical-align:top}
@@ -266,7 +267,7 @@ mark{background:#ffe7a8}
 <p><strong>Plein écran</strong> : une application ouverte dans un onglet du projet peut s'ouvrir en grand par le bouton « Plein écran » de l'en-tête.</p>
 <h2 id="4-les-applications">4. Les applications</h2>
 <p>Chaque application s'ouvre soit dans un onglet du projet (elle travaille alors sur ce projet), soit seule depuis Accueil › « Utiliser une application ».</p>
-<h3 id="41-terramodel-maquette-3d">4.1 TerraModel : maquette 3D</h3>
+<h3 id="41-terramodel-maquette-3d" class="app" style="color:#087BBD"><img src="../suite/icons/apps/model.svg" alt="" width="28" height="28">4.1 TerraModel : maquette 3D</h3>
 <p>Modeleur de volumes inspiré de SketchUp, posé sur la parcelle du site. Ses surfaces par niveau alimentent l'estimation, ses niveaux les plans du chantier.</p>
 <p><strong>Outils de dessin et de modification</strong></p>
 <table>
@@ -360,7 +361,7 @@ mark{background:#ffe7a8}
 <li>Import : DWG, DXF (tracé 2D pour dessiner dessus, ou faces 3D), SketchUp, images.</li>
 <li>Export : IFC (BIM), DXF 2D et 3D, OBJ, glTF (Blender), COLLADA, STL, KMZ, rapport des entités pour Excel.</li>
 </ul>
-<h3 id="42-terrageo-etude-de-parcelle">4.2 TerraGeo : étude de parcelle</h3>
+<h3 id="42-terrageo-etude-de-parcelle" class="app" style="color:#06854B"><img src="../suite/icons/apps/geo.svg" alt="" width="28" height="28">4.2 TerraGeo : étude de parcelle</h3>
 <p>Rassemble les informations géographiques et urbanistiques d'une parcelle dans une fiche.</p>
 <ul>
 <li><strong>Parcelle</strong> : cliquer sur la carte sélectionne la parcelle cadastrale ; Maj + clic ou « + Ajouter des parcelles » en sélectionne plusieurs. Hors de France ou sans cadastre : dessiner le contour du terrain.</li>
@@ -373,7 +374,7 @@ mark{background:#ffe7a8}
 <li><strong>Export de la vue 3D</strong> (bouton Exporter de la vue 3D) : DXF 3D en Lambert-93 et altitudes NGF (AutoCAD, ArchiCAD, Revit, SketchUp Pro), glTF .glb (Blender, Twinmotion, SketchUp 2024 et suivants), COLLADA .dae (SketchUp toutes versions, Fichier › Importer ; un groupe par calque), OBJ, image de la vue. glTF, COLLADA et OBJ sont en repère local en mètres, l'origine Lambert-93 est notée dans le fichier.</li>
 <li><strong>Sorties</strong> : imprimer les planches, imprimer la fiche en PDF, exporter ou importer les fiches (.json). « Reporter dans le projet » renvoie adresse, commune et parcelles vers la fiche du projet.</li>
 </ul>
-<h3 id="43-terraestim-estimation-dpgf-cctp">4.3 TerraEstim : estimation, DPGF, CCTP</h3>
+<h3 id="43-terraestim-estimation-dpgf-cctp" class="app" style="color:#108362"><img src="../suite/icons/apps/estim.svg" alt="" width="28" height="28">4.3 TerraEstim : estimation, DPGF, CCTP</h3>
 <p>Estimation par lot, DPGF pour les entreprises et CCTP reliés aux lignes. Les prix viennent des devis (DPGF) d'entreprises que vous importez : chacun alimente la base de prix de l'agence, revalorisé à la date choisie et ramené au lieu du projet. Une base neuve contient les prestations types avec des prix de référence TerraSuite (médianes de DPGF réelles, sans nom ni projet, ou à défaut prix indicatifs, marqués « réf. »), remplacés par vos propres devis dès que vous les importez ; un prix peut aussi être saisi à la main.</p>
 <table>
 <thead>
@@ -417,7 +418,7 @@ mark{background:#ffe7a8}
 <li><strong>Exports</strong> : estimatif Excel ou PDF, DPGF vierge Excel, CCTP Word (.docx) par lot, export pour TerraPlanning (entreprises par lot).</li>
 <li><strong>Offres</strong> : « Importer une DPGF » (Excel, OpenDocument, CSV, ou tableau collé depuis Excel). Les devis se comparent ligne à ligne et leurs prix enrichissent la base.</li>
 </ul>
-<h3 id="44-terraplanning-planning">4.4 TerraPlanning : planning</h3>
+<h3 id="44-terraplanning-planning" class="app" style="color:#067DA0"><img src="../suite/icons/apps/planning.svg" alt="" width="28" height="28">4.4 TerraPlanning : planning</h3>
 <p>Planning de Gantt d'études, de chantier ou d'agence, et frises chronologiques.</p>
 <ul>
 <li><strong>Créer</strong> : « Nouveau planning » à partir d'un modèle, « Nouvelle frise », ou « Importer un fichier » (.json de l'application, MS Project XML).</li>
@@ -428,7 +429,7 @@ mark{background:#ffe7a8}
 <li><strong>Mise en page</strong> : format, colonnes, cartouche, puis export PDF.</li>
 <li><strong>Exports</strong> : MS Project XML (2003 à 365, ProjectLibre), MS Project 98 et 2000, Excel et outils en ligne, PDF.</li>
 </ul>
-<h3 id="45-terrachantier-visites-comptes-rendus-reserves">4.5 TerraChantier : visites, comptes-rendus, réserves</h3>
+<h3 id="45-terrachantier-visites-comptes-rendus-reserves" class="app" style="color:#0D72DF"><img src="../suite/icons/apps/chantier.svg" alt="" width="28" height="28">4.5 TerraChantier : visites, comptes-rendus, réserves</h3>
 <p>Photos prises sur place, localisées sur les plans, et comptes-rendus rédigés sur tablette ou PC.</p>
 <ol>
 <li><strong>Préparer le chantier</strong> : intervenants, lots et entreprises sont repris du projet. Importez les plans de niveaux en PDF (« + Plan PDF ») : un PDF de plusieurs pages donne un niveau par page ; nommez chaque niveau (Sous-sol, RDC, R+1…).</li>
@@ -438,7 +439,7 @@ mark{background:#ffe7a8}
 <li><strong>Réserves</strong> (onglet OPR) : relevées par lot sur les plans, avec photo ; reprises dans le PV d'OPR et la levée des réserves.</li>
 </ol>
 <p>Le bouton « Photo » de la barre du bas, sur téléphone, ouvre directement la visite du dernier projet consulté.</p>
-<h3 id="46-terradocs-produits-et-fiches-techniques">4.6 TerraDocs : produits et fiches techniques</h3>
+<h3 id="46-terradocs-produits-et-fiches-techniques" class="app" style="color:#108372"><img src="../suite/icons/apps/docs.svg" alt="" width="28" height="28">4.6 TerraDocs : produits et fiches techniques</h3>
 <p>Catalogue des produits classés par lot (plâtrerie, façades, mobilier…), avec liens directs vers les documents des fabricants.</p>
 <table>
 <thead>
@@ -472,14 +473,14 @@ mark{background:#ffe7a8}
 <li>Dans un projet (PRO / DCE › Produits), la liste se limite aux produits prescrits pour ce projet.</li>
 <li>Sorties : imprimer la liste par lot, exporter en CSV (Excel) ou JSON.</li>
 </ul>
-<h3 id="47-terracontacts-contacts-et-intervenants">4.7 TerraContacts : contacts et intervenants</h3>
+<h3 id="47-terracontacts-contacts-et-intervenants" class="app" style="color:#0A7F90"><img src="../suite/icons/apps/contacts.svg" alt="" width="28" height="28">4.7 TerraContacts : contacts et intervenants</h3>
 <p>Carnet de l'agence (maîtres d'ouvrage, BET, entreprises et leurs lots), où puisent la fiche du projet, les comptes-rendus, l'estimation et le planning.</p>
 <ul>
 <li>« + Nouveau contact », ou import et export Excel.</li>
 <li>Dans un projet, Fiche et intervenants : code, adresse, maître d'ouvrage, intervenants, lots du marché et entreprises retenues.</li>
 <li>Un lot sans entreprise peut recevoir automatiquement la seule entreprise du carnet qui déclare ce lot.</li>
 </ul>
-<h3 id="48-terrasourcing-veille-des-appels-doffres">4.8 TerraSourcing : veille des appels d'offres</h3>
+<h3 id="48-terrasourcing-veille-des-appels-doffres" class="app" style="color:#0D8283"><img src="../suite/icons/apps/sourcing.svg" alt="" width="28" height="28">4.8 TerraSourcing : veille des appels d'offres</h3>
 <p>Veille des appels d'offres publics (BOAMP et plateformes), collectée chaque jour.</p>
 <table>
 <thead>

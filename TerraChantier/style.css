@@ -1,8 +1,8 @@
 /* TerraSuite en ligne : feuille de style commune (TerraChantier, TerraContacts) */
-:root{--bg:#f4f2ee;--surface:#fff;--ink:#1c1f22;--muted:#6b6f74;--line:#e2ddd5;--soft:#f0ebf7;--accent:#7a4fb0;--accent-ink:#fff;--warn:#c2410c;--ok:#2f8f5b;--info:#2f6fb5;--shadow:0 6px 20px rgba(0,0,0,.12);
+:root{--bg:#f4f2ee;--surface:#fff;--ink:#1c1f22;--muted:#6b6f74;--line:#e2ddd5;--soft:#DBEBFD;--accent:#0D72DF;--accent-ink:#fff;--warn:#c2410c;--ok:#2f8f5b;--info:#2f6fb5;--shadow:0 6px 20px rgba(0,0,0,.12);
   --safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141618;--surface:#1d2023;--ink:#eceae6;--muted:#9a9ea3;--line:#2c3035;--soft:#2a2333;--accent:#a983d8;--accent-ink:#17121d;--shadow:0 6px 20px rgba(0,0,0,.5)}}
-:root[data-theme=dark]{--bg:#141618;--surface:#1d2023;--ink:#eceae6;--muted:#9a9ea3;--line:#2c3035;--soft:#2a2333;--accent:#a983d8;--accent-ink:#17121d;--shadow:0 6px 20px rgba(0,0,0,.5)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141618;--surface:#1d2023;--ink:#eceae6;--muted:#9a9ea3;--line:#2c3035;--soft:#1C3855;--accent:#1E84F2;--accent-ink:#05201B;--shadow:0 6px 20px rgba(0,0,0,.5)}}
+:root[data-theme=dark]{--bg:#141618;--surface:#1d2023;--ink:#eceae6;--muted:#9a9ea3;--line:#2c3035;--soft:#1C3855;--accent:#1E84F2;--accent-ink:#05201B;--shadow:0 6px 20px rgba(0,0,0,.5)}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body{font:15px/1.45 Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
