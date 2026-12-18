@@ -3,7 +3,7 @@
    plus le planning et la fiche, transversaux. Les modules existants (TerraGeo, TerraEstim, TerraPlanning, TerraChantier,
    TerraDocs, TerraContacts, TerraModel) s'ouvrent dans l'onglet, sur le projet ; leurs données sont synchronisées par ts-link.js et sync.js.
    Les bibliothèques communes à tous les projets (catalogue des produits, base de prix, articles de CCTP, contacts, veille AO) sont à part. */
-const TS_VERSION = '0.12.30';
+const TS_VERSION = '0.12.31';
 const TSApp = (() => {
   const SVG = {
     back: '<path d="M15 18l-6-6 6-6"/>', plus: '<path d="M12 5v14M5 12h14"/>', cam: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
@@ -92,21 +92,23 @@ const TSApp = (() => {
 
   /* ---------- bibliothèques communes ---------- */
   const LIBS = [
-    { id: 'catalogue', nom: 'Catalogue des produits', c: '#4338ca', url: 'TerraDocs/TerraDocs.html', click: '[data-tab=produits]' },
-    { id: 'prix', nom: 'Base de prix', c: '#2f8f5b', url: 'TerraEstim/TerraEstim.html', click: '[data-tab=lib]' },
-    { id: 'cctp', nom: 'Articles de CCTP types', c: '#0f766e', url: 'TerraEstim/TerraEstim.html', click: '[data-tab=cctp]' },
-    { id: 'contacts', nom: 'Contacts', c: '#9a3b6b', url: 'TerraChantier/contacts.html' },
-    { id: 'ao', nom: "Veille appels d'offres", c: '#b45309', url: 'TerraSourcing/TerraSourcing.html' }
+    { id: 'catalogue', ic: 'docs', nom: 'Catalogue des produits', c: '#4338ca', url: 'TerraDocs/TerraDocs.html', click: '[data-tab=produits]' },
+    { id: 'prix', ic: 'estim', nom: 'Base de prix', c: '#2f8f5b', url: 'TerraEstim/TerraEstim.html', click: '[data-tab=lib]' },
+    { id: 'cctp', ic: 'estim', nom: 'Articles de CCTP types', c: '#0f766e', url: 'TerraEstim/TerraEstim.html', click: '[data-tab=cctp]' },
+    { id: 'contacts', ic: 'contacts', nom: 'Contacts', c: '#9a3b6b', url: 'TerraChantier/contacts.html' },
+    { id: 'ao', ic: 'sourcing', nom: "Veille appels d'offres", c: '#b45309', url: 'TerraSourcing/TerraSourcing.html' }
   ];
 
   /* applications utilisables seules, sans projet (maquette, planning, étude de parcelle, estimation, visites) */
   const APPS = [
-    { id: 'maquette', nom: 'Maquette 3D', d: 'Volumes, faisabilité, enveloppe du PLU, images (TerraModel)', c: '#7c3aed', url: 'TerraModel/TerraModel.html' },
-    { id: 'site', nom: 'Étude de parcelle', d: 'Cadastre, PLU, risques, vue 3D du site (TerraGeo)', c: '#0e7490', url: 'TerraGeo/TerraGeo.html' },
-    { id: 'planning', nom: 'Planning', d: "Gantt d'études, de chantier ou d'agence (TerraPlanning)", c: '#be123c', url: 'TerraPlanning/TerraPlanning.html' },
-    { id: 'estimation', nom: 'Estimation', d: 'Estimatif, DPGF, CCTP (TerraEstim)', c: '#2f8f5b', url: 'TerraEstim/TerraEstim.html' },
-    { id: 'visites', nom: 'Visites et comptes-rendus', d: 'Photos, CR, réserves (TerraChantier)', c: '#a16207', url: 'TerraChantier/index.html' }
+    { id: 'maquette', ic: 'model', nom: 'Maquette 3D', d: 'Volumes, faisabilité, enveloppe du PLU, images (TerraModel)', c: '#7c3aed', url: 'TerraModel/TerraModel.html' },
+    { id: 'site', ic: 'geo', nom: 'Étude de parcelle', d: 'Cadastre, PLU, risques, vue 3D du site (TerraGeo)', c: '#0e7490', url: 'TerraGeo/TerraGeo.html' },
+    { id: 'planning', ic: 'planning', nom: 'Planning', d: "Gantt d'études, de chantier ou d'agence (TerraPlanning)", c: '#be123c', url: 'TerraPlanning/TerraPlanning.html' },
+    { id: 'estimation', ic: 'estim', nom: 'Estimation', d: 'Estimatif, DPGF, CCTP (TerraEstim)', c: '#2f8f5b', url: 'TerraEstim/TerraEstim.html' },
+    { id: 'visites', ic: 'chantier', nom: 'Visites et comptes-rendus', d: 'Photos, CR, réserves (TerraChantier)', c: '#a16207', url: 'TerraChantier/index.html' }
   ];
+  /* icône de l'application (suite/icons/apps), à la place de la pastille de couleur */
+  const appIco = (b, px = 18) => `<img class="appico" src="suite/icons/apps/${b.ic}.svg" width="${px}" height="${px}" alt="" style="flex:none;width:${px}px;height:${px}px;border-radius:${Math.round(px * .23)}px">`;
   const PIN_ICO = '<svg class="house" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 50 L24 42 L40 50 L56 42 L56 14 L40 22 L24 14 L8 22 Z" fill="none" stroke="#b5532f" stroke-width="3" stroke-linejoin="round"/><path d="M32 12c-6 0-10 4.5-10 10 0 7.5 10 18 10 18s10-10.5 10-18c0-5.5-4-10-10-10z" fill="#b5532f"/><circle cx="32" cy="22" r="3.6" fill="#fff"/></svg>';
   const APPS_ICO = '<svg class="house" viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="10" width="19" height="19" rx="4" fill="#b5532f"/><rect x="35" y="10" width="19" height="19" rx="4" fill="none" stroke="#b5532f" stroke-width="3"/><rect x="10" y="35" width="19" height="19" rx="4" fill="none" stroke="#b5532f" stroke-width="3"/><rect x="35" y="35" width="19" height="19" rx="4" fill="#b5532f"/></svg>';
 
@@ -191,8 +193,8 @@ const TSApp = (() => {
       <div class="search"><label class="hint" for="pq">Chercher</label><input id="pq" type="search" placeholder="Projet, contact, produit, CR…" value="${E(st.q)}" title="Filtre les projets ; Entrée : chercher dans toute l'agence"></div>
       <div class="side-h"><span class="cap">Projets</span><button class="btn sm pri" id="newP">${ico('plus')}Projet</button></div>
       <nav class="plist" aria-label="Projets">${st.q.trim().length >= 2 ? `<a class="pitem gall" href="#/cherche/${encodeURIComponent(st.q.trim())}">${ico('list')}Chercher « ${E(st.q.trim())} » partout</a>` : ''}${act.map(item).join('') || (st.q ? '' : '<div class="empty" style="padding:8px 12px">Aucun projet</div>')}${old.length ? `<details style="margin-top:6px"><summary class="hint" style="padding:6px 12px;cursor:pointer">Terminés, archivés (${old.length})</summary>${old.map(item).join('')}</details>` : ''}</nav>
-      <div class="libs"><span class="cap">Applications seules</span>${APPS.map(b => `<a class="litem${r[0] === 'a' && r[1] === b.id ? ' on' : ''}" href="#/a/${b.id}"><span class="dot" style="background:${b.c}"></span>${E(b.nom)}</a>`).join('')}</div>
-      <div class="libs"><span class="cap">Commun à tous les projets</span>${LIBS.map(b => `<a class="litem${curL === b.id ? ' on' : ''}" href="#/b/${b.id}"><span class="dot" style="background:${b.c}"></span>${E(b.nom)}<span class="n">${E(st.counts[b.id] ?? '')}</span></a>`).join('')}</div>
+      <div class="libs"><span class="cap">Applications seules</span>${APPS.map(b => `<a class="litem${r[0] === 'a' && r[1] === b.id ? ' on' : ''}" href="#/a/${b.id}">${appIco(b)}${E(b.nom)}</a>`).join('')}</div>
+      <div class="libs"><span class="cap">Commun à tous les projets</span>${LIBS.map(b => `<a class="litem${curL === b.id ? ' on' : ''}" href="#/b/${b.id}">${appIco(b)}${E(b.nom)}<span class="n">${E(st.counts[b.id] ?? '')}</span></a>`).join('')}</div>
       <div class="side-f"><a class="sync" id="syncSt" href="#/compte"><span id="syncTx">Synchronisation</span></a><span class="sf-r"><button type="button" class="lnk" data-report title="Ce qui ne marche pas, ce qui est faux ou ce qui manque : arrive sur la liste des choses à faire">Signaler</button><a href="aide/index.html" target="_blank" rel="noopener" title="Guide utilisateur : toutes les fonctions de la suite">Aide</a><a href="#/compte">Compte</a></span></div>`;
     const qi = document.getElementById('pq'); qi.oninput = () => { st.q = qi.value; const pos = qi.selectionStart; drawSide(); const n = document.getElementById('pq'); n.focus(); n.setSelectionRange(pos, pos); if (st.route[0] === 'projets') drawHome(); };
     qi.onkeydown = e => { if (e.key === 'Enter' && qi.value.trim().length >= 2) go('#/cherche/' + encodeURIComponent(qi.value.trim())); };
@@ -511,7 +513,7 @@ const TSApp = (() => {
   function drawLib(id, extra) {
     const small = matchMedia('(max-width:899px)').matches;
     if (!id && small) {
-      $m().innerHTML = `<div class="phead"><div class="t"><div><div class="k">Commun à tous les projets</div><h1>Bibliothèques</h1></div></div><div style="height:14px"></div></div><div class="body"><div class="wrap">${LIBS.map(b => `<a class="mitem" href="#/b/${b.id}"><span style="display:flex;gap:12px;align-items:center"><span class="dot" style="background:${b.c};width:10px;height:10px"></span><b style="font-size:16px">${E(b.nom)}</b></span><span class="nm">${E(st.counts[b.id] ?? '')}</span></a>`).join('')}</div></div>`;
+      $m().innerHTML = `<div class="phead"><div class="t"><div><div class="k">Commun à tous les projets</div><h1>Bibliothèques</h1></div></div><div style="height:14px"></div></div><div class="body"><div class="wrap">${LIBS.map(b => `<a class="mitem" href="#/b/${b.id}"><span style="display:flex;gap:12px;align-items:center">${appIco(b, 36)}<b style="font-size:16px">${E(b.nom)}</b></span><span class="nm">${E(st.counts[b.id] ?? '')}</span></a>`).join('')}</div></div>`;
       return;
     }
     const b = LIBS.find(x => x.id === id) || LIBS[0];
@@ -523,7 +525,7 @@ const TSApp = (() => {
   function drawApp(id) {
     const b = APPS.find(x => x.id === id);
     if (!b) { $m().innerHTML = `<div class="phead"><div class="t"><a class="btn icon back" href="#/" aria-label="Accueil">${ico('back')}</a><div><div class="k">Sans projet</div><h1>Utiliser une application</h1><div class="w">Pour un essai, une étude rapide ou un travail hors projet. Ce qui est fait ici reste dans l'application ; on peut le rattacher plus tard à un projet depuis l'application.</div></div></div><div style="height:14px"></div></div>
-      <div class="body"><div class="wrap" style="max-width:980px"><div class="grid">${APPS.map(a => `<a class="card pcard" href="#/a/${a.id}" style="min-height:0"><span class="h"><span class="dot" style="background:${a.c}"></span>${E(a.nom)}</span><span class="d" style="color:var(--muted);font-size:14px">${E(a.d)}</span></a>`).join('')}</div>
+      <div class="body"><div class="wrap" style="max-width:980px"><div class="grid">${APPS.map(a => `<a class="card pcard" href="#/a/${a.id}" style="min-height:0"><span class="h" style="display:flex;align-items:center;gap:10px">${appIco(a, 36)}${E(a.nom)}</span><span class="d" style="color:var(--muted);font-size:14px">${E(a.d)}</span></a>`).join('')}</div>
       <p class="hint" style="margin-top:16px">Les bibliothèques communes (catalogue des produits, base de prix, articles de CCTP, contacts, veille AO) sont dans <a href="#/b">Bibliothèques</a>.</p></div></div>`; return; }
     $m().innerHTML = `<div class="phead"><div class="t"><a class="btn icon back" href="#/a" aria-label="Applications">${ico('back')}</a><div style="flex:1"><div class="k">Application seule · sans projet</div><h1>${E(b.nom)}</h1></div><div class="acts"><a class="btn sm wide" href="${E(b.url)}" target="_blank" rel="noopener">${ico('ext')}Plein écran</a></div></div><div style="height:12px"></div></div><div class="body frame" id="abody"></div>`;
     mountFrame(document.getElementById('abody'), b.url, null);
