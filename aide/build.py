@@ -12,6 +12,13 @@ conv = markdown.Markdown(extensions=['tables', 'toc', 'sane_lists'], extension_c
 h = conv.convert(corps)
 h = h.replace('<a href="http', '<a target="_blank" rel="noopener" href="http')
 toc = conv.toc
+# icône et couleur de chaque application devant son titre (suite/icons/apps)
+APPS = {'model': '#087BBD', 'geo': '#06854B', 'estim': '#108362', 'planning': '#067DA0', 'chantier': '#0D72DF', 'docs': '#108372', 'contacts': '#0A7F90', 'sourcing': '#0D8283'}
+NOMS = {'TerraModel': 'model', 'TerraGeo': 'geo', 'TerraEstim': 'estim', 'TerraPlanning': 'planning', 'TerraChantier': 'chantier', 'TerraDocs': 'docs', 'TerraContacts': 'contacts', 'TerraSourcing': 'sourcing'}
+def _ico(m):
+    k = NOMS[m.group(3)]
+    return f'<h3 id="{m.group(1)}" class="app" style="color:{APPS[k]}"><img src="../suite/icons/apps/{k}.svg" alt="" width="28" height="28">{m.group(2)}{m.group(3)}'
+h = re.sub(r'<h3 id="([^"]+)">(4\.\d+ )(Terra(?:Model|Geo|Estim|Planning|Chantier|Docs|Contacts|Sourcing))', _ico, h)
 
 page = f'''<!doctype html>
 <html lang="fr">
@@ -43,6 +50,7 @@ h1{{font:700 28px 'Space Grotesk',sans-serif;margin:22px 0 4px}}
 h2{{font:700 22px 'Space Grotesk',sans-serif;margin:34px 0 8px;padding-top:12px;border-top:1px solid var(--l);color:var(--a)}}
 h3{{font:600 17px Inter,sans-serif;margin:26px 0 6px}}
 h2,h3{{scroll-margin-top:70px}}
+h3.app{{display:flex;align-items:center;gap:10px}} h3.app img{{flex:none;border-radius:7px}}
 a{{color:var(--a)}}
 table{{border-collapse:collapse;width:100%;margin:10px 0 16px;font-size:14px;display:block;overflow-x:auto}}
 th,td{{border:1px solid var(--l);padding:6px 10px;text-align:left;vertical-align:top}}

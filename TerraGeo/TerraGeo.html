@@ -11,7 +11,7 @@
 /* TerraGeo : carte à gauche, fiche de la parcelle à droite. Même famille visuelle que TerraPlanning et TerraEstim, accent ocre. */
 :root{
   --bg:#F0EEEA; --panel:#FFFFFF; --sunk:#F7F5F1; --ink:#22201C; --muted:#6A655C; --line:#DAD4CA; --line2:#E9E4DC;
-  --accent:#8A5A12; --accent-ink:#FFFFFF; --accent-soft:#F3E6CF; --sel:#F6ECDA;
+  --accent:#06854B; --accent-ink:#FFFFFF; --accent-soft:#DDFDEF; --sel:#EAFEF5;
   --warn:#9A5B00; --warn-bg:#FFF4DF; --err:#B3261E; --ok:#2E6B3F; --info:#24546E;
   --f-ui:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
   --f-cond:"IBM Plex Sans Condensed","Arial Narrow","IBM Plex Sans",sans-serif;
@@ -19,11 +19,11 @@
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
   --bg:#171614; --panel:#1F1D1A; --sunk:#1A1917; --ink:#ECE7DF; --muted:#A39C90; --line:#3A362F; --line2:#2C2925;
-  --accent:#E0B062; --accent-ink:#1C1608; --accent-soft:#3A2F1C; --sel:#30281A;
+  --accent:#2AF598; --accent-ink:#05201B; --accent-soft:#1F533F; --sel:#1D4035;
   --warn:#E2B15A; --warn-bg:#2E2512; --err:#F08A80; --ok:#7CC48F; --info:#7DB4CF; color-scheme:dark }}
 :root[data-theme="dark"]{
   --bg:#171614; --panel:#1F1D1A; --sunk:#1A1917; --ink:#ECE7DF; --muted:#A39C90; --line:#3A362F; --line2:#2C2925;
-  --accent:#E0B062; --accent-ink:#1C1608; --accent-soft:#3A2F1C; --sel:#30281A;
+  --accent:#2AF598; --accent-ink:#05201B; --accent-soft:#1F533F; --sel:#1D4035;
   --warn:#E2B15A; --warn-bg:#2E2512; --err:#F08A80; --ok:#7CC48F; --info:#7DB4CF; color-scheme:dark }
 [hidden]{display:none!important}
 html,body{height:100%;margin:0}
@@ -1451,7 +1451,7 @@ function addProjectModel(D, sc) {
   for (const k in Mo.l || {}) { const [a, b] = Mo.l[k]; if (Mo.v[a] && Mo.v[b]) lin.push(...Mo.v[a], ...Mo.v[b]); }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.computeVertexNormals();
   const mesh = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ color: 0xffffff, vertexColors: true, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1 })); mesh.userData.projet = true; sc.add(mesh);
-  const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute(lin, 3)); const ls = new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ color: 0x8a5a12 })); ls.userData.projetL = true; sc.add(ls);
+  const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute(lin, 3)); const ls = new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ color: 0x087BBD })); ls.userData.projetL = true; sc.add(ls);
   // repère Oxyz de la maquette au point d'insertion
   const ax = new THREE.Group(); ax.userData.projetL = true; [[1, 0, 0, 0xd02020], [0, 1, 0, 0x1e9a2e], [0, 0, 1, 0x2040d0]].forEach(([x, y, z, c]) => { const gg = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, 0), new THREE.Vector3(x * 3, y * 3, z * 3)]); const l = new THREE.Line(gg, new THREE.LineBasicMaterial({ color: c, depthTest: false })); l.renderOrder = 8; ax.add(l); }); sc.add(ax);
   D.mqObjs = [mesh, ls, ax]; const envO = envMesh(T.r.model); if (envO) { sc.add(envO); D.mqObjs.push(envO); } mqPlace(D);
@@ -2084,7 +2084,7 @@ function drawPlan(cv, D, camList, sel, opts = {}) {
   camList.forEach((c, i) => {
     if (opts.only !== undefined && opts.only !== i) return;
     const [x0, y0] = P(c.x, c.y), mg = W * .04, x = Math.min(W - mg, Math.max(mg, x0)), y = Math.min(W - mg, Math.max(mg, y0)), a = Math.atan2(c.ty - c.y, c.tx - c.x), h = hfov(c.f) / 2, L = W * .22;
-    ctx.fillStyle = i === sel || opts.only === i ? 'rgba(194,65,12,.22)' : 'rgba(138,90,18,.16)'; ctx.strokeStyle = i === sel || opts.only === i ? '#C2410C' : '#8A5A12'; ctx.lineWidth = Math.max(1.5, W / 400);
+    ctx.fillStyle = i === sel || opts.only === i ? 'rgba(194,65,12,.22)' : 'rgba(6,133,75,.16)'; ctx.strokeStyle = i === sel || opts.only === i ? '#C2410C' : '#06854B'; ctx.lineWidth = Math.max(1.5, W / 400);
     ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + L * Math.cos(a - h), y - L * Math.sin(a - h)); ctx.lineTo(x + L * Math.cos(a + h), y - L * Math.sin(a + h)); ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.beginPath(); ctx.arc(x, y, Math.max(4, W / 110), 0, 7); ctx.fillStyle = ctx.strokeStyle; ctx.fill();
     if (i === sel && opts.only === undefined) { const hx = x + L * Math.cos(a), hy = y - L * Math.sin(a); ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(hx, hy); ctx.stroke(); ctx.beginPath(); ctx.arc(hx, hy, Math.max(5, W / 80), 0, 7); ctx.fillStyle = '#fff'; ctx.fill(); ctx.stroke(); }

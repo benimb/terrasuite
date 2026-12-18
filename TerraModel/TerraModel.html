@@ -10,17 +10,17 @@
 /* TerraModel : modeleur 3D de type pousser/tirer. Même famille visuelle que les autres applications TerraSuite, accent ocre. */
 :root{
   --bg:#F0EEEA; --panel:#FFFFFF; --sunk:#F7F5F1; --ink:#22201C; --muted:#6A655C; --line:#DAD4CA; --line2:#E9E4DC;
-  --accent:#8A5A12; --accent-ink:#FFFFFF; --accent-soft:#F3E6CF; --sel:#F6ECDA; --err:#B3261E; --ok:#2E6B3F;
+  --accent:#087BBD; --accent-ink:#FFFFFF; --accent-soft:#D8EFFD; --sel:#E6F5FE; --err:#B3261E; --ok:#2E6B3F;
   --view:#E6E9EB; --face:#F2EFE9; --back:#A9B7C6; --edge:#2A2723; --grid:#C9CDD0;
   --f-ui:"IBM Plex Sans","Segoe UI",system-ui,sans-serif; --f-cond:"IBM Plex Sans Condensed","Arial Narrow","IBM Plex Sans",sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,"Cascadia Mono",monospace;
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
   --bg:#171614; --panel:#1F1D1A; --sunk:#1A1917; --ink:#ECE7DF; --muted:#A39C90; --line:#3A362F; --line2:#2C2925;
-  --accent:#E0B062; --accent-ink:#1C1608; --accent-soft:#3A2F1C; --sel:#30281A; --err:#F08A80; --ok:#7CC48F;
+  --accent:#0A9CF0; --accent-ink:#05201B; --accent-soft:#173E54; --sel:#183342; --err:#F08A80; --ok:#7CC48F;
   --view:#2A2D30; --face:#D9D5CE; --back:#6F8296; --edge:#141310; --grid:#43474B; color-scheme:dark }}
 :root[data-theme="dark"]{
   --bg:#171614; --panel:#1F1D1A; --sunk:#1A1917; --ink:#ECE7DF; --muted:#A39C90; --line:#3A362F; --line2:#2C2925;
-  --accent:#E0B062; --accent-ink:#1C1608; --accent-soft:#3A2F1C; --sel:#30281A; --err:#F08A80; --ok:#7CC48F;
+  --accent:#0A9CF0; --accent-ink:#05201B; --accent-soft:#173E54; --sel:#183342; --err:#F08A80; --ok:#7CC48F;
   --view:#2A2D30; --face:#D9D5CE; --back:#6F8296; --edge:#141310; --grid:#43474B; color-scheme:dark }
 [hidden]{display:none!important}
 html,body{height:100%;margin:0}
@@ -1599,8 +1599,8 @@ const mat = {
   selEdge: new THREE.LineBasicMaterial({ color: 0x2F6FD0 }),
   lockEdge: new THREE.LineBasicMaterial({ color: 0xD02020 }),
   hoverEdge: new THREE.LineBasicMaterial({ color: 0xC98A1E }),
-  rubber: new THREE.LineBasicMaterial({ color: 0x8A5A12, depthTest: false }),
-  dash: new THREE.LineDashedMaterial({ color: 0x8A5A12, dashSize: 0.2, gapSize: 0.12, depthTest: false })
+  rubber: new THREE.LineBasicMaterial({ color: 0x087BBD, depthTest: false }),
+  dash: new THREE.LineDashedMaterial({ color: 0x087BBD, dashSize: 0.2, gapSize: 0.12, depthTest: false })
 };
 function applyTheme() {
   scene.background = new THREE.Color(css('--view') || '#E6E9EB'); mat.front.color.set(css('--face') || '#F2EFE9'); mat.back.color.set(css('--back') || '#A9B7C6'); mat.edge.color.set(css('--edge') || '#2A2723');
@@ -1705,7 +1705,7 @@ function rubber(pts, closed, color) {
 }
 function guide(a, b, color) {
   if (guideObj) { scene.remove(guideObj); guideObj.geometry.dispose(); guideObj = null; }
-  if (a && b) { const g = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(...a), new THREE.Vector3(...b)]); const m2 = mat.dash.clone(); m2.color.set(color || 0x8A5A12); const d = worldPx(a) * 600; m2.dashSize = d * .012; m2.gapSize = d * .008; guideObj = new THREE.Line(g, m2); guideObj.computeLineDistances(); guideObj.renderOrder = 4; scene.add(guideObj); }
+  if (a && b) { const g = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(...a), new THREE.Vector3(...b)]); const m2 = mat.dash.clone(); m2.color.set(color || 0x087BBD); const d = worldPx(a) * 600; m2.dashSize = d * .012; m2.gapSize = d * .008; guideObj = new THREE.Line(g, m2); guideObj.computeLineDistances(); guideObj.renderOrder = 4; scene.add(guideObj); }
   req();
 }
 
@@ -1858,7 +1858,7 @@ function drawPlan() {
   const [ox, oy] = X.toPx(0, 0); ctx.lineWidth = u; ctx.strokeStyle = '#C62828'; ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ox + 14 * u, oy); ctx.stroke(); ctx.strokeStyle = '#2E7D32'; ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ox, oy - 14 * u); ctx.stroke();
   // caméras
   ST.scenes.forEach((sc, i) => { if (!isCam(sc)) return; const on = sc.id === PL.sel, [x, y] = X.toPx(sc.x, sc.y), a = Math.atan2(sc.ty - sc.y, sc.tx - sc.x), hh = hfovOf(sc.f) / 2, L = W * .2;
-    ctx.fillStyle = on ? 'rgba(194,65,12,.22)' : 'rgba(138,90,18,.14)'; ctx.strokeStyle = on ? '#C2410C' : '#8A5A12'; ctx.lineWidth = Math.max(1.5, u);
+    ctx.fillStyle = on ? 'rgba(194,65,12,.22)' : 'rgba(8,123,189,.14)'; ctx.strokeStyle = on ? '#C2410C' : '#087BBD'; ctx.lineWidth = Math.max(1.5, u);
     ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + L * Math.cos(a - hh), y - L * Math.sin(a - hh)); ctx.lineTo(x + L * Math.cos(a + hh), y - L * Math.sin(a + hh)); ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.beginPath(); ctx.arc(x, y, 4.5 * u, 0, 7); ctx.fillStyle = ctx.strokeStyle; ctx.fill();
     if (on) { const hx = x + L * Math.cos(a), hy = y - L * Math.sin(a); ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(hx, hy); ctx.stroke(); ctx.beginPath(); ctx.arc(hx, hy, 5.5 * u, 0, 7); ctx.fillStyle = '#fff'; ctx.fill(); ctx.stroke(); }

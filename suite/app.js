@@ -3,7 +3,7 @@
    plus le planning et la fiche, transversaux. Les modules existants (TerraGeo, TerraEstim, TerraPlanning, TerraChantier,
    TerraDocs, TerraContacts, TerraModel) s'ouvrent dans l'onglet, sur le projet ; leurs données sont synchronisées par ts-link.js et sync.js.
    Les bibliothèques communes à tous les projets (catalogue des produits, base de prix, articles de CCTP, contacts, veille AO) sont à part. */
-const TS_VERSION = '0.12.31';
+const TS_VERSION = '0.12.32';
 const TSApp = (() => {
   const SVG = {
     back: '<path d="M15 18l-6-6 6-6"/>', plus: '<path d="M12 5v14M5 12h14"/>', cam: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
@@ -92,20 +92,20 @@ const TSApp = (() => {
 
   /* ---------- bibliothèques communes ---------- */
   const LIBS = [
-    { id: 'catalogue', ic: 'docs', nom: 'Catalogue des produits', c: '#4338ca', url: 'TerraDocs/TerraDocs.html', click: '[data-tab=produits]' },
-    { id: 'prix', ic: 'estim', nom: 'Base de prix', c: '#2f8f5b', url: 'TerraEstim/TerraEstim.html', click: '[data-tab=lib]' },
-    { id: 'cctp', ic: 'estim', nom: 'Articles de CCTP types', c: '#0f766e', url: 'TerraEstim/TerraEstim.html', click: '[data-tab=cctp]' },
-    { id: 'contacts', ic: 'contacts', nom: 'Contacts', c: '#9a3b6b', url: 'TerraChantier/contacts.html' },
-    { id: 'ao', ic: 'sourcing', nom: "Veille appels d'offres", c: '#b45309', url: 'TerraSourcing/TerraSourcing.html' }
+    { id: 'catalogue', ic: 'docs', nom: 'Catalogue des produits', c: '#108372', url: 'TerraDocs/TerraDocs.html', click: '[data-tab=produits]' },
+    { id: 'prix', ic: 'estim', nom: 'Base de prix', c: '#108362', url: 'TerraEstim/TerraEstim.html', click: '[data-tab=lib]' },
+    { id: 'cctp', ic: 'estim', nom: 'Articles de CCTP types', c: '#108362', url: 'TerraEstim/TerraEstim.html', click: '[data-tab=cctp]' },
+    { id: 'contacts', ic: 'contacts', nom: 'Contacts', c: '#0A7F90', url: 'TerraChantier/contacts.html' },
+    { id: 'ao', ic: 'sourcing', nom: "Veille appels d'offres", c: '#0D8283', url: 'TerraSourcing/TerraSourcing.html' }
   ];
 
   /* applications utilisables seules, sans projet (maquette, planning, étude de parcelle, estimation, visites) */
   const APPS = [
-    { id: 'maquette', ic: 'model', nom: 'Maquette 3D', d: 'Volumes, faisabilité, enveloppe du PLU, images (TerraModel)', c: '#7c3aed', url: 'TerraModel/TerraModel.html' },
-    { id: 'site', ic: 'geo', nom: 'Étude de parcelle', d: 'Cadastre, PLU, risques, vue 3D du site (TerraGeo)', c: '#0e7490', url: 'TerraGeo/TerraGeo.html' },
-    { id: 'planning', ic: 'planning', nom: 'Planning', d: "Gantt d'études, de chantier ou d'agence (TerraPlanning)", c: '#be123c', url: 'TerraPlanning/TerraPlanning.html' },
-    { id: 'estimation', ic: 'estim', nom: 'Estimation', d: 'Estimatif, DPGF, CCTP (TerraEstim)', c: '#2f8f5b', url: 'TerraEstim/TerraEstim.html' },
-    { id: 'visites', ic: 'chantier', nom: 'Visites et comptes-rendus', d: 'Photos, CR, réserves (TerraChantier)', c: '#a16207', url: 'TerraChantier/index.html' }
+    { id: 'maquette', ic: 'model', nom: 'Maquette 3D', d: 'Volumes, faisabilité, enveloppe du PLU, images (TerraModel)', c: '#087BBD', url: 'TerraModel/TerraModel.html' },
+    { id: 'site', ic: 'geo', nom: 'Étude de parcelle', d: 'Cadastre, PLU, risques, vue 3D du site (TerraGeo)', c: '#06854B', url: 'TerraGeo/TerraGeo.html' },
+    { id: 'planning', ic: 'planning', nom: 'Planning', d: "Gantt d'études, de chantier ou d'agence (TerraPlanning)", c: '#067DA0', url: 'TerraPlanning/TerraPlanning.html' },
+    { id: 'estimation', ic: 'estim', nom: 'Estimation', d: 'Estimatif, DPGF, CCTP (TerraEstim)', c: '#108362', url: 'TerraEstim/TerraEstim.html' },
+    { id: 'visites', ic: 'chantier', nom: 'Visites et comptes-rendus', d: 'Photos, CR, réserves (TerraChantier)', c: '#0D72DF', url: 'TerraChantier/index.html' }
   ];
   /* icône de l'application (suite/icons/apps), à la place de la pastille de couleur */
   const appIco = (b, px = 18) => `<img class="appico" src="suite/icons/apps/${b.ic}.svg" width="${px}" height="${px}" alt="" style="flex:none;width:${px}px;height:${px}px;border-radius:${Math.round(px * .23)}px">`;
