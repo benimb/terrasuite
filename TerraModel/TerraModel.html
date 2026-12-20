@@ -1493,7 +1493,7 @@ function levelNum(t) { t = String(t || '').toLowerCase().replace(/\s/g, ''); if 
 
 </script>
 <script>
-const APP_VERSION = '0.51.5';
+const APP_VERSION = '0.51.6';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const NF2 = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 /* unités : la maquette est en mètres ; les longueurs s'affichent et se saisissent dans l'unité choisie (m, cm, mm) ; surfaces en m², volumes en m³ */
@@ -2107,6 +2107,48 @@ TOOLS.erase = {
 /* traits créés depuis n0 (arêtes d'une face effacée restées sans face) : retirés */
 function dropNewLines(m, n0) { for (const k in m.l) if (+k >= n0) delete m.l[k]; }
 /* ---- ligne ---- */
+/* 0.51.6 : contour fermé par des traits tracés séparément, ou par des traits et des arêtes existantes : la face est créée, comme dans SketchUp.
+   À partir du nouveau segment p-q, le plus petit contour plan de chaque côté du segment ; rien si une face couvre déjà ce côté. */
+function facesFromLoops(M, p, q) {
+  const E = modelEdges(M), adj = new Map(), dq = vsub(q, p), Lq = vlen(dq); if (Lq < 1e-9) return 0;
+  const on = x => { const t = vdot(vsub(x, p), dq) / (Lq * Lq); return t > -1e-6 && t < 1 + 1e-6 && vdist(x, vadd(p, vmul(dq, t))) < TOL; };
+  for (const [a, b] of E) { if (!adj.has(a)) adj.set(a, []); if (!adj.has(b)) adj.set(b, []); adj.get(a).push(b); adj.get(b).push(a); }
+  const seg = E.find(([a, b]) => M.v[a] && M.v[b] && on(M.v[a]) && on(M.v[b])); if (!seg) return 0;
+  const [c, d] = seg, pc = M.v[c], dir = vnorm(vsub(M.v[d], pc)), cyc = []; let steps = 0;
+  const dfs = (path, used, n) => {
+    if (++steps > 20000 || path.length > 12) return; const cur = path[path.length - 1];
+    for (const w of adj.get(cur) || []) {
+      if (w === c) { if (n && path.length >= 3) cyc.push({ ids: path.slice(), n }); continue; }
+      if (used.has(w)) continue; const pw = M.v[w]; let n2 = n;
+      if (n) { if (Math.abs(vdot(n, vsub(pw, pc))) > TOL * 10) continue; }
+      else { const x = vcross(dir, vsub(pw, pc)); if (vlen(x) > 1e-6 * Math.max(1, vdist(pw, pc))) n2 = vnorm(x); }
+      used.add(w); path.push(w); dfs(path, used, n2); path.pop(); used.delete(w);
+    }
+  };
+  dfs([c, d], new Set([c, d]), null); if (!cyc.length) return 0;
+  const faceKeys = new Set(Object.values(M.f).map(f => f.o.slice().sort((x, y) => x - y).join(',')));
+  const mid = vmul(vadd(pc, M.v[d]), .5), len = vdist(pc, M.v[d]), best = new Map(), cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  for (const C of cyc) {
+    if (faceKeys.has(C.ids.slice().sort((x, y) => x - y).join(','))) continue;
+    const b = basis(C.n), fr = { o: pc, n: C.n, u: b.u, v: b.v }, P2 = C.ids.map(id => to2(fr, M.v[id])), N = P2.length;
+    let simple = true;
+    for (let i = 0; i < N && simple; i++) for (let j = i + 2; j < N; j++) { if (i === 0 && j === N - 1) continue; const a1 = P2[i], a2 = P2[i + 1], b1 = P2[j], b2 = P2[(j + 1) % N]; if (cr(a1, a2, b1) * cr(a1, a2, b2) < -1e-12 && cr(b1, b2, a1) * cr(b1, b2, a2) < -1e-12) { simple = false; break; } }
+    const area = vlen(newell(M, C.ids)) / 2; if (!simple || area < 1e-6) continue;
+    const w = vnorm(vcross(C.n, dir));
+    for (const sg of [1, -1]) {
+      const pr = vadd(mid, vmul(w, sg * Math.min(1e-3, len * 1e-3))); if (!pip(to2(fr, pr), P2)) continue;
+      const side = vdot(w, [0.31, 0.53, 0.79]) * sg > 0 ? '+' : '-', key = side + C.n.map(x => Math.round(Math.abs(x) * 1e3)).join(','), cur = best.get(key);
+      if (!cur || area < cur.area) best.set(key, { area, C, pr });
+    }
+  }
+  const cand = [...best.values()].map(({ C, pr }) => ({ C, pr, pts: C.ids.map(id => M.v[id].slice()) })); let made = 0;
+  for (const { C, pr, pts } of cand) {
+    if (Object.keys(M.f).some(k => { const f = M.f[k]; return f.o.every(id => M.v[id] && Math.abs(vdot(C.n, vsub(M.v[id], pc))) < TOL * 10) && classifyPoint(M, f, pr) !== 'out'; })) continue;
+    const ref = Math.abs(C.n[2]) > 0.999 ? [0, 0, 1] : (typeof camPos === 'function' ? vsub(camPos(), pts[0]) : C.n), nn = vdot(C.n, ref) < 0 ? vmul(C.n, -1) : C.n;
+    if (addShape(M, pts, nn, null) != null) made++;
+  }
+  return made;
+}
 TOOLS.line = {
   s: null,
   hint() { return this.s ? 'Clic : point suivant · tapez une longueur puis Entrée · revenir au point de départ ferme la forme · Échap, Entrée ou double-clic : terminer' : 'Clic : point de départ de la ligne. Un trait d\'un bord à l\'autre d\'une face la divise en deux ; deux traits qui se croisent se coupent l\'un l\'autre'; },
@@ -2139,8 +2181,9 @@ TOOLS.line = {
         addShape(m, pts, n, S.face0 && m.f[S.face0] ? S.face0 : null); ended = true; return;
       }
       fixT(m); intersectLines(m, [[a, b]]); // croisements : le nouveau trait et ceux qu'il croise sont coupés au point de croisement
-      if (splitFacesByLines(m)) { S.chain = [q]; S.first = q; } else S.chain.push(q);
+      const split = splitFacesByLines(m); if (split) { S.chain = [q]; S.first = q; } else S.chain.push(q);
       cleanup(m);
+      if (!split && facesFromLoops(m, p, q)) ended = true; /* contour fermé avec d'autres traits ou arêtes : face créée */
     });
     if (ended) { this.reset(); hint(this.hint()); return; }
     S.p0 = q; rubber(); guide(); ST.last = null;
@@ -2562,7 +2605,7 @@ TOOLS.arc = {
   },
   make(h) {
     const S = this.s; this.s = null; rubber(); marker(null); if (!S.B || Math.abs(h) < TOL) { hint(this.hint()); return; } const P = arcPts(S.A, S.B, h, S.n, ST.segs.arc);
-    doOp(m => { const ids = P.map(p => addV(m, p)), segs = []; for (let i = 0; i + 1 < ids.length; i++) { if (ids[i] === ids[i + 1]) continue; m.l[m.n++] = [ids[i], ids[i + 1]]; segs.push([ids[i], ids[i + 1]]); } fixT(m); intersectLines(m, segs); splitFacesByLines(m); cleanup(m); });
+    doOp(m => { const ids = P.map(p => addV(m, p)), segs = []; for (let i = 0; i + 1 < ids.length; i++) { if (ids[i] === ids[i + 1]) continue; m.l[m.n++] = [ids[i], ids[i + 1]]; segs.push([ids[i], ids[i + 1]]); } fixT(m); intersectLines(m, segs); const sp = splitFacesByLines(m); cleanup(m); if (!sp && P.length > 1) facesFromLoops(m, P[0], P[1]); });
     hint(this.hint());
   },
   vcb(t) { const v = parseLen(t); if (!isFinite(v) || !this.s) return false; const S = this.s;
@@ -2916,7 +2959,7 @@ const HELP = `<h3>Unités</h3><table>
 <h3>Tracer</h3><table>
 <tr><td>R</td><td>Rectangle : deux clics (ou glisser). Tapez 4;2,5 puis Entrée pour les cotes exactes.</td></tr>
 <tr><td>C · G</td><td>Cercle, polygone : centre puis rayon. Nombre de segments ou de côtés en bas à droite.</td></tr>
-<tr><td>L</td><td>Ligne : clics successifs, longueur tapée au clavier. Un trait d'un bord à l'autre d'une face la divise en deux ; deux traits qui se croisent se coupent l'un l'autre au croisement ; revenir au départ ferme une face.</td></tr>
+<tr><td>L</td><td>Ligne : clics successifs, longueur tapée au clavier. Un trait d'un bord à l'autre d'une face la divise en deux ; deux traits qui se croisent se coupent l'un l'autre au croisement ; tout contour plan fermé, d'un seul tracé ou de traits tracés séparément (avec ou sans arêtes existantes), forme une face.</td></tr>
 <tr><td>Inférences</td><td>Extrémité (vert), milieu (bleu clair), sur l'arête (rouge), sur la face (bleu), axes rouge, vert, bleu.</td></tr></table>
 <h3>Mesurer, construire</h3><table>
 <tr><td>T</td><td>Mètre : depuis une arête, ligne de construction parallèle (décalage tapé au clavier) ; depuis un point, mesure et point de construction (Ctrl : sans guide) ; double-clic sur une arête : guide dans son prolongement. Les intersections de guides s'accrochent. Gomme sur un guide pour l'effacer.</td></tr>
@@ -3716,7 +3759,7 @@ TOOLS.arc3 = {
     const s = snap(sx, sy, { from: S.B || S.A, plane: S.pl }); if (!s) return;
     if (!S.B) { if (vdist(s.p, S.A) < TOL) return; S.B = s.p; hint(this.hint()); return; }
     const P = arc3Pts(S.A, S.B, s.p, ST.segs.arc); if (!P) { setStatus('Les trois points sont alignés : pas d\'arc'); return; } this.s = null; rubber(); marker(null);
-    doOp(m => { const ids = P.map(p => addV(m, p)), segs = []; for (let i = 0; i + 1 < ids.length; i++) { if (ids[i] === ids[i + 1]) continue; m.l[m.n++] = [ids[i], ids[i + 1]]; segs.push([ids[i], ids[i + 1]]); } fixT(m); intersectLines(m, segs); splitFacesByLines(m); cleanup(m); });
+    doOp(m => { const ids = P.map(p => addV(m, p)), segs = []; for (let i = 0; i + 1 < ids.length; i++) { if (ids[i] === ids[i + 1]) continue; m.l[m.n++] = [ids[i], ids[i + 1]]; segs.push([ids[i], ids[i + 1]]); } fixT(m); intersectLines(m, segs); const sp = splitFacesByLines(m); cleanup(m); if (!sp && P.length > 1) facesFromLoops(m, P[0], P[1]); });
     hint(this.hint());
   }
 };
