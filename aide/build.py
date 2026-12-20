@@ -26,11 +26,11 @@ page = f'''<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{html.escape(titre)}</title>
-<meta name="theme-color" content="#b5532f">
+<meta name="theme-color" content="#176bcb">
 <link rel="icon" href="../suite/logo-petit.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../fonts/terrasuite.css">
 <style>
-:root{{--a:#b5532f;--t:#1f1d1a;--m:#6b665e;--l:#e7e2da;--bg:#faf8f5}}
+:root{{--a:#176bcb;--t:#1f1d1a;--m:#6b665e;--l:#e7e2da;--bg:#faf8f5}}
 *{{box-sizing:border-box}}
 body{{margin:0;font:15px/1.6 Inter,system-ui,sans-serif;color:var(--t);background:var(--bg)}}
 header{{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;padding:10px 18px;background:#fff;border-bottom:1px solid var(--l)}}

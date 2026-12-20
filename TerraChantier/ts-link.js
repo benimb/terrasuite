@@ -113,8 +113,8 @@ const TSLink = (() => {
     const s = document.createElement('style'); s.textContent = '.ts-embed .brand,.ts-embed .top h1 .ver,.ts-embed .top h1 small,.ts-embed #homeLink,.ts-embed #back,.ts-embed .suite-btn,'
       + '.ts-embed [data-tab=home],.ts-embed [data-tab=accueil],.ts-embed #bHome{display:none!important}'
       /* charte commune de TerraSuite : une couleur d'action, la police de la suite, des boutons de taille confortable */
-      + 'html.ts-embed{--accent:#b5532f;--accent-ink:#fff;--accent-soft:#f6e9e3;--f-ui:Inter,system-ui,sans-serif}'
-      + '@media (prefers-color-scheme:dark){html.ts-embed:not([data-theme=light]){--accent:#d97a55;--accent-ink:#1a0f0a;--accent-soft:#3a251c}}'
+      + 'html.ts-embed{--accent:#176bcb;--accent-ink:#fff;--accent-soft:#e7f0fb;--f-ui:Inter,system-ui,sans-serif}'
+      + '@media (prefers-color-scheme:dark){html.ts-embed:not([data-theme=light]){--accent:#4a9df0;--accent-ink:#06182c;--accent-soft:#15263a}}'
       + 'html.ts-embed body{font-family:Inter,system-ui,sans-serif}'
       + '.ts-embed .btn:not(.sm):not(.ico){min-height:36px;padding:6px 14px;border-radius:8px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px}'
       + '.ts-embed .top select,.ts-embed .toolbar select,.ts-embed .toolbar input{min-height:36px;border-radius:8px}'
