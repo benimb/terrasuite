@@ -30,11 +30,11 @@ def md(t):
 
 # applications : titre, couleur, section du guide, captures (fichier, légende) ; la première capture est la grande
 APPS = [
-    ('Premiers pas', 'Compte, agence, accueil', '#b5532f', ('## ', r'2\. Premiers pas', 2), [
+    ('Premiers pas', 'Compte, agence, accueil', '#176bcb', ('## ', r'2\. Premiers pas', 2), [
         ('suite-accueil', "Accueil sans projet : explorer le projet exemple, étudier une parcelle ou créer un projet ; la prise en main en cinq étapes."),
         ('suite-agence', "Profil de l'agence : coordonnées, logo, architectes, repris en tête des CR et des PV."),
         ('suite-applications', 'Utiliser une application sans projet : maquette, parcelle, planning, estimation, visites.')]),
-    ('TerraSuite', 'Le projet au centre', '#b5532f', ('## ', r'3\. Le projet', 2), [
+    ('TerraSuite', 'Le projet au centre', '#176bcb', ('## ', r'3\. Le projet', 2), [
         ('suite-projet', "Vue d'ensemble d'un projet : une carte par phase (badge : avancement de la mission ; ligne en gras : ce qui est saisi)."),
         ('suite-permis', 'AVP › PC, DP, modificatifs : dates, délais et état de chaque autorisation.'),
         ('suite-os', 'Chantier › Ordres de service : numérotation, nature, lot, montant et délai.')]),
@@ -72,7 +72,7 @@ LOGO = (ICI.parent / 'suite' / 'logo.svg').read_text(encoding='utf-8')
 pages = []  # (html, classe)
 
 
-def page(contenu, cls='', titre='', couleur='#b5532f'):
+def page(contenu, cls='', titre='', couleur='#176bcb'):
     pages.append((contenu, cls, titre, couleur))
 
 
@@ -118,7 +118,7 @@ for i, (c, cls, t, col) in enumerate(pages, start=2):
     if t and 'droite' not in cls:
         som.append(f'<li style="--c:{col}"><a href="#p{i}">{html.escape(t)}</a><span>{i}</span></li>')
 som.append('</ol>')
-pages.insert(1, (''.join(som), 'psom', 'Sommaire', '#b5532f'))
+pages.insert(1, (''.join(som), 'psom', 'Sommaire', '#176bcb'))
 # contrôle : page de gauche de chaque application = page paire
 for i, (c, cls, t, col) in enumerate(pages, start=1):
     if 'gauche' in cls:
@@ -136,7 +136,7 @@ for k in range(1, len(out), 2):
 
 CSS = '''
 @page{size:A4;margin:0}
-:root{--a:#b5532f;--t:#1f1d1a;--m:#6b665e;--l:#e7e2da}
+:root{--a:#176bcb;--t:#1f1d1a;--m:#6b665e;--l:#e7e2da}
 *{box-sizing:border-box}
 body{margin:0;background:#dcd6cd;font:10pt/1.45 Inter,system-ui,sans-serif;color:var(--t)}
 .bar{position:sticky;top:0;z-index:3;display:flex;gap:10px;align-items:center;padding:8px 16px;background:#fff;border-bottom:1px solid var(--l);font:14px Inter,sans-serif}

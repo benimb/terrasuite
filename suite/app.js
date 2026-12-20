@@ -3,7 +3,7 @@
    plus le planning et la fiche, transversaux. Les modules existants (TerraGeo, TerraEstim, TerraPlanning, TerraChantier,
    TerraDocs, TerraContacts, TerraModel) s'ouvrent dans l'onglet, sur le projet ; leurs données sont synchronisées par ts-link.js et sync.js.
    Les bibliothèques communes à tous les projets (catalogue des produits, base de prix, articles de CCTP, contacts, veille AO) sont à part. */
-const TS_VERSION = '0.12.34';
+const TS_VERSION = '0.12.35';
 const TSApp = (() => {
   const SVG = {
     back: '<path d="M15 18l-6-6 6-6"/>', plus: '<path d="M12 5v14M5 12h14"/>', cam: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
@@ -13,8 +13,8 @@ const TSApp = (() => {
   };
   /* maison pleine : un projet existant ; la même en pointillé : un projet à créer */
   const HOUSE = dash => `<svg class="house" viewBox="0 0 64 64" aria-hidden="true">${dash
-    ? '<path d="M10 30 L32 11 L54 30 V54 H10 Z" fill="none" stroke="#b5532f" stroke-width="3" stroke-dasharray="6 5" stroke-linejoin="round"/><path d="M32 33 V47 M25 40 H39" stroke="#b5532f" stroke-width="3" stroke-linecap="round"/>'
-    : '<path d="M10 30 L32 11 L54 30 V54 H10 Z" fill="#b5532f" stroke="#b5532f" stroke-width="3" stroke-linejoin="round"/><rect x="27" y="38" width="10" height="16" rx="1.5" fill="#fff"/>'}</svg>`;
+    ? '<path d="M10 30 L32 11 L54 30 V54 H10 Z" fill="none" stroke="#176bcb" stroke-width="3" stroke-dasharray="6 5" stroke-linejoin="round"/><path d="M32 33 V47 M25 40 H39" stroke="#176bcb" stroke-width="3" stroke-linecap="round"/>'
+    : '<path d="M10 30 L32 11 L54 30 V54 H10 Z" fill="#176bcb" stroke="#176bcb" stroke-width="3" stroke-linejoin="round"/><rect x="27" y="38" width="10" height="16" rx="1.5" fill="#fff"/>'}</svg>`;
   const ico = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${SVG[n] || ''}</svg>`;
   const E = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const LS = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
@@ -22,7 +22,7 @@ const TSApp = (() => {
   /* ---------- onglets du projet : phases de la mission ---------- */
   const T_GEO = p => `TerraGeo/TerraGeo.html#projet=${p.id}`, T_EST = ph => p => `TerraEstim/TerraEstim.html#projet=${p.id}&phase=${ph}`, T_CH = t => p => `TerraChantier/index.html#/projet/${p.id}/${t}`, T_MOD = p => `TerraModel/TerraModel.html#projet=${p.id}`;
   const TABS = [
-    { id: 'apercu', nom: "Vue d'ensemble", c: '#b5532f', subs: [['apercu', "Vue d'ensemble", 'native']] },
+    { id: 'apercu', nom: "Vue d'ensemble", c: '#176bcb', subs: [['apercu', "Vue d'ensemble", 'native']] },
     { id: 'esq', nom: 'ESQ', c: '#8a5a12', subs: [['prog', 'Programme', 'native'], ['site', 'Site', 'frame', T_GEO], ['plu', 'Règles du PLU', 'native'], ['secu', 'Incendie, accessibilité', 'native'], ['m3d', 'Maquette 3D', 'frame', T_MOD], ['esq', 'Estimation', 'frame', T_EST('ESQ'), '[data-tab=est]']] },
     { id: 'avp', nom: 'AVP', c: '#a16207', subs: [['plans', 'Plans et notice', 'native'], ['estimA', 'Estimation', 'frame', T_EST('AVP'), '[data-tab=est]'], ['auto', 'PC, DP, modificatifs', 'native']] },
     { id: 'pro', nom: 'PRO / DCE', c: '#2f8f5b', subs: [['estim', 'Estimation', 'frame', T_EST('PRO'), '[data-tab=est]'], ['desc', 'Descriptif (CCTP)', 'frame', T_EST('PRO'), '[data-tab=cctp]'], ['produits', 'Produits', 'frame', p => `TerraDocs/TerraDocs.html#projet=${p.id}`], ['dce', 'Dossier DCE', 'native']] },
@@ -109,8 +109,8 @@ const TSApp = (() => {
   ];
   /* icône de l'application (suite/icons/apps), à la place de la pastille de couleur */
   const appIco = (b, px = 18) => `<img class="appico" src="suite/icons/apps/${b.ic}.svg" width="${px}" height="${px}" alt="" style="flex:none;width:${px}px;height:${px}px;border-radius:${Math.round(px * .23)}px">`;
-  const PIN_ICO = '<svg class="house" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 50 L24 42 L40 50 L56 42 L56 14 L40 22 L24 14 L8 22 Z" fill="none" stroke="#b5532f" stroke-width="3" stroke-linejoin="round"/><path d="M32 12c-6 0-10 4.5-10 10 0 7.5 10 18 10 18s10-10.5 10-18c0-5.5-4-10-10-10z" fill="#b5532f"/><circle cx="32" cy="22" r="3.6" fill="#fff"/></svg>';
-  const APPS_ICO = '<svg class="house" viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="10" width="19" height="19" rx="4" fill="#b5532f"/><rect x="35" y="10" width="19" height="19" rx="4" fill="none" stroke="#b5532f" stroke-width="3"/><rect x="10" y="35" width="19" height="19" rx="4" fill="none" stroke="#b5532f" stroke-width="3"/><rect x="35" y="35" width="19" height="19" rx="4" fill="#b5532f"/></svg>';
+  const PIN_ICO = '<svg class="house" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 50 L24 42 L40 50 L56 42 L56 14 L40 22 L24 14 L8 22 Z" fill="none" stroke="#176bcb" stroke-width="3" stroke-linejoin="round"/><path d="M32 12c-6 0-10 4.5-10 10 0 7.5 10 18 10 18s10-10.5 10-18c0-5.5-4-10-10-10z" fill="#176bcb"/><circle cx="32" cy="22" r="3.6" fill="#fff"/></svg>';
+  const APPS_ICO = '<svg class="house" viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="10" width="19" height="19" rx="4" fill="#176bcb"/><rect x="35" y="10" width="19" height="19" rx="4" fill="none" stroke="#176bcb" stroke-width="3"/><rect x="10" y="35" width="19" height="19" rx="4" fill="none" stroke="#176bcb" stroke-width="3"/><rect x="35" y="35" width="19" height="19" rx="4" fill="#176bcb"/></svg>';
 
   /* ---------- état ---------- */
   const st = { projets: [], q: '', route: [], frames: new Map(), installEvt: null, counts: {} };

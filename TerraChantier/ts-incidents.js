@@ -95,7 +95,7 @@
       <p style="margin:0 0 10px;color:#8a3a1c"><b>Le message est publié</b> dans la liste publique des problèmes de TerraSuite (GitHub) : n'y mettez ni nom, ni adresse, ni donnée de projet. <a href="${LEGAL}#confidentialite" target="_blank" rel="noopener" style="color:inherit">En savoir plus</a></p>
       <textarea name="t" rows="5" required style="width:100%;box-sizing:border-box;font:inherit;padding:8px;border:1px solid #bbb;border-radius:8px" placeholder="Ex. : dans TerraDocs, le lien « Fiche technique » du produit X ne mène nulle part"></textarea>
       ${last.length ? `<label style="display:flex;gap:6px;margin:8px 0;color:#555"><input type="checkbox" name="j" checked> Joindre les ${last.length} derniers problèmes relevés sur cet appareil</label>` : ''}
-      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px"><button value="non" type="button" data-x style="padding:7px 14px;border-radius:8px;border:1px solid #bbb;background:#fff;cursor:pointer">Annuler</button><button value="ok" style="padding:7px 14px;border-radius:8px;border:0;background:#b5532f;color:#fff;cursor:pointer">Envoyer</button></div></form>`;
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px"><button value="non" type="button" data-x style="padding:7px 14px;border-radius:8px;border:1px solid #bbb;background:#fff;cursor:pointer">Annuler</button><button value="ok" style="padding:7px 14px;border-radius:8px;border:0;background:#176bcb;color:#fff;cursor:pointer">Envoyer</button></div></form>`;
     document.body.appendChild(d); d.showModal(); d.querySelector('textarea').focus();
     d.querySelector('[data-x]').onclick = () => d.close();
     d.addEventListener('close', () => {
