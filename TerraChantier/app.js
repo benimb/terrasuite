@@ -1,5 +1,5 @@
 /* TerraChantier : comptes-rendus de chantier, OPR et photos localisées sur plan */
-const APP_VERSION = '0.16.2';
+const APP_VERSION = '0.17';
 /* outils communs ($, esc, dates, ICON, ROLES, sheet, toast…) : common.js ; carnet de contacts : carnet.js */
 const intervenants = () => ((S.ch && S.ch.entreprises) || []).map(e => (e.role ? e : Object.assign(e, { role: 'ENT' }))).slice().sort((a, b) => roleRank(a.role) - roleRank(b.role) || (a.nom || '').localeCompare(b.nom || ''));
 /* mode terrain (téléphone) : prise de vues, CR, réserves ; la préparation (chantiers, plans, intervenants, lots) se fait dans la version complète */
@@ -409,11 +409,11 @@ async function changeCrType(v, t) {
 async function addObsFromPhoto(p) { const v = await visiteDuJour(); const o = obsFromPhoto(v, p); v.observations.push(o); await save('visites', v); toast(`Question ${qNum(o)} ajoutée au ${crName(v)}`); }
 function tabVisites(m) {
   const flt = CR_TYPES[S._crFlt] ? S._crFlt : 'all', types = Object.keys(CR_TYPES).filter(k => S.visites.some(v => vType(v) === k)), list = S.visites.filter(v => flt === 'all' || vType(v) === flt);
-  m.innerHTML = `<div class="bar"><h2 class="grow" style="font-size:18px">Comptes-rendus</h2><button class="btn" id="bImpCR" title="Compte-rendu préparé par Claude à partir de vos notes ou d'une dictée (fichier .json)">Importer un CR</button><button class="btn pri" id="bNv">+ Nouveau compte-rendu</button></div>
+  m.innerHTML = `<div class="bar"><h2 class="grow" style="font-size:18px">Comptes-rendus</h2><button class="btn" id="bImpCR" title="Reprendre un compte-rendu existant : Word (.docx) ou PDF ; ou fichier .json préparé par Claude">Importer un CR (Word, PDF)</button><button class="btn pri" id="bNv">+ Nouveau compte-rendu</button></div>
     ${types.length > 1 || (types.length === 1 && types[0] !== 'C') ? `<div class="levels bar"><button class="chip${flt === 'all' ? ' on' : ''}" data-cf="all">Tous (${S.visites.length})</button>${types.map(k => `<button class="chip${flt === k ? ' on' : ''}" data-cf="${k}" title="${esc(CR_TYPES[k][0])}">${k} · ${esc(CR_TYPES[k][0])} (${S.visites.filter(v => vType(v) === k).length})</button>`).join('')}</div>` : ''}
     <div class="list">${list.map(v => { const o = v.observations || [], n = s => o.filter(x => qSect(v, x) === s).length; return `<a class="card ch" href="#/c/${S.ch.id}/v/${v.id}"><span class="ico">${crName(v)}</span><span class="grow"><b>${crName(v)} · ${fmtDL(v.date)}</b><div class="small muted">${esc(CR_TYPES[vType(v)][0])} · ${n('jour')} du jour, ${n('encours')} en cours, ${n('reglees')} réglée(s)${v.diffuseLe ? ' · diffusé le ' + fmtD(v.diffuseLe) : ''}</div></span></a>`; }).join('') || '<div class="empty"><b>Aucun compte-rendu</b>Créez le compte-rendu de la réunion (chantier, préparation, OPC, MOE, MOE-MOA, synthèse) : les questions en cours du CR précédent du même type sont reprises, les photos du jour vous sont proposées.</div>'}</div>`;
   $$('[data-cf]', m).forEach(b => b.onclick = () => { S._crFlt = b.dataset.cf; tabVisites(m); });
-  $('#bImpCR').onclick = () => { const i = document.createElement('input'); i.type = 'file'; i.accept = '.json,application/json'; i.onchange = async () => { try { const v = await importCR(JSON.parse(await i.files[0].text())); location.hash = `#/c/${S.ch.id}/v/${v.id}`; } catch (e) { toast('Import impossible : ' + (e.message || e)); } }; i.click(); };
+  $('#bImpCR').onclick = () => { const i = document.createElement('input'); i.type = 'file'; i.accept = '.docx,.pdf,.json,.doc'; i.onchange = async () => { const f = i.files[0]; if (!f) return; try { const v = /\.json$/i.test(f.name) ? await importCR(JSON.parse(await f.text())) : await importCRDoc(f); if (v) location.hash = `#/c/${S.ch.id}/v/${v.id}`; } catch (e) { toast('Import impossible : ' + (e.message || e)); } }; i.click(); };
   $('#bNv').onclick = async () => { const t = await pickCrType(); if (!t) return; const v = await newVisite(t); if ((v.observations || []).length) toast(`${v.observations.length} question(s) reprise(s) en questions en cours`); location.hash = `#/c/${S.ch.id}/v/${v.id}`; };
 }
 async function viewVisite(app, id) {

@@ -214,7 +214,7 @@ html.ts-embed .brand small{display:none}
       <div class="menu" id="mFile" hidden>
         <button id="bNew">Nouvelle maquette (vide)</button>
         <button id="bOpen">Ouvrir un fichier…<span class="k">.json</span></button>
-        <button id="bImp">Importer…<span class="k">SketchUp, DWG, DXF, OBJ, DAE, glTF, STL</span></button>
+        <button id="bImp">Importer…<span class="k">SketchUp, IFC (ArchiCAD, Revit), DWG, DXF, OBJ, DAE, glTF, STL, relevés</span></button>
         <button id="bBgM">Image de fond…<span class="k">plan scanné, vue aérienne</span></button>
         <button id="bPhoto">Adapter une photo…<span class="k">caler la maquette sur une photo</span></button>
         <button id="bSave">Enregistrer une copie<span class="k">Ctrl+S</span></button>
@@ -1512,7 +1512,7 @@ function levelNum(t) { t = String(t || '').toLowerCase().replace(/\s/g, ''); if 
 
 </script>
 <script>
-const APP_VERSION = '0.52';
+const APP_VERSION = '0.52.1';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const NF2 = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 /* unités : la maquette est en mètres ; les longueurs s'affichent et se saisissent dans l'unité choisie (m, cm, mm) ; surfaces en m², volumes en m³ */
@@ -2829,15 +2829,16 @@ const IMP = { data: null };
 function impFile(file) {
   const ext = (file.name.split('.').pop() || '').toLowerCase();
   if (ext === 'dwg') { impDWG(file); return; }
+  if (/^(pln|pla|rvt)$/.test(ext)) { impMsg('Format propre à ' + (ext === 'rvt' ? 'Revit' : 'ArchiCAD'), `Un fichier .${ext} ne se lit que dans son logiciel. ${impIfcAide(ext === 'rvt')}`); return; }
   if (ext === 'skp') { return skpOpen(file).catch(e => { console.warn(e); setStatus('Fichier SketchUp non lu : ' + (e.message || e), 'err'); }); }
   const rd = new FileReader();
   rd.onload = async () => { try {
     if (ext === 'dxf') IMP.data = { kind: 'dxf', name: file.name, ...parseDXF(rd.result) };
     else if (ext === 'obj') IMP.data = { kind: 'mesh', name: file.name, unit: 'm', ...parseOBJ(rd.result) };
     else if (ext === 'dae' || ext === 'gltf' || ext === 'glb') IMP.data = { kind: 'mesh', name: file.name, unit: 'auto', ...(await parse3D(ext, rd.result)) };
-    else throw new Error('format non reconnu (DWG, DXF, OBJ, DAE, glTF, GLB)');
+    else throw new Error('format non reconnu (SketchUp, IFC, DWG, DXF, OBJ, DAE, glTF, GLB, STL)');
     impDialog();
-  } catch (e) { setStatus('Import impossible : ' + e.message, 'err'); } };
+  } catch (e) { if (e.solides) impSolides(e, 'DXF'); else setStatus('Import impossible : ' + e.message, 'err'); } };
   if (ext === 'glb') rd.readAsArrayBuffer(file); else rd.readAsText(file);
 }
 /* DWG : converti en DXF dans le navigateur par LibreDWG (WebAssembly, ~8 Mo chargés au premier import DWG puis gardés en cache), puis lu comme un DXF */
@@ -2855,6 +2856,8 @@ function dwgToDXF(mod, buf) {
     const b = FS.readFile(fo); try { return new TextDecoder('utf-8', { fatal: true }).decode(b); } catch (e) { return new TextDecoder('windows-1252').decode(b); }
   } finally { rm(fi); rm(fo); }
 }
+const impIfcAide = rvt => rvt ? 'Dans Revit : Fichier &gt; Exporter &gt; IFC, puis importez le fichier <b>.ifc</b> ici.' : 'Dans ArchiCAD, affichez la fenêtre 3D, puis Fichier &gt; Enregistrer sous &gt; <b>IFC</b> (.ifc), et importez ce fichier ici : murs, dalles, toitures et niveaux sont conservés.';
+const impSolides = (e, t) => impMsg('Maquette 3D en volumes pleins', `Ce ${t} contient ${e.solides.toLocaleString('fr-FR')} volume(s) au format interne d'AutoCAD (ACIS), illisibles ici, et aucun autre tracé. ${impIfcAide()}`);
 function impDWG(file) {
   const rd = new FileReader();
   rd.onload = async () => {
@@ -2864,7 +2867,9 @@ function impDWG(file) {
       IMP.data = { kind: 'dxf', name: file.name, ...parseDXF(txt) }; setStatus(''); impDialog();
     } catch (e) {
       console.warn(e); setStatus('');
-      impMsg('DWG non lu', `Ce DWG n'a pas pu être lu dans le navigateur (${escH(e.message || String(e))}). Enregistrez-le en <b>DXF</b> (AutoCAD ou ArchiCAD : Enregistrer sous &gt; DXF, ou le convertisseur gratuit ODA File Converter), puis importez le DXF.`);
+      if (!(e instanceof Error) || /abort|memory|unreachable|out of bounds/i.test(e.message)) dwgMod = null; // lecteur à recharger après un arrêt brutal
+      if (e.solides) { impSolides(e, 'DWG'); return; }
+      impMsg('DWG non lu', `Ce DWG n'a pas pu être lu dans le navigateur (${escH(e.message || String(e))}). Enregistrez-le en <b>DXF</b> (AutoCAD ou ArchiCAD : Enregistrer sous &gt; DXF, ou le convertisseur gratuit ODA File Converter), puis importez le DXF. Pour une maquette 3D, préférez l'IFC : ${impIfcAide()}`);
     }
   };
   rd.readAsArrayBuffer(file);
@@ -2895,9 +2900,13 @@ function parseDXF(text) {
   /* arc de polyligne (renflement b entre a et c) */
   const bulge = (a, c, b, z) => { const th = 4 * Math.atan(b), ch = Math.hypot(c.x - a.x, c.y - a.y); if (ch < 1e-12) return []; const r = ch / (2 * Math.sin(Math.abs(th) / 2)), mx = (a.x + c.x) / 2, my = (a.y + c.y) / 2, ux = -(c.y - a.y) / ch, uy = (c.x - a.x) / ch, d = r * Math.cos(Math.abs(th) / 2) * Math.sign(b) * (Math.abs(th) > Math.PI ? -1 : 1), cx = mx + ux * d, cy = my + uy * d;
     const a0 = Math.atan2(a.y - cy, a.x - cx), a1 = Math.atan2(c.y - cy, c.x - cx); return (b > 0 ? arcPts(cx, cy, z, r, a0, a1) : arcPts(cx, cy, z, r, a1, a0).reverse()).slice(1, -1); };
+  let solides = 0; const ocs = N => { const l = Math.hypot(...N) || 1, n = N.map(v => v / l), c = Math.abs(n[0]) < 1 / 64 && Math.abs(n[1]) < 1 / 64 ? [n[2], 0, -n[0]] : [-n[1], n[0], 0], q = Math.hypot(...c) || 1, x = c.map(v => v / q), y = [n[1] * x[2] - n[2] * x[1], n[2] * x[0] - n[0] * x[2], n[0] * x[1] - n[1] * x[0]]; return p => [0, 1, 2].map(k => x[k] * p[0] + y[k] * p[1] + n[k] * p[2]); };
   const walk = (list, tf, lay0, depth) => {
     for (const e of list) {
-      let lay = gs(e, 8) || '0'; if (lay === '0' && lay0) lay = lay0; const mir = g1(e, 230, 1) < 0, X = p => tf(mir ? [-p[0], p[1], p[2]] : p);
+      let lay = gs(e, 8) || '0'; if (lay === '0' && lay0) lay = lay0;
+      if (/^(3DSOLID|BODY|SURFACE|EXTRUDEDSURFACE|LOFTEDSURFACE|REVOLVEDSURFACE|SWEPTSURFACE|PLANESURFACE|NURBSURFACE)$/.test(e.type)) { solides++; continue; }
+      /* repère de l'objet (axe arbitraire d'AutoCAD) pour les entités planes ; les autres sont déjà en coordonnées du dessin */
+      const N = [g1(e, 210, 0), g1(e, 220, 0), g1(e, 230, 1)], plane = /^(ARC|CIRCLE|LWPOLYLINE|SOLID|TRACE|INSERT)$/.test(e.type) || (e.type === 'POLYLINE' && !(g1(e, 70, 0) & 88)), oc = plane && (Math.abs(N[0]) > 1e-9 || Math.abs(N[1]) > 1e-9 || N[2] < 0) ? ocs(N) : null, X = p => tf(oc ? oc(p) : p);
       const line = (pts, closed) => { for (let k = 0; k + 1 < pts.length; k++) segs.push([X(pts[k]), X(pts[k + 1]), lay]); if (closed && pts.length > 2) segs.push([X(pts[pts.length - 1]), X(pts[0]), lay]); cnt(lay); };
       switch (e.type) {
         case 'LINE': line([[g1(e, 10, 0), g1(e, 20, 0), g1(e, 30, 0)], [g1(e, 11, 0), g1(e, 21, 0), g1(e, 31, 0)]]); break;
@@ -2909,18 +2918,19 @@ function parseDXF(text) {
           else line(e.verts.map(v => [g1(v, 10, 0), g1(v, 20, 0), g1(v, 30, 0)]), (fl & 1) === 1); break; }
         case 'CIRCLE': line(arcPts(g1(e, 10, 0), g1(e, 20, 0), g1(e, 30, 0), g1(e, 40, 0), 0, 2 * Math.PI).slice(0, -1), true); break;
         case 'ARC': line(arcPts(g1(e, 10, 0), g1(e, 20, 0), g1(e, 30, 0), g1(e, 40, 0), g1(e, 50, 0) * Math.PI / 180, g1(e, 51, 0) * Math.PI / 180)); break;
-        case 'ELLIPSE': { const cx = g1(e, 10, 0), cy = g1(e, 20, 0), cz = g1(e, 30, 0), mx = g1(e, 11, 1), my = g1(e, 21, 0), ra = g1(e, 40, 1), p0 = g1(e, 41, 0), p1 = g1(e, 42, 2 * Math.PI), pts = []; let dp = p1 - p0; while (dp <= 1e-9) dp += 2 * Math.PI; const n = Math.ceil(dp / (Math.PI / 18));
-          for (let k = 0; k <= n; k++) { const t = p0 + dp * k / n, co = Math.cos(t), si = Math.sin(t); pts.push([cx + mx * co - my * ra * si, cy + my * co + mx * ra * si, cz]); } line(pts); break; }
+        case 'ELLIPSE': { const cx = g1(e, 10, 0), cy = g1(e, 20, 0), cz = g1(e, 30, 0), mx = g1(e, 11, 1), my = g1(e, 21, 0), ra = g1(e, 40, 1), p0 = g1(e, 41, 0), p1 = g1(e, 42, 2 * Math.PI), mz = g1(e, 31, 0), nl = Math.hypot(...N) || 1, vx = (N[1] * mz - N[2] * my) / nl * ra, vy = (N[2] * mx - N[0] * mz) / nl * ra, vz = (N[0] * my - N[1] * mx) / nl * ra, pts = []; let dp = p1 - p0; while (dp <= 1e-9) dp += 2 * Math.PI; const n = Math.ceil(dp / (Math.PI / 18));
+          for (let k = 0; k <= n; k++) { const t = p0 + dp * k / n, co = Math.cos(t), si = Math.sin(t); pts.push([cx + mx * co + vx * si, cy + my * co + vy * si, cz + mz * co + vz * si]); } line(pts); break; }
         case 'SPLINE': { const fit = e.c.some(x => x[0] === 11), kx = fit ? 11 : 10, pts = []; for (let k = 0; k < e.c.length; k++) if (e.c[k][0] === kx) { const y = e.c[k + 1] && e.c[k + 1][0] === kx + 10 ? +e.c[k + 1][1] : 0, z = e.c[k + 2] && e.c[k + 2][0] === kx + 20 ? +e.c[k + 2][1] : 0; pts.push([+e.c[k][1], y, z]); } line(pts, (g1(e, 70, 0) & 1) === 1); break; }
-        case '3DFACE': case 'SOLID': { let q = [0, 1, 2, 3].map(k => [g1(e, 10 + k, 0), g1(e, 20 + k, 0), g1(e, 30 + k, 0)]); if (e.type === 'SOLID') q = [q[0], q[1], q[3], q[2]]; if (vdist(q[2], q[3]) < 1e-9) q = q.slice(0, 3); faces.push([q.map(X), lay]); cnt(lay); break; }
+        case '3DFACE': case 'SOLID': case 'TRACE': { let q = [0, 1, 2, 3].map(k => [g1(e, 10 + k, 0), g1(e, 20 + k, 0), g1(e, 30 + k, 0)]); if (e.type !== '3DFACE') q = [q[0], q[1], q[3], q[2]]; if (vdist(q[2], q[3]) < 1e-9) q = q.slice(0, 3); faces.push([q.map(X), lay]); cnt(lay); break; }
         case 'INSERT': { const B = blocks[gs(e, 2)]; if (!B || depth > 6) break; const ip = [g1(e, 10, 0), g1(e, 20, 0), g1(e, 30, 0)], sc = [g1(e, 41, 1), g1(e, 42, 1), g1(e, 43, 1)], ro = g1(e, 50, 0) * Math.PI / 180, co = Math.cos(ro), si = Math.sin(ro);
           walk(B.ents, p => { const q = [(p[0] - B.base[0]) * sc[0], (p[1] - B.base[1]) * sc[1], (p[2] - B.base[2]) * sc[2]]; return X([ip[0] + co * q[0] - si * q[1], ip[1] + si * q[0] + co * q[1], ip[2] + q[2]]); }, lay, depth + 1); break; }
       }
     }
   };
   walk(ents, p => p, null, 0);
-  if (!segs.length && !faces.length) throw new Error('aucun tracé lisible dans ce DXF (enregistrez-le en DXF ASCII)');
-  const U = { 1: 'in', 2: 'ft', 4: 'mm', 5: 'cm', 6: 'm' }; return { segs, faces, layers: [...layers.entries()].sort((a, b) => a[0].localeCompare(b[0])), unit: U[units] || 'mm', unitKnown: !!U[units] };
+  if (!segs.length && !faces.length) throw Object.assign(new Error(solides ? 'uniquement des volumes pleins ACIS' : 'aucun tracé lisible dans ce fichier (en DXF, enregistrez en ASCII)'), { solides });
+  let zb = Infinity, zh = -Infinity; for (const [q] of faces) for (const p of q) { zb = Math.min(zb, p[2]); zh = Math.max(zh, p[2]); }
+  const U = { 1: 'in', 2: 'ft', 4: 'mm', 5: 'cm', 6: 'm' }; return { segs, faces, layers: [...layers.entries()].sort((a, b) => a[0].localeCompare(b[0])), unit: U[units] || 'mm', unitKnown: !!U[units], solides, en3d: faces.length >= 12 && zh - zb > 1e-6 };
 }
 function parseOBJ(text) {
   const V = [], T = []; for (const ln of text.split(/\r?\n/)) { const p = ln.trim().split(/\s+/); if (p[0] === 'v') V.push([+p[1], +p[2], +p[3]]); else if (p[0] === 'f') { const ix = p.slice(1).map(x => { const k = parseInt(x, 10); return k < 0 ? V.length + k : k - 1; }); for (let k = 1; k + 1 < ix.length; k++) T.push([ix[0], ix[k], ix[k + 1]]); } }
@@ -2942,8 +2952,8 @@ const UF = { m: 1, cm: .01, mm: .001, in: .0254, ft: .3048 };
 function impDialog() {
   const D = IMP.data, el = $('#imp'), dxf = D.kind === 'dxf';
   el.innerHTML = `<h3>Importer « ${escH(D.name)} »</h3>
-    ${dxf ? `<p class="hint0">${D.segs.length} segment(s), ${D.faces.length} face(s) 3D. Calques à importer :</p><div class="impl">${D.layers.map(([l, n], i) => `<label><input type="checkbox" data-l="${i}" checked> ${escH(l)} <small>${n}</small></label>`).join('')}</div>
-      <div class="r"><label><input type="radio" name="impm" value="2d" checked> Tracé 2D à plat (pour dessiner dessus)</label><label><input type="radio" name="impm" value="3d"> Garder hauteurs et faces 3D</label></div>`
+    ${dxf ? `<p class="hint0">${D.segs.length} segment(s), ${D.faces.length} face(s) 3D${D.solides ? `, et ${D.solides} volume(s) plein(s) non repris (format interne d'AutoCAD ; pour les avoir, passez par l'IFC)` : ''}. Calques à importer :</p><div class="impl">${D.layers.map(([l, n], i) => `<label><input type="checkbox" data-l="${i}" checked> ${escH(l)} <small>${n}</small></label>`).join('')}</div>
+      <div class="r"><label><input type="radio" name="impm" value="2d"${D.en3d ? '' : ' checked'}> Tracé 2D à plat (pour dessiner dessus)</label><label><input type="radio" name="impm" value="3d"${D.en3d ? ' checked' : ''}> Garder hauteurs et faces 3D</label></div>`
       : `<p class="hint0">${D.T.length} triangle(s). Les triangles d'un même plan sont réunis en faces.</p>${D.unit === 'auto' ? '' : '<div class="r"><label>Axe vertical du fichier <select id="impY"><option value="y" selected>Y (export OBJ de SketchUp, Blender…)</option><option value="z">Z</option></select></label></div>'}`}
     <div class="r"><label>Unité du fichier <select id="impU">${D.unit === 'auto' ? '<option value="auto" selected>Indiquée dans le fichier</option>' : ''}${Object.keys(UF).map(u => `<option value="${u}"${u === D.unit ? ' selected' : ''}>${u === 'in' ? 'pouce' : u === 'ft' ? 'pied' : u}</option>`).join('')}</select></label>${dxf && !D.unitKnown ? '<span class="hint0">unité non indiquée dans le fichier : vérifiez</span>' : ''}</div>
     <div class="r"><label><input type="checkbox" id="impO" checked> Ramener près de l'origine (coin bas gauche en 0,0)</label></div>
@@ -7481,7 +7491,7 @@ function parseSTL(buf) { const P = [], T = [], dv = new DataView(buf), n = buf.b
 view.addEventListener('dragover', e => { if (e.dataTransfer && [...e.dataTransfer.types].includes('Files')) { e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; view.classList.add('drop'); } });
 view.addEventListener('dragleave', () => view.classList.remove('drop'));
 view.addEventListener('drop', e => { const f = e.dataTransfer && e.dataTransfer.files[0]; view.classList.remove('drop'); if (!f) return; e.preventDefault(); if ($('#home') && !$('#home').hidden) showHome(false); const x = (f.name.split('.').pop() || '').toLowerCase();
-  if (/^(skp|dwg|dxf|obj|dae|gltf|glb|stl)$/.test(x)) impFile(f); else if (x === 'json' || /^(png|jpe?g|webp)$/.test(x)) { const inp = $(x === 'json' ? '#fileIn' : '#bgIn'), dt = new DataTransfer(); dt.items.add(f); if (x !== 'json') bgImport.drop = true; inp.files = dt.files; inp.dispatchEvent(new Event('change')); } else setStatus('Format non reconnu : .' + x, 'err'); });
+  if (/^(skp|dwg|dxf|obj|dae|gltf|glb|stl|ifc|ifczip|las|ply|xyz|pts|pln|pla|rvt)$/.test(x)) impFile(f); else if (x === 'json' || /^(png|jpe?g|webp)$/.test(x)) { const inp = $(x === 'json' ? '#fileIn' : '#bgIn'), dt = new DataTransfer(); dt.items.add(f); if (x !== 'json') bgImport.drop = true; inp.files = dt.files; inp.dispatchEvent(new Event('change')); } else setStatus('Format non reconnu : .' + x, 'err'); });
 /* ---- Export SVG : vue parallèle, en traits, à l'échelle choisie ---- */
 function exportSVG(ech) {
   if (!isO()) { setStatus('SVG : passez d\'abord en vue parallèle (plan, élévation, axonométrie)', 'err'); return null; } if (!ech) { ech = parseFloat(String(prompt('Échelle du dessin : 1 / …', '100') || '').replace(',', '.')); } if (!(ech > 0)) return null;
@@ -7661,7 +7671,7 @@ async function exportSelSKP() { const gs = [...ST.sel.g]; if (!gs.length) return
 .ctxm.lft .smm{left:auto;right:calc(100% - 4px)}.ctxm .sm:hover>.smm,.ctxm .sm.open>.smm,.ctxm .sm:focus-within>.smm{visibility:visible}
 .ctxbar #ctxClose{color:var(--ink)}.ctxbar .crumb{background:rgba(255,255,255,.2);color:inherit;border-color:transparent}.ctxbar .csep{opacity:.7}.ctxbar label{display:flex;gap:4px;align-items:center;font-size:12px;white-space:nowrap}
 .srow .tw{border:0;background:transparent;color:inherit;width:18px;min-width:18px;padding:0;cursor:pointer;font-size:11px}
-.view.drop::after{content:"Déposez le fichier : SketchUp, DWG, DXF, OBJ, DAE, glTF, STL, image, maquette";position:absolute;inset:10px;border:2px dashed var(--accent);border-radius:12px;background:rgba(10,156,240,.12);display:flex;align-items:center;justify-content:center;font-weight:600;z-index:50;pointer-events:none}
+.view.drop::after{content:"Déposez le fichier : SketchUp, IFC, DWG, DXF, OBJ, DAE, glTF, STL, image, maquette";position:absolute;inset:10px;border:2px dashed var(--accent);border-radius:12px;background:rgba(10,156,240,.12);display:flex;align-items:center;justify-content:center;font-weight:600;z-index:50;pointer-events:none}
 .tb.lockd,.mt.lockd{box-shadow:inset 0 0 0 2px var(--accent)}
 @media(max-height:1000px){.tools.grid2 .tb{height:39px;gap:1px;padding:1px 0}.tools.grid2 .tb svg{width:17px;height:17px}.tools.grid2 .tb .lb{font-size:9.5px;line-height:1}.tools.grid2 .sep{margin:1px 2px}.tools.grid2{gap:1px;padding:4px 5px}}
 @media(max-height:850px){.tools.grid2{grid-template-columns:repeat(3,48px);width:auto}.tools.grid2 .tb{width:48px}}
@@ -7777,7 +7787,7 @@ const IFC_LIB = 'https://cdn.jsdelivr.net/npm/web-ifc@0.0.81/', IFCFR = { ifcwal
 var IFCAPI = null;
 async function ifcLib() { if (IFCAPI) return IFCAPI; if (!window.WebIFC) await loadScript(IFC_LIB + 'web-ifc-api-iife.js'); const a = new WebIFC.IfcAPI(); a.SetWasmPath(IFC_LIB, true); await a.Init(undefined, true); if (a.SetLogLevel) a.SetLogLevel(6); return IFCAPI = a; }
 async function ifcToModel(buf, name) {
-  const W = await ifcLib(), id = W.OpenModel(new Uint8Array(buf), { COORDINATE_TO_ORIGIN: true, CIRCLE_SEGMENTS: 16 }); if (id < 0) throw new Error('fichier IFC illisible');
+  const W = await ifcLib(), id = W.OpenModel(new Uint8Array(buf), { COORDINATE_TO_ORIGIN: true, CIRCLE_SEGMENTS: 16 }); if (id == null || id < 0) throw new Error('fichier IFC illisible');
   try { const val = x => x == null ? null : x.value !== undefined ? x.value : x, line = i => { try { return W.GetLine(id, i); } catch (e) { return null; } }, ids = t => { const v = W.GetLineIDsWithType(id, t), o = []; for (let i = 0; i < v.size(); i++) o.push(v.get(i)); return o; };
     let k = 1; for (const u of ids(WebIFC.IFCSIUNIT)) { const l = line(u); if (l && /LENGTHUNIT/.test(val(l.UnitType))) { k = { MILLI: .001, CENTI: .01, DECI: .1, KILO: 1000 }[String(val(l.Prefix) || '').replace(/\./g, '')] || 1; break; } }
     const E = []; let nt = 0; W.StreamAllMeshes(id, mesh => { const by = new Map(), gs = mesh.geometries; for (let i = 0; i < gs.size(); i++) { const g = gs.get(i), ge = W.GetGeometry(id, g.geometryExpressID), V = W.GetVertexArray(ge.GetVertexData(), ge.GetVertexDataSize()), I = W.GetIndexArray(ge.GetIndexData(), ge.GetIndexDataSize()), t = g.flatTransformation, c = g.color, key = skpHex({ r: c.x * 255, g: c.y * 255, b: c.z * 255 }) + '|' + Math.round((c.w || 1) * 100) / 100; if (!by.has(key)) by.set(key, { P: [], T: [] }); const o = by.get(key), b0 = o.P.length; for (let j = 0; j < V.length; j += 6) { const x = V[j], y = V[j + 1], z = V[j + 2], X = t[0] * x + t[4] * y + t[8] * z + t[12], Y = t[1] * x + t[5] * y + t[9] * z + t[13], Z2 = t[2] * x + t[6] * y + t[10] * z + t[14]; o.P.push([X, -Z2, Y]); } for (let j = 0; j + 2 < I.length; j += 3) { o.T.push([b0 + I[j], b0 + I[j + 1], b0 + I[j + 2]]); nt++; } if (ge.delete) ge.delete(); } if (by.size) E.push({ id: mesh.expressID, by }); });
@@ -7791,7 +7801,9 @@ async function ifcToModel(buf, name) {
     if (L.length) R.niv = L.map(s => ({ nom: s.nom, z: Math.round(s.z * 1000) / 1000 })); return { model: R, scenes: [], cam: null, units: UNIT, stat };
   } finally { W.CloseModel(id); }
 }
-async function ifcOpen(file) { setStatus('Lecture du fichier IFC… (premier import : chargement du lecteur)'); const r = await ifcToModel(await file.arrayBuffer(), file.name); setStatus(''); const vide = !hasDrawing(M) && !ST.ctx, el = $('#imp'); el.innerHTML = `<h3>Fichier IFC « ${escH(file.name)} »</h3><p class="hint0">${r.stat.groupes} élément(s), ${r.stat.faces.toLocaleString('fr-FR')} face(s), ${(r.model.niv || []).length} niveau(x) : ${(r.model.niv || []).map(n => escH(n.nom)).slice(0, 8).join(', ')}</p><div class="r"><label><input type="radio" name="skpm" value="open"${vide ? ' checked' : ''}> Ouvrir : remplace la maquette en cours (Ctrl+Z pour revenir)</label></div><div class="r"><label><input type="radio" name="skpm" value="ins"${vide ? '' : ' checked'}> Insérer dans la maquette en cours, dans un groupe</label></div><div class="r"><span class="hint0" style="flex:1">Géométrie, niveaux, types et couleurs ; les propriétés ne sont pas reprises.</span><button class="btn" id="impX">Annuler</button><button class="btn pri" id="impGo">Continuer</button></div>`; el.hidden = false; $('#impX').onclick = () => { el.hidden = true; cv.focus(); }; $('#impGo').onclick = () => { const mode = el.querySelector('[name=skpm]:checked').value; el.hidden = true; impApply(r, file.name, mode); cv.focus(); }; }
+/* .ifczip : premier fichier .ifc de l'archive */
+async function ifcUnzip(buf) { const v = new DataView(buf), td = new TextDecoder(); let e = buf.byteLength - 22; while (e >= 0 && v.getUint32(e, true) !== 0x06054b50) e--; if (e < 0) throw new Error('archive .ifczip illisible'); let o = v.getUint32(e + 16, true); for (let i = v.getUint16(e + 10, true); i > 0; i--) { const n = v.getUint16(o + 28, true), nom = td.decode(new Uint8Array(buf, o + 46, n)); if (/\.ifc$/i.test(nom)) { const m = v.getUint16(o + 10, true), sz = v.getUint32(o + 20, true), h = v.getUint32(o + 42, true), d = h + 30 + v.getUint16(h + 26, true) + v.getUint16(h + 28, true), b = new Blob([new Uint8Array(buf, d, sz)]); if (m === 0) return b.arrayBuffer(); return new Response(b.stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer(); } o += 46 + n + v.getUint16(o + 30, true) + v.getUint16(o + 32, true); } throw new Error('aucun fichier .ifc dans cette archive'); }
+async function ifcOpen(file) { setStatus('Lecture du fichier IFC… (premier import : chargement du lecteur)'); const r = await ifcToModel(/\.ifczip$/i.test(file.name) ? await ifcUnzip(await file.arrayBuffer()) : await file.arrayBuffer(), file.name); setStatus(''); const vide = !hasDrawing(M) && !ST.ctx, el = $('#imp'); el.innerHTML = `<h3>Fichier IFC « ${escH(file.name)} »</h3><p class="hint0">${r.stat.groupes} élément(s), ${r.stat.faces.toLocaleString('fr-FR')} face(s), ${(r.model.niv || []).length} niveau(x) : ${(r.model.niv || []).map(n => escH(n.nom)).slice(0, 8).join(', ')}</p><div class="r"><label><input type="radio" name="skpm" value="open"${vide ? ' checked' : ''}> Ouvrir : remplace la maquette en cours (Ctrl+Z pour revenir)</label></div><div class="r"><label><input type="radio" name="skpm" value="ins"${vide ? '' : ' checked'}> Insérer dans la maquette en cours, dans un groupe</label></div><div class="r"><span class="hint0" style="flex:1">Géométrie, niveaux, types et couleurs ; les propriétés ne sont pas reprises.</span><button class="btn" id="impX">Annuler</button><button class="btn pri" id="impGo">Continuer</button></div>`; el.hidden = false; $('#impX').onclick = () => { el.hidden = true; cv.focus(); }; $('#impGo').onclick = () => { const mode = el.querySelector('[name=skpm]:checked').value; el.hidden = true; impApply(r, file.name, mode); cv.focus(); }; }
 
 /* ---- nuage de points (relevé) : LAS, PLY, XYZ, PTS ; fond de relevé auquel on s'accroche, gardé dans ce navigateur (IndexedDB), hors de la maquette ---- */
 var PC = { obj: null, d: null };
@@ -7808,7 +7820,7 @@ function pcToggle() { if (!PC.d) { setStatus('Aucun relevé : Fichier › Import
 function pcRemove() { if (!PC.d) return; if (!confirm('Retirer le relevé « ' + PC.d.nom + ' » de cette maquette ?')) return; PC.d = null; pcShow(); MODDB.del('pc:' + PR.rid).catch(() => {}); }
 { const s0 = snap0; snap0 = function (sx, sy, o) { const r = s0(sx, sy, o); if (!PC.obj || (r && !['ground', 'plane'].includes(r.type)) || (o && o.plane)) return r; const e = new THREE.Matrix4().multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse).elements, A = PC.d.P, W = view.clientWidth / 2, H = view.clientHeight / 2; let bi = -1, bz = Infinity; for (let i = 0; i < A.length; i += 3) { const x = A[i], y = A[i + 1], z = A[i + 2], w = e[3] * x + e[7] * y + e[11] * z + e[15]; if (w <= 0) continue; const px = ((e[0] * x + e[4] * y + e[8] * z + e[12]) / w + 1) * W - sx; if (px > 6 || px < -6) continue; const py = (1 - (e[1] * x + e[5] * y + e[9] * z + e[13]) / w) * H - sy; if (px * px + py * py > 36) continue; const zz = (e[2] * x + e[6] * y + e[10] * z + e[14]) / w; if (zz < bz) { bz = zz; bi = i; } } return bi < 0 ? r : { p: [A[bi], A[bi + 1], A[bi + 2]], type: 'end', lab: 'Point du relevé' }; };
   const or = openRid; openRid = async function (rid) { const r = await or.apply(this, arguments); PC.d = null; try { PC.d = await MODDB.get('pc:' + PR.rid) || null; } catch (e) {} pcShow(); return r; }; }
-{ const im = impFile; impFile = function (file) { const f = /\.ifc$/i.test(file.name) ? ifcOpen : /\.(las|ply|xyz|pts)$/i.test(file.name) ? pcOpen : null; return f ? f(file).catch(e => { console.warn(e); setStatus('Import impossible : ' + (e.message || e), 'err'); }) : im(file); }; $('#impIn').accept += ',.ifc,.las,.ply,.xyz,.pts'; }
+{ const im = impFile; impFile = function (file) { const f = /\.ifc(zip)?$/i.test(file.name) ? ifcOpen : /\.(las|ply|xyz|pts)$/i.test(file.name) ? pcOpen : null; return f ? f(file).catch(e => { console.warn(e); setStatus('Import impossible : ' + (e.message || e), 'err'); }) : im(file); }; $('#impIn').accept += ',.ifc,.ifczip,.las,.ply,.xyz,.pts,.pln,.pla,.rvt'; }
 
 /* ---- export USDZ : réalité augmentée sur iPhone et iPad ---- */
 async function exportUSDZ() {

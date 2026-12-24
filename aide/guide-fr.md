@@ -28,8 +28,8 @@ Cinq minutes suffisent pour créer son compte et son agence, puis essayer la sui
 **Créer son compte et son agence**
 
 1. Ouvrez [suite.terraform.archi](https://suite.terraform.archi/) sur ordinateur.
-2. Cliquez sur « Se connecter » en bas de l'accueil (ou « Compte et appareils »).
-3. Saisissez votre e-mail, choisissez un mot de passe, puis « Créer mon compte ».
+2. Cliquez sur « Se connecter », en haut de l'accueil.
+3. Saisissez votre e-mail, choisissez un mot de passe (« Afficher » permet de le relire), puis « Créer mon compte ».
 4. Cliquez sur le lien de confirmation reçu par e-mail, puis revenez vous connecter.
 5. Dans « Votre agence » : votre nom, le nom de l'agence, acceptez les conditions, puis « Créer l'agence ».
 
@@ -91,7 +91,7 @@ Un projet s'ouvre sur des onglets qui suivent les phases de la mission, plus deu
 
 - **Programme** : locaux et surfaces utiles par bâtiment et niveau, saisis ou importés ; comparés en direct à la maquette 3D.
 - **Site** : la parcelle choisie dans TerraGeo sert à l'enveloppe du PLU, au bandeau du projet et à l'indice de prix du lieu.
-- **Règles du PLU** : « Récupérer le règlement » lit le règlement de la zone ; les règles retenues (hauteur, emprise, reculs, pleine terre) définissent l'enveloppe constructible de la maquette.
+- **Règles du PLU** : « Récupérer le règlement » lit le règlement de la zone ; les règles retenues (hauteur, emprise, reculs, pleine terre) définissent l'enveloppe constructible de la maquette. La carte « Pièces du PLU » ouvre le règlement écrit, les plans de zonage, les OAP et le PADD publiés au Géoportail de l'urbanisme ; la recherche dans tout le règlement retrouve les définitions (par exemple la façon de mesurer la hauteur), page par page.
 - **Incendie, accessibilité** : classement du bâtiment (habitation, ERP, IGH, lieu de travail) et exigences correspondantes, contrôlées sur la maquette.
 - **PC, DP, modificatifs** : numéros, dates de dépôt et de délivrance, délais d'instruction et de recours, pièces demandées. Les modificatifs restent rangés avec leur permis.
 - **Dossier DCE** : assemblage du dossier de consultation (CCTP par pièce, DPGF vierges par lot, plans, planning).
@@ -164,7 +164,7 @@ Autres commandes utiles : Grouper (Ctrl+G), Copier (Ctrl+C), Coller (Ctrl+V), Co
 - Planche A3 de réunion : perspective, plan des reculs, chiffres du projet, ensoleillement au 21 décembre.
 - Plans de permis : plan de masse (PC2), coupe (PC3), façades (PC5), à l'échelle, avec cartouche.
 - Fichier › Mise en page et PDF : pages A4 à A0, fenêtres de vues à l'échelle.
-- Import : SketchUp (.skp de toutes versions jusqu'à 2026, avec groupes, composants, textures, balises et scènes ; 150 000 faces au plus), DWG, DXF (tracé 2D pour dessiner dessus, ou faces 3D), OBJ, COLLADA, glTF, STL, images. Le fichier peut être déposé sur la vue ; il est lu sur l'appareil, sans envoi.
+- Import : SketchUp (.skp de toutes versions jusqu'à 2026, avec groupes, composants, textures, balises et scènes ; 150 000 faces au plus), IFC (la voie à suivre pour une maquette d'ArchiCAD ou de Revit), DWG, DXF (tracé 2D pour dessiner dessus, ou faces 3D ; les volumes pleins ACIS ne sont pas lus), OBJ, COLLADA, glTF, STL, images. Le fichier peut être déposé sur la vue ; il est lu sur l'appareil, sans envoi.
 - Export : SketchUp (.skp au format 2017, lu par les versions suivantes), IFC (BIM), DXF 2D et 3D, SVG, OBJ, glTF (Blender), COLLADA, STL, KMZ, rapport des entités pour Excel.
 
 ### 4.2 TerraGeo : étude de parcelle
@@ -172,6 +172,7 @@ Autres commandes utiles : Grouper (Ctrl+G), Copier (Ctrl+C), Coller (Ctrl+V), Co
 Rassemble les informations géographiques et urbanistiques d'une parcelle dans une fiche.
 
 - **Parcelle** : cliquer sur la carte sélectionne la parcelle cadastrale ; Maj + clic ou « + Ajouter des parcelles » en sélectionne plusieurs. Hors de France ou sans cadastre : dessiner le contour du terrain.
+- **Zonage PLU** : limites et noms de toutes les zones visibles, à partir de l'échelle du quartier. La fiche donne le règlement écrit et les plans de zonage de la commune.
 - **Calques** : cartes du PLU (zonage, prescriptions, servitudes) du Géoportail de l'urbanisme, couches IGN, photo aérienne IGN ou Esri (monde entier), OpenStreetMap.
 - **Vue 3D du site** : bâtiments BD TOPO, relief IGN, toitures LiDAR HD, photo aérienne plaquée, arbres OpenStreetMap (bouton « Arbres » pour les masquer, aussi dans les exports) ; vue 3D photoréaliste Google (affichage seul).
 - **Repère de la parcelle** : dans la vue 3D, la parcelle étudiée est teintée en orange, entourée d'une clôture orange et signalée par une étiquette à son nom, toujours visible au-dessus des toits ; les bâtiments de la parcelle sont soulignés en orange. La vue s'ouvre cadrée sur la parcelle ; « ⌖ Parcelle » y revient. Le repère se masque dans Options. Une maquette TerraModel qui porte sa position (projet exemple) se place d'elle-même, avec le gabarit du PLU en violet translucide.
@@ -219,7 +220,7 @@ Photos prises sur place, localisées sur les plans, et comptes-rendus rédigés 
 
 1. **Préparer le chantier** : intervenants, lots et entreprises sont repris du projet. Importez les plans de niveaux en PDF (« + Plan PDF ») : un PDF de plusieurs pages donne un niveau par page ; nommez chaque niveau (Sous-sol, RDC, R+1…).
 2. **Visite** : prenez ou importez des photos. Touchez le plan pour placer le repère, puis le point visé pour la direction. Chaque photo porte une localisation, un texte et un destinataire.
-3. **Compte-rendu** : « + Nouveau compte-rendu », par type de réunion (chantier, préparation, OPC, synthèse, maîtrise d'ouvrage, interne). Les questions non réglées du CR précédent sont reprises en questions en cours.
+3. **Compte-rendu** : « + Nouveau compte-rendu », par type de réunion (chantier, préparation, OPC, synthèse, maîtrise d'ouvrage, interne). Les questions non réglées du CR précédent sont reprises en questions en cours. « Importer un CR (Word, PDF) » reprend un compte-rendu existant : numéro, date, présences et questions par lot sont relevés, à relire avant de créer le CR (un PDF scanné, sans texte, n'est pas lu).
 4. **Diffusion** : PDF complet, PDF par destinataire, ou Excel.
 5. **Réserves** (onglet OPR) : relevées par lot sur les plans, avec photo ; reprises dans le PV d'OPR et la levée des réserves.
 

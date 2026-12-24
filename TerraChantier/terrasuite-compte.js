@@ -228,7 +228,8 @@ const TSA = (() => {
     const f = (id, t, type = 'text', v = '', ac = '') => `<label class="f">${t}<input type="${type}" id="${id}" value="${E(v)}"${ac ? ` autocomplete="${ac}"` : ''}></label>`;
     let h = '';
     if (!S.serveur || opt.serveur) h += `<div class="card" style="display:flex;flex-direction:column;gap:8px"><b>Serveur central TerraSuite</b><div class="hint">Adresse et clé publique (anon) du projet Supabase TerraSuite, fournies par TERRAFORM.</div><div class="grid2">${f('tsU', 'Adresse', 'url', c.url)}${f('tsK', 'Clé publique', 'text', c.key)}</div><div class="row"><button class="btn" id="tsCfg">Enregistrer</button></div></div>`;
-    if (S.serveur && !p) h += `<div class="card" style="display:flex;flex-direction:column;gap:8px"><b>Se connecter</b><div class="grid2">${f('tsE', 'E-mail', 'email', LS.get('ts-email', ''), 'username')}${f('tsP', 'Mot de passe', 'password', '', 'current-password')}</div>
+    if (S.serveur && !p) h += `<div class="card" style="display:flex;flex-direction:column;gap:8px"><b>Se connecter</b><div class="grid2">${f('tsE', 'E-mail', 'email', LS.get('ts-email', ''), 'username')}<label class="f">Mot de passe<span style="display:flex;gap:6px;align-items:stretch"><input type="password" id="tsP" autocomplete="current-password" autocapitalize="off" spellcheck="false" style="flex:1 1 auto;min-width:0"><button type="button" class="btn" id="tsVoir" aria-pressed="false" aria-controls="tsP" style="flex:none">Afficher</button></span></label></div>
+      <div class="hint">Première visite : saisissez votre e-mail et le mot de passe de votre choix, puis « Créer mon compte ».</div>
       <div class="row" style="flex-wrap:wrap"><button class="btn pri" id="tsIn">Se connecter</button><button class="btn" id="tsUp">Créer mon compte</button></div></div>`;
     if (p && !p.agence) h += `<div class="card" style="display:flex;flex-direction:column;gap:8px"><b>Votre agence</b><div class="hint">Connecté : ${E(p.email)}. Rattachez votre compte à une agence : créez-la, ou rejoignez-la avec le code d'invitation donné par un de ses membres.</div>
       ${f('tsNom', 'Votre nom', 'text', p.nom || '')}
@@ -253,6 +254,8 @@ const TSA = (() => {
     const q = id => el.querySelector('#' + id), note = m => { const x = q('tsMsg'); if (x) x.textContent = m; }, re = () => panel(el, opt);
     const run = (b, fn) => b && (b.onclick = async () => { b.disabled = true; try { await fn(); } catch (e) { note(e.message || String(e)); } finally { b.disabled = false; } });
     run(q('tsCfg'), async () => { LS.set('ts-central', { url: q('tsU').value.trim().replace(/\/$/, ''), key: q('tsK').value.trim() }); sb = null; re(); });
+    const voir = q('tsVoir'); if (voir) voir.onclick = () => { const i = q('tsP'), on = i.type === 'password'; i.type = on ? 'text' : 'password'; voir.textContent = on ? 'Masquer' : 'Afficher'; voir.setAttribute('aria-pressed', String(on)); i.focus(); };
+    if (q('tsP')) q('tsP').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); q('tsIn').click(); } };
     run(q('tsIn'), async () => { LS.set('ts-email', q('tsE').value.trim()); await signIn(q('tsE').value.trim(), q('tsP').value); re(); });
     run(q('tsUp'), async () => { LS.set('ts-email', q('tsE').value.trim()); const r = await signUp(q('tsE').value.trim(), q('tsP').value); if (r && r.confirmer) note('Compte créé : confirmez votre adresse avec le lien reçu par e-mail, puis connectez-vous.'); else re(); });
     run(q('tsOut'), async () => { await signOut(); re(); });
