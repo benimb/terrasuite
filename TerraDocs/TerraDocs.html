@@ -292,7 +292,7 @@ dialog .act{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
 <div id="app">
   <header class="top">
     <a class="btn sm" id="back" href="../terrasuite.html" title="Page d'accueil TerraSuite">← TerraSuite</a>
-    <div class="brand">TerraDocs <span class="ver">v0.17</span><small>Produits et documentation par lot</small></div>
+    <div class="brand">TerraDocs <span class="ver">v0.17.1</span><small>Produits et documentation par lot</small></div>
     <nav class="tabs" role="tablist">
       <button role="tab" data-tab="accueil" aria-selected="false">Accueil</button>
       <button role="tab" data-tab="explorer" aria-selected="false">Explorer</button>
@@ -434,12 +434,12 @@ const SOUS_TYPE = {
   '10':['Portes intérieures','Placards, rangements','Habillages, agencements']
 };
 const LOTS_TYPE = [
-  ['00','Prescriptions communes, installations de chantier'],['01','Démolition, désamiantage, curage'],['02','Gros œuvre, maçonnerie'],
+  ['00','Prescriptions communes, installations de chantier'],['18','VRD'],['01','Démolition, désamiantage, curage'],['02','Gros œuvre, maçonnerie'],
   ['03','Charpente, ossature bois'],['04','Couverture, zinguerie'],['05','Étanchéité'],['06','Façades, ravalement, bardage, ITE'],
   ['07','Menuiseries extérieures, occultations'],['08','Serrurerie, métallerie'],['09','Plâtrerie, cloisons, doublages, faux plafonds'],
   ['10','Menuiseries intérieures, agencement'],['11','Revêtements de sols durs, faïence'],['12','Revêtements de sols souples'],
   ['13','Peinture, revêtements muraux'],['14','Plomberie, sanitaires'],['15','Chauffage, ventilation, climatisation'],
-  ['16','Électricité courants forts et faibles'],['17','Ascenseurs, appareils élévateurs'],['18','VRD'],['19','Espaces verts, paysage'],
+  ['16','Électricité courants forts et faibles'],['17','Ascenseurs, appareils élévateurs'],['19','Espaces verts, paysage'],
   ['20','Mobilier, équipements, signalétique'],['99','À classer']
 ];
 const TYPES = [
@@ -537,7 +537,9 @@ function nomenclature(){
 }
 const lotById = id => D.lots.find(l=>l.id===id);
 const lotByCode = c => D.lots.find(l=>l.code===c);
-const sortedLots = () => [...D.lots].sort((a,b)=>a.code.localeCompare(b.code,'fr',{numeric:true}));
+/* le VRD (code 18) vient en tête, après les prescriptions communes */
+const lotRang = l => l.code==='18' && /^(vrd|voiries?)\b/i.test(String(l.nom||'').trim()) ? '00z' : l.code;
+const sortedLots = () => [...D.lots].sort((a,b)=>lotRang(a).localeCompare(lotRang(b),'fr',{numeric:true}));
 
 let saveT = null, fileHandle = null;
 /* annulation (ts-undo.js) : état de la bibliothèque au dernier enregistrement ; données reçues ou rechargées : nouveau point de départ */

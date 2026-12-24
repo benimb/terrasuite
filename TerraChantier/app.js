@@ -1,5 +1,5 @@
 /* TerraChantier : comptes-rendus de chantier, OPR et photos localisées sur plan */
-const APP_VERSION = '0.17';
+const APP_VERSION = '0.17.1';
 /* outils communs ($, esc, dates, ICON, ROLES, sheet, toast…) : common.js ; carnet de contacts : carnet.js */
 const intervenants = () => ((S.ch && S.ch.entreprises) || []).map(e => (e.role ? e : Object.assign(e, { role: 'ENT' }))).slice().sort((a, b) => roleRank(a.role) - roleRank(b.role) || (a.nom || '').localeCompare(b.nom || ''));
 /* mode terrain (téléphone) : prise de vues, CR, réserves ; la préparation (chantiers, plans, intervenants, lots) se fait dans la version complète */
@@ -16,7 +16,7 @@ const lotsOf = () => (S.ch && S.ch.lots) || [];
 const lotById = id => lotsOf().find(l => l.id === id);
 const entById = id => ((S.ch && S.ch.entreprises) || []).find(e => e.id === id);
 const lotLabel = id => { const l = lotById(id); return l ? `${l.code} ${l.nom}` : 'Sans lot'; };
-const lotOptions = (sel, blank = 'Sans lot') => `<option value="">${blank}</option>` + lotsOf().slice().sort((a, b) => a.code.localeCompare(b.code)).map(l => `<option value="${l.id}"${l.id === sel ? ' selected' : ''}>${esc(l.code)} ${esc(l.nom)}${l.entrepriseId && entById(l.entrepriseId) ? ' · ' + esc(entById(l.entrepriseId).nom) : ''}</option>`).join('');
+const lotOptions = (sel, blank = 'Sans lot') => `<option value="">${blank}</option>` + lotsOf().slice().sort(lotCmp).map(l => `<option value="${l.id}"${l.id === sel ? ' selected' : ''}>${esc(l.code)} ${esc(l.nom)}${l.entrepriseId && entById(l.entrepriseId) ? ' · ' + esc(entById(l.entrepriseId).nom) : ''}</option>`).join('');
 const planById = id => S.plans.find(p => p.id === id);
 const photoById = id => S.photos.find(p => p.id === id);
 /* photo : texte, localisation (pièce ou repère, plus le niveau du plan), destinataire(s) parmi les intervenants, émetteur (par défaut l'architecte du chantier) */
@@ -337,7 +337,7 @@ const qDestDefault = lotId => lotEnt(lotId) ? [lotEnt(lotId)] : ['TOUS'];
 const qDest = o => (o.destinataires && o.destinataires.length) ? o.destinataires : qDestDefault(o.lotId);
 const qEm = o => entById(o.emetteurId) || emetteurOf();
 /* lot d'une question : celui de la première entreprise destinataire (sinon généralités) */
-const qLot = o => { for (const id of qDest(o)) { const e = entById(id); if (e && e.role === 'ENT') { const l = lotsOf().filter(x => x.entrepriseId === e.id).sort((a, b) => a.code.localeCompare(b.code))[0]; if (l) return l.id; } } return ''; };
+const qLot = o => { for (const id of qDest(o)) { const e = entById(id); if (e && e.role === 'ENT') { const l = lotsOf().filter(x => x.entrepriseId === e.id).sort(lotCmp)[0]; if (l) return l.id; } } return ''; };
 const entShort = e => { if (!e) return ''; const l = e.role === 'ENT' ? lotsOf().filter(x => x.entrepriseId === e.id).map(x => x.code).join(', ') : ''; return e.nom + (l ? ' (lot ' + l + ')' : ''); };
 const qDestLabel = o => qDest(o).map(id => id === 'TOUS' ? 'Tous' : entShort(entById(id))).filter(Boolean).join(', ');
 const obsFromPhoto = (v, p) => Object.assign(newObs(v, p.lotId, phTxt(p), [p.id]), (p.destinataires || []).length ? { destinataires: [...p.destinataires], destAuto: false } : {}, p.emetteurId ? { emetteurId: p.emetteurId } : {});
@@ -420,7 +420,7 @@ async function viewVisite(app, id) {
   const v = S.visites.find(x => x.id === id); if (!v) { location.hash = `#/c/${S.ch.id}/visites`; return; } S._lastV = v.id;
   if (await injectPrev(v)) toast('Questions non réglées du compte-rendu précédent reprises en questions en cours');
   { let ch = false; for (const o of v.observations || []) { const ph = (o.photoIds || []).map(photoById).filter(Boolean); if (o.localisation && ph.length) { for (const p of ph) if (!p.localisation) { p.localisation = o.localisation; await save('photos', p); } o.localisation = ''; ch = true; } } if (ch) await save('visites', v); } // la localisation va aux photos
-  const ents = crEnts(v), lotKey = k => lotById(k) ? lotById(k).code : '~';
+  const ents = crEnts(v), lotKey = k => lotRang(lotById(k));
   const sect = s => { const qs = v.observations.filter(o => qSect(v, o) === s).sort((a, b) => lotKey(qLot(a)).localeCompare(lotKey(qLot(b))) || qT(a).localeCompare(qT(b)) || (a.cr - b.cr) || (a.seq - b.seq)); let h = '', last = null;
     for (const o of qs) { if (qLot(o) !== last) { last = qLot(o); const l = lotById(last); h += `<div class="lothead"><span class="code">${esc(l ? l.code : '—')}</span>${esc(l ? l.nom : 'Généralités')}${l && entById(l.entrepriseId) ? `<span class="muted small">· ${esc(entById(l.entrepriseId).nom)}</span>` : ''}</div>`; } h += obsHTML(o, v); }
     return [qs.length, h]; };
@@ -513,7 +513,7 @@ function bindPhCards(el) {
   el.querySelectorAll('[data-ploc]').forEach(i => i.onchange = async () => { const p = photoById(i.dataset.ploc); p.localisation = i.value.trim(); await save('photos', p); });
 }
 function pickLot(title = 'Lot concerné') {
-  return new Promise(res => { const sh = sheet(title, `<div class="list">${[{ id: '', code: '—', nom: 'Sans lot / généralités' }, ...lotsOf().slice().sort((a, b) => a.code.localeCompare(b.code))].map(l => `<button class="card ch" style="text-align:left;cursor:pointer" data-lot="${l.id}"><span class="ico" style="width:36px;height:36px;font-size:13px">${esc(l.code)}</span><span class="grow"><b>${esc(l.nom)}</b>${l.entrepriseId && entById(l.entrepriseId) ? `<div class="small muted">${esc(entById(l.entrepriseId).nom)}</div>` : ''}</span></button>`).join('')}</div>`);
+  return new Promise(res => { const sh = sheet(title, `<div class="list">${[{ id: '', code: '—', nom: 'Sans lot / généralités' }, ...lotsOf().slice().sort(lotCmp)].map(l => `<button class="card ch" style="text-align:left;cursor:pointer" data-lot="${l.id}"><span class="ico" style="width:36px;height:36px;font-size:13px">${esc(l.code)}</span><span class="grow"><b>${esc(l.nom)}</b>${l.entrepriseId && entById(l.entrepriseId) ? `<div class="small muted">${esc(entById(l.entrepriseId).nom)}</div>` : ''}</span></button>`).join('')}</div>`);
     let v = null; $$('[data-lot]', sh.el).forEach(b => b.onclick = () => { v = b.dataset.lot; sh.close(); }); sh.bg.addEventListener('closed', () => res(v)); });
 }
 
@@ -641,7 +641,7 @@ function tabFiche(m) {
     <div class="bar"><h3 class="grow" style="font-size:16px">Intervenants</h3>${field ? '' : `<select id="addRole" style="width:auto">${roleOptions('')}</select><button class="btn pri" id="bAddK">+ Depuis le carnet</button><button class="btn" id="bAddE">+ Saisie libre</button>`}</div>
     ${groups.map(([k, es]) => `<div class="lothead">${esc(catName(k))}</div><div class="list">${es.map(e => field ? ro(e) : e.contactId && Carnet.byId(e.contactId) ? linked(e) : free(e)).join('')}</div>`).join('') || `<div class="empty" style="padding:16px">${field ? 'Aucun intervenant.' : "Ajoutez le maître d'ouvrage, la maîtrise d'œuvre, le bureau de contrôle, le coordonnateur SPS, les entreprises… depuis le carnet de contacts."}</div>`}
     <div class="bar" style="margin-top:18px"><h3 class="grow" style="font-size:16px">Lots</h3>${field ? '' : (c.lots.length ? '' : '<button class="btn" id="bTpl">Liste habituelle</button>') + '<button class="btn" id="bAddL">+ Lot</button>'}</div>
-    <div class="card" style="padding:0 8px">${c.lots.length ? `<table class="t"><thead><tr><th style="width:70px">N°</th><th>Intitulé</th><th>Entreprise</th>${field ? '' : '<th></th>'}</tr></thead><tbody>${c.lots.slice().sort((a, b) => a.code.localeCompare(b.code)).map(l => field ? `<tr><td><b>${esc(l.code)}</b></td><td>${esc(l.nom)}</td><td>${esc((entById(l.entrepriseId) || {}).nom || '—')}</td></tr>` : `<tr data-l="${l.id}"><td><input type="text" data-f="code" value="${esc(l.code)}"></td><td><input type="text" data-f="nom" value="${esc(l.nom)}"></td><td><select data-f="entrepriseId"><option value="">—</option>${L.filter(e => e.role === 'ENT' || e.id === l.entrepriseId).map(e => `<option value="${e.id}"${l.entrepriseId === e.id ? ' selected' : ''}>${esc(e.nom)}</option>`).join('')}<option value="__k">Choisir dans le carnet…</option></select></td><td><button class="btn sm danger" data-rm aria-label="Retirer">×</button></td></tr>`).join('')}</tbody></table>` : '<div class="empty" style="padding:16px">Aucun lot.</div>'}</div>`;
+    <div class="card" style="padding:0 8px">${c.lots.length ? `<table class="t"><thead><tr><th style="width:70px">N°</th><th>Intitulé</th><th>Entreprise</th>${field ? '' : '<th></th>'}</tr></thead><tbody>${c.lots.slice().sort(lotCmp).map(l => field ? `<tr><td><b>${esc(l.code)}</b></td><td>${esc(l.nom)}</td><td>${esc((entById(l.entrepriseId) || {}).nom || '—')}</td></tr>` : `<tr data-l="${l.id}"><td><input type="text" data-f="code" value="${esc(l.code)}"></td><td><input type="text" data-f="nom" value="${esc(l.nom)}"></td><td><select data-f="entrepriseId"><option value="">—</option>${L.filter(e => e.role === 'ENT' || e.id === l.entrepriseId).map(e => `<option value="${e.id}"${l.entrepriseId === e.id ? ' selected' : ''}>${esc(e.nom)}</option>`).join('')}<option value="__k">Choisir dans le carnet…</option></select></td><td><button class="btn sm danger" data-rm aria-label="Retirer">×</button></td></tr>`).join('')}</tbody></table>` : '<div class="empty" style="padding:16px">Aucun lot.</div>'}</div>`;
   if (field) return;
   const persist = () => save('chantiers', c);
   $('#bEdC').onclick = () => editChantier(c);

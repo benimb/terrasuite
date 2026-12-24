@@ -21,7 +21,7 @@ const TSMod = (() => {
     const ch = chs[0] || null, ents = ch ? (ch.entreprises || []) : [];
     let lots = ch && (ch.lots || []).length ? ch.lots.map(l => { const e = ents.find(x => x.id === l.entrepriseId); return { id: l.id, code: l.code || '', nom: l.nom || '', ent: e ? e.nom : '' }; })
       : (p.lots || []).map(l => ({ id: l.id, code: l.num || '', nom: l.nom || '', ent: l.entreprise || (l.ent && l.ent.nom) || '' }));
-    lots = lots.sort((a, b) => String(a.code).localeCompare(String(b.code), 'fr', { numeric: true }));
+    lots = lots.sort(lotCmp);
     let res = []; for (const c of chs) { try { res.push(...(await DB.all('reserves', c.id)).filter(r => !r.deleted)); } catch (e) {} }
     res.sort((a, b) => (a.numero || 0) - (b.numero || 0));
     return { ch, chs, lots, ents, res };

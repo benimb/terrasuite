@@ -319,12 +319,12 @@ const BT01_SEED = INDEX_SEEDS.BT01;
 /* ---------- Nomenclature TerraSuite des lots (commune à toutes les applications) ---------- */
 const NOMEN_V = 'ts1';
 const NOMENCLATURE = [
-  ['00', 'Prescriptions communes, installations de chantier', 'BT01'], ['01', 'Démolition, désamiantage, curage', 'BT01'], ['02', 'Gros œuvre, maçonnerie', 'BT06'],
+  ['00', 'Prescriptions communes, installations de chantier', 'BT01'], ['18', 'VRD', 'TP01'], ['01', 'Démolition, désamiantage, curage', 'BT01'], ['02', 'Gros œuvre, maçonnerie', 'BT06'],
   ['03', 'Charpente, ossature bois', 'BT16b'], ['04', 'Couverture, zinguerie', 'BT34'], ['05', 'Étanchéité', 'BT53'], ['06', 'Façades, ravalement, bardage, ITE', 'BT52'],
   ['07', 'Menuiseries extérieures, occultations', 'BT43'], ['08', 'Serrurerie, métallerie', 'BT42'], ['09', 'Plâtrerie, cloisons, doublages, faux plafonds', 'BT08'],
   ['10', 'Menuiseries intérieures, agencement', 'BT18a'], ['11', 'Revêtements de sols durs, faïence', 'BT09'], ['12', 'Revêtements de sols souples', 'BT10'],
   ['13', 'Peinture, revêtements muraux', 'BT46'], ['14', 'Plomberie, sanitaires', 'BT38'], ['15', 'Chauffage, ventilation, climatisation', 'BT40'],
-  ['16', 'Électricité courants forts et faibles', 'BT47'], ['17', 'Ascenseurs, appareils élévateurs', 'BT48'], ['18', 'VRD', 'TP01'], ['19', 'Espaces verts, paysage', 'TP01'],
+  ['16', 'Électricité courants forts et faibles', 'BT47'], ['17', 'Ascenseurs, appareils élévateurs', 'BT48'], ['19', 'Espaces verts, paysage', 'TP01'],
   ['20', 'Mobilier, équipements, signalétique', 'BT01']
 ];
 /* ancienne numérotation TerraEstim (jusqu'à la 0.14) → nomenclature TerraSuite ; l'ancien lot 01 « VRD, espaces verts » se partage entre 18 et 19 */
@@ -384,7 +384,7 @@ function migrateLots(D) {
 }
 /* index par défaut de chaque lot (modifiable dans Indices et réglages) */
 const LOT_INDEX = Object.fromEntries(NOMENCLATURE.map(([c, , i]) => [c, i]));
-const APP_VERSION = '0.34';
+const APP_VERSION = '0.35';
 const LOTS_DEFAULT = NOMENCLATURE.map(([code, nom]) => ({ code, nom, indice: '' }));
 const SETTINGS_DEFAULT = { lots: LOTS_DEFAULT, stat: 'median', partFixe: 0, retenuesOnly: false, defIndex: 'BT01', tva: 20, aleas: 5, locNorm: true };
 
@@ -405,7 +405,9 @@ const st = {
   imp: null, confirm: null, mlotNames: new Map(), mlotNum: new Map(), obsCache: null, tokCache: new Map(), pending: new Map(), needRender: false, loaded: false
 };
 const S = () => ({ ...SETTINGS_DEFAULT, ...(st.data.settings.get('main') || {}) });
-const lots = () => S().lots || LOTS_DEFAULT;
+/* le VRD (code 18, inchangé pour ne pas renuméroter les DPGF et CCTP existants) vient en tête, après les prescriptions communes */
+const vrdTete = L => { const i = L.findIndex(l => l && l.code === '18' && /^(vrd|voiries?)\b/i.test(String(l.nom || '').trim())); if (i < 0) return L; const R = L.slice(), [v] = R.splice(i, 1); R.splice(R[0] && R[0].code === '00' ? 1 : 0, 0, v); return R; };
+const lots = () => vrdTete(S().lots || LOTS_DEFAULT);
 const lotName = c => { if (String(c || '').startsWith('M:')) return st.mlotNames.get(c) || 'Hors lots du marché'; const l = lots().find(x => x.code === c); return l ? `${l.code} ${l.nom}` : (c || 'Sans lot'); };
 const P = id => st.data.prestations.get(id);
 /* unités harmonisées à la lecture (ancien code « ft » du forfait affiché « fft », pour ne pas le confondre avec le pied) */
@@ -2195,8 +2197,8 @@ function bindEst(id, e) {
   $('#estMenu').onclick = ev => { const b = ev.target.closest('button'); if (!b) return; $('#estMenu').hidden = true; if (b.dataset.x === 'xlsx') exportEstXlsx(e, false); if (b.dataset.x === 'dpgf') exportEstXlsx(e, true); if (b.dataset.x === 'pdf') exportEstPdf(e); if (b.dataset.x === 'cctp') exportCctpDocx(e); };
   $('#estSort').onclick = () => {
     const key = l => { const a = AR(lineArt(l, e.cctp || '')); return a ? a.code : '\uffff'; };
-    const pos = new Map(e.lignes.map((l, i) => [l, i]));
-    e.lignes.sort((x, y) => (x.lot || '').localeCompare(y.lot || '') || codeCmp(key(x), key(y)) || pos.get(x) - pos.get(y));
+    const pos = new Map(e.lignes.map((l, i) => [l, i])), rg = new Map(lots().map((l, i) => [l.code, i])), rk = l => rg.get(l.lot) ?? 999;
+    e.lignes.sort((x, y) => rk(x) - rk(y) || (x.lot || '').localeCompare(y.lot || '') || codeCmp(key(x), key(y)) || pos.get(x) - pos.get(y));
     save(); renderAll(); setStatus('Lignes rangées dans l\'ordre du CCTP', 'ok');
   };
   $$('#view a[data-goart]').forEach(a => a.onclick = () => { goArt(a.dataset.goart); });

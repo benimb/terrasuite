@@ -7,7 +7,7 @@ import markdown
 
 ICI = pathlib.Path(__file__).parent
 MD = (ICI / 'guide-fr.md').read_text(encoding='utf-8')
-VERSION = '0.12.41'
+VERSION = '0.12.44'
 DATE = 'décembre 2026'
 
 
@@ -31,7 +31,7 @@ def md(t):
 # applications : titre, couleur, section du guide, captures (fichier, légende) ; la première capture est la grande
 APPS = [
     ('Premiers pas', 'Compte, agence, accueil', '#176bcb', ('## ', r'2\. Premiers pas', 2), [
-        ('suite-accueil', "Accueil sans projet : explorer le projet exemple, étudier une parcelle ou créer un projet ; la prise en main en cinq étapes."),
+        ('suite-accueil', "Accueil sans projet : se connecter, explorer le projet exemple, étudier une parcelle ou créer un projet ; la prise en main en cinq étapes."),
         ('suite-agence', "Profil de l'agence : coordonnées, logo, architectes, repris en tête des CR et des PV."),
         ('suite-applications', 'Utiliser une application sans projet : maquette, parcelle, planning, estimation, visites.')]),
     ('TerraSuite', 'Le projet au centre', '#176bcb', ('## ', r'3\. Le projet', 2), [
@@ -43,7 +43,7 @@ APPS = [
         ('model-maquette', 'Outils de dessin à gauche, styles d\'affichage en haut, panneaux à droite.'),
         ('model-rendu', 'Rendu réaliste par lancer de rayons, calculé sur place.')]),
     ('TerraGeo', 'Étude de parcelle', '#06854B', ('### ', r'4\.2 ', 3), [
-        ('geo-parcelle', 'Parcelle sélectionnée sur le cadastre, avec la fiche : localisation, zonage, prescriptions, servitudes.'),
+        ('geo-parcelle', 'Parcelle sélectionnée sur le cadastre, avec la fiche ; « Zonage PLU » trace les limites et les noms de toutes les zones.'),
         ('geo-3d', 'Vue 3D du site : bâtiments, relief et photo aérienne de l\'IGN.')]),
     ('TerraEstim', 'Estimation, DPGF, CCTP', '#108362', ('### ', r'4\.3 ', 3), [
         ('estim-estimation', 'Estimation PRO par lot du marché : chaque ligne est reliée à un article de CCTP et à ses produits.'),
