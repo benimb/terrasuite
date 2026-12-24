@@ -379,10 +379,10 @@ function zonesDessin() {
   for (const f of gs) { const P = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.type === 'MultiPolygon' ? f.geometry.coordinates : [];
     for (const poly of P) { const S = []; let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
       for (const r of poly) { const q = r.map(c => map.latLngToContainerPoint([c[1], c[0]])); for (let i = 1; i < q.length; i++) { const a = q[i - 1], c = q[i]; S.push([a.x, a.y, c.x, c.y]); x0 = Math.min(x0, a.x, c.x); y0 = Math.min(y0, a.y, c.y); x1 = Math.max(x1, a.x, c.x); y1 = Math.max(y1, a.y, c.y); } }
-      x0 = Math.max(x0, 0); y0 = Math.max(y0, 0); x1 = Math.min(x1, sz.x); y1 = Math.min(y1, sz.y); if (x1 - x0 < 18 || y1 - y0 < 12) continue;
+      x0 = Math.max(x0, 0); y0 = Math.max(y0, 70); x1 = Math.min(x1, sz.x); y1 = Math.min(y1, sz.y); if (x1 - x0 < 18 || y1 - y0 < 12) continue;
       let best = null; const N = 11; for (let i = 1; i <= N; i++) for (let k = 1; k <= N; k++) { const x = x0 + (x1 - x0) * i / (N + 1), y = y0 + (y1 - y0) * k / (N + 1); let ins = false, d = Math.min(x, y, sz.x - x, sz.y - y) ** 2;
         for (const [ax, ay, bx, by] of S) { if ((ay > y) !== (by > y) && x < (bx - ax) * (y - ay) / (by - ay) + ax) ins = !ins; const dx = bx - ax, dy = by - ay, t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1))), e = (x - ax - t * dx) ** 2 + (y - ay - t * dy) ** 2; if (e < d) d = e; }
-        if (ins && (!best || d > best.d)) best = { x, y, d }; }
+        const sc = d - .002 * ((x - (x0 + x1) / 2) ** 2 + (y - (y0 + y1) / 2) ** 2); if (ins && (!best || sc > best.sc)) best = { x, y, d, sc }; }
       const t = String(f.properties.libelle || ''), w = t.length * 9 + 14; if (!best || !t || best.d < 49) continue; const bb = [best.x - w / 2, best.y - 12, best.x + w / 2, best.y + 12]; if (boxes.some(o => o[0] < bb[2] && o[2] > bb[0] && o[1] < bb[3] && o[3] > bb[1])) continue; boxes.push(bb);
       L.marker(map.containerPointToLatLng([best.x, best.y]), { interactive: false, keyboard: false, icon: L.divIcon({ className: 'zlab', iconSize: [w, 24], html: `<span style="background:${zoneColor(f.properties.typezone)}">${esc(t)}</span>` }) }).addTo(zoneLayer); } }
 }
@@ -817,7 +817,7 @@ function bindFiche() {
     await TSP.put(p); setStatus('Adresse et parcelles reportées dans le projet ' + TSP.label(p), 'ok'); };
   $$('#side [data-note]').forEach(el => el.oninput = () => { f.notes = f.notes || {}; f.notes[el.dataset.note] = el.value; f.updated = Date.now(); save(); });
   if ($('#bDraw')) $('#bDraw').onclick = () => { if (DRAW.on) drawEnd(); else drawStart(); };
-  { const el = $('#pluPieces'), z = zones.map(q => q.properties).find(q => q && q.gpu_doc_id && q.nomfic) || (zones[0] && zones[0].properties); if (el && z) TSPLU.pieces(z).then(P => { if (el.isConnected) el.innerHTML = TSPLU.piecesHTML(P, f.center) + '<p class="hint">Définitions (hauteur, emprise…) : « Règles du PLU » du projet, recherche dans tout le règlement.</p>'; }).catch(() => { if (el.isConnected) el.innerHTML = TSPLU.piecesHTML([], f.center); }); }
+  { const el = $('#pluPieces'), zs = (f.res && f.res.zones && f.res.zones.ok && f.res.zones.data) || [], z = zs.map(q => q.properties).find(q => q && q.gpu_doc_id && q.nomfic) || (zs[0] && zs[0].properties); if (el && z) TSPLU.pieces(z).then(P => { if (el.isConnected) el.innerHTML = TSPLU.piecesHTML(P, f.center) + '<p class="hint">Définitions (hauteur, emprise…) : « Règles du PLU » du projet, recherche dans tout le règlement.</p>'; }).catch(() => { if (el.isConnected) el.innerHTML = TSPLU.piecesHTML([], f.center); }); }
   if (horsFrance(f)) $$('#side section.card').forEach(c => { const h = c.querySelector('h3'); if (h && /^(Document d'urbanisme|Zonage|Prescriptions|Informations|Servitudes|Risques|Règles relevées)/.test(h.textContent)) c.remove(); });
   $$('#side [data-rmp]').forEach(b => b.onclick = async () => { const i = f.parcelles.findIndex(p => p.idu === b.dataset.rmp); if (i < 0) return; f.parcelles.splice(i, 1); if (f.parcelles.length) { f.center = centroid(mergeGeoms(f.parcelles.map(p => p.geometry))); await enrich(f); } else { f.res = {}; save(); renderAll(); drawFiche(); } });
   $('#bRefresh').onclick = () => { if (f.center) enrich(f); };

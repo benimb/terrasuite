@@ -131,8 +131,8 @@ const TSPLU = (() => {
     const B = BASE(z), O = [], add = (groupe, titre, nom) => { const url = /^https?:/.test(nom) ? nom : B + encodeURIComponent(nom); if (!O.some(x => x.url === url)) O.push({ groupe, titre, url }); };
     const reg = z.nomfic || d.nomreg || ''; if (reg && await exists(B + encodeURIComponent(reg))) add('Règlement', 'Règlement écrit', reg);
     const m = reg.match(/^(.+?)_reglement(?:_\d{1,3})?((?:_\d{8})?(?:_[A-Z])?\.pdf)$/i);
-    /* suite numérotée : 0, 1, 2… jusqu'au premier absent (60 au plus), vérifiée par paquets de 6 */
-    const serie = async (rad, fin) => { const L = []; for (let n = 0; n < 60; n += 6) { const ix = [0, 1, 2, 3, 4, 5].map(i => n + i), R = await Promise.all(ix.map(i => exists(B + encodeURIComponent(rad + '_' + i + fin)))); ix.forEach((i, k) => { if (R[k]) L.push(rad + '_' + i + fin); }); if (!R[5]) break; } return L; };
+    /* suite numérotée : 0, 1, 2… jusqu'au premier absent (240 au plus), vérifiée par paquets de 12 */
+    const serie = async (rad, fin) => { const L = []; for (let n = 0; n < 240; n += 12) { const ix = Array.from({ length: 12 }, (_, i) => n + i), R = await Promise.all(ix.map(i => exists(B + encodeURIComponent(rad + '_' + i + fin)))); ix.forEach((i, k) => { if (R[k]) L.push(rad + '_' + i + fin); }); if (!R[11]) break; } return L; };
     const famille = async (cle, groupe, titre, un) => { if (!m) return un ? [un].filter(Boolean) : []; const rad = m[1] + '_' + cle, seul = rad + m[2], L = await serie(rad, m[2]); if (await exists(B + encodeURIComponent(seul))) L.unshift(seul); if (un && !L.includes(un) && await exists(B + encodeURIComponent(un))) L.unshift(un);
       L.forEach((n, i) => add(groupe, titre + (L.length > 1 ? ' ' + (i + 1) + ' sur ' + L.length : ''), n)); return L; };
     const F = await Promise.all([famille('reglement_graphique', 'Plans de zonage', 'Plan de zonage', d.nomplan), famille('orientations_amenagement', 'Autres pièces', "Orientations d'aménagement (OAP)"), famille('padd', 'Autres pièces', "Projet d'aménagement (PADD)")]);
