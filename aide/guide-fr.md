@@ -124,9 +124,23 @@ Modeleur de volumes inspiré de SketchUp, posé sur la parcelle du site. Ses sur
 | Arc | A | Peindre (Alt : pipette) | B |
 | Gomme | E | Mètre et lignes de construction | T |
 | Orbite (bouton du milieu) | O | Cotation | D |
-| Panoramique (clic droit) | H | Annuler / Rétablir | Ctrl+Z / Ctrl+Y |
+| Panoramique (glisser avec le bouton droit) | H | Annuler / Rétablir | Ctrl+Z / Ctrl+Y |
 
-Autres commandes utiles : Grouper (Ctrl+G), Copier (Ctrl+C), Coller (Ctrl+V), Coller sur place (Ctrl+Maj+V). Après chaque action, l'outil revient à la Sélection.
+Autres commandes utiles : Grouper (Ctrl+G), Copier (Ctrl+C), Coller (Ctrl+V), Coller sur place (Ctrl+Maj+V). Après chaque action, l'outil revient à la Sélection, sauf option « Garder l'outil actif » (menu Options) ou double-clic sur l'outil.
+
+**Trouver une commande** : F3 (ou le bouton Rechercher) ouvre la recherche par nom, en français ou avec le mot de SketchUp. Le clic droit propose les commandes utiles à ce qui est visé. Options › Raccourcis clavier permet de changer chaque touche ou de prendre celles de SketchUp. Double-clic : face et ses arêtes, ou ouvrir un groupe ; triple-clic : tout le volume.
+
+**Groupes** : un groupe peut en contenir d'autres ; une barre indique le groupe ouvert et permet de remonter d'un niveau.
+
+**Autres outils** : rectangle incliné, congé et chanfrein (Maj+F), prolonger un trait, diviser une arête, perspective à deux points, angle du nord.
+
+**Vues et coupes** : boîte de coupe à six poignées (Outils de vue), hachures par matériau dans les coupes (Affichage), seconde vue dans un coin de l'écran, personnages et arbres toujours tournés vers la vue.
+
+**Cotes** : cote d'angle (Maj+D) ; les cotes suivent la géométrie modifiée. En mise en page, « + Cote » et « + Texte » annotent directement la feuille.
+
+**Textures** : clic droit › « Texture : punaises » redresse une photo de façade par quatre points.
+
+**Échanges** : import SketchUp (.skp), IFC, DWG, DXF, OBJ, COLLADA, glTF, STL, et relevés LAS, PLY ou XYZ en nuage de points ; export .skp, IFC, DXF, USDZ (réalité augmentée sur iPhone) et page de consultation HTML à envoyer au maître d'ouvrage.
 
 **Panneaux** (à droite de l'écran) : propriétés, matériaux, calques, composants, niveaux, vues et caméras, ombres, rendu.
 
@@ -150,8 +164,8 @@ Autres commandes utiles : Grouper (Ctrl+G), Copier (Ctrl+C), Coller (Ctrl+V), Co
 - Planche A3 de réunion : perspective, plan des reculs, chiffres du projet, ensoleillement au 21 décembre.
 - Plans de permis : plan de masse (PC2), coupe (PC3), façades (PC5), à l'échelle, avec cartouche.
 - Fichier › Mise en page et PDF : pages A4 à A0, fenêtres de vues à l'échelle.
-- Import : DWG, DXF (tracé 2D pour dessiner dessus, ou faces 3D), SketchUp, images.
-- Export : IFC (BIM), DXF 2D et 3D, OBJ, glTF (Blender), COLLADA, STL, KMZ, rapport des entités pour Excel.
+- Import : SketchUp (.skp de toutes versions jusqu'à 2026, avec groupes, composants, textures, balises et scènes ; 150 000 faces au plus), DWG, DXF (tracé 2D pour dessiner dessus, ou faces 3D), OBJ, COLLADA, glTF, STL, images. Le fichier peut être déposé sur la vue ; il est lu sur l'appareil, sans envoi.
+- Export : SketchUp (.skp au format 2017, lu par les versions suivantes), IFC (BIM), DXF 2D et 3D, SVG, OBJ, glTF (Blender), COLLADA, STL, KMZ, rapport des entités pour Excel.
 
 ### 4.2 TerraGeo : étude de parcelle
 
