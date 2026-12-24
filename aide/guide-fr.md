@@ -134,6 +134,14 @@ Autres commandes utiles : Grouper (Ctrl+G), Copier (Ctrl+C), Coller (Ctrl+V), Co
 
 **Autres outils** : rectangle incliné, congé et chanfrein (Maj+F), prolonger un trait, diviser une arête, perspective à deux points, angle du nord.
 
+**Vues et coupes** : boîte de coupe à six poignées (Outils de vue), hachures par matériau dans les coupes (Affichage), seconde vue dans un coin de l'écran, personnages et arbres toujours tournés vers la vue.
+
+**Cotes** : cote d'angle (Maj+D) ; les cotes suivent la géométrie modifiée. En mise en page, « + Cote » et « + Texte » annotent directement la feuille.
+
+**Textures** : clic droit › « Texture : punaises » redresse une photo de façade par quatre points.
+
+**Échanges** : import SketchUp (.skp), IFC, DWG, DXF, OBJ, COLLADA, glTF, STL, et relevés LAS, PLY ou XYZ en nuage de points ; export .skp, IFC, DXF, USDZ (réalité augmentée sur iPhone) et page de consultation HTML à envoyer au maître d'ouvrage.
+
 **Panneaux** (à droite de l'écran) : propriétés, matériaux, calques, composants, niveaux, vues et caméras, ombres, rendu.
 
 **Fonctions d'étude**
