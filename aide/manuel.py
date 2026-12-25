@@ -7,7 +7,7 @@ import markdown
 
 ICI = pathlib.Path(__file__).parent
 MD = (ICI / 'guide-fr.md').read_text(encoding='utf-8')
-VERSION = '0.12.44'
+VERSION = '0.12.45'
 DATE = 'décembre 2026'
 
 

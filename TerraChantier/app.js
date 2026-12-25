@@ -1,5 +1,5 @@
 /* TerraChantier : comptes-rendus de chantier, OPR et photos localisées sur plan */
-const APP_VERSION = '0.17.1';
+const APP_VERSION = '0.18';
 /* outils communs ($, esc, dates, ICON, ROLES, sheet, toast…) : common.js ; carnet de contacts : carnet.js */
 const intervenants = () => ((S.ch && S.ch.entreprises) || []).map(e => (e.role ? e : Object.assign(e, { role: 'ENT' }))).slice().sort((a, b) => roleRank(a.role) - roleRank(b.role) || (a.nom || '').localeCompare(b.nom || ''));
 /* mode terrain (téléphone) : prise de vues, CR, réserves ; la préparation (chantiers, plans, intervenants, lots) se fait dans la version complète */
@@ -231,13 +231,15 @@ function locateSheet(p, ctx = {}) {
     const url = await BlobURL(p.thumbId || p.blobId); let plan = planById(p.planId) || planById(S.lastPlan) || S.plans[0], pt = p.planId ? { x: p.x, y: p.y, dir: p.dir } : null, aimNext = false;
     const fixedType = ctx.forObs || ctx.forReserve;
     const sh = sheet(fixedType ? 'Photo' : 'Nouvelle photo', `
-      <div class="row" style="align-items:flex-start"><img src="${url}" alt="" style="width:84px;height:84px;object-fit:cover;border-radius:8px;flex:none"><div class="grow" style="display:flex;flex-direction:column;gap:8px">${phFieldsHTML(p)}</div></div>
+      <div class="row"><button type="button" class="btn" id="lAn">${ICON.pen} Annoter la photo</button><span class="small muted">flèche, cercle, texte, cote</span></div>
+      <div class="row" style="align-items:flex-start"><img src="${url}" alt="" id="lIm" style="width:84px;height:84px;object-fit:cover;border-radius:8px;flex:none"><div class="grow" style="display:flex;flex-direction:column;gap:8px">${phFieldsHTML(p)}</div></div>
       ${fixedType ? '' : `<div class="levels" id="lType">${[['photo', 'Photo seule'], ['obs', 'Question du CR du jour'], ['res', 'Réserve']].map(([k, t]) => `<button type="button" class="chip${(ctx.type || 'photo') === k ? ' on' : ''}" data-t="${k}">${t}</button>`).join('')}</div>`}
       ${S.plans.length ? `<div class="f"><span>Niveau</span><div class="levels" id="lLev">${S.plans.map(pl => `<button type="button" class="chip${plan && pl.id === plan.id ? ' on' : ''}" data-l="${pl.id}">${esc(pl.nom)}</button>`).join('')}</div></div>
       <div class="hint" id="lHint">Touchez l'emplacement de la photo sur le plan, puis le point visé pour indiquer la direction (facultatif).</div><div id="lPv" style="height:min(58vh,560px)"></div>`
       : `<div class="hint">Aucun plan importé : indiquez le niveau dans la localisation (par exemple « Chambre 3, R+2 »).</div>`}`,
       `${S.plans.length ? '<button class="btn" id="lNo">Sans repère sur plan</button>' : ''}<span class="grow"></span>${fixedType ? '' : '<button class="btn" id="lNext">Enregistrer, photo suivante</button>'}<button class="btn pri" id="lOk">Enregistrer</button>`, { wide: true });
     const collect = bindPhFields(sh.el, p); $('#fTx', sh.el).focus();
+    $('#lAn', sh.el).onclick = async () => { if (await Annot.ouvre(p)) $('#lIm', sh.el).src = await BlobURL(p.thumbId || p.blobId); };
     let type = ctx.type || 'photo';
     $$('[data-t]', sh.el).forEach(b => b.onclick = () => { type = b.dataset.t; $$('[data-t]', sh.el).forEach(x => x.classList.toggle('on', x === b)); });
     let pv = null; const marks = () => { if (!pv) return; const other = S.photos.filter(q => q.planId === plan.id && q.id !== p.id).map(q => ({ x: q.x, y: q.y, kind: '', label: '', title: phTxt(q) }));
@@ -265,10 +267,16 @@ function locateSheet(p, ctx = {}) {
 }
 async function photoSheet(p) {
   const url = await BlobURL(p.blobId), plan = planById(p.planId), uses = [...S.visites.flatMap(v => (v.observations || []).filter(o => (o.photoIds || []).includes(p.id)).map(o => `${crName(v)}, ${lotLabel(o.lotId)}`)), ...S.reserves.filter(r => (r.photoIds || []).includes(p.id)).map(r => `Réserve n° ${r.numero}`)];
-  const sh = sheet('Photo du ' + fmtD(p.date) + ' à ' + fmtT(p.date), `<img class="photo-big" src="${url}" alt="${esc(phTxt(p))}">${phFieldsHTML(p)}
+  const sh = sheet('Photo du ' + fmtD(p.date) + ' à ' + fmtT(p.date), `<img class="photo-big" id="pIm" src="${url}" alt="${esc(phTxt(p))}">
+    <div class="row" style="flex-wrap:wrap"><button type="button" class="btn" id="pAn">${ICON.pen} Annoter</button><button type="button" class="btn" id="pOri" aria-pressed="false">Voir l'original</button><span class="small muted" id="pAnT"></span></div>${phFieldsHTML(p)}
     <div class="small muted">${plan ? 'Repère sur le plan : ' + esc(plan.nom) : 'Pas de repère sur un plan'}${p.gps ? ` · GPS ${p.gps.lat.toFixed(5)}, ${p.gps.lon.toFixed(5)}` : ''}${p.envoyeLe ? ' · transmise le ' + fmtD(p.envoyeLe) : ''}${uses.length ? '<br>Utilisée dans : ' + esc(uses.join(' ; ')) : ''}</div>`,
     `<button class="btn danger" id="pDel">Supprimer</button><span class="grow"></span><button class="btn" id="pShare">${ICON.share.replace('<svg', '<svg width="16" height="16" style="fill:none;stroke:currentColor;stroke-width:2"')} Transmettre</button><button class="btn" id="pLoc">${plan ? 'Déplacer sur le plan' : 'Placer sur le plan'}</button><button class="btn" id="pRes">Créer une réserve</button><button class="btn pri" id="pOk">Enregistrer</button>`);
   const collect = bindPhFields(sh.el, p);
+  /* annotations : la photo d'origine reste consultable */
+  let ori = false; const im = async () => { $('#pIm', sh.el).src = await BlobURL(ori ? p.srcBlobId : p.blobId); const n = (p.annot || []).length; $('#pOri', sh.el).hidden = !n; $('#pOri', sh.el).textContent = ori ? 'Voir la version annotée' : "Voir l'original"; $('#pOri', sh.el).setAttribute('aria-pressed', ori); $('#pAnT', sh.el).textContent = n ? `${n} annotation${n > 1 ? 's' : ''}` : ''; }; im();
+  $('#pAn', sh.el).onclick = async () => { if (await Annot.ouvre(p)) { ori = false; anFait = true; await im(); } };
+  $('#pOri', sh.el).onclick = () => { ori = !ori; im(); };
+  let anFait = false; sh.bg.addEventListener('closed', () => { if (anFait) render(); }); // vignettes à jour même si la fenêtre est fermée sans « Enregistrer »
   const keep = async force => { if (!collect({ force })) return false; await save('photos', p); return true; };
   $('#pOk', sh.el).onclick = async () => { if (await keep()) { sh.close(); render(); } };
   $('#pShare', sh.el).onclick = async () => { if (!(await keep())) return; await sharePhoto(p); };

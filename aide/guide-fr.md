@@ -4,7 +4,7 @@
 
 TerraSuite réunit dans une seule application web tout le suivi d'un projet d'architecture, de l'esquisse à la fin de la garantie de parfait achèvement. Le projet est au centre : on le crée une fois, puis chaque phase reprend ses données (adresse, maître d'ouvrage, lots, entreprises).
 
-Adresse : [suite.terraform.archi](https://suite.terraform.archi/). Version décrite : TerraSuite 0.12.44 (bêta), décembre 2026.
+Adresse : [suite.terraform.archi](https://suite.terraform.archi/). Version décrite : TerraSuite 0.12.45 (bêta), décembre 2026.
 
 **Ce que contient la suite**
 
@@ -219,7 +219,7 @@ Planning de Gantt d'études, de chantier ou d'agence, et frises chronologiques.
 Photos prises sur place, localisées sur les plans, et comptes-rendus rédigés sur tablette ou PC.
 
 1. **Préparer le chantier** : intervenants, lots et entreprises sont repris du projet. Importez les plans de niveaux en PDF (« + Plan PDF ») : un PDF de plusieurs pages donne un niveau par page ; nommez chaque niveau (Sous-sol, RDC, R+1…).
-2. **Visite** : prenez ou importez des photos. Touchez le plan pour placer le repère, puis le point visé pour la direction. Chaque photo porte une localisation, un texte et un destinataire.
+2. **Visite** : prenez ou importez des photos. Touchez le plan pour placer le repère, puis le point visé pour la direction. Chaque photo porte une localisation, un texte et un destinataire. « Annoter » ajoute flèche, cercle, texte ou cote (valeur saisie, non mesurée) ; la version annotée part dans les CR, les réserves et les PDF, l'original est conservé.
 3. **Compte-rendu** : « + Nouveau compte-rendu », par type de réunion (chantier, préparation, OPC, synthèse, maîtrise d'ouvrage, interne). Les questions non réglées du CR précédent sont reprises en questions en cours. « Importer un CR (Word, PDF) » reprend un compte-rendu existant : numéro, date, présences et questions par lot sont relevés, à relire avant de créer le CR (un PDF scanné, sans texte, n'est pas lu).
 4. **Diffusion** : PDF complet, PDF par destinataire, ou Excel.
 5. **Réserves** (onglet OPR) : relevées par lot sur les plans, avec photo ; reprises dans le PV d'OPR et la levée des réserves.
