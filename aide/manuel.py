@@ -7,7 +7,7 @@ import markdown
 
 ICI = pathlib.Path(__file__).parent
 MD = (ICI / 'guide-fr.md').read_text(encoding='utf-8')
-VERSION = '0.12.41'
+VERSION = '0.12.45'
 DATE = 'décembre 2026'
 
 
@@ -31,7 +31,7 @@ def md(t):
 # applications : titre, couleur, section du guide, captures (fichier, légende) ; la première capture est la grande
 APPS = [
     ('Premiers pas', 'Compte, agence, accueil', '#176bcb', ('## ', r'2\. Premiers pas', 2), [
-        ('suite-accueil', "Accueil sans projet : explorer le projet exemple, étudier une parcelle ou créer un projet ; la prise en main en cinq étapes."),
+        ('suite-accueil', "Accueil sans projet : se connecter, explorer le projet exemple, étudier une parcelle ou créer un projet ; la prise en main en cinq étapes."),
         ('suite-agence', "Profil de l'agence : coordonnées, logo, architectes, repris en tête des CR et des PV."),
         ('suite-applications', 'Utiliser une application sans projet : maquette, parcelle, planning, estimation, visites.')]),
     ('TerraSuite', 'Le projet au centre', '#176bcb', ('## ', r'3\. Le projet', 2), [
@@ -39,11 +39,12 @@ APPS = [
         ('suite-permis', 'AVP › PC, DP, modificatifs : dates, délais et état de chaque autorisation.'),
         ('suite-os', 'Chantier › Ordres de service : numérotation, nature, lot, montant et délai.')]),
     ('TerraModel', 'Maquette 3D', '#087BBD', ('### ', r'4\.1 ', 3), [
-        ('model-ombres', 'Ombres du soleil au lieu du projet, à la date et à l\'heure choisies ; panneaux à droite.'),
         ('model-maquette', 'Outils de dessin à gauche, styles d\'affichage en haut, panneaux à droite.'),
+        ('model-enveloppe', 'Enveloppe constructible du PLU autour de la maison existante, bande principale et bande secondaire.'),
+        ('model-ombres', 'Ombres du soleil au lieu du projet, à la date et à l\'heure choisies.'),
         ('model-rendu', 'Rendu réaliste par lancer de rayons, calculé sur place.')]),
     ('TerraGeo', 'Étude de parcelle', '#06854B', ('### ', r'4\.2 ', 3), [
-        ('geo-parcelle', 'Parcelle sélectionnée sur le cadastre, avec la fiche : localisation, zonage, prescriptions, servitudes.'),
+        ('geo-parcelle', 'Parcelle sélectionnée sur le cadastre, avec la fiche ; « Zonage PLU » trace les limites et les noms de toutes les zones.'),
         ('geo-3d', 'Vue 3D du site : bâtiments, relief et photo aérienne de l\'IGN.')]),
     ('TerraEstim', 'Estimation, DPGF, CCTP', '#108362', ('### ', r'4\.3 ', 3), [
         ('estim-estimation', 'Estimation PRO par lot du marché : chaque ligne est reliée à un article de CCTP et à ses produits.'),
@@ -97,10 +98,19 @@ page('<h1>Présentation</h1>' + md(section(r'1\. Présentation', 2)), titre='Pr�
 
 
 # --- une double page par application : gauche = texte, droite = captures
-for nom, sous, coul, (pref, rx, niv), caps in APPS:
-    txt = section(rx, niv)
+COUPES = {'TerraModel': "**Fonctions d'étude**"}  # texte trop long pour une page : seconde double page à partir de ce titre
+DOUBLES = []
+for nom, sous, coul, sec, caps in APPS:
+    txt = section(sec[1], sec[2])
+    if nom in COUPES:
+        assert COUPES[nom] in txt, nom
+        a, b = txt.split(COUPES[nom], 1)
+        DOUBLES += [(nom, sous, coul, a, caps[:2]), (nom + ' (suite)', "Fonctions d'étude, présentation, échanges", coul, COUPES[nom] + b, caps[2:])]
+    else:
+        DOUBLES.append((nom, sous, coul, txt, caps))
+for nom, sous, coul, txt, caps in DOUBLES:
     page(f'<div class="ahead" style="--c:{coul}"><div class="an">{nom}</div><div class="as">{html.escape(sous)}</div></div>' + md(txt),
-         'gauche' + (' dense' if len(txt) > 2600 else ''), nom, coul)
+         'gauche' + (' dense' if len(txt) > 2600 else '') + (' serre' if len(txt) > 3500 else ''), nom, coul)
     g, *autres = caps
     page(f'<div class="ahead r" style="--c:{coul}"><div class="an">{nom}</div><div class="as">{'En images' if nom != 'Premiers pas' else 'Les écrans du départ'}</div></div>'
          + capture(*g, grande=True) + (capture(*autres[0], grande=True) if len(autres) == 1 else '<div class="paire">' + ''.join(capture(*c) for c in autres) + '</div>'), 'droite', nom, coul)
@@ -156,7 +166,7 @@ p{margin:0 0 2.4mm}ul,ol{margin:0 0 2.6mm;padding-left:5mm}li{margin:0 0 1mm}
 table{border-collapse:collapse;width:100%;margin:1.5mm 0 3.5mm;font-size:8.6pt}
 th,td{border:1px solid var(--l);padding:1.3mm 2mm;text-align:left;vertical-align:top}th{background:#f6f2ec}
 a{color:var(--a)}
-.dense{font-size:9pt;line-height:1.38}.dense table{font-size:8pt}
+.dense{font-size:9pt;line-height:1.38}.dense table{font-size:8pt}.serre th,.serre td{padding:1mm 2mm}
 .cols{column-count:2;column-gap:7mm}.cols h2{break-after:avoid;margin-top:0}.cols table,.cols li{break-inside:avoid}
 .ahead{display:flex;align-items:baseline;gap:4mm;border-bottom:3px solid var(--c);padding-bottom:2mm;margin-bottom:5mm}
 .ahead .an{font:700 22pt 'Space Grotesk',sans-serif;color:var(--c)}.ahead .as{font-size:11pt;color:var(--m)}

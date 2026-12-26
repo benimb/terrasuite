@@ -155,3 +155,21 @@ label.f.adr{position:relative}
 @media (max-width:600px){#bObsTop .lbl{display:none}#bObsTop{min-width:40px;font-size:18px}}
 .prest td{border-bottom:0!important}.prest tr{border-bottom:1px solid var(--line)}
 #app>.tabs:first-child{top:var(--safe-t)}
+
+/* annotation d'une photo (annot.js) : plein écran */
+.an-bg{background:#111;z-index:70;align-items:stretch}
+.an{width:100%;height:100%;display:flex;flex-direction:column;background:var(--surface);padding:var(--safe-t,0) 0 var(--safe-b)}
+.an-top,.an-opt,.an-tx{display:flex;align-items:center;gap:8px;padding:8px 10px}
+.an-st{flex:1;min-height:0;position:relative;background:#111;overflow:hidden}
+.an-st canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.an-tx[hidden]{display:none}.an-tx input{flex:1;min-width:0;font-size:16px}
+.an-aide{padding:6px 12px 0;font-size:13px;color:var(--muted);min-height:26px}
+.an-opt{flex-wrap:wrap;min-height:54px}.an-g{display:inline-flex;gap:6px;align-items:center}.an-opt #anD{margin-left:auto}
+.an-c{width:36px;height:36px;border-radius:50%;border:2px solid var(--line);background:var(--c);cursor:pointer;padding:0}
+.an-c.on{outline:3px solid var(--accent);outline-offset:2px}
+.an-out{display:flex;border-top:1px solid var(--line)}
+.an-out button{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);padding:8px 2px;min-height:56px;font-size:12px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
+.an-out svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.an-out button.on{background:var(--accent);color:var(--accent-ink)}
+.btn[hidden]{display:none}
+@media (max-width:480px){.an-top{gap:6px;padding:8px}.an-top .btn{padding:8px 9px;font-size:13.5px}}

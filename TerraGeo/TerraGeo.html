@@ -166,6 +166,8 @@ body.wide3d .work{grid-template-columns:1fr} body.wide3d .side{display:none}
   .mapbar{flex-wrap:nowrap;overflow-x:auto;left:46px;right:6px;top:6px;padding-bottom:2px;scrollbar-width:none} .mapbar::-webkit-scrollbar{display:none} .mapbar .btn{flex:none}
   .work{grid-template-rows:58vh auto}
 }
+.zlab span{display:flex;align-items:center;justify-content:center;height:22px;border-radius:6px;border:2px solid #fff;color:#fff;font:700 13px/1 inherit;font-family:inherit;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.pcs{font-size:13px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -220,13 +222,14 @@ body.wide3d .work{grid-template-columns:1fr} body.wide3d .side{display:none}
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/exporters/GLTFExporter.js"></script>
 <script src="../TerraChantier/projets-api.js" onerror="this.remove()"></script>
 <script src="../TerraChantier/ts-link.js" onerror="this.remove()"></script>
+<script src="../suite/plu.js" onerror="this.remove()"></script>
 <script src="../TerraChantier/ts-undo.js" onerror="this.remove()"></script>
 <script src="../TerraChantier/ts-tip.js" onerror="this.remove()"></script>
 <script src="../TerraChantier/ts-incidents.js" onerror="this.remove()"></script>
 <style>.ts-embed #homeLink,.ts-embed #back,.ts-embed .suite-btn{display:none!important}</style>
 <script src="../TerraChantier/terrasuite-compte.js" onerror="this.remove()"></script>
 <script>
-const APP_VERSION = '0.31.1';
+const APP_VERSION = '0.32';
 /* ================= Outils ================= */
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -347,14 +350,42 @@ function initMap() {
     monde: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 21, maxNativeZoom: 19, attribution: 'Images © Esri, Maxar, Earthstar Geographics' }) };
   baseLayers.plan.addTo(map);
   cadLayer = wmts('CADASTRALPARCELS.PARCELLAIRE_EXPRESS', 'image/png', { minZoom: 14, opacity: .85 }).addTo(map);
-  pluLayer = L.geoJSON(null, { style: f => ({ color: zoneColor(f.properties && f.properties.typezone), weight: 1.5, fillOpacity: .18, dashArray: '4 3' }), onEachFeature: (f, l) => l.bindTooltip(esc((f.properties.libelle || '') + ' ' + (f.properties.libelong ? '· ' + f.properties.libelong : '')), { sticky: true }) }).addTo(map);
+  pluLayer = L.geoJSON(null, { style: f => ({ color: zoneColor(f.properties && f.properties.typezone), weight: 0, fillOpacity: .12 }), onEachFeature: (f, l) => l.bindTooltip(esc((f.properties.libelle || '') + ' ' + (f.properties.libelong ? '· ' + f.properties.libelong : '')), { sticky: true }) }).addTo(map);
+  zoneLayer = L.layerGroup().addTo(map); let zt = 0; map.on('moveend', () => { clearTimeout(zt); zt = setTimeout(zonesVue, 250); });
   selLayer = L.geoJSON(null, { style: { color: '#C2410C', weight: 3, fillOpacity: .12 } }).addTo(map);
   pinLayer = L.layerGroup().addTo(map);
   osmLayer = L.layerGroup();
   map.on('click', e => { if (DRAW.on) return drawClick(e.latlng.lng, e.latlng.lat); pickPoint(e.latlng.lng, e.latlng.lat, st.addMode || e.originalEvent.shiftKey); });
   map.on('dblclick', e => { if (DRAW.on) { L.DomEvent.stop(e); drawEnd(); } });
 }
-function zoneColor(t) { t = String(t || '').toUpperCase(); return t.startsWith('AU') ? '#C27C0E' : t === 'U' ? '#B3261E' : t === 'A' ? '#C9A227' : t === 'N' ? '#2E7D32' : '#555'; }
+/* fichier d'une zone ou d'une prescription : adresse donnée par la collectivité, sinon fichier versé au Géoportail (service des annexes) */
+const ficUrl = p => /^https?:/i.test(p.urlfic || '') ? p.urlfic : p.nomfic && p.gpu_doc_id && p.partition ? `https://data.geopf.fr/annexes/gpu/documents/${p.partition}/${p.gpu_doc_id}/${encodeURIComponent(p.nomfic)}` : '';
+function zoneColor(t) { t = String(t || '').toUpperCase(); return t.startsWith('AU') ? '#A35F00' : t === 'U' ? '#B3261E' : t === 'A' ? '#8A6A00' : t === 'N' ? '#2E7D32' : '#555'; }
+/* zonage lisible : limites et noms de toutes les zones visibles (API Carto, à partir du zoom 15), trait plein doublé de blanc, étiquette au cœur de la partie visible */
+let zoneLayer = null; const ZV = { box: null, L: [], n: 0 };
+async function zonesVue() {
+  if (!map || !zoneLayer) return; const f = F(), z = map.getZoom(), n = ++ZV.n; if (!st.showPlu || z < 15 || (f && horsFrance(f))) { zoneLayer.clearLayers(); return; }
+  const b = map.getBounds(), inB = ZV.box && ZV.box.contains(b);
+  if (!inB) { const B = b.pad(.35), R = [[B.getWest(), B.getSouth()], [B.getEast(), B.getSouth()], [B.getEast(), B.getNorth()], [B.getWest(), B.getNorth()], [B.getWest(), B.getSouth()]].map(p => p.map(v => +v.toFixed(5)));
+    try { const J = await getJSON(API.gpu('zone-urba', { type: 'Polygon', coordinates: [R] })); if (n !== ZV.n) return; ZV.L = (J && J.features) || []; ZV.box = B; } catch (e) { return; } }
+  zonesDessin();
+}
+function zonesDessin() {
+  zoneLayer.clearLayers(); const b = map.getBounds(), sz = map.getSize(), gs = ZV.L.filter(f => f.geometry); if (!gs.length) return;
+  L.geoJSON(gs, { interactive: false, style: { color: '#fff', weight: 6, opacity: .9, fill: false } }).addTo(zoneLayer);
+  L.geoJSON(gs, { interactive: false, style: f => ({ color: zoneColor(f.properties.typezone), weight: 2.5, opacity: 1, fill: false }) }).addTo(zoneLayer);
+  if (selLayer) selLayer.bringToFront();
+  const boxes = [];
+  for (const f of gs) { const P = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.type === 'MultiPolygon' ? f.geometry.coordinates : [];
+    for (const poly of P) { const S = []; let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      for (const r of poly) { const q = r.map(c => map.latLngToContainerPoint([c[1], c[0]])); for (let i = 1; i < q.length; i++) { const a = q[i - 1], c = q[i]; S.push([a.x, a.y, c.x, c.y]); x0 = Math.min(x0, a.x, c.x); y0 = Math.min(y0, a.y, c.y); x1 = Math.max(x1, a.x, c.x); y1 = Math.max(y1, a.y, c.y); } }
+      x0 = Math.max(x0, 0); y0 = Math.max(y0, 70); x1 = Math.min(x1, sz.x); y1 = Math.min(y1, sz.y); if (x1 - x0 < 18 || y1 - y0 < 12) continue;
+      let best = null; const N = 11; for (let i = 1; i <= N; i++) for (let k = 1; k <= N; k++) { const x = x0 + (x1 - x0) * i / (N + 1), y = y0 + (y1 - y0) * k / (N + 1); let ins = false, d = Math.min(x, y, sz.x - x, sz.y - y) ** 2;
+        for (const [ax, ay, bx, by] of S) { if ((ay > y) !== (by > y) && x < (bx - ax) * (y - ay) / (by - ay) + ax) ins = !ins; const dx = bx - ax, dy = by - ay, t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1))), e = (x - ax - t * dx) ** 2 + (y - ay - t * dy) ** 2; if (e < d) d = e; }
+        const sc = d - .002 * ((x - (x0 + x1) / 2) ** 2 + (y - (y0 + y1) / 2) ** 2); if (ins && (!best || sc > best.sc)) best = { x, y, d, sc }; }
+      const t = String(f.properties.libelle || ''), w = t.length * 9 + 14; if (!best || !t || best.d < 49) continue; const bb = [best.x - w / 2, best.y - 12, best.x + w / 2, best.y + 12]; if (boxes.some(o => o[0] < bb[2] && o[2] > bb[0] && o[1] < bb[3] && o[3] > bb[1])) continue; boxes.push(bb);
+      L.marker(map.containerPointToLatLng([best.x, best.y]), { interactive: false, keyboard: false, icon: L.divIcon({ className: 'zlab', iconSize: [w, 24], html: `<span style="background:${zoneColor(f.properties.typezone)}">${esc(t)}</span>` }) }).addTo(zoneLayer); } }
+}
 function drawFiche() {
   drawOsm();
   if (!map) return; const f = F();
@@ -363,6 +394,7 @@ function drawFiche() {
   for (const p of f.parcelles) if (p.geometry) selLayer.addData({ type: 'Feature', geometry: p.geometry, properties: {} });
   const zs = (f.res.zones && f.res.zones.data) || [];
   if (st.showPlu) for (const z of zs) if (z.geometry) pluLayer.addData(z);
+  zonesVue();
   if (f.center) L.circleMarker([f.center[1], f.center[0]], { radius: 4, color: '#C2410C', fillOpacity: 1 }).addTo(pinLayer);
 }
 function fitFiche() { const f = F(); if (!map || !f) return; const b = selLayer.getBounds(); if (b.isValid()) map.fitBounds(b, { maxZoom: 19, padding: [30, 30] }); else if (f.center) map.setView([f.center[1], f.center[0]], 18); }
@@ -731,10 +763,10 @@ function renderAll() {
   const rnu = (R.rnu && R.rnu.ok && R.rnu.data && R.rnu.data[0]) || null;
   const docTxt = docs.length ? docs.map(d => `<div><span class="tag">${esc(pick(d, 'du_type', 'typedoc', 'type'))}</span> ${esc(pick(d, 'grid_title', 'nom', 'name', 'libelle', 'idurba', 'partition'))} ${pick(d, 'datappro', 'datapro') ? '<span class="hint">approuvé le ' + esc(pick(d, 'datappro', 'datapro')) + '</span>' : ''}</div>`).join('') : (rnu && (rnu.is_rnu || rnu.isRnu) ? '<div><span class="tag warn">RNU</span> Commune au règlement national d\'urbanisme</div>' : (R.doc ? '<p class="hint">Aucun document publié sur le Géoportail de l\'urbanisme pour ce point.</p>' : ''));
   const zones = (R.zones && R.zones.ok && R.zones.data) || [];
-  const zoneTxt = zones.length ? zones.map(z => { const p = z.properties || {}; return `<div class="zone"><b>${esc(p.libelle || '?')}</b><span>${esc(p.libelong || '')}</span><span class="tag">${esc(p.typezone || '')}</span>${p.destdomi ? `<span class="hint">destination dominante ${esc(p.destdomi)}</span>` : ''}${p.urlfic ? `<a href="${esc(p.urlfic)}" target="_blank" rel="noopener">Règlement de la zone</a>` : ''}</div>`; }).join('') : (R.zones && R.zones.ok ? '<p class="hint">Aucune zone de PLU sur la sélection.</p>' : '');
+  const zoneTxt = zones.length ? zones.map(z => { const p = z.properties || {}; return `<div class="zone"><b>${esc(p.libelle || '?')}</b><span>${esc(p.libelong || '')}</span><span class="tag">${esc(p.typezone || '')}</span>${p.destdomi ? `<span class="hint">destination dominante ${esc(p.destdomi)}</span>` : ''}${ficUrl(p) ? `<a href="${esc(ficUrl(p))}" target="_blank" rel="noopener">Règlement écrit (PDF)</a>` : ''}</div>`; }).join('') : (R.zones && R.zones.ok ? '<p class="hint">Aucune zone de PLU sur la sélection.</p>' : '');
   const secs = (R.secteurs && R.secteurs.ok && R.secteurs.data) || [];
   const secTxt = secs.length ? '<div>' + secs.map(s => `<span class="tag">Carte communale : ${esc(pick(s, 'libelle', 'typesect'))}</span>`).join('') + '</div>' : '';
-  const list = (r, labK) => { const a = (r && r.ok && r.data) || []; const ok = a.filter(x => !x._error); const er = a.filter(x => x._error); return (ok.length ? `<table class="t"><tbody>${ok.map(x => `<tr><td>${esc(pick(x, ...labK))}${x.txt ? `<br><span class="hint">${esc(String(x.txt).slice(0, 300))}</span>` : ''}</td><td class="mono">${esc(pick(x, 'typepsc', 'typeinf', 'suptype', 'categorie'))}${pick(x, 'stypepsc', 'stypeinf') ? '-' + esc(pick(x, 'stypepsc', 'stypeinf')) : ''}</td><td>${pick(x, 'urlfic', 'urlacte') ? `<a href="${esc(pick(x, 'urlfic', 'urlacte'))}" target="_blank" rel="noopener">Acte</a>` : ''}</td></tr>`).join('')}</tbody></table>` : (r && r.ok ? '<p class="hint">Rien sur la sélection.</p>' : '')) + (er.length ? `<p class="hint" style="color:var(--err)">${er.length} requête(s) en erreur : ${esc(er[0]._error)}</p>` : ''); };
+  const list = (r, labK) => { const a = (r && r.ok && r.data) || []; const ok = a.filter(x => !x._error); const er = a.filter(x => x._error); return (ok.length ? `<table class="t"><tbody>${ok.map(x => `<tr><td>${esc(pick(x, ...labK))}${x.txt ? `<br><span class="hint">${esc(String(x.txt).slice(0, 300))}</span>` : ''}</td><td class="mono">${esc(pick(x, 'typepsc', 'typeinf', 'suptype', 'categorie'))}${pick(x, 'stypepsc', 'stypeinf') ? '-' + esc(pick(x, 'stypepsc', 'stypeinf')) : ''}</td><td>${pick(x, 'urlacte') || ficUrl(x) ? `<a href="${esc(pick(x, 'urlacte') || ficUrl(x))}" target="_blank" rel="noopener">Acte</a>` : ''}</td></tr>`).join('')}</tbody></table>` : (r && r.ok ? '<p class="hint">Rien sur la sélection.</p>' : '')) + (er.length ? `<p class="hint" style="color:var(--err)">${er.length} requête(s) en erreur : ${esc(er[0]._error)}</p>` : ''); };
   // risques
   const risq = (R.risques && R.risques.ok && R.risques.data) || [];
   const risqList = (Array.isArray(risq) ? risq : [risq]).flatMap(x => (x && (x.risques_detail || x.risques)) || []);
@@ -753,6 +785,7 @@ function renderAll() {
     ${card('Parcelles', undefined, '<p class="noprint" style="margin:0 0 6px"><button class="btn sm" id="bDraw" title="Dessiner le contour du terrain sur la carte (hors de France ou terrain non cadastré)">Dessiner la parcelle</button></p>' + (f.parcelles.length ? `<table class="t"><thead><tr><th>Réf.</th><th>Commune</th><th>Identifiant</th><th class="num">Contenance</th><th class="noprint"></th></tr></thead><tbody>${parcRows}</tbody>${f.parcelles.length > 1 ? `<tfoot><tr><td colspan="3"><b>Total</b></td><td class="num"><b>${NF.format(surf)} m²</b></td><td></td></tr></tfoot>` : ''}</table><p class="hint">${f.parcelles.some(x => x.manuel) ? 'Surface des parcelles dessinées calculée sur la carte' : 'Contenance cadastrale'}, indicative : seul un bornage par géomètre fait foi.</p>` : '<p class="hint">Aucune parcelle sélectionnée.</p>'))}
     ${card('Document d\'urbanisme', R.doc, docTxt + secTxt)}
     ${card('Zonage', R.zones, zoneTxt)}
+    ${zones.length && typeof TSPLU !== 'undefined' && zones.some(z => z.properties && z.properties.gpu_doc_id) ? `<section class="card"><h3>Pièces du PLU</h3><div id="pluPieces" class="pcs"><p class="hint">Recherche des plans et des autres pièces…</p></div></section>` : ''}
     ${card('Prescriptions', R.psc, list(R.psc, ['libelle', 'txt']))}
     ${card('Informations', R.info, list(R.info, ['libelle', 'txt']))}
     ${card('Servitudes d\'utilité publique', R.sup, list(R.sup, ['nomsuplitt', 'libelle', 'nomass', 'suptype']) + '<p class="hint">AC1 : abords de monument historique (avis de l\'ABF), AC2 : site inscrit ou classé, PM1 : plan de prévention des risques, EL7 : alignement, I3/I4 : gaz, électricité.</p>')}
@@ -784,6 +817,7 @@ function bindFiche() {
     await TSP.put(p); setStatus('Adresse et parcelles reportées dans le projet ' + TSP.label(p), 'ok'); };
   $$('#side [data-note]').forEach(el => el.oninput = () => { f.notes = f.notes || {}; f.notes[el.dataset.note] = el.value; f.updated = Date.now(); save(); });
   if ($('#bDraw')) $('#bDraw').onclick = () => { if (DRAW.on) drawEnd(); else drawStart(); };
+  { const el = $('#pluPieces'), zs = (f.res && f.res.zones && f.res.zones.ok && f.res.zones.data) || [], z = zs.map(q => q.properties).find(q => q && q.gpu_doc_id && q.nomfic) || (zs[0] && zs[0].properties); if (el && z) TSPLU.pieces(z).then(P => { if (el.isConnected) el.innerHTML = TSPLU.piecesHTML(P, f.center) + '<p class="hint">Définitions (hauteur, emprise…) : « Règles du PLU » du projet, recherche dans tout le règlement.</p>'; }).catch(() => { if (el.isConnected) el.innerHTML = TSPLU.piecesHTML([], f.center); }); }
   if (horsFrance(f)) $$('#side section.card').forEach(c => { const h = c.querySelector('h3'); if (h && /^(Document d'urbanisme|Zonage|Prescriptions|Informations|Servitudes|Risques|Règles relevées)/.test(h.textContent)) c.remove(); });
   $$('#side [data-rmp]').forEach(b => b.onclick = async () => { const i = f.parcelles.findIndex(p => p.idu === b.dataset.rmp); if (i < 0) return; f.parcelles.splice(i, 1); if (f.parcelles.length) { f.center = centroid(mergeGeoms(f.parcelles.map(p => p.geometry))); await enrich(f); } else { f.res = {}; save(); renderAll(); drawFiche(); } });
   $('#bRefresh').onclick = () => { if (f.center) enrich(f); };

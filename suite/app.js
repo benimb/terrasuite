@@ -3,7 +3,7 @@
    plus le planning et la fiche, transversaux. Les modules existants (TerraGeo, TerraEstim, TerraPlanning, TerraChantier,
    TerraDocs, TerraContacts, TerraModel) s'ouvrent dans l'onglet, sur le projet ; leurs données sont synchronisées par ts-link.js et sync.js.
    Les bibliothèques communes à tous les projets (catalogue des produits, base de prix, articles de CCTP, contacts, veille AO) sont à part. */
-const TS_VERSION = '0.12.42';
+const TS_VERSION = '0.12.45';
 const TSApp = (() => {
   const SVG = {
     back: '<path d="M15 18l-6-6 6-6"/>', plus: '<path d="M12 5v14M5 12h14"/>', cam: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
@@ -223,7 +223,7 @@ const TSApp = (() => {
     const hello = who ? 'Bonjour ' + who : 'Bonjour';
     $m().innerHTML = `<div class="body home"><div class="wrap" style="max-width:980px">
       <div class="suite-id"><img src="suite/logo.svg" alt="" width="64" height="64"><div><div class="wm">Terra<span>Suite</span></div><div class="tag">Le projet d'architecture, de l'esquisse à la garantie de parfait achèvement</div></div></div>
-      <div class="hhead"><span id="agLogoH" class="hlogo"></span><div>${ag && ag.nom ? `<div class="k">${E(ag.nom)}</div>` : ''}<h1>${E(hello)}</h1></div></div>
+      <div class="hhead"><span id="agLogoH" class="hlogo"></span><div>${ag && ag.nom ? `<div class="k">${E(ag.nom)}</div>` : ''}<h1>${E(hello)}</h1></div>${!et.pret ? `<div class="hconn"><a class="btn pri" href="#/compte">${et.connecte ? 'Terminer mon inscription' : 'Se connecter'}</a>${et.connecte ? '' : '<span>ou créer un compte, pour retrouver ses projets sur tous ses appareils</span>'}</div>` : ''}</div>
       <div class="choices">
         ${act.length ? `<a class="choice" href="#/projets"><span class="ci">${HOUSE(false)}</span><span class="ct">Travailler sur un projet</span><span class="cd">${act.length} projet${act.length > 1 ? 's' : ''} en cours</span></a>
         <button class="choice" id="newP3"><span class="ci">${HOUSE(true)}</span><span class="ct">Créer un projet</span><span class="cd">Code, nom, phase : le reste se complète au fil des phases</span></button>
@@ -233,7 +233,7 @@ const TSApp = (() => {
         <button class="choice" id="newP3"><span class="ci">${HOUSE(true)}</span><span class="ct">Créer un projet</span><span class="cd">Code, nom, phase : le reste se complète au fil des phases</span></button>`}
       </div>
       ${act.length ? '' : '<div id="homeX" class="homex" style="margin-top:22px"></div>'}
-      <div class="hlinks">${act.length ? '<a href="#/semaine">Cette semaine</a>' : '<a href="#/a">Toutes les applications seules</a>'}${!et.pret ? '<a href="#/compte" title="Sans compte, les projets restent sur cet appareil">Se connecter</a>' : ''}<a href="#/agence">${ag ? "Profil de l'agence" : "Renseigner le profil de l'agence"}</a><a href="#/b">Bibliothèques</a><a href="#/compte">Compte et appareils</a><a href="aide/index.html" target="_blank" rel="noopener">Aide</a><a href="aide/legal.html" target="_blank" rel="noopener">Mentions légales et confidentialité</a></div>
+      <div class="hlinks">${act.length ? '<a href="#/semaine">Cette semaine</a>' : '<a href="#/a">Toutes les applications seules</a>'}<a href="#/agence">${ag ? "Profil de l'agence" : "Renseigner le profil de l'agence"}</a><a href="#/b">Bibliothèques</a><a href="#/compte">Compte et appareils</a><a href="aide/index.html" target="_blank" rel="noopener">Aide</a><a href="aide/legal.html" target="_blank" rel="noopener">Mentions légales et confidentialité</a></div>
     </div></div>`;
     document.getElementById('newP3').onclick = newProject;
     const exP = document.getElementById('exP');

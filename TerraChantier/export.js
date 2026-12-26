@@ -68,7 +68,7 @@ async function exportCR(v) {
   ctx.rule(); ctx.text(`Numérotation des questions : ${vType(v)}03.04 = 4e question posée au compte-rendu ${vType(v)}03.`, { size: 8.5, color: [100, 100, 100] });
   // questions : du jour, en cours, réglées ; par lot
   doc.addPage(); ctx.y = M + 4;
-  const lotKey = k => lotById(k) ? lotById(k).code : '~'; let nph = 1;
+  const lotKey = k => lotRang(lotById(k)); let nph = 1;
   for (const [sk, st] of Q_SECT) {
     const list = qs.filter(o => qSect(v, o) === sk).sort((a, b) => lotKey(qLot(a)).localeCompare(lotKey(qLot(b))) || qT(a).localeCompare(qT(b)) || (a.cr - b.cr) || (a.seq - b.seq));
     ctx.need(22); doc.setFillColor(122, 79, 176); doc.rect(M, ctx.y, W - 2 * M, 8, 'F'); doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.setTextColor(255); doc.text(pdfTxt(st), M + 2.5, ctx.y + 5.5); ctx.y += 11;
@@ -99,7 +99,7 @@ async function exportReserves(list, F = {}) {
   const ctx = pdfDoc('Liste des réserves'), { doc, M, W } = ctx, groups = new Map();
   for (const r of list) { const k = r.lotId || ''; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(r); }
   await pdfHeader(ctx, 'Liste des réserves', [`Édition du ${fmtDL(today())} · ${list.length} réserve(s)${F.statut ? ' · ' + RES_ST[F.statut].toLowerCase() + 's' : ''}${F.phase ? ' · ' + PHASES[F.phase] : ''}`]);
-  const keys = [...groups.keys()].sort((a, b) => (lotById(a) ? lotById(a).code : '~').localeCompare(lotById(b) ? lotById(b).code : '~'));
+  const keys = [...groups.keys()].sort((a, b) => lotRang(lotById(a)).localeCompare(lotRang(lotById(b))));
   for (const k of keys) {
     const l = lotById(k), ent = l && entById(l.entrepriseId); ctx.need(16); doc.setFillColor(240, 235, 247); doc.rect(M, ctx.y, W - 2 * M, 7, 'F'); doc.setFont('helvetica', 'bold'); doc.setFontSize(10); doc.setTextColor(90, 55, 140);
     doc.text(pdfTxt(l ? `Lot ${l.code} - ${l.nom}` : 'Sans lot'), M + 2, ctx.y + 4.9); if (ent) { doc.setFont('helvetica', 'normal'); doc.setTextColor(100); doc.text(pdfTxt(ent.nom), W - M - 2, ctx.y + 4.9, { align: 'right' }); } ctx.y += 10;

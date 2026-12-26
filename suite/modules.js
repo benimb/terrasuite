@@ -21,7 +21,7 @@ const TSMod = (() => {
     const ch = chs[0] || null, ents = ch ? (ch.entreprises || []) : [];
     let lots = ch && (ch.lots || []).length ? ch.lots.map(l => { const e = ents.find(x => x.id === l.entrepriseId); return { id: l.id, code: l.code || '', nom: l.nom || '', ent: e ? e.nom : '' }; })
       : (p.lots || []).map(l => ({ id: l.id, code: l.num || '', nom: l.nom || '', ent: l.entreprise || (l.ent && l.ent.nom) || '' }));
-    lots = lots.sort((a, b) => String(a.code).localeCompare(String(b.code), 'fr', { numeric: true }));
+    lots = lots.sort(lotCmp);
     let res = []; for (const c of chs) { try { res.push(...(await DB.all('reserves', c.id)).filter(r => !r.deleted)); } catch (e) {} }
     res.sort((a, b) => (a.numero || 0) - (b.numero || 0));
     return { ch, chs, lots, ents, res };
@@ -226,12 +226,25 @@ const TSMod = (() => {
     body.innerHTML = `<div class="wrap" style="max-width:980px"><div class="card">
       <div class="row" style="justify-content:space-between;margin-bottom:6px;flex-wrap:wrap;gap:8px"><h2 style="margin:0">Règles du PLU${r.zone ? ' · zone ' + E(r.zone) : ''}${r.zoneNom ? ' <span class="hint">' + E(r.zoneNom) + '</span>' : ''}</h2><div class="row" style="gap:8px;flex-wrap:wrap">${get}${imp}<button class="btn" id="pluPr">Imprimer</button></div></div><p class="hint" id="pluSt"></p>
       ${r.auto ? `<div class="card note" style="margin:8px 0 12px"><div style="flex:1"><b>Texte du règlement, non analysé.</b> ${r.parcelles ? 'Parcelle ' + E(r.parcelles) + '. ' : ''}Chapitre de la zone ${E(r.zone)} ${r.chapitreTrouve ? `(pages ${E((r.pages || []).join(' à '))})` : '(chapitre non repéré : pages qui citent la zone)'}, découpé en articles. Pour les valeurs relevées et la synthèse, copiez la demande et collez-la dans une conversation avec Claude, puis importez le fichier qu'il vous rend.${r.url ? ` <a href="${E(r.url)}" target="_blank" rel="noopener">Règlement complet (PDF)</a>` : ''}</div><button class="btn sm" id="pluAsk">Copier la demande pour Claude</button></div>` : ''}
+      ${TSPLU.fromUrl(r.url) ? `<div class="card" style="margin:0 0 12px"><h3 style="margin:0 0 6px">Pièces du PLU</h3><div id="pluPc"><p class="hint" style="margin:0">Recherche des plans et des autres pièces…</p></div>
+        <h3 style="margin:12px 0 6px">Définitions et recherche dans tout le règlement</h3><div id="pluCo"></div><form class="row" id="pluF" style="gap:8px;flex-wrap:wrap"><input type="text" enterkeyhint="search" id="pluQ" placeholder="ex. hauteur, emprise au sol, pleine terre" aria-label="Rechercher dans le règlement" style="flex:1 1 220px;min-width:0"><button class="btn" type="submit">Rechercher</button></form>
+        <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:6px">${['Hauteur', 'Emprise au sol', 'Pleine terre', 'Limite séparative', 'Surface de plancher'].map(t => `<button class="btn sm" data-pluq="${t}">${t}</button>`).join('')}</div><div id="pluRes" role="status"></div></div>` : ''}
       <p class="muted" style="margin:0 0 10px">${E([r.commune, r.document, r.version ? 'version ' + r.version : '', r.date ? 'analyse du ' + dFr(r.date) : ''].filter(Boolean).join(' · '))}</p>
       ${cKeys.length ? `<div class="grid3 pluc">${cKeys.map(([k, v]) => `<div class="card" style="padding:10px 12px"><div class="hint">${E(k)}</div><div style="font-weight:700">${E(v)}</div></div>`).join('')}</div>` : ''}
       ${r.synthese ? `<p style="margin:12px 0">${E(r.synthese)}</p>` : ''}
       ${[...G.entries()].map(([g, L]) => `<h3 style="margin:16px 0 6px">${E(g)}</h3>${L.map(regle).join('')}`).join('')}
       <p class="hint" style="margin-top:14px">Analyse préparée par Claude à partir du règlement fourni ; seul le règlement opposable fait foi. Vérifiez les extraits avant tout dépôt.</p></div></div>`;
-    bindImp();
+    bindImp(); bindPieces();
+    function bindPieces() {
+      const z = TSPLU.fromUrl(r.url), el = body.querySelector('#pluPc'); if (!z || !el) return;
+      const co = L => { const c = body.querySelector('#pluCo'); if (c && L && L.length) c.innerHTML = `<p style="margin:0 0 8px">${L.map(x => `<a href="${E(r.url)}#page=${+x.page}" target="_blank" rel="noopener">${E(x.titre)} (p. ${+x.page})</a>`).join(' · ')}</p>`; }; co(r.communs);
+      TSPLU.pieces(z).then(L => { if (el.isConnected) el.innerHTML = TSPLU.piecesHTML(L, r.point); }).catch(() => { if (el.isConnected) el.innerHTML = TSPLU.piecesHTML([{ groupe: 'Règlement', titre: 'Règlement écrit', url: r.url }], r.point); });
+      const out = body.querySelector('#pluRes'), go = async q => { q = q.trim(); if (!q) return; body.querySelector('#pluQ').value = q; out.innerHTML = '<p class="hint">Lecture du règlement…</p>';
+        try { const P = await TSPLU.lire(r.url, (i, n) => { out.innerHTML = `<p class="hint">Lecture du règlement : page ${i} sur ${n}…</p>`; }); if (!r.communs) co(TSPLU.communs(P)); const L = TSPLU.chercher(P, q);
+          out.innerHTML = L.length ? `<p class="hint">${L.length} passage${L.length > 1 ? 's' : ''}, définitions en premier.</p>` + L.map(x => `<div class="plur"><a href="${E(r.url)}#page=${x.page}" target="_blank" rel="noopener">Page ${x.page}</a><blockquote>${E(x.extrait)}</blockquote></div>`).join('') : `<p class="hint">Aucun passage avec « ${E(q)} ».</p>`;
+        } catch (e) { out.innerHTML = `<p class="hint">Lecture impossible : ${E(e.message || e)}</p>`; } };
+      body.querySelector('#pluF').onsubmit = e => { e.preventDefault(); go(body.querySelector('#pluQ').value); }; body.querySelectorAll('[data-pluq]').forEach(b => b.onclick = () => go(b.dataset.pluq));
+    }
     body.querySelector('#pluPr').onclick = () => printDoc('Règles du PLU' + (r.zone ? ' · zone ' + r.zone : ''), p, `<p>${E([r.commune, r.document, r.version].filter(Boolean).join(' · '))}</p>${cKeys.length ? `<table class="pt"><tbody>${cKeys.map(([k, v]) => `<tr><th>${E(k)}</th><td>${E(v)}</td></tr>`).join('')}</tbody></table>` : ''}${[...G.entries()].map(([g, L]) => `<h2>${E(g)}</h2><table class="pt"><thead><tr><th>Règle</th><th>Valeur</th><th>Extrait</th><th>Article</th></tr></thead><tbody>${L.map(x => `<tr><td>${E(x.regle || '')}</td><td>${E(x.valeur || '')}</td><td>${E(x.extrait || '')}</td><td>${E([x.article, x.page ? 'p. ' + x.page : ''].filter(Boolean).join(' · '))}</td></tr>`).join('')}</tbody></table>`).join('')}`);
     function bindImp() {
       const st = t => { const e = body.querySelector('#pluSt'); if (e) e.textContent = t; };

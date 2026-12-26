@@ -113,11 +113,51 @@ const TSPLU = (() => {
   async function fetchFor(pt, status) {
     status('Zone d\'urbanisme au point du projet…'); const z = await zoneAt(pt.lon, pt.lat);
     const url = FILE(z); status(`Zone ${z.libelle} : téléchargement du règlement (${z.nomfic})…`);
-    const pages = await readPdf(url, (i, n) => status(`Lecture du règlement : page ${i} sur ${n}…`));
+    const pages = await lire(url, (i, n) => status(`Lecture du règlement : page ${i} sur ${n}…`));
     const blk = zoneBlock(pages, z.libelle), A = articles(pages, blk);
     return { z, url, pages, blk, A };
   }
-  const record = (R, pt) => ({ format: 'terrasuite-plu', auto: true, parcelles: (pt.parc || []).map(x => `${x.section} ${+x.numero || x.numero}`).join(', '), zone: R.z.libelle, zoneNom: R.z.libelong || '', typezone: R.z.typezone || '', document: R.z.idurba || '', version: R.z.datvalid ? R.z.datvalid.replace(/(\d{4})(\d\d)(\d\d)/, '$3/$2/$1') : '', url: R.url, point: [pt.lon, pt.lat], pages: R.blk.pages.length ? [R.blk.pages[0] + 1, R.blk.pages[R.blk.pages.length - 1] + 1] : [], chapitreTrouve: R.blk.found, regles: R.A, date: new Date().toISOString().slice(0, 10) });
+  /* pièces du document d'urbanisme : le Géoportail ne publie pas de liste lisible depuis une page web ; on part des noms donnés par la table des documents (WFS)
+     et du règlement, puis on vérifie un à un les fichiers de la nomenclature CNIG (plans de zonage numérotés, OAP, PADD). Seuls les fichiers trouvés sont proposés. */
+  const BASE = z => `https://data.geopf.fr/annexes/gpu/documents/${z.partition}/${z.gpu_doc_id}/`;
+  const fromUrl = u => { const m = String(u || '').match(/annexes\/gpu\/documents\/([^/]+)\/([^/]+)\/([^/?#]+)/); return m ? { partition: m[1], gpu_doc_id: m[2], nomfic: decodeURIComponent(m[3]) } : null; };
+  const exists = async u => { try { return (await fetch(u, { method: 'HEAD' })).ok; } catch (e) { return false; } };
+  const http = u => /^https?:\/\//i.test(u || '') ? u : '';
+  const pcCache = new Map();
+  function pieces(z) { const k = z.partition + '/' + z.gpu_doc_id; if (!pcCache.has(k)) pcCache.set(k, pieces0(z).catch(e => { pcCache.delete(k); throw e; })); return pcCache.get(k); }
+  async function pieces0(z) {
+    let d = {}; try { const r = await j(`https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=wfs_du:doc_urba&OUTPUTFORMAT=application/json&COUNT=10&PROPERTYNAME=gpu_doc_id,idurba,typedoc,datappro,nomreg,urlreg,nomplan,urlplan,siteweb,nomrapp&CQL_FILTER=${encodeURIComponent(`partition='${String(z.partition).replace(/'/g, '')}'`)}`);
+      const L = (r.features || []).map(f => f.properties); d = L.find(x => x.gpu_doc_id === z.gpu_doc_id) || {}; } catch (e) {}
+    const B = BASE(z), O = [], add = (groupe, titre, nom) => { const url = /^https?:/.test(nom) ? nom : B + encodeURIComponent(nom); if (!O.some(x => x.url === url)) O.push({ groupe, titre, url }); };
+    const reg = z.nomfic || d.nomreg || ''; if (reg && await exists(B + encodeURIComponent(reg))) add('Règlement', 'Règlement écrit', reg);
+    const m = reg.match(/^(.+?)_reglement(?:_\d{1,3})?((?:_\d{8})?(?:_[A-Z])?\.pdf)$/i);
+    /* suite numérotée : 0, 1, 2… jusqu'au premier absent (240 au plus), vérifiée par paquets de 12 */
+    const serie = async (rad, fin) => { const L = []; for (let n = 0; n < 240; n += 12) { const ix = Array.from({ length: 12 }, (_, i) => n + i), R = await Promise.all(ix.map(i => exists(B + encodeURIComponent(rad + '_' + i + fin)))); ix.forEach((i, k) => { if (R[k]) L.push(rad + '_' + i + fin); }); if (!R[11]) break; } return L; };
+    const famille = async (cle, groupe, titre, un) => { if (!m) return un ? [un].filter(Boolean) : []; const rad = m[1] + '_' + cle, seul = rad + m[2], L = await serie(rad, m[2]); if (await exists(B + encodeURIComponent(seul))) L.unshift(seul); if (un && !L.includes(un) && await exists(B + encodeURIComponent(un))) L.unshift(un);
+      L.forEach((n, i) => add(groupe, titre + (L.length > 1 ? ' ' + (i + 1) + ' sur ' + L.length : ''), n)); return L; };
+    const F = await Promise.all([famille('reglement_graphique', 'Plans de zonage', 'Plan de zonage', d.nomplan), famille('orientations_amenagement', 'Autres pièces', "Orientations d'aménagement (OAP)"), famille('padd', 'Autres pièces', "Projet d'aménagement (PADD)")]);
+    if (!m && F[0].length) for (const n of F[0]) if (await exists(B + encodeURIComponent(n))) add('Plans de zonage', 'Plan de zonage', n);
+    if (d.nomrapp && await exists(B + encodeURIComponent(d.nomrapp))) add('Autres pièces', 'Rapport de présentation', d.nomrapp);
+    if (http(d.urlplan)) add('Sites de la collectivité', 'Plans', d.urlplan); if (http(d.urlreg)) add('Sites de la collectivité', 'Règlement', d.urlreg); if (http(d.siteweb)) add('Sites de la collectivité', 'Page du PLU', d.siteweb);
+    const ord = ['Règlement', 'Plans de zonage', 'Autres pièces', 'Sites de la collectivité']; O.sort((a, b) => ord.indexOf(a.groupe) - ord.indexOf(b.groupe)); return O;
+  }
+  const mapUrl = (lon, lat) => `https://www.geoportail-urbanisme.gouv.fr/map/#tile=1&lon=${lon}&lat=${lat}&zoom=18`;
+  function piecesHTML(L, pt) { const E = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])), G = new Map(); for (const x of L) { if (!G.has(x.groupe)) G.set(x.groupe, []); G.get(x.groupe).push(x); }
+    const a = x => `<a href="${E(x.url)}" target="_blank" rel="noopener">${E(x.titre)}</a>`;
+    const plans = (g, P) => g === 'Plans de zonage' && P.length > 4 ? `<details><summary>${P.length} planches</summary>${P.map(a).join(' · ')}</details>` : P.map(a).join(' · ');
+    return [...G].map(([g, P]) => `<div style="margin:4px 0"><b>${E(g)}</b> : ${plans(g, P)}</div>`).join('') + (pt && pt.length === 2 ? `<div style="margin:4px 0"><b>Carte du zonage</b> : <a href="${E(mapUrl(pt[0], pt[1]))}" target="_blank" rel="noopener">Géoportail de l'urbanisme, sur la parcelle</a></div>` : ''); }
+
+  /* chapitres communs à toutes les zones (lexique, définitions, dispositions générales) : titre le plus gros hors sommaire */
+  const COMMUNS = [['Lexique et définitions', /^(?:[\divxa-z]{0,8}[\s.:)–-]+)?(?:(?:titre|chapitre|partie|annexe|section|article)\s+[\divxa-z.]*\s*[-–:.]?\s*)?(?:lexique|glossaire|d[ée]finitions?)\b/i], ['Dispositions générales', /^(?:[\divxa-z]{0,8}[\s.:)–-]+)?(?:(?:titre|chapitre|partie|section)\s+[\divxa-z.]*\s*[-–:.]?\s*)?(?:dispositions?|r[èe]gles?)\s+(?:g[ée]n[ée]rales?|communes?)\b/i]];
+  function communs(pages) { return COMMUNS.map(([titre, re]) => { let best = null; pages.forEach((L, i) => { const toc = L.filter(l => isToc(l.t)).length > 5; if (toc) return; L.forEach((l, k) => { if (l.t.length < 90 && !isToc(l.t) && re.test(l.t)) { const s = l.h * (k < 4 ? 1.15 : 1); if (!best || s > best.s * 1.02) best = { s, page: i + 1 }; } }); }); return best && { titre, page: best.page }; }).filter(Boolean); }
+  /* recherche dans tout le règlement (sans accents ni majuscules) ; les pages du lexique et les phrases qui définissent ou mesurent passent en premier */
+  const docs = new Map(), plat = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’`]/g, "'");
+  function lire(url, prog) { if (!docs.has(url)) docs.set(url, readPdf(url, prog).catch(e => { docs.delete(url); throw e; })); return docs.get(url); }
+  function chercher(pages, q, max = 40) { const W = plat(q).split(/\s+/).filter(w => w.length > 1); if (!W.length) return []; const lex = (communs(pages).find(c => /Lexique/.test(c.titre)) || {}).page || 0, O = [];
+    pages.forEach((L, i) => { if (L.filter(l => isToc(l.t)).length > 5) return; let last = -9; L.forEach((l, k) => { if (k - last < 3) return; const t = plat(l.t), w2 = t + ' ' + plat((L[k + 1] || { t: '' }).t); if (!W.some(w => t.includes(w)) || !W.every(w => w2.includes(w))) return; last = k;
+      const ex = L.slice(k, k + 5).map(x => x.t).join(' '), p = plat(ex); let s = 0; if (plat(l.t).startsWith(W[0]) && l.t.length < 70) s += 3; if (/\b(est|sont|se) (mesure|calcule|defini|compte|constitue)|on entend par|correspond|designe/.test(p)) s += 3; if (lex && i + 1 >= lex && i + 1 < lex + 40) s += 2; O.push({ page: i + 1, extrait: ex.slice(0, 420), s }); }); });
+    return O.sort((a, b) => b.s - a.s || a.page - b.page).slice(0, max); }
+  const record = (R, pt) => ({ format: 'terrasuite-plu', auto: true, parcelles: (pt.parc || []).map(x => `${x.section} ${+x.numero || x.numero}`).join(', '), zone: R.z.libelle, zoneNom: R.z.libelong || '', typezone: R.z.typezone || '', document: R.z.idurba || '', version: R.z.datvalid ? R.z.datvalid.replace(/(\d{4})(\d\d)(\d\d)/, '$3/$2/$1') : '', url: R.url, point: [pt.lon, pt.lat], pages: R.blk.pages.length ? [R.blk.pages[0] + 1, R.blk.pages[R.blk.pages.length - 1] + 1] : [], chapitreTrouve: R.blk.found, communs: communs(R.pages), regles: R.A, date: new Date().toISOString().slice(0, 10) });
 
   /* page de lecture brute (#/plu/<lon>/<lat>[/<page de départ>]) : texte intégral du chapitre de la zone, page par page, pour l'analyse par Claude */
   async function reader(el, lon, lat, from) {
@@ -129,5 +169,5 @@ const TSPLU = (() => {
       document.getElementById('pluOut').innerHTML = `<p><a href="${E(R.url)}" target="_blank" rel="noopener">Règlement (PDF)</a></p>` + P.map(i => `<h3>Page ${i + 1}</h3><pre style="white-space:pre-wrap;font:13px/1.45 inherit">${E(R.pages[i].map(l => l.t).join('\n'))}</pre>`).join('') + (R.blk.pages.filter(i => i + 1 >= (+from || 0)).length > 25 ? `<p class="hint">Suite : #/plu/${lon}/${lat}/${P[P.length - 1] + 2}</p>` : '');
     } catch (e) { st('Impossible : ' + (e.message || e)); }
   }
-  return { locate, fetchFor, record, reader, themeOf, parcelNear };
+  return { locate, fetchFor, record, reader, themeOf, parcelNear, pieces, piecesHTML, fromUrl, lire, chercher, communs, mapUrl };
 })();

@@ -216,7 +216,7 @@ textarea{width:100%;resize:vertical}
 <div id="app">
   <header class="top">
     <a class="btn" href="../terrasuite.html" style="text-decoration:none;color:inherit" id="homeLink">← TerraSuite</a>
-    <div class="brand">TerraPlanning <span class="ver" title="Version bêta">v0.16 bêta</span><small>Plannings de projet</small></div>
+    <div class="brand">TerraPlanning <span class="ver" title="Version bêta">v0.16.1 bêta</span><small>Plannings de projet</small></div>
     <button class="btn icon" id="btnMenu" aria-label="Menu">☰</button>
     <div class="projsel"><label for="projSel" class="lbl">Planning</label><select id="projSel"></select></div>
     <div class="topacts" style="display:flex;gap:6px;flex-wrap:wrap">
@@ -3568,7 +3568,7 @@ function doImport() {
 
 /* ===== Entreprises par lot : carnet TerraContacts, lots exportés par TerraEstim ===== */
 /* nomenclature TerraSuite des lots (commune à TerraEstim, TerraDocs, TerraContacts), proposée à la saisie de la colonne Lot */
-const NOMEN_LOTS = [['00', 'Prescriptions communes, installations de chantier'], ['01', 'Démolition, désamiantage, curage'], ['02', 'Gros œuvre, maçonnerie'], ['03', 'Charpente, ossature bois'], ['04', 'Couverture, zinguerie'], ['05', 'Étanchéité'], ['06', 'Façades, ravalement, bardage, ITE'], ['07', 'Menuiseries extérieures, occultations'], ['08', 'Serrurerie, métallerie'], ['09', 'Plâtrerie, cloisons, doublages, faux plafonds'], ['10', 'Menuiseries intérieures, agencement'], ['11', 'Revêtements de sols durs, faïence'], ['12', 'Revêtements de sols souples'], ['13', 'Peinture, revêtements muraux'], ['14', 'Plomberie, sanitaires'], ['15', 'Chauffage, ventilation, climatisation'], ['16', 'Électricité courants forts et faibles'], ['17', 'Ascenseurs, appareils élévateurs'], ['18', 'VRD'], ['19', 'Espaces verts, paysage'], ['20', 'Mobilier, équipements, signalétique']];
+const NOMEN_LOTS = [['00', 'Prescriptions communes, installations de chantier'], ['18', 'VRD'], ['01', 'Démolition, désamiantage, curage'], ['02', 'Gros œuvre, maçonnerie'], ['03', 'Charpente, ossature bois'], ['04', 'Couverture, zinguerie'], ['05', 'Étanchéité'], ['06', 'Façades, ravalement, bardage, ITE'], ['07', 'Menuiseries extérieures, occultations'], ['08', 'Serrurerie, métallerie'], ['09', 'Plâtrerie, cloisons, doublages, faux plafonds'], ['10', 'Menuiseries intérieures, agencement'], ['11', 'Revêtements de sols durs, faïence'], ['12', 'Revêtements de sols souples'], ['13', 'Peinture, revêtements muraux'], ['14', 'Plomberie, sanitaires'], ['15', 'Chauffage, ventilation, climatisation'], ['16', 'Électricité courants forts et faibles'], ['17', 'Ascenseurs, appareils élévateurs'], ['19', 'Espaces verts, paysage'], ['20', 'Mobilier, équipements, signalétique']];
 const Carnet = {
   get() { try { const d = JSON.parse(localStorage.getItem('tf-contacts') || 'null'); return d && Array.isArray(d.contacts) ? d : { contacts: [] }; } catch (e) { return { contacts: [] }; } },
   set(d) { try { localStorage.setItem('tf-contacts', JSON.stringify(d)); return true; } catch (e) { return false; } },
@@ -3629,11 +3629,13 @@ async function importLots(file) {
       let l = P.lots.find(y => lotKey(y.code) === lotKey(x.code));
       if (!l) { l = { code: String(x.code), nom: x.nom || '' }; P.lots.push(l); add++; } else if (!l.nom && x.nom) l.nom = x.nom;
       if (x.entreprise && x.entreprise.nom) { const prev = l.ent ? l.ent.nom : ''; l.ent = { cid: x.entreprise.cid || '', nom: x.entreprise.nom, contact: x.entreprise.contact || '', tel: x.entreprise.tel || '', email: x.entreprise.email || '' }; fillEnt(P, l, prev); upd++; } }
-    P.lots.sort((a, b) => lotSort(a.code, b.code));
+    P.lots.sort(lotSort);
   });
   setStatus(`${d.operation ? d.operation + ' : ' : ''}${add} lot(s) ajouté(s), ${upd} entreprise(s) reprise(s)`, 'ok');
 }
-const lotSort = (a, b) => String(a).localeCompare(String(b), 'fr', { numeric: true });
+/* le VRD (code 18 de la nomenclature) vient en tête, après les prescriptions communes */
+const lotRang = l => String(l.code) === '18' && /^(vrd|voiries?)\b/i.test(String(l.nom || '').trim()) ? '00z' : String(l.code ?? '');
+const lotSort = (a, b) => lotRang(a).localeCompare(lotRang(b), 'fr', { numeric: true });
 /* écrit l'entreprise de chaque lot dans la colonne Entreprise ; ne touche pas aux entreprises saisies à la main qui diffèrent de l'ancienne attribution (prev) */
 function fillEnt(P, onlyLot, prev) {
   const le = lotEntFields(P); if (!le.lot) return { n: 0, nolot: true };
@@ -3658,7 +3660,7 @@ function lotsAct(k, pa) {
     let add = 0;
     mutate(P => { P.lots = P.lots || [];
       for (const t of P.tasks) { const v = t.f && t.f[le.lot.id]; if (!v || lotFind(v, P)) continue; const s = lotSplit(v); P.lots.push({ code: s.code, nom: s.nom }); add++; }
-      P.lots.sort((a, b) => lotSort(a.code, b.code)); });
+      P.lots.sort(lotSort); });
     setStatus(add ? `${add} lot(s) repris de la colonne Lot` : 'Aucun nouveau lot dans la colonne Lot', add ? 'ok' : ''); return true;
   }
   if (k === 'fillent') {
@@ -3707,7 +3709,7 @@ function projLots(P, pj) {
   for (const l of pj.lots || []) { const code = String(l.num || '').trim(); if (!code) continue; let x = P.lots.find(y => lotKey(y.code) === lotKey(code));
     if (!x) { x = { code, nom: l.nom || '' }; P.lots.push(x); } else if (l.nom) x.nom = l.nom;
     const prev = x.ent ? x.ent.nom : ''; if (l.ent && l.ent.nom) x.ent = { cid: l.ent.cid || '', nom: l.ent.nom, contact: l.ent.contact || '', tel: l.ent.tel || '', email: l.ent.email || '' }; fillEnt(P, x, prev); n++; }
-  P.lots.sort((a, b) => lotSort(a.code, b.code)); return n;
+  P.lots.sort(lotSort); return n;
 }
 /* TerraPlanning.html#projet=… : planning du projet, sinon formulaire de création ; #planning=… : un planning */
 async function openProjetHash() {

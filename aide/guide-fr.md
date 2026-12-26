@@ -4,7 +4,7 @@
 
 TerraSuite réunit dans une seule application web tout le suivi d'un projet d'architecture, de l'esquisse à la fin de la garantie de parfait achèvement. Le projet est au centre : on le crée une fois, puis chaque phase reprend ses données (adresse, maître d'ouvrage, lots, entreprises).
 
-Adresse : [suite.terraform.archi](https://suite.terraform.archi/). Version décrite : TerraSuite 0.12.30 (bêta), décembre 2026.
+Adresse : [suite.terraform.archi](https://suite.terraform.archi/). Version décrite : TerraSuite 0.12.45 (bêta), décembre 2026.
 
 **Ce que contient la suite**
 
@@ -28,8 +28,8 @@ Cinq minutes suffisent pour créer son compte et son agence, puis essayer la sui
 **Créer son compte et son agence**
 
 1. Ouvrez [suite.terraform.archi](https://suite.terraform.archi/) sur ordinateur.
-2. Cliquez sur « Se connecter » en bas de l'accueil (ou « Compte et appareils »).
-3. Saisissez votre e-mail, choisissez un mot de passe, puis « Créer mon compte ».
+2. Cliquez sur « Se connecter », en haut de l'accueil.
+3. Saisissez votre e-mail, choisissez un mot de passe (« Afficher » permet de le relire), puis « Créer mon compte ».
 4. Cliquez sur le lien de confirmation reçu par e-mail, puis revenez vous connecter.
 5. Dans « Votre agence » : votre nom, le nom de l'agence, acceptez les conditions, puis « Créer l'agence ».
 
@@ -91,7 +91,7 @@ Un projet s'ouvre sur des onglets qui suivent les phases de la mission, plus deu
 
 - **Programme** : locaux et surfaces utiles par bâtiment et niveau, saisis ou importés ; comparés en direct à la maquette 3D.
 - **Site** : la parcelle choisie dans TerraGeo sert à l'enveloppe du PLU, au bandeau du projet et à l'indice de prix du lieu.
-- **Règles du PLU** : « Récupérer le règlement » lit le règlement de la zone ; les règles retenues (hauteur, emprise, reculs, pleine terre) définissent l'enveloppe constructible de la maquette.
+- **Règles du PLU** : « Récupérer le règlement » lit le règlement de la zone ; les règles retenues (hauteur, emprise, reculs, pleine terre) définissent l'enveloppe constructible de la maquette. La carte « Pièces du PLU » ouvre le règlement écrit, les plans de zonage, les OAP et le PADD publiés au Géoportail de l'urbanisme ; la recherche dans tout le règlement retrouve les définitions (par exemple la façon de mesurer la hauteur), page par page.
 - **Incendie, accessibilité** : classement du bâtiment (habitation, ERP, IGH, lieu de travail) et exigences correspondantes, contrôlées sur la maquette.
 - **PC, DP, modificatifs** : numéros, dates de dépôt et de délivrance, délais d'instruction et de recours, pièces demandées. Les modificatifs restent rangés avec leur permis.
 - **Dossier DCE** : assemblage du dossier de consultation (CCTP par pièce, DPGF vierges par lot, plans, planning).
@@ -164,7 +164,7 @@ Autres commandes utiles : Grouper (Ctrl+G), Copier (Ctrl+C), Coller (Ctrl+V), Co
 - Planche A3 de réunion : perspective, plan des reculs, chiffres du projet, ensoleillement au 21 décembre.
 - Plans de permis : plan de masse (PC2), coupe (PC3), façades (PC5), à l'échelle, avec cartouche.
 - Fichier › Mise en page et PDF : pages A4 à A0, fenêtres de vues à l'échelle.
-- Import : SketchUp (.skp de toutes versions jusqu'à 2026, avec groupes, composants, textures, balises et scènes ; 150 000 faces au plus), DWG, DXF (tracé 2D pour dessiner dessus, ou faces 3D), OBJ, COLLADA, glTF, STL, images. Le fichier peut être déposé sur la vue ; il est lu sur l'appareil, sans envoi.
+- Import : SketchUp (.skp de toutes versions jusqu'à 2026, avec groupes, composants, textures, balises et scènes ; 150 000 faces au plus), IFC (la voie à suivre pour une maquette d'ArchiCAD ou de Revit), DWG, DXF (tracé 2D pour dessiner dessus, ou faces 3D ; les volumes pleins ACIS ne sont pas lus), OBJ, COLLADA, glTF, STL, images. Le fichier peut être déposé sur la vue ; il est lu sur l'appareil, sans envoi.
 - Export : SketchUp (.skp au format 2017, lu par les versions suivantes), IFC (BIM), DXF 2D et 3D, SVG, OBJ, glTF (Blender), COLLADA, STL, KMZ, rapport des entités pour Excel.
 
 ### 4.2 TerraGeo : étude de parcelle
@@ -172,6 +172,7 @@ Autres commandes utiles : Grouper (Ctrl+G), Copier (Ctrl+C), Coller (Ctrl+V), Co
 Rassemble les informations géographiques et urbanistiques d'une parcelle dans une fiche.
 
 - **Parcelle** : cliquer sur la carte sélectionne la parcelle cadastrale ; Maj + clic ou « + Ajouter des parcelles » en sélectionne plusieurs. Hors de France ou sans cadastre : dessiner le contour du terrain.
+- **Zonage PLU** : limites et noms de toutes les zones visibles, à partir de l'échelle du quartier. La fiche donne le règlement écrit et les plans de zonage de la commune.
 - **Calques** : cartes du PLU (zonage, prescriptions, servitudes) du Géoportail de l'urbanisme, couches IGN, photo aérienne IGN ou Esri (monde entier), OpenStreetMap.
 - **Vue 3D du site** : bâtiments BD TOPO, relief IGN, toitures LiDAR HD, photo aérienne plaquée, arbres OpenStreetMap (bouton « Arbres » pour les masquer, aussi dans les exports) ; vue 3D photoréaliste Google (affichage seul).
 - **Repère de la parcelle** : dans la vue 3D, la parcelle étudiée est teintée en orange, entourée d'une clôture orange et signalée par une étiquette à son nom, toujours visible au-dessus des toits ; les bâtiments de la parcelle sont soulignés en orange. La vue s'ouvre cadrée sur la parcelle ; « ⌖ Parcelle » y revient. Le repère se masque dans Options. Une maquette TerraModel qui porte sa position (projet exemple) se place d'elle-même, avec le gabarit du PLU en violet translucide.
@@ -196,7 +197,7 @@ Estimation par lot, DPGF pour les entreprises et CCTP reliés aux lignes. Les pr
 
 - **Faire une estimation** : « Nouvelle estimation », puis ajoutez des prestations tirées de la base de prix (prix de vos DPGF importées, ou saisis). Les métrés de la maquette 3D se mettent à jour d'eux-mêmes ; une quantité saisie à la main est gardée, une ligne de métré supprimée ne revient pas (« Rétablir »), la prestation de chaque métré se choisit dans une liste et les menuiseries peuvent se compter à l'unité (nombre de baies) ; les acrotères donnent leur longueur (béton, relevés d'étanchéité, couvertines, en mètres linéaires). Les voiles des noyaux et les murs extérieurs en béton armé reçoivent d'office un prix indicatif de construction neuve (marqué « réf. », environ 750 et 700 € HT/m³ tout compris, avant indice du lieu) ; ce sont des estimations de TerraSuite, pas des prix d'offres : les autres prestations restent au choix dans la liste, et vos devis les remplacent.
 - **Lieu du projet** : un indice de prix selon l'adresse s'applique aux prix de référence (environ 1,3 à Paris). Les prix saisis à la ligne ne changent pas.
-- **Lots du marché** : l'estimation suit la nomenclature commune (lots 00 à 20) ; les lots et sous-lots se regroupent ensuite en lots du marché pour obtenir le découpage réel du chantier.
+- **Lots du marché** : l'estimation suit la nomenclature commune (lots 00 à 20 ; le VRD, code 18, vient en tête, juste après les prescriptions communes) ; les lots et sous-lots se regroupent ensuite en lots du marché pour obtenir le découpage réel du chantier.
 - **CCTP** : chaque ligne renvoie à un article de CCTP (plusieurs lignes peuvent partager un article). Le CCTP ne donne jamais de quantités, qui relèvent de la DPGF.
 - **Exports** : estimatif Excel ou PDF, DPGF vierge Excel, CCTP Word (.docx) par lot, export pour TerraPlanning (entreprises par lot).
 - **Offres** : « Importer une DPGF » (Excel, OpenDocument, CSV, ou tableau collé depuis Excel). Les devis se comparent ligne à ligne et leurs prix enrichissent la base.
@@ -218,8 +219,8 @@ Planning de Gantt d'études, de chantier ou d'agence, et frises chronologiques.
 Photos prises sur place, localisées sur les plans, et comptes-rendus rédigés sur tablette ou PC.
 
 1. **Préparer le chantier** : intervenants, lots et entreprises sont repris du projet. Importez les plans de niveaux en PDF (« + Plan PDF ») : un PDF de plusieurs pages donne un niveau par page ; nommez chaque niveau (Sous-sol, RDC, R+1…).
-2. **Visite** : prenez ou importez des photos. Touchez le plan pour placer le repère, puis le point visé pour la direction. Chaque photo porte une localisation, un texte et un destinataire.
-3. **Compte-rendu** : « + Nouveau compte-rendu », par type de réunion (chantier, préparation, OPC, synthèse, maîtrise d'ouvrage, interne). Les questions non réglées du CR précédent sont reprises en questions en cours.
+2. **Visite** : prenez ou importez des photos. Touchez le plan pour placer le repère, puis le point visé pour la direction. Chaque photo porte une localisation, un texte et un destinataire. « Annoter » ajoute flèche, cercle, texte ou cote (valeur saisie, non mesurée) ; la version annotée part dans les CR, les réserves et les PDF, l'original est conservé.
+3. **Compte-rendu** : « + Nouveau compte-rendu », par type de réunion (chantier, préparation, OPC, synthèse, maîtrise d'ouvrage, interne). Les questions non réglées du CR précédent sont reprises en questions en cours. « Importer un CR (Word, PDF) » reprend un compte-rendu existant : numéro, date, présences et questions par lot sont relevés, à relire avant de créer le CR (un PDF scanné, sans texte, n'est pas lu).
 4. **Diffusion** : PDF complet, PDF par destinataire, ou Excel.
 5. **Réserves** (onglet OPR) : relevées par lot sur les plans, avec photo ; reprises dans le PV d'OPR et la levée des réserves.
 

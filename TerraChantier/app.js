@@ -1,5 +1,5 @@
 /* TerraChantier : comptes-rendus de chantier, OPR et photos localisées sur plan */
-const APP_VERSION = '0.16.2';
+const APP_VERSION = '0.18';
 /* outils communs ($, esc, dates, ICON, ROLES, sheet, toast…) : common.js ; carnet de contacts : carnet.js */
 const intervenants = () => ((S.ch && S.ch.entreprises) || []).map(e => (e.role ? e : Object.assign(e, { role: 'ENT' }))).slice().sort((a, b) => roleRank(a.role) - roleRank(b.role) || (a.nom || '').localeCompare(b.nom || ''));
 /* mode terrain (téléphone) : prise de vues, CR, réserves ; la préparation (chantiers, plans, intervenants, lots) se fait dans la version complète */
@@ -16,7 +16,7 @@ const lotsOf = () => (S.ch && S.ch.lots) || [];
 const lotById = id => lotsOf().find(l => l.id === id);
 const entById = id => ((S.ch && S.ch.entreprises) || []).find(e => e.id === id);
 const lotLabel = id => { const l = lotById(id); return l ? `${l.code} ${l.nom}` : 'Sans lot'; };
-const lotOptions = (sel, blank = 'Sans lot') => `<option value="">${blank}</option>` + lotsOf().slice().sort((a, b) => a.code.localeCompare(b.code)).map(l => `<option value="${l.id}"${l.id === sel ? ' selected' : ''}>${esc(l.code)} ${esc(l.nom)}${l.entrepriseId && entById(l.entrepriseId) ? ' · ' + esc(entById(l.entrepriseId).nom) : ''}</option>`).join('');
+const lotOptions = (sel, blank = 'Sans lot') => `<option value="">${blank}</option>` + lotsOf().slice().sort(lotCmp).map(l => `<option value="${l.id}"${l.id === sel ? ' selected' : ''}>${esc(l.code)} ${esc(l.nom)}${l.entrepriseId && entById(l.entrepriseId) ? ' · ' + esc(entById(l.entrepriseId).nom) : ''}</option>`).join('');
 const planById = id => S.plans.find(p => p.id === id);
 const photoById = id => S.photos.find(p => p.id === id);
 /* photo : texte, localisation (pièce ou repère, plus le niveau du plan), destinataire(s) parmi les intervenants, émetteur (par défaut l'architecte du chantier) */
@@ -231,13 +231,15 @@ function locateSheet(p, ctx = {}) {
     const url = await BlobURL(p.thumbId || p.blobId); let plan = planById(p.planId) || planById(S.lastPlan) || S.plans[0], pt = p.planId ? { x: p.x, y: p.y, dir: p.dir } : null, aimNext = false;
     const fixedType = ctx.forObs || ctx.forReserve;
     const sh = sheet(fixedType ? 'Photo' : 'Nouvelle photo', `
-      <div class="row" style="align-items:flex-start"><img src="${url}" alt="" style="width:84px;height:84px;object-fit:cover;border-radius:8px;flex:none"><div class="grow" style="display:flex;flex-direction:column;gap:8px">${phFieldsHTML(p)}</div></div>
+      <div class="row"><button type="button" class="btn" id="lAn">${ICON.pen} Annoter la photo</button><span class="small muted">flèche, cercle, texte, cote</span></div>
+      <div class="row" style="align-items:flex-start"><img src="${url}" alt="" id="lIm" style="width:84px;height:84px;object-fit:cover;border-radius:8px;flex:none"><div class="grow" style="display:flex;flex-direction:column;gap:8px">${phFieldsHTML(p)}</div></div>
       ${fixedType ? '' : `<div class="levels" id="lType">${[['photo', 'Photo seule'], ['obs', 'Question du CR du jour'], ['res', 'Réserve']].map(([k, t]) => `<button type="button" class="chip${(ctx.type || 'photo') === k ? ' on' : ''}" data-t="${k}">${t}</button>`).join('')}</div>`}
       ${S.plans.length ? `<div class="f"><span>Niveau</span><div class="levels" id="lLev">${S.plans.map(pl => `<button type="button" class="chip${plan && pl.id === plan.id ? ' on' : ''}" data-l="${pl.id}">${esc(pl.nom)}</button>`).join('')}</div></div>
       <div class="hint" id="lHint">Touchez l'emplacement de la photo sur le plan, puis le point visé pour indiquer la direction (facultatif).</div><div id="lPv" style="height:min(58vh,560px)"></div>`
       : `<div class="hint">Aucun plan importé : indiquez le niveau dans la localisation (par exemple « Chambre 3, R+2 »).</div>`}`,
       `${S.plans.length ? '<button class="btn" id="lNo">Sans repère sur plan</button>' : ''}<span class="grow"></span>${fixedType ? '' : '<button class="btn" id="lNext">Enregistrer, photo suivante</button>'}<button class="btn pri" id="lOk">Enregistrer</button>`, { wide: true });
     const collect = bindPhFields(sh.el, p); $('#fTx', sh.el).focus();
+    $('#lAn', sh.el).onclick = async () => { if (await Annot.ouvre(p)) $('#lIm', sh.el).src = await BlobURL(p.thumbId || p.blobId); };
     let type = ctx.type || 'photo';
     $$('[data-t]', sh.el).forEach(b => b.onclick = () => { type = b.dataset.t; $$('[data-t]', sh.el).forEach(x => x.classList.toggle('on', x === b)); });
     let pv = null; const marks = () => { if (!pv) return; const other = S.photos.filter(q => q.planId === plan.id && q.id !== p.id).map(q => ({ x: q.x, y: q.y, kind: '', label: '', title: phTxt(q) }));
@@ -265,10 +267,16 @@ function locateSheet(p, ctx = {}) {
 }
 async function photoSheet(p) {
   const url = await BlobURL(p.blobId), plan = planById(p.planId), uses = [...S.visites.flatMap(v => (v.observations || []).filter(o => (o.photoIds || []).includes(p.id)).map(o => `${crName(v)}, ${lotLabel(o.lotId)}`)), ...S.reserves.filter(r => (r.photoIds || []).includes(p.id)).map(r => `Réserve n° ${r.numero}`)];
-  const sh = sheet('Photo du ' + fmtD(p.date) + ' à ' + fmtT(p.date), `<img class="photo-big" src="${url}" alt="${esc(phTxt(p))}">${phFieldsHTML(p)}
+  const sh = sheet('Photo du ' + fmtD(p.date) + ' à ' + fmtT(p.date), `<img class="photo-big" id="pIm" src="${url}" alt="${esc(phTxt(p))}">
+    <div class="row" style="flex-wrap:wrap"><button type="button" class="btn" id="pAn">${ICON.pen} Annoter</button><button type="button" class="btn" id="pOri" aria-pressed="false">Voir l'original</button><span class="small muted" id="pAnT"></span></div>${phFieldsHTML(p)}
     <div class="small muted">${plan ? 'Repère sur le plan : ' + esc(plan.nom) : 'Pas de repère sur un plan'}${p.gps ? ` · GPS ${p.gps.lat.toFixed(5)}, ${p.gps.lon.toFixed(5)}` : ''}${p.envoyeLe ? ' · transmise le ' + fmtD(p.envoyeLe) : ''}${uses.length ? '<br>Utilisée dans : ' + esc(uses.join(' ; ')) : ''}</div>`,
     `<button class="btn danger" id="pDel">Supprimer</button><span class="grow"></span><button class="btn" id="pShare">${ICON.share.replace('<svg', '<svg width="16" height="16" style="fill:none;stroke:currentColor;stroke-width:2"')} Transmettre</button><button class="btn" id="pLoc">${plan ? 'Déplacer sur le plan' : 'Placer sur le plan'}</button><button class="btn" id="pRes">Créer une réserve</button><button class="btn pri" id="pOk">Enregistrer</button>`);
   const collect = bindPhFields(sh.el, p);
+  /* annotations : la photo d'origine reste consultable */
+  let ori = false; const im = async () => { $('#pIm', sh.el).src = await BlobURL(ori ? p.srcBlobId : p.blobId); const n = (p.annot || []).length; $('#pOri', sh.el).hidden = !n; $('#pOri', sh.el).textContent = ori ? 'Voir la version annotée' : "Voir l'original"; $('#pOri', sh.el).setAttribute('aria-pressed', ori); $('#pAnT', sh.el).textContent = n ? `${n} annotation${n > 1 ? 's' : ''}` : ''; }; im();
+  $('#pAn', sh.el).onclick = async () => { if (await Annot.ouvre(p)) { ori = false; anFait = true; await im(); } };
+  $('#pOri', sh.el).onclick = () => { ori = !ori; im(); };
+  let anFait = false; sh.bg.addEventListener('closed', () => { if (anFait) render(); }); // vignettes à jour même si la fenêtre est fermée sans « Enregistrer »
   const keep = async force => { if (!collect({ force })) return false; await save('photos', p); return true; };
   $('#pOk', sh.el).onclick = async () => { if (await keep()) { sh.close(); render(); } };
   $('#pShare', sh.el).onclick = async () => { if (!(await keep())) return; await sharePhoto(p); };
@@ -337,7 +345,7 @@ const qDestDefault = lotId => lotEnt(lotId) ? [lotEnt(lotId)] : ['TOUS'];
 const qDest = o => (o.destinataires && o.destinataires.length) ? o.destinataires : qDestDefault(o.lotId);
 const qEm = o => entById(o.emetteurId) || emetteurOf();
 /* lot d'une question : celui de la première entreprise destinataire (sinon généralités) */
-const qLot = o => { for (const id of qDest(o)) { const e = entById(id); if (e && e.role === 'ENT') { const l = lotsOf().filter(x => x.entrepriseId === e.id).sort((a, b) => a.code.localeCompare(b.code))[0]; if (l) return l.id; } } return ''; };
+const qLot = o => { for (const id of qDest(o)) { const e = entById(id); if (e && e.role === 'ENT') { const l = lotsOf().filter(x => x.entrepriseId === e.id).sort(lotCmp)[0]; if (l) return l.id; } } return ''; };
 const entShort = e => { if (!e) return ''; const l = e.role === 'ENT' ? lotsOf().filter(x => x.entrepriseId === e.id).map(x => x.code).join(', ') : ''; return e.nom + (l ? ' (lot ' + l + ')' : ''); };
 const qDestLabel = o => qDest(o).map(id => id === 'TOUS' ? 'Tous' : entShort(entById(id))).filter(Boolean).join(', ');
 const obsFromPhoto = (v, p) => Object.assign(newObs(v, p.lotId, phTxt(p), [p.id]), (p.destinataires || []).length ? { destinataires: [...p.destinataires], destAuto: false } : {}, p.emetteurId ? { emetteurId: p.emetteurId } : {});
@@ -409,18 +417,18 @@ async function changeCrType(v, t) {
 async function addObsFromPhoto(p) { const v = await visiteDuJour(); const o = obsFromPhoto(v, p); v.observations.push(o); await save('visites', v); toast(`Question ${qNum(o)} ajoutée au ${crName(v)}`); }
 function tabVisites(m) {
   const flt = CR_TYPES[S._crFlt] ? S._crFlt : 'all', types = Object.keys(CR_TYPES).filter(k => S.visites.some(v => vType(v) === k)), list = S.visites.filter(v => flt === 'all' || vType(v) === flt);
-  m.innerHTML = `<div class="bar"><h2 class="grow" style="font-size:18px">Comptes-rendus</h2><button class="btn" id="bImpCR" title="Compte-rendu préparé par Claude à partir de vos notes ou d'une dictée (fichier .json)">Importer un CR</button><button class="btn pri" id="bNv">+ Nouveau compte-rendu</button></div>
+  m.innerHTML = `<div class="bar"><h2 class="grow" style="font-size:18px">Comptes-rendus</h2><button class="btn" id="bImpCR" title="Reprendre un compte-rendu existant : Word (.docx) ou PDF ; ou fichier .json préparé par Claude">Importer un CR (Word, PDF)</button><button class="btn pri" id="bNv">+ Nouveau compte-rendu</button></div>
     ${types.length > 1 || (types.length === 1 && types[0] !== 'C') ? `<div class="levels bar"><button class="chip${flt === 'all' ? ' on' : ''}" data-cf="all">Tous (${S.visites.length})</button>${types.map(k => `<button class="chip${flt === k ? ' on' : ''}" data-cf="${k}" title="${esc(CR_TYPES[k][0])}">${k} · ${esc(CR_TYPES[k][0])} (${S.visites.filter(v => vType(v) === k).length})</button>`).join('')}</div>` : ''}
     <div class="list">${list.map(v => { const o = v.observations || [], n = s => o.filter(x => qSect(v, x) === s).length; return `<a class="card ch" href="#/c/${S.ch.id}/v/${v.id}"><span class="ico">${crName(v)}</span><span class="grow"><b>${crName(v)} · ${fmtDL(v.date)}</b><div class="small muted">${esc(CR_TYPES[vType(v)][0])} · ${n('jour')} du jour, ${n('encours')} en cours, ${n('reglees')} réglée(s)${v.diffuseLe ? ' · diffusé le ' + fmtD(v.diffuseLe) : ''}</div></span></a>`; }).join('') || '<div class="empty"><b>Aucun compte-rendu</b>Créez le compte-rendu de la réunion (chantier, préparation, OPC, MOE, MOE-MOA, synthèse) : les questions en cours du CR précédent du même type sont reprises, les photos du jour vous sont proposées.</div>'}</div>`;
   $$('[data-cf]', m).forEach(b => b.onclick = () => { S._crFlt = b.dataset.cf; tabVisites(m); });
-  $('#bImpCR').onclick = () => { const i = document.createElement('input'); i.type = 'file'; i.accept = '.json,application/json'; i.onchange = async () => { try { const v = await importCR(JSON.parse(await i.files[0].text())); location.hash = `#/c/${S.ch.id}/v/${v.id}`; } catch (e) { toast('Import impossible : ' + (e.message || e)); } }; i.click(); };
+  $('#bImpCR').onclick = () => { const i = document.createElement('input'); i.type = 'file'; i.accept = '.docx,.pdf,.json,.doc'; i.onchange = async () => { const f = i.files[0]; if (!f) return; try { const v = /\.json$/i.test(f.name) ? await importCR(JSON.parse(await f.text())) : await importCRDoc(f); if (v) location.hash = `#/c/${S.ch.id}/v/${v.id}`; } catch (e) { toast('Import impossible : ' + (e.message || e)); } }; i.click(); };
   $('#bNv').onclick = async () => { const t = await pickCrType(); if (!t) return; const v = await newVisite(t); if ((v.observations || []).length) toast(`${v.observations.length} question(s) reprise(s) en questions en cours`); location.hash = `#/c/${S.ch.id}/v/${v.id}`; };
 }
 async function viewVisite(app, id) {
   const v = S.visites.find(x => x.id === id); if (!v) { location.hash = `#/c/${S.ch.id}/visites`; return; } S._lastV = v.id;
   if (await injectPrev(v)) toast('Questions non réglées du compte-rendu précédent reprises en questions en cours');
   { let ch = false; for (const o of v.observations || []) { const ph = (o.photoIds || []).map(photoById).filter(Boolean); if (o.localisation && ph.length) { for (const p of ph) if (!p.localisation) { p.localisation = o.localisation; await save('photos', p); } o.localisation = ''; ch = true; } } if (ch) await save('visites', v); } // la localisation va aux photos
-  const ents = crEnts(v), lotKey = k => lotById(k) ? lotById(k).code : '~';
+  const ents = crEnts(v), lotKey = k => lotRang(lotById(k));
   const sect = s => { const qs = v.observations.filter(o => qSect(v, o) === s).sort((a, b) => lotKey(qLot(a)).localeCompare(lotKey(qLot(b))) || qT(a).localeCompare(qT(b)) || (a.cr - b.cr) || (a.seq - b.seq)); let h = '', last = null;
     for (const o of qs) { if (qLot(o) !== last) { last = qLot(o); const l = lotById(last); h += `<div class="lothead"><span class="code">${esc(l ? l.code : '—')}</span>${esc(l ? l.nom : 'Généralités')}${l && entById(l.entrepriseId) ? `<span class="muted small">· ${esc(entById(l.entrepriseId).nom)}</span>` : ''}</div>`; } h += obsHTML(o, v); }
     return [qs.length, h]; };
@@ -513,7 +521,7 @@ function bindPhCards(el) {
   el.querySelectorAll('[data-ploc]').forEach(i => i.onchange = async () => { const p = photoById(i.dataset.ploc); p.localisation = i.value.trim(); await save('photos', p); });
 }
 function pickLot(title = 'Lot concerné') {
-  return new Promise(res => { const sh = sheet(title, `<div class="list">${[{ id: '', code: '—', nom: 'Sans lot / généralités' }, ...lotsOf().slice().sort((a, b) => a.code.localeCompare(b.code))].map(l => `<button class="card ch" style="text-align:left;cursor:pointer" data-lot="${l.id}"><span class="ico" style="width:36px;height:36px;font-size:13px">${esc(l.code)}</span><span class="grow"><b>${esc(l.nom)}</b>${l.entrepriseId && entById(l.entrepriseId) ? `<div class="small muted">${esc(entById(l.entrepriseId).nom)}</div>` : ''}</span></button>`).join('')}</div>`);
+  return new Promise(res => { const sh = sheet(title, `<div class="list">${[{ id: '', code: '—', nom: 'Sans lot / généralités' }, ...lotsOf().slice().sort(lotCmp)].map(l => `<button class="card ch" style="text-align:left;cursor:pointer" data-lot="${l.id}"><span class="ico" style="width:36px;height:36px;font-size:13px">${esc(l.code)}</span><span class="grow"><b>${esc(l.nom)}</b>${l.entrepriseId && entById(l.entrepriseId) ? `<div class="small muted">${esc(entById(l.entrepriseId).nom)}</div>` : ''}</span></button>`).join('')}</div>`);
     let v = null; $$('[data-lot]', sh.el).forEach(b => b.onclick = () => { v = b.dataset.lot; sh.close(); }); sh.bg.addEventListener('closed', () => res(v)); });
 }
 
@@ -641,7 +649,7 @@ function tabFiche(m) {
     <div class="bar"><h3 class="grow" style="font-size:16px">Intervenants</h3>${field ? '' : `<select id="addRole" style="width:auto">${roleOptions('')}</select><button class="btn pri" id="bAddK">+ Depuis le carnet</button><button class="btn" id="bAddE">+ Saisie libre</button>`}</div>
     ${groups.map(([k, es]) => `<div class="lothead">${esc(catName(k))}</div><div class="list">${es.map(e => field ? ro(e) : e.contactId && Carnet.byId(e.contactId) ? linked(e) : free(e)).join('')}</div>`).join('') || `<div class="empty" style="padding:16px">${field ? 'Aucun intervenant.' : "Ajoutez le maître d'ouvrage, la maîtrise d'œuvre, le bureau de contrôle, le coordonnateur SPS, les entreprises… depuis le carnet de contacts."}</div>`}
     <div class="bar" style="margin-top:18px"><h3 class="grow" style="font-size:16px">Lots</h3>${field ? '' : (c.lots.length ? '' : '<button class="btn" id="bTpl">Liste habituelle</button>') + '<button class="btn" id="bAddL">+ Lot</button>'}</div>
-    <div class="card" style="padding:0 8px">${c.lots.length ? `<table class="t"><thead><tr><th style="width:70px">N°</th><th>Intitulé</th><th>Entreprise</th>${field ? '' : '<th></th>'}</tr></thead><tbody>${c.lots.slice().sort((a, b) => a.code.localeCompare(b.code)).map(l => field ? `<tr><td><b>${esc(l.code)}</b></td><td>${esc(l.nom)}</td><td>${esc((entById(l.entrepriseId) || {}).nom || '—')}</td></tr>` : `<tr data-l="${l.id}"><td><input type="text" data-f="code" value="${esc(l.code)}"></td><td><input type="text" data-f="nom" value="${esc(l.nom)}"></td><td><select data-f="entrepriseId"><option value="">—</option>${L.filter(e => e.role === 'ENT' || e.id === l.entrepriseId).map(e => `<option value="${e.id}"${l.entrepriseId === e.id ? ' selected' : ''}>${esc(e.nom)}</option>`).join('')}<option value="__k">Choisir dans le carnet…</option></select></td><td><button class="btn sm danger" data-rm aria-label="Retirer">×</button></td></tr>`).join('')}</tbody></table>` : '<div class="empty" style="padding:16px">Aucun lot.</div>'}</div>`;
+    <div class="card" style="padding:0 8px">${c.lots.length ? `<table class="t"><thead><tr><th style="width:70px">N°</th><th>Intitulé</th><th>Entreprise</th>${field ? '' : '<th></th>'}</tr></thead><tbody>${c.lots.slice().sort(lotCmp).map(l => field ? `<tr><td><b>${esc(l.code)}</b></td><td>${esc(l.nom)}</td><td>${esc((entById(l.entrepriseId) || {}).nom || '—')}</td></tr>` : `<tr data-l="${l.id}"><td><input type="text" data-f="code" value="${esc(l.code)}"></td><td><input type="text" data-f="nom" value="${esc(l.nom)}"></td><td><select data-f="entrepriseId"><option value="">—</option>${L.filter(e => e.role === 'ENT' || e.id === l.entrepriseId).map(e => `<option value="${e.id}"${l.entrepriseId === e.id ? ' selected' : ''}>${esc(e.nom)}</option>`).join('')}<option value="__k">Choisir dans le carnet…</option></select></td><td><button class="btn sm danger" data-rm aria-label="Retirer">×</button></td></tr>`).join('')}</tbody></table>` : '<div class="empty" style="padding:16px">Aucun lot.</div>'}</div>`;
   if (field) return;
   const persist = () => save('chantiers', c);
   $('#bEdC').onclick = () => editChantier(c);
