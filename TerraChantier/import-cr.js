@@ -1,4 +1,4 @@
-/* TerraChantier : reprise d'un compte-rendu existant, Word (.docx) ou PDF.
+/* TerraChantier : reprise d'un compte-rendu existant, Word (.docx ou .doc), PDF (y compris scanné) ou photo.
    Lecture dans le navigateur, sans envoi : paragraphes et tableaux dans l'ordre, puis repérage du numéro, de la date, des lots, des questions,
    des échéances et des présences. Rien n'est enregistré avant la relecture : tout se corrige dans la fenêtre d'aperçu. */
 const ImportCR = (() => {
@@ -36,23 +36,119 @@ const ImportCR = (() => {
     walk(X.documentElement); return B;
   }
 
-  /* ---- PDF : lignes reconstituées par position, cellules séparées par les blancs larges, en-têtes et pieds de page répétés écartés ---- */
+  /* ---- Word 97-2003 (.doc) : fichier composé (CFB), texte reconstitué par la table des morceaux (CLX),
+     paragraphes, cellules et fins de ligne de tableau repérés par les propriétés de paragraphe (PAPX) ---- */
+  function cfb(buf) {
+    const v = new DataView(buf), u8 = new Uint8Array(buf), FIN = 0xfffffffa;
+    if (v.getUint32(0, true) !== 0xe011cfd0 || v.getUint32(4, true) !== 0xe11ab1a1) throw new Error('fichier Word (.doc) illisible');
+    const ss = 1 << v.getUint16(30, true), ms = 1 << v.getUint16(32, true), nFat = v.getUint32(44, true), cut = v.getUint32(56, true), q = ss / 4, off = s => (s + 1) * ss;
+    const u32 = (o, i) => o + 4 * i + 4 <= buf.byteLength ? v.getUint32(o + 4 * i, true) : FIN;
+    const fs = []; for (let i = 0; i < 109 && fs.length < nFat; i++) fs.push(v.getUint32(76 + 4 * i, true));
+    for (let d = v.getUint32(68, true), g = 0; fs.length < nFat && d < FIN && g++ < 1e4; d = u32(off(d), q - 1)) for (let i = 0; i < q - 1 && fs.length < nFat; i++) fs.push(u32(off(d), i));
+    const table = S => { const t = new Uint32Array(S.length * q); S.forEach((s, k) => { for (let i = 0; i < q; i++) t[k * q + i] = u32(off(s), i); }); return t; }, fat = table(fs);
+    const chaine = (s, t) => { const o = []; for (let g = 0; s < FIN && s < t.length && g++ < t.length;) { o.push(s); s = t[s]; } return o; };
+    const lire = (s, n, t, taille, base) => { const o = new Uint8Array(n); let p = 0; for (const x of chaine(s, t)) { const k = Math.min(taille, n - p); if (k <= 0) break; o.set(base.subarray(...(taille === ss ? [off(x), off(x) + k] : [x * ms, x * ms + k])), p); p += k; } return o; };
+    const dir = lire(v.getUint32(48, true), chaine(v.getUint32(48, true), fat).length * ss, fat, ss, u8), dv = new DataView(dir.buffer), E = [];
+    for (let p = 0; p + 128 <= dir.length; p += 128) { const nl = Math.min(64, dv.getUint16(p + 64, true)); let nom = ''; for (let k = 0; k + 2 < nl; k += 2) nom += String.fromCharCode(dv.getUint16(p + k, true)); E.push({ nom, type: dir[p + 66], s: dv.getUint32(p + 116, true), n: dv.getUint32(p + 120, true) }); }
+    const mini = E[0] ? lire(E[0].s, E[0].n, fat, ss, u8) : new Uint8Array(0), mf = v.getUint32(60, true), minifat = mf < FIN ? table(chaine(mf, fat)) : new Uint32Array(0);
+    return nom => { const e = E.find(x => x.type === 2 && x.nom === nom); return !e ? null : e.n >= cut ? lire(e.s, e.n, fat, ss, u8) : lire(e.s, e.n, minifat, ms, mini); };
+  }
+  async function lireDoc(buf) {
+    const get = cfb(buf), W = get('WordDocument'), ko = 'fichier Word (.doc) illisible : ouvrez-le dans Word, puis Enregistrer sous > .docx';
+    if (!W || W.length < 512) throw new Error(ko);
+    const f = new DataView(W.buffer, W.byteOffset, W.byteLength); if (f.getUint16(0, true) !== 0xa5ec) throw new Error(ko);
+    const fl = f.getUint16(10, true); if (fl & 0x0100) throw new Error('document Word protégé par un mot de passe : retirez la protection, puis réessayez');
+    const T = get(fl & 0x0200 ? '1Table' : '0Table'); if (!T) throw new Error(ko);
+    const t = new DataView(T.buffer, T.byteOffset, T.byteLength), lw = 34 + 2 * f.getUint16(32, true) + 2, rg = lw + 4 * f.getUint16(lw - 2, true) + 2;
+    const ccp = f.getInt32(lw + 12, true), fcl = i => [f.getUint32(rg + 8 * i, true), f.getUint32(rg + 8 * i + 4, true)];
+    /* propriétés de paragraphe : dans le tableau, fin de ligne de tableau, style (titres 1 à 9) */
+    const runs = []; try { const [fb, lb] = fcl(13), nb = (lb - 4) / 8;
+      for (let i = 0; i < nb; i++) { const pn = t.getUint32(fb + 4 * (nb + 1) + 4 * i, true) & 0x3fffff, o = pn * 512; if (o + 512 > W.length) continue; const cr = W[o + 511];
+        for (let k = 0; k < cr; k++) { const fc0 = f.getUint32(o + 4 * k, true), fc1 = f.getUint32(o + 4 * k + 4, true), bo = W[o + 4 * (cr + 1) + 13 * k] * 2, P = { fc0, fc1, inT: false, ttp: false, istd: 0 };
+          if (bo) { let cb = W[o + bo], p = o + bo + 1; if (!cb) { cb = W[p] * 2; p++; } else cb = cb * 2 - 1; const fin = Math.min(p + cb, o + 511); P.istd = f.getUint16(p, true); p += 2;
+            while (p + 2 <= fin) { const op = f.getUint16(p, true), sp = op >> 13; p += 2; let n = [1, 1, 2, 4, 2, 2, 0, 3][sp];
+              if (sp === 6) { if (op === 0xd608) { n = f.getUint16(p, true) + 1; } else { n = W[p] + 1; if (op === 0xc615 && W[p] === 255) break; } }
+              if (op === 0x2416) P.inT = !!W[p]; else if (op === 0x2417) P.ttp = !!W[p]; p += n; } }
+          runs.push(P); } } } catch (e) { runs.length = 0; }
+    runs.sort((a, b) => a.fc0 - b.fc0);
+    const prop = fc => { let a = 0, b = runs.length - 1; while (a <= b) { const m = (a + b) >> 1, r = runs[m]; if (fc < r.fc0) b = m - 1; else if (fc >= r.fc1) a = m + 1; else return r; } return null; };
+    /* texte : morceaux 8 bits (cp1252) ou 16 bits ; code des champs écarté, résultat gardé */
+    const [fx, lx] = fcl(33); let p = fx; while (p < fx + lx && T[p] === 1) p += 3 + t.getUint16(p + 1, true); if (T[p] !== 2) throw new Error(ko);
+    const lcb = t.getUint32(p + 1, true), q = p + 5, n = (lcb - 4) / 12, d8 = new TextDecoder('windows-1252'), d16 = new TextDecoder('utf-16le'), PAR = []; let cur = '', champ = [];
+    for (let i = 0; i < n; i++) { const cp0 = t.getUint32(q + 4 * i, true), cp1 = t.getUint32(q + 4 * i + 4, true); if (cp0 >= ccp) break; const m = Math.min(cp1, ccp) - cp0, fr = t.getUint32(q + 4 * (n + 1) + 8 * i + 2, true), c8 = !!(fr & 0x40000000), fc = c8 ? (fr & 0x3fffffff) / 2 : fr;
+      const s = c8 ? d8.decode(W.subarray(fc, fc + m)) : d16.decode(W.subarray(fc, fc + 2 * m));
+      for (let j = 0; j < s.length; j++) { const ch = s[j], c = ch.charCodeAt(0);
+        if (c === 0x13) { champ.push(1); continue; } if (c === 0x14) { if (champ.length) champ[champ.length - 1] = 2; continue; } if (c === 0x15) { champ.pop(); continue; } if (champ.includes(1)) continue;
+        if (c === 13 || c === 7 || c === 12) { const r = prop(fc + (c8 ? j : 2 * j)) || {}; PAR.push({ t: cur, cel: c === 7, inT: !!r.inT || c === 7, ttp: !!r.ttp, titre: r.istd >= 1 && r.istd <= 9 }); cur = ''; }
+        else if (c === 11) cur += '\n'; else if (c === 0x1e) cur += '-'; else if (c >= 32 || c === 9) cur += ch; } }
+    if (cur) PAR.push({ t: cur, inT: false });
+    const B = [], txt = s => s.split('\n').map(net).filter(Boolean).join('\n'); let C = [], cel = [];
+    const ligne = () => { if (cel.length) { C.push(cel.join('\n')); cel = []; } if (C.length === 1) C[0].split('\n').filter(Boolean).forEach(x => B.push({ k: 'p', t: x, doc: true })); else if (C.some(Boolean)) B.push({ k: 'r', c: C, t: C.filter(Boolean).join(' | '), doc: true }); C = []; };
+    for (const x of PAR) { const s = txt(x.t);
+      if (x.ttp) { ligne(); continue; }
+      if (x.inT && runs.length) { if (s) cel.push(s); if (x.cel) { C.push(cel.join('\n')); cel = []; } continue; }
+      if (C.length || cel.length) ligne(); if (s) B.push({ k: 'p', t: s, titre: !!x.titre, doc: true }); }
+    ligne();
+    if (!B.length) throw new Error(ko); return B;
+  }
+
+  /* ---- PDF : lignes reconstituées par position, cellules séparées par les blancs larges, en-têtes et pieds de page répétés écartés ;
+     PDF scanné ou photo : texte reconnu (OCR, tesseract.js chargé à la demande depuis vendor/ocr, sans envoi) ---- */
+  function lignes(items, H) { /* items : { x, y (depuis le bas), h, w, s, mot : mot entier reconnu, toujours séparé du précédent } */
+    const rows = [];
+    for (const it of items) { let r = rows.find(q => Math.abs(q.y - it.y) < Math.max(2, it.h * .35)); if (!r) rows.push(r = { y: it.y, h: it.h, it: [] }); r.h = Math.max(r.h, it.h); r.it.push(it); }
+    rows.sort((a, b) => b.y - a.y);
+    return rows.map(r => { r.it.sort((a, b) => a.x - b.x); const C = []; let cur = null; for (const t of r.it) { const gap = cur ? t.x - cur.fin : 0; if (!cur || gap > r.h * 1.6) C.push(cur = { x: t.x, s: t.s, fin: t.x + t.w }); else { cur.s += ((t.mot || gap > r.h * .18) && !/\s$/.test(cur.s) ? ' ' : '') + t.s; cur.fin = t.x + t.w; } }
+      return { y: r.y, h: r.h, bord: r.y > H * .9 || r.y < H * .1, c: C.map(c => ({ x: c.x, s: net(c.s) })).filter(c => c.s) }; }).filter(r => r.c.length);
+  }
+  function blocs(P) {
+    const cle = r => r.c.map(c => c.s).join(' ').replace(/\d+/g, '#'), nb = new Map(); P.forEach(L => new Set(L.filter(r => r.bord).map(cle)).forEach(k => nb.set(k, (nb.get(k) || 0) + 1)));
+    const B = []; B.n = 0;
+    P.forEach((L, p) => { let av = null; for (const r of L) { const t = r.c.map(c => c.s).join(' '); B.n += t.length;
+      if (r.bord && ((P.length > 1 && nb.get(cle(r)) > P.length / 2 && p > 0) || /^(page\s*)?\d+\s*(\/|sur)?\s*\d*$/i.test(t))) continue;
+      const lib = av ? av.y - r.y : 99; B.push({ k: r.c.length > 1 ? 'r' : 'p', c: r.c.map(c => c.s), x: r.c.map(c => c.x), t, h: r.h, pdf: true, suite: av && lib < Math.max(r.h, av.h) * 1.45 && lib > 0 }); av = r; } });
+    return B;
+  }
+  const charge = src => new Promise((ok, ko) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => ko(new Error('module de lecture des documents scannés indisponible (hors réseau ?)')); document.head.appendChild(s); });
+  async function ocr(pages, info) { /* pages : fonctions qui rendent un canvas ; renvoie les lignes de chaque page */
+    if (!window.Tesseract) await charge('vendor/ocr/tesseract.min.js');
+    const abs = u => new URL('vendor/ocr/' + u, location.href).href;
+    const simd = WebAssembly.validate(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0, 10, 10, 1, 8, 0, 65, 0, 253, 15, 253, 98, 11]));
+    const w = await Tesseract.createWorker('fra', 1, { workerPath: abs('worker.min.js'), corePath: abs(simd ? 'tesseract-core-simd-lstm.wasm.js' : 'tesseract-core-lstm.wasm.js'), langPath: abs('').replace(/\/$/, ''), workerBlobURL: false });
+    const P = [];
+    try { await w.setParameters({ preserve_interword_spaces: '1', tessedit_pageseg_mode: '4' });
+      for (let i = 0; i < pages.length; i++) { info(i + 1, pages.length); const { cv, k, H } = await pages[i](), { data } = await w.recognize(cv, {}, { blocks: true }), it = [];
+        /* hauteur des lignes reconnues : boîte du tracé, plus petite que le corps du texte ; ramenée au corps par la hauteur médiane de la page */
+        const LI = []; for (const bl of data.blocks || []) for (const pa of bl.paragraphs) for (const li of pa.lines) LI.push(li);
+        const hs = LI.map(li => (li.bbox.y1 - li.bbox.y0) / k).sort((a, b) => a - b), M = hs[hs.length >> 1] || 10;
+        for (const li of LI) { const lh = (li.bbox.y1 - li.bbox.y0) / k;
+          for (const wd of li.words) { const s = (wd.text || '').trim(); if (!s || wd.confidence < 25 && !/^[xX✓]$/.test(s)) continue; it.push({ x: wd.bbox.x0 / k, w: (wd.bbox.x1 - wd.bbox.x0) / k, y: H - li.bbox.y1 / k, h: Math.max(lh * 1.15, M * 1.35), s, mot: true }); } }
+        P.push(lignes(it, H)); }
+    } finally { await w.terminate(); }
+    return P;
+  }
+  const avance = (i, n) => toast(`Document scanné : lecture du texte, page ${i} sur ${n}…`, 6000);
   async function lirePdf(buf) {
     pdfjsLib.GlobalWorkerOptions.workerSrc = 'vendor/pdf.worker.min.js';
     const doc = await pdfjsLib.getDocument({ data: buf, isEvalSupported: false }).promise, P = [];
     for (let i = 1; i <= doc.numPages; i++) {
-      const pg = await doc.getPage(i), H = pg.getViewport({ scale: 1 }).height, tc = await pg.getTextContent(), rows = [];
-      for (const it of tc.items) { if (!it.str || !it.str.trim()) continue; const x = it.transform[4], y = it.transform[5], h = Math.abs(it.transform[3]) || it.height || 10; let r = rows.find(q => Math.abs(q.y - y) < Math.max(2, h * .35)); if (!r) rows.push(r = { y, h, it: [] }); r.h = Math.max(r.h, h); r.it.push({ x, w: it.width || 0, s: it.str, f: it.fontName }); }
-      rows.sort((a, b) => b.y - a.y);
-      P.push(rows.map(r => { r.it.sort((a, b) => a.x - b.x); const C = []; let cur = null; for (const t of r.it) { const gap = cur ? t.x - cur.fin : 0; if (!cur || gap > r.h * 1.6) C.push(cur = { x: t.x, s: t.s, fin: t.x + t.w }); else { cur.s += (gap > r.h * .18 && !/\s$/.test(cur.s) ? ' ' : '') + t.s; cur.fin = t.x + t.w; } }
-        return { y: r.y, h: r.h, bord: r.y > H * .9 || r.y < H * .1, c: C.map(c => ({ x: c.x, s: net(c.s) })).filter(c => c.s) }; }).filter(r => r.c.length));
+      const pg = await doc.getPage(i), H = pg.getViewport({ scale: 1 }).height, tc = await pg.getTextContent();
+      P.push(lignes(tc.items.filter(it => it.str && it.str.trim()).map(it => ({ x: it.transform[4], y: it.transform[5], h: Math.abs(it.transform[3]) || it.height || 10, w: it.width || 0, s: it.str })), H));
     }
-    const cle = r => r.c.map(c => c.s).join(' ').replace(/\d+/g, '#'), nb = new Map(); P.forEach(L => new Set(L.filter(r => r.bord).map(cle)).forEach(k => nb.set(k, (nb.get(k) || 0) + 1)));
-    const B = []; let n = 0;
-    P.forEach((L, p) => { let av = null; for (const r of L) { const t = r.c.map(c => c.s).join(' '); n += t.length;
-      if (r.bord && ((P.length > 1 && nb.get(cle(r)) > P.length / 2 && p > 0) || /^(page\s*)?\d+\s*(\/|sur)?\s*\d*$/i.test(t))) continue;
-      const lib = av ? av.y - r.y : 99; B.push({ k: r.c.length > 1 ? 'r' : 'p', c: r.c.map(c => c.s), x: r.c.map(c => c.x), t, h: r.h, pdf: true, suite: av && lib < Math.max(r.h, av.h) * 1.45 && lib > 0 }); av = r; } });
-    if (n < 40) throw new Error('ce PDF est une image (document scanné) : aucun texte à lire. Partez du fichier Word, ou d\'un PDF enregistré depuis Word');
+    let B = blocs(P); if (B.n >= 40) return B;
+    /* aucun texte : document scanné, pages rendues en image puis lues */
+    const N = Math.min(doc.numPages, 30), pages = [];
+    for (let i = 1; i <= N; i++) pages.push(async () => { const pg = await doc.getPage(i), v1 = pg.getViewport({ scale: 1 }), k = Math.min(3.5, 2400 / Math.max(v1.width, v1.height) * 1.4), vp = pg.getViewport({ scale: k }), cv = document.createElement('canvas'); cv.width = vp.width; cv.height = vp.height;
+      const cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, cv.width, cv.height); await pg.render({ canvasContext: cx, viewport: vp }).promise; return { cv, k, H: v1.height }; });
+    B = blocs(await ocr(pages, avance)); B.ocr = true;
+    if (B.n < 40) throw new Error('aucun texte lisible dans ce document scanné (image trop floue ou trop petite ?) : partez du fichier Word si vous l\'avez');
+    return B;
+  }
+  async function lireImage(file) {
+    const im = await createImageBitmap(file), k = Math.min(1, 3200 / Math.max(im.width, im.height)), cv = document.createElement('canvas'); cv.width = Math.round(im.width * k); cv.height = Math.round(im.height * k);
+    const cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, cv.width, cv.height); cx.drawImage(im, 0, 0, cv.width, cv.height);
+    const B = blocs(await ocr([async () => ({ cv, k: cv.width / 595, H: cv.height * 595 / cv.width })], avance) /* repère ramené à une page A4 en points, comme un PDF */); B.ocr = true;
+    if (B.n < 40) throw new Error('aucun texte lisible sur cette image');
     return B;
   }
 
@@ -80,8 +176,15 @@ const ImportCR = (() => {
     /* présences : ligne de tableau qui nomme un intervenant du chantier avec une case P, A, E, R ou X placée sous un titre de colonne */
     let cols = null; const vals = { p: 'O', present: 'O', presente: 'O', a: 'N', absent: 'N', absente: 'N', e: 'E', excuse: 'E', excusee: 'E', r: 'R', retard: 'R' }, pres = new Set();
     B.forEach((b, i) => { if (b.k !== 'r') return; const C = b.c.map(norm), T = C.map(c => vals[c.replace(/s$|\.$/, '')] || vals[c]); if (C.length > 2 && T.filter(Boolean).length >= 2) { cols = b.x ? T.map((v, k) => v && { v, x: b.x[k] }).filter(Boolean) : T; pres.add(i); return; }
-      const e = ctx.ents.find(x => x.nom && norm(x.nom).length > 2 && C.some(c => c === norm(x.nom) || (c.length < 90 && (' ' + c.replace(/[^a-z0-9]+/g, ' ') + ' ').includes(' ' + norm(x.nom).replace(/[^a-z0-9]+/g, ' ').trim() + ' ')))); if (!e) return;
-      let v = ''; C.forEach((c, k) => { if (v) return; if (/^(x|✓|✔|☒|☑|1|oui)$/.test(c) && cols && b.x) { const q = cols.filter(z => z && z.v).sort((m, n) => Math.abs(m.x - b.x[k]) - Math.abs(n.x - b.x[k]))[0]; if (q && Math.abs(q.x - b.x[k]) < 30) v = q.v; } else if (/^(x|✓|✔|☒|☑|1|oui)$/.test(c) && cols && typeof cols[k] === 'string') v = cols[k]; else if (C.length > 1 && vals[c]) v = vals[c]; }); if (v) { R.presents[e.id] = v; pres.add(i); } });
+      const entDe = C => ctx.ents.find(x => x.nom && norm(x.nom).length > 2 && C.some(c => c === norm(x.nom) || (c.length < 90 && (' ' + c.replace(/[^a-z0-9]+/g, ' ') + ' ').includes(' ' + norm(x.nom).replace(/[^a-z0-9]+/g, ' ').trim() + ' '))));
+      let e = entDe(C), voisins = [];
+      /* PDF : nom sur plusieurs lignes, la case cochée sur l'une d'elles ; les lignes voisines de la même colonne, sans autre case, complètent le nom */
+      const seule = j => { const o = B[j]; return o && o.pdf && o.x && !pres.has(j) && o.c.length === 1 && Math.abs(o.x[0] - b.x[0]) <= 30; };
+      if (!e && b.pdf && b.x) { const H = [], D = []; for (let j = i - 1; j >= i - 5 && B[j + 1].suite && seule(j); j--) H.unshift(j); for (let j = i + 1; j <= i + 5 && B[j] && B[j].suite && seule(j); j++) D.push(j);
+        for (let a = 0; a <= H.length && !e; a++) for (let z = 0; z <= D.length && !e; z++) { if (!a && !z) continue; const U = H.slice(H.length - a), V = D.slice(0, z), C2 = C.slice();
+          C2[0] = [...U.map(j => norm(B[j].c[0])), C[0], ...V.map(j => norm(B[j].c[0]))].join(' '); if ((e = entDe(C2))) voisins = [...U, ...V]; } }
+      if (!e) return;
+      let v = ''; C.forEach((c, k) => { if (v) return; if (/^(x|✓|✔|☒|☑|1|oui)$/.test(c) && cols && b.x) { const q = cols.filter(z => z && z.v).sort((m, n) => Math.abs(m.x - b.x[k]) - Math.abs(n.x - b.x[k]))[0]; if (q && Math.abs(q.x - b.x[k]) < 30) v = q.v; } else if (/^(x|✓|✔|☒|☑|1|oui)$/.test(c) && cols && typeof cols[k] === 'string') v = cols[k]; else if (C.length > 1 && vals[c]) v = vals[c]; }); if (v) { R.presents[e.id] = v; pres.add(i); voisins.forEach(j => pres.add(j)); } });
     /* questions : ce qui suit le premier titre de lot, de généralités ou d'observations */
     const deb = B.findIndex((b, i) => !pres.has(i) && (((x => x && !x.doux)(lotDe(b.t, ctx.lots)) && b.k === 'p') || /^([\divx]+\s*[-.):]\s*)?(generalites|observations?( generales)?|remarques?|points? (abordes|examines|generaux)|ordre du jour|avancement|questions? (diverses|generales))\b/.test(norm(b.t)) && b.t.length < 90));
     let lot = '', lotNom = '', cur = null, colT = -1, colE = -1;
@@ -90,7 +193,7 @@ const ImportCR = (() => {
     for (let i = Math.max(0, deb); i < B.length; i++) { const b = B[i], n = norm(b.t); if (!b.t || pres.has(i)) continue;
       if (deb < 0) break; if (/prochaine? (reunion|visite|rendez|rdv)/.test(n) && n.length < 200) { cur = null; continue; } if (STOP.test(n)) break;
       const L = lotDe(b.t.split('\n')[0], ctx.lots), cellL = b.k === 'r' && !L ? null : L;
-      if (cellL && b.t.length < 110 && (b.k === 'p' ? !b.puce && (!L.doux || b.titre || b.gras || (b.pdf && /^[A-ZÉÈÀÎŒ]/.test(b.t) && b.t.length < 45)) : b.c.filter(c => c.length > 60).length === 0 && !dates(b.t).length)) { lot = L.id; lotNom = L.nom; cur = null; continue; }
+      if (cellL && b.t.length < 110 && (b.k === 'p' ? !b.puce && (!L.doux || b.titre || b.gras || ((b.pdf || b.doc) && /^[A-ZÉÈÀÎŒ]/.test(b.t) && b.t.length < 45)) : b.c.filter(c => c.length > 60).length === 0 && !dates(b.t).length)) { lot = L.id; lotNom = L.nom; cur = null; continue; }
       if (b.k === 'p' && b.t.length < 90 && (b.titre || /^([\divx]+\s*[-.):]\s*)?(generalites|observations?( generales)?|remarques?( generales)?|points? (abordes|examines|generaux)|questions? (diverses|generales)|divers|avancement|planning|securite|administratif|sps|maitrise d'(ouvrage|oeuvre)|bureau de controle|opc)\s*:?$/.test(n))) { lot = ''; lotNom = net(b.t); cur = null; continue; }
       if (b.k === 'r' && !b.pdf) { const C = b.c, N = C.map(norm), te = N.filter(Boolean).filter(c => ENTETE.test(c.replace(/[.:]$/, ''))).length;
         if (te && te >= N.filter(Boolean).length - 1 && C.every(c => c.length < 30)) { colE = N.findIndex(c => /echeance|delai|pour le|^date/.test(c)); colT = N.findIndex(c => /observation|remarque|question|point|action|designation|sujet|objet/.test(c)); cur = null; continue; }
@@ -112,10 +215,11 @@ const ImportCR = (() => {
     const buf = await file.arrayBuffer(), u = new Uint8Array(buf, 0, Math.min(8, buf.byteLength));
     if (u[0] === 0x25 && u[1] === 0x50) return lirePdf(buf);
     if (u[0] === 0x50 && u[1] === 0x4b) return lireDocx(buf);
-    if (u[0] === 0xd0 && u[1] === 0xcf) throw new Error('ancien format Word (.doc) : ouvrez-le dans Word, puis Enregistrer sous > .docx');
-    throw new Error('format non reconnu : Word (.docx), PDF ou .json');
+    if (u[0] === 0xd0 && u[1] === 0xcf) return lireDoc(buf);
+    if ((u[0] === 0xff && u[1] === 0xd8) || (u[0] === 0x89 && u[1] === 0x50) || (u[0] === 0x52 && u[1] === 0x49 && u[2] === 0x46) || /^image\//.test(file.type || '')) return lireImage(file); /* JPEG, PNG, WebP, ou photo du téléphone */
+    throw new Error('format non reconnu : Word (.docx ou .doc), PDF, photo ou .json');
   }
-  return { lire, lireDocx, lirePdf, analyser, brut, dates };
+  return { lire, lireDocx, lireDoc, lirePdf, lireImage, analyser, brut, dates };
 })();
 
 /* fenêtre de relecture, puis création du compte-rendu ; renvoie le CR créé ou null */
@@ -127,6 +231,7 @@ async function importCRDoc(file) {
   const nonRel = [...new Set(Q.filter(q => !q.lotId && /^lot/i.test(q.lotNom || '')).map(q => q.lotNom))];
   return new Promise(res => {
     const sh = sheet('Reprendre un compte-rendu', `<p class="hint" style="margin:0 0 10px">${sans ? '<b>Plan du document non reconnu</b> : cochez les paragraphes à reprendre comme questions.' : `${Q.length} question(s) relevée(s) dans « ${esc(file.name)} »${np ? `, ${np} présence(s)` : ''}. Relisez, corrigez, décochez ce qui ne doit pas être repris.`}</p>
+      ${B.ocr ? '<p class="hint" style="margin:0 0 10px;color:var(--warn,#c2410c)"><b>Document scanné</b> : texte reconnu automatiquement, des lettres ou des chiffres peuvent être faux. Relisez chaque question, les dates et les présences.</p>' : ''}
       ${nonRel.length ? `<p class="hint" style="margin:0 0 10px">Lots absents de ce chantier, à rattacher : ${nonRel.map(esc).join(' ; ')}.</p>` : ''}
       <div class="grid2"><label class="f">Type<select id="icT">${Object.entries(CR_TYPES).map(([k, [t]]) => `<option value="${k}">${esc(t)}</option>`).join('')}</select></label><label class="f">Numéro<input type="text" inputmode="numeric" maxlength="3" id="icN" value="${R.numero || nextNumero('C')}"></label>
       <label class="f">Date<input type="date" id="icD" value="${R.date || today()}"></label><label class="f">Prochaine réunion<input type="text" id="icP" value="${esc(R.prochaine)}"></label></div>
