@@ -3,7 +3,7 @@
    plus le planning et la fiche, transversaux. Les modules existants (TerraGeo, TerraEstim, TerraPlanning, TerraChantier,
    TerraDocs, TerraContacts, TerraModel) s'ouvrent dans l'onglet, sur le projet ; leurs données sont synchronisées par ts-link.js et sync.js.
    Les bibliothèques communes à tous les projets (catalogue des produits, base de prix, articles de CCTP, contacts, veille AO) sont à part. */
-const TS_VERSION = '0.12.51';
+const TS_VERSION = '0.12.54';
 const TSApp = (() => {
   const SVG = {
     back: '<path d="M15 18l-6-6 6-6"/>', plus: '<path d="M12 5v14M5 12h14"/>', cam: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
@@ -615,11 +615,7 @@ const TSApp = (() => {
   }
 
   async function start() {
-    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-      const had = !!navigator.serviceWorker.controller; let done = false;
-      navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && !done) { done = true; location.reload(); } });
-      navigator.serviceWorker.register('sw.js').then(r => r.update()).catch(e => console.warn('SW', e));
-    }
+    registerSW(); // TerraChantier/common.js : mise à jour sans rechargement pendant l'usage
     addEventListener('beforeinstallprompt', e => { e.preventDefault(); st.installEvt = e; if (st.route[0] === 'compte') drawCompte(); });
     await loadProjets(); await counts(); try { if (typeof Carnet !== 'undefined') await Carnet.load(); } catch (e) {}
     addEventListener('hashchange', draw);

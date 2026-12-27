@@ -1,5 +1,5 @@
 /* TerraChantier : comptes-rendus de chantier, OPR et photos localisées sur plan */
-const APP_VERSION = '0.22';
+const APP_VERSION = '0.24';
 /* outils communs ($, esc, dates, ICON, ROLES, sheet, toast…) : common.js ; carnet de contacts : carnet.js */
 const intervenants = () => ((S.ch && S.ch.entreprises) || []).map(e => (e.role ? e : Object.assign(e, { role: 'ENT' }))).slice().sort((a, b) => roleRank(a.role) - roleRank(b.role) || (a.nom || '').localeCompare(b.nom || ''));
 /* mode terrain (téléphone) : prise de vues, CR, réserves ; la préparation (chantiers, plans, intervenants, lots) se fait dans la version complète */
@@ -44,7 +44,9 @@ async function save(store, o) { await DB.put(store, o); const arr = { photos: S.
 /* ================= Navigation ================= */
 function route() { const h = location.hash.replace(/^#\/?/, '').split('/'); return h; }
 async function render() {
+  if (S._flush) { const f = S._flush; S._flush = null; await f(); } // dernière saisie enregistrée avant de changer d'écran
   const r = route(), app = $('#app');
+  if (r[0] === 'c') try { sessionStorage.setItem('tc-lieu', JSON.stringify({ h: location.hash, u: S._depart, t: Date.now() })); } catch (e) { }
   if (r[0] === 'c' && r[1]) {
     await loadChantier(r[1]); if (!S.ch) { location.hash = '#/'; return; }
     const tab = r[2] || 'photos';
@@ -217,7 +219,7 @@ async function processFiles(files, ctx) {
     const blobId = await DB.putBlob(im.blob), thumbId = await DB.putBlob(im.thumb);
     const p = { id: DB.uid(), chantierId: S.ch.id, blobId, thumbId, w: im.w, h: im.h, date: ex.date || (ctx.bulk ? new Date(f.lastModified).toISOString() : new Date().toISOString()), gps: ex.lat ? { lat: ex.lat, lon: ex.lon, alt: ex.alt } : null, compass: ex.dir ?? null,
       texte: ctx.texte || '', localisation: ctx.localisation || '', lotId: ctx.lotId || '', destinataires: ctx.destinataires ? [...ctx.destinataires] : (ctx.bulk ? [] : defaultDest(ctx.lotId)), emetteurId: (emetteurOf() || {}).id || '', planId: null, x: null, y: null, dir: null, auteur: S.auteur };
-    await save('photos', p); made.push(p);
+    await save('photos', p); made.push(p); if (ctx.des) await ctx.des(p); Attente.fin(); // rattachée tout de suite : rien à refaire si la page se ferme avant la fin
   }
   if (ctx.bulk) { toast(`${made.length} photo(s) importée(s), datées d'après l'appareil. Complétez-les depuis l'onglet Photos (« À compléter »).`, 4500); render(); return made; }
   for (const p of made) await locateSheet(p, ctx);
@@ -227,10 +229,10 @@ async function processFiles(files, ctx) {
 function phFieldsHTML(p) {
   const L = intervenants(), em = emetteurOf(p);
   return `<label class="f">Texte<textarea id="fTx" rows="3" placeholder="Constat, demande, consigne à transmettre…">${esc(phTxt(p))}</textarea></label>
-    <div class="grid2"><label class="f">Localisation (pièce, repère)<input type="text" id="fLoc" list="dlLoc" value="${esc(p.localisation || '')}" placeholder="Chambre 3" autocomplete="off"></label><label class="f">Lot<select id="fLot">${lotOptions(p.lotId)}</select></label></div>
+    <div class="grid2"><label class="f">Localisation (pièce, repère)<input type="text" id="fLoc" list="dlLoc" value="${esc(p.localisation || '')}" placeholder="Chambre 3" autocomplete="off"></label><label class="f">Lot<select id="fLot" data-dic="lot">${lotOptions(p.lotId)}</select></label></div>
     <datalist id="dlLoc">${locList().map(l => `<option value="${esc(l)}">`).join('')}</datalist>
-    <div class="f"><span>Destinataire${(p.destinataires || []).length > 1 ? 's' : '(s)'}</span><div class="levels wrap" id="fDest">${L.filter(e => !em || e.id !== em.id).map(e => `<button type="button" class="chip${(p.destinataires || []).includes(e.id) ? ' on' : ''}" data-dst="${e.id}" title="${esc(roleName(e.role) + (e.contact ? ' · ' + e.contact : ''))}">${esc(e.nom || '?')}${e.role !== 'ENT' ? ` <small>${esc(e.role)}</small>` : ''}</button>`).join('')}<button type="button" class="chip" id="fDstK">+ Carnet</button></div></div>
-    <label class="row small muted" style="gap:6px">De :<select id="fEm" style="width:auto;max-width:100%">${L.map(e => `<option value="${e.id}"${em && em.id === e.id ? ' selected' : ''}>${esc(entLabel(e))}</option>`).join('')}${em ? '' : '<option value="" selected>(émetteur à choisir)</option>'}</select></label>`;
+    <div class="f"><span>Destinataire${(p.destinataires || []).length > 1 ? 's' : '(s)'}</span><div class="levels wrap" id="fDest" data-dic="dest">${L.filter(e => !em || e.id !== em.id).map(e => `<button type="button" class="chip${(p.destinataires || []).includes(e.id) ? ' on' : ''}" data-dst="${e.id}" title="${esc(roleName(e.role) + (e.contact ? ' · ' + e.contact : ''))}">${esc(e.nom || '?')}${e.role !== 'ENT' ? ` <small>${esc(e.role)}</small>` : ''}</button>`).join('')}<button type="button" class="chip" id="fDstK">+ Carnet</button></div></div>
+    <label class="row small muted" style="gap:6px">De :<select id="fEm" data-dic="em" style="width:auto;max-width:100%">${L.map(e => `<option value="${e.id}"${em && em.id === e.id ? ' selected' : ''}>${esc(entLabel(e))}</option>`).join('')}${em ? '' : '<option value="" selected>(émetteur à choisir)</option>'}</select></label>`;
 }
 function bindPhFields(el, p) {
   let dest = [...(p.destinataires || [])], touched = dest.length > 0;
@@ -490,7 +492,7 @@ async function viewVisite(app, id) {
     <button class="fab" id="fab" aria-label="Photo pour ce compte-rendu">${ICON.cam}</button>`;
   bindTop(app);
   await Promise.all(v.observations.map(async o => { const el = $(`[data-o="${o.id}"] .phcards`, app); if (el && (o.photoIds || []).length) { el.innerHTML = await phCardsHTML(o.photoIds.map(photoById).filter(Boolean)); bindPhCards(el); } }));
-  let tm; const persist = () => { clearTimeout(tm); tm = setTimeout(() => save('visites', v), 400); };
+  let tm = 0; const persist = () => { clearTimeout(tm); tm = setTimeout(() => { tm = 0; save('visites', v); }, 400); }; S._flush = () => { if (tm) { clearTimeout(tm); tm = 0; return save('visites', v); } };
   $$('[data-k]', app).forEach(i => i.oninput = () => { v[i.dataset.k] = i.value; persist(); });
   $$('.pres', app).forEach(g => g.onclick = e => { const b = e.target.closest('button'); if (!b) return; v.presents = v.presents || {}; const cur = presOf(v, g.dataset.e); v.presents[g.dataset.e] = cur === b.dataset.v ? '' : b.dataset.v; g.querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.v === v.presents[g.dataset.e])); persist(); });
   if ($('#bPrc', app)) $('#bPrc', app).onclick = e => { const t = $('.prest', app), on = !t.classList.contains('cond'), b = e.currentTarget; t.classList.toggle('cond', on); $$('.prl', t).forEach(x => x.classList.remove('ouv')); b.textContent = on ? 'Détailler' : 'Condenser'; b.setAttribute('aria-pressed', on); try { localStorage.setItem('tc-pres', on ? 'cond' : 'det'); } catch (x) { } };
@@ -505,7 +507,7 @@ async function viewVisite(app, id) {
       d = id === 'TOUS' ? ['TOUS'] : d.includes(id) ? d.filter(x => x !== id) : [...d.filter(x => x !== 'TOUS'), id];
       o.destinataires = d.length ? d : ['TOUS']; o.destAuto = false; o.lotId = qLot(o); el.querySelectorAll('[data-qd]').forEach(x => x.classList.toggle('on', o.destinataires.includes(x.dataset.qd))); persist(); });
     el.querySelector('[data-act=ph]').onclick = async () => { const ids = await pickPhotos(o.photoIds || [], v.date); if (ids) { o.photoIds = ids; await save('visites', v); render(); } };
-    el.querySelector('[data-act=cam]').onclick = () => { shoot(async files => { const [p] = await processFiles(files, { forObs: true, lotId: qLot(o), texte: o.titre || o.texte, destinataires: qDest(o).includes('TOUS') ? undefined : qDest(o), silent: true }); o.photoIds = [...(o.photoIds || []), p.id]; await save('visites', v); render(); }); };
+    el.querySelector('[data-act=cam]').onclick = () => { shoot(async files => { const [p] = await processFiles(files, { forObs: true, lotId: qLot(o), texte: o.titre || o.texte, destinataires: qDest(o).includes('TOUS') ? undefined : qDest(o), silent: true, des: async p => { o.photoIds = [...(o.photoIds || []), p.id]; await save('visites', v); } }); render(); }); };
     const mv = el.querySelector('[data-act=done]') || el.querySelector('[data-act=open]'); mv.onclick = async () => { if (o.statut === 'fait') { o.statut = 'afaire'; delete o.regleeAu; } else { o.statut = 'fait'; o.regleeAu = crName(v); } await save('visites', v); render(); };
     el.querySelector('[data-act=del]').onclick = async () => { if (!confirm(`Supprimer la question ${qNum(o)} de ce compte-rendu ?`)) return; v.observations = v.observations.filter(x => x !== o); if (!posedHere(v, o)) v.retires = [...(v.retires || []), o.qid || qNum(o)]; await save('visites', v); render(); };
     el.querySelector('[data-act=res]').onclick = async () => { const p = photoById((o.photoIds || [])[0]), r = await newReserve({ lotId: qLot(o), description: [o.titre, o.texte].filter(Boolean).join(' : '), localisation: (p && p.localisation) || o.localisation || '', photoIds: [...(o.photoIds || [])] }); if (p && p.planId) Object.assign(r, { planId: p.planId, x: p.x, y: p.y }); await save('reserves', r); toast(`Réserve n° ${r.numero} créée`); };
@@ -574,7 +576,7 @@ async function viewReserve(app, id) {
   const plan = planById(r.planId);
   app.innerHTML = topBar(`Réserve n° ${r.numero}`, S.ch.nom, { back: `#/c/${S.ch.id}/reserves` }) + `<main>
     <div class="card" style="display:flex;flex-direction:column;gap:10px"><label class="f">Description<textarea data-k="description" rows="3">${esc(r.description)}</textarea></label>
-    <div class="grid2"><label class="f">Lot<select data-k="lotId">${lotOptions(r.lotId)}</select></label><label class="f">Localisation (pièce, repère)<input type="text" data-k="localisation" list="dlLoc" autocomplete="off" value="${esc(r.localisation)}" placeholder="Logement B12, salle de bains"></label><datalist id="dlLoc">${locList().map(l => `<option value="${esc(l)}">`).join('')}</datalist>
+    <div class="grid2"><label class="f">Lot<select data-k="lotId" data-dic="lot">${lotOptions(r.lotId)}</select></label><label class="f">Localisation (pièce, repère)<input type="text" data-k="localisation" list="dlLoc" autocomplete="off" value="${esc(r.localisation)}" placeholder="Logement B12, salle de bains"></label><datalist id="dlLoc">${locList().map(l => `<option value="${esc(l)}">`).join('')}</datalist>
       <label class="f">Phase<select data-k="phase">${Object.entries(PHASES).map(([k, t]) => `<option value="${k}"${r.phase === k ? ' selected' : ''}>${t}</option>`).join('')}</select></label><label class="f">Statut<select data-k="statut">${Object.entries(RES_ST).map(([k, t]) => `<option value="${k}"${r.statut === k ? ' selected' : ''}>${t}</option>`).join('')}</select></label>
       <label class="f">Constatée le<input type="date" data-k="dateConstat" value="${r.dateConstat || ''}"></label><label class="f">À lever avant le<input type="date" data-k="echeance" value="${r.echeance || ''}"></label><label class="f">Levée le<input type="date" data-k="dateLevee" value="${r.dateLevee || ''}"></label></div>
     <label class="f">Commentaire<textarea data-k="commentaire" rows="2">${esc(r.commentaire)}</textarea></label></div>
@@ -583,10 +585,10 @@ async function viewReserve(app, id) {
     <div class="bar" style="margin-top:20px"><button class="btn danger" id="rDel">Supprimer la réserve</button></div></main><button class="fab" id="fab" aria-label="Photo de la réserve">${ICON.cam}</button>`;
   bindTop(app);
   const ph = (r.photoIds || []).map(photoById).filter(Boolean); $('#rPh').innerHTML = ph.length ? await thumbsHTML(ph) : '<span class="hint">Aucune photo.</span>'; $$('#rPh [data-ph]').forEach(b => b.onclick = () => photoSheet(photoById(b.dataset.ph)));
-  let tm; $$('[data-k]', app).forEach(i => i.oninput = i.onchange = () => { r[i.dataset.k] = i.value; if (i.dataset.k === 'statut' && r.statut === 'levee' && !r.dateLevee) { r.dateLevee = today(); $('[data-k=dateLevee]', app).value = r.dateLevee; } clearTimeout(tm); tm = setTimeout(() => save('reserves', r), 400); });
+  let tm = 0; S._flush = () => { if (tm) { clearTimeout(tm); tm = 0; return save('reserves', r); } }; $$('[data-k]', app).forEach(i => i.oninput = i.onchange = () => { r[i.dataset.k] = i.value; if (i.dataset.k === 'statut' && r.statut === 'levee' && !r.dateLevee) { r.dateLevee = today(); $('[data-k=dateLevee]', app).value = r.dateLevee; } clearTimeout(tm); tm = setTimeout(() => { tm = 0; save('reserves', r); }, 400); });
   if (plan) { const pv = new PlanView($('#rPv'), {}); await pv.load(plan); pv.setMarkers([{ x: r.x, y: r.y, kind: 'res', label: r.numero }]); pv.center(r.x, r.y, Math.max(pv.s * 3, .25)); }
   $('#rLoc').onclick = () => placeOnPlan(r.planId || S.lastPlan, r.planId ? { x: r.x, y: r.y } : null, `Réserve n° ${r.numero}`).then(async loc => { if (!loc) return; Object.assign(r, loc); await save('reserves', r); render(); });
-  const addCam = () => { shoot(async files => { const [p] = await processFiles(files, { forReserve: true, lotId: r.lotId, silent: true }); r.photoIds = [...(r.photoIds || []), p.id]; if (!r.planId && p.planId) Object.assign(r, { planId: p.planId, x: p.x, y: p.y }); await save('reserves', r); render(); }); };
+  const addCam = () => { shoot(async files => { const [p] = await processFiles(files, { forReserve: true, lotId: r.lotId, silent: true, des: async p => { r.photoIds = [...(r.photoIds || []), p.id]; await save('reserves', r); } }); if (!r.planId && p.planId) Object.assign(r, { planId: p.planId, x: p.x, y: p.y }); await save('reserves', r); render(); }); };
   $('#rCam').onclick = addCam; $('#fab').onclick = addCam;
   $('#rPick').onclick = async () => { const ids = await pickPhotos(r.photoIds || [], null); if (ids) { r.photoIds = ids; await save('reserves', r); render(); } };
   $('#rDel').onclick = async () => { if (!confirm(`Supprimer la réserve n° ${r.numero} ?`)) return; r.deleted = true; await save('reserves', r); location.hash = `#/c/${S.ch.id}/reserves`; };
@@ -745,5 +747,10 @@ async function backupImport(file) {
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
   registerSW(); await DB.silent(() => Carnet.load());
   if (typeof TSUndo !== 'undefined') TSUndo.init(async items => { await DB.undoApply(items); S._fresh = false; await Carnet.load(true); Sync.soon(); await render(); toast('Annulé ou rétabli'); });
-  await render(); Sync.start();
+  /* écran d'avant : après une prise de vue interrompue, ou quand la page (ou TerraSuite) vient d'être rechargée */
+  S._depart = location.hash; const att = Attente.lit(); let ou = att && att.h;
+  if (!ou) try { const W = window.top, n = W.performance.getEntriesByType('navigation')[0], L = JSON.parse(sessionStorage.getItem('tc-lieu')); if (window.self !== W && L && L.u === S._depart && n && n.type !== 'navigate' && W.performance.now() < 2e4 && Date.now() - L.t < 36e5) ou = L.h; } catch (e) { }
+  if (ou && ou !== location.hash) history.replaceState(null, '', ou);
+  await render(); Sync.start(); if (att && S.ch) Attente.propose(att);
+  document.addEventListener('visibilitychange', () => { if (document.hidden && S._flush) S._flush(); });
 })();

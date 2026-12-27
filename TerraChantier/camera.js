@@ -7,9 +7,27 @@ const camMode = () => S.camMode || 'auto'; // auto | integre | systeme
 const useBuiltInCam = () => !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia) && (camMode() === 'integre' || (camMode() === 'auto' && !isMobileOS()));
 /* prise de vue : rend un tableau de fichiers à cb (au moins une photo), rien si annulé */
 function shoot(cb) {
-  if (!useBuiltInCam()) { const inp = $('#camIn'); inp.value = ''; inp.onchange = () => { if (inp.files[0]) cb([...inp.files]); }; inp.click(); return; }
-  cameraSheet().then(files => { if (files && files.length) cb(files); });
+  const recu = async files => { try { await cb(files); } catch (e) { console.error(e); toast('Photo non enregistrée : ' + (e.message || e) + '. Reprenez-la.', 6000); } finally { Attente.fin(); } };
+  if (S._flush) S._flush(); // saisie en cours enregistrée avant de quitter la page
+  const integre = S._integre; S._integre = false;
+  if (!useBuiltInCam() && !(integre && navigator.mediaDevices)) { const inp = $('#camIn'); inp.value = ''; Attente.note(); inp.oncancel = () => Attente.fin(); inp.onchange = () => { if (inp.files[0]) recu([...inp.files]); else Attente.fin(); }; inp.click(); return; }
+  cameraSheet().then(files => { if (files && files.length) recu(files); });
 }
+/* Android ferme parfois la page pendant que l'appareil photo du téléphone est ouvert (mémoire) : on note où l'on en était, pour y revenir et proposer de reprendre la photo */
+const Attente = {
+  K: 'tc-photo',
+  note() { const e = window.event, b = e && e.target && e.target.closest && e.target.closest('button'), o = b && b.closest('[data-o]'); const sel = !b ? '' : b.dataset.act && o ? `[data-o="${o.dataset.o}"] [data-act="${b.dataset.act}"]` : b.id ? '#' + b.id : '';
+    try { localStorage.setItem(this.K, JSON.stringify({ h: location.hash, sel, t: Date.now() })); } catch (x) {} },
+  fin() { try { localStorage.removeItem(this.K); } catch (x) {} },
+  /* au démarrage : revient à l'écran quitté */
+  lit() { let a = null; try { a = JSON.parse(localStorage.getItem(this.K)); } catch (x) {} this.fin(); return a && Date.now() - a.t < 15 * 6e4 && /^#\/c\//.test(a.h || '') ? a : null; },
+  propose(a) {
+    const sh = sheet('Photo non reçue', `<p style="margin:0 0 8px">Le téléphone a fermé la page pendant la prise de vue, et la photo n'est pas arrivée. Vous êtes revenu au même endroit.</p><p class="hint" style="margin:0">L'appareil photo de l'application reste dans la page : il évite cette perte.</p>`,
+      `<button class="btn" data-close>Plus tard</button><button class="btn" id="atS">Appareil du téléphone</button><button class="btn pri" id="atI">Appareil de l'application</button>`);
+    const va = integre => { S._integre = integre; const b = (a.sel && $(a.sel)) || $('#fab'); sh.close(); if (b) b.click(); };
+    $('#atS', sh.el).onclick = () => va(false); $('#atI', sh.el).onclick = () => va(true);
+  }
+};
 function cameraSheet() {
   return new Promise(async res => {
     let stream = null, devs = [], di = 0, out = null;

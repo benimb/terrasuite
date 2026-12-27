@@ -51,10 +51,21 @@ function goSuite() {
   setTimeout(() => { location.href = 'terrasuite.html'; }, 250);
 }
 const suiteBtn = () => (window.self !== window.top) ? '' : `<button class="btn sm suite-btn" onclick="goSuite()" title="Accueil TerraSuite">← TerraSuite</button>`;
+function majBandeau() {
+  if (document.getElementById('tsMaj')) return; const b = document.createElement('div'); b.id = 'tsMaj'; b.setAttribute('role', 'status');
+  b.style.cssText = 'position:fixed;left:50%;top:calc(8px + env(safe-area-inset-top));transform:translateX(-50%);z-index:90;display:flex;gap:10px;align-items:center;width:max-content;max-width:calc(100vw - 16px);padding:8px 10px 8px 14px;border-radius:10px;background:var(--ink);color:var(--bg);font-size:14px;box-shadow:var(--shadow)';
+  b.innerHTML = '<span>Nouvelle version prête</span><button type="button" class="btn sm" data-m style="color:var(--ink)">Mettre à jour</button><button type="button" data-p aria-label="Plus tard" style="border:0;background:none;color:inherit;font-size:18px;min-width:36px;min-height:36px;cursor:pointer">×</button>';
+  b.querySelector('[data-p]').onclick = () => b.remove();
+  b.querySelector('[data-m]').onclick = e => { e.currentTarget.disabled = true; e.currentTarget.textContent = 'Un instant…'; setTimeout(() => location.reload(), 900); }; // le temps d'enregistrer la dernière saisie
+  document.body.appendChild(b);
+}
 /* enregistrement d'un service worker commun (mise à jour automatique) */
 function registerSW() {
   if (!('serviceWorker' in navigator) || !location.protocol.startsWith('http')) return;
-  const had = !!navigator.serviceWorker.controller; let done = false;
-  navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && !done) { done = true; location.reload(); } });
+  /* nouvelle version : jamais de rechargement pendant l'usage (une photo ou une saisie en cours serait perdue). Page encore intacte : rechargée d'office ; sinon, un bandeau propose de le faire */
+  const had = !!navigator.serviceWorker.controller; let done = false, touche = false; const T = () => { touche = true; };
+  addEventListener('pointerdown', T, { capture: true, once: true }); addEventListener('keydown', T, { capture: true, once: true });
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (!had || done) return; done = true; if (window.self !== window.top) return; /* module dans TerraSuite : la suite s'en charge */
+    if (!touche && !document.hidden && !document.querySelector('iframe')) location.reload(); else majBandeau(); });
   navigator.serviceWorker.register('sw.js').then(r => r.update()).catch(e => console.warn('SW', e));
 }
