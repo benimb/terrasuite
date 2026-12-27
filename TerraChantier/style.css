@@ -179,3 +179,18 @@ label.f.adr{position:relative}
 @media (pointer:coarse){.dictee .btn{min-height:44px}}
 .dictee.dic-mini{margin:0;flex:none}.dic-mini .btn{padding:8px 10px}@media (pointer:coarse){.dic-mini .btn{min-width:44px;justify-content:center}}
 div.dic-et:empty{display:none}
+
+/* présences condensées : une ligne par intervenant, sur tout écran */
+.prest .ct{display:none}.prest.cond .ct{display:inline}.prest.cond .lg{display:none}
+.prest.cond,.prest.cond thead,.prest.cond tbody{display:block}
+.prest.cond tr{display:grid;grid-template-columns:minmax(0,1fr) auto 34px;gap:0 8px;align-items:center;padding:2px 0}
+.prest.cond th,.prest.cond td{padding:0;border:0;width:auto}.prest.cond th:nth-child(2){visibility:hidden}
+.prest.cond td[colspan]{grid-column:1/-1;padding-top:6px!important}
+.prest.cond .prn{cursor:pointer;min-height:36px;display:flex;flex-direction:column;justify-content:center}.prest.cond .prn b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}.prest.cond .prn div{display:none}
+.prest.cond .ouv .prn b{white-space:normal}.prest.cond .ouv .prn div{display:block}
+.prest.cond .prc{grid-column:auto;width:auto}.prest.cond .cvc{width:auto;text-align:center}.prest.cond .cvc::before{content:none}
+.prest.cond .pres{gap:3px}.prest.cond .pres button{width:36px;height:36px;font-size:14px;border-radius:7px}
+.prest.cond .cvc input{width:22px!important;height:22px!important;vertical-align:middle}
+/* recherche de photos */
+.phx{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 10px;margin-bottom:10px}.phx[hidden]{display:none}.phx select,.phx input{width:100%;min-width:0}
+@media (max-width:480px){.phx{grid-template-columns:1fr 1fr}}

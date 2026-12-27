@@ -1,5 +1,5 @@
 /* TerraChantier : comptes-rendus de chantier, OPR et photos localisées sur plan */
-const APP_VERSION = '0.21.1';
+const APP_VERSION = '0.22';
 /* outils communs ($, esc, dates, ICON, ROLES, sheet, toast…) : common.js ; carnet de contacts : carnet.js */
 const intervenants = () => ((S.ch && S.ch.entreprises) || []).map(e => (e.role ? e : Object.assign(e, { role: 'ENT' }))).slice().sort((a, b) => roleRank(a.role) - roleRank(b.role) || (a.nom || '').localeCompare(b.nom || ''));
 /* mode terrain (téléphone) : prise de vues, CR, réserves ; la préparation (chantiers, plans, intervenants, lots) se fait dans la version complète */
@@ -164,21 +164,46 @@ async function thumbsHTML(list, { sel, pick } = {}) {
   return list.map((p, i) => { const tag = phTodo(p) ? '<span class="tag warn">à compléter</span>' : !p.planId ? '<span class="tag warn">à localiser</span>' : `<span class="tag">${esc(phLoc(p))}</span>`;
     return `<button type="button" class="th${sel && sel.has(p.id) ? ' sel' : ''}" data-ph="${p.id}" title="${esc([phLoc(p), phTxt(p), phDest(p).length ? 'À : ' + phDest(p).map(e => e.nom).join(', ') : ''].filter(Boolean).join('\n'))}"><img src="${urls[i]}" alt="${esc(phTxt(p) || 'Photo')}" loading="lazy">${tag}${pick ? `<span class="ck">${sel && sel.has(p.id) ? '✓' : ''}</span>` : ''}</button>`; }).join('');
 }
+/* recherche dans toutes les photos du chantier : textes, lieu, lot, entreprises, et questions ou réserves où la photo sert */
+function phIndex() {
+  const U = new Map(), add = (id, x) => { if (!U.has(id)) U.set(id, []); U.get(id).push(x); };
+  for (const v of S.visites) for (const o of v.observations || []) for (const id of o.photoIds || []) add(id, { k: 'q', lot: qLot(o), ents: qDest(o), t: `${crName(v)} ${qNum(o)} ${o.titre || ''} ${o.texte || ''}` });
+  for (const r of S.reserves) for (const id of r.photoIds || []) add(id, { k: 'r', lot: r.lotId, ents: [lotEnt(r.lotId)], t: `reserve ${r.numero} ${r.description || ''} ${r.localisation || ''} ${r.commentaire || ''}` });
+  return new Map(S.photos.map(p => { const u = U.get(p.id) || [], lots = new Set([p.lotId, ...u.map(x => x.lot)].filter(Boolean)), ents = new Set([...(p.destinataires || []), p.emetteurId, ...u.flatMap(x => x.ents), ...[...lots].map(lotEnt)].filter(id => id && entById(id)));
+    return [p.id, { lots, ents, q: u.some(x => x.k === 'q'), r: u.some(x => x.k === 'r'), t: norm([phTxt(p), phLoc(p), ...[...lots].map(lotLabel), ...[...ents].map(id => entById(id).nom), fmtD(p.date), ...u.map(x => x.t)].join(' ')) }]; }));
+}
+const PH_MAX = 150;
 async function tabPhotos(m) {
-  const flt = S._phF || 'all', dst = S._phD || '', todo = p => phTodo(p) || !p.planId;
-  const list = S.photos.filter(p => (flt === 'all' || (flt === 'todo' ? todo(p) : p.planId === flt)) && (!dst || (p.destinataires || []).includes(dst)));
-  const byDay = new Map(); for (const p of list) { const d = dayOf(p.date); if (!byDay.has(d)) byDay.set(d, []); byDay.get(d).push(p); }
-  const dests = intervenants().filter(e => S.photos.some(p => (p.destinataires || []).includes(e.id)));
-  m.innerHTML = `<div class="bar"><button class="btn pri" id="bCam">${ICON.cam.replace('<svg', '<svg width="18" height="18" style="fill:none;stroke:currentColor;stroke-width:2"')} Prendre une photo</button><button class="btn" id="bGal">Importer des photos</button><span class="grow"></span><button class="btn" id="bPhPdf"${list.length ? '' : ' disabled'}>PDF par destinataire</button></div>
-    <div class="levels bar"><button class="chip${flt === 'all' ? ' on' : ''}" data-f="all">Toutes (${S.photos.length})</button><button class="chip${flt === 'todo' ? ' on' : ''}" data-f="todo">À compléter (${S.photos.filter(todo).length})</button>${S.plans.map(p => `<button class="chip${flt === p.id ? ' on' : ''}" data-f="${p.id}">${esc(p.nom)}</button>`).join('')}</div>
-    ${dests.length ? `<div class="bar"><select id="fDst" style="width:auto;max-width:320px"><option value="">Tous les destinataires</option>${dests.map(e => `<option value="${e.id}"${dst === e.id ? ' selected' : ''}>${esc(entLabel(e))}</option>`).join('')}</select><span class="small muted">${list.length} photo(s)</span></div>` : ''}
-    <div id="days">${list.length ? '' : '<div class="empty"><b>Aucune photo</b>Le bouton appareil photo, en bas à droite, prend une photo : texte, localisation, destinataire, puis place sur le plan du niveau.</div>'}</div>`;
-  $('#bCam').onclick = () => takePhoto({}); $('#bGal').onclick = () => importPhotos(); $('#bPhPdf').onclick = () => exportPhotos(list);
-  $$('[data-f]', m).forEach(b => b.onclick = () => { S._phF = b.dataset.f; tabPhotos(m); });
-  if ($('#fDst', m)) $('#fDst', m).onchange = e => { S._phD = e.target.value; tabPhotos(m); };
-  let h = ''; for (const [d, ps] of byDay) h += `<div class="day">${fmtDL(d)} · ${ps.length}</div><div class="thumbs">${await thumbsHTML(ps)}</div>`;
-  if (list.length) $('#days', m).innerHTML = h;
-  $$('[data-ph]', m).forEach(b => b.onclick = () => photoSheet(photoById(b.dataset.ph)));
+  if (S._phC !== S.ch.id) { S._phC = S.ch.id; S._phF = 'all'; S._phQ = {}; }
+  const Q = S._phQ || (S._phQ = {}), X = phIndex(), todo = p => phTodo(p) || !p.planId; let max = PH_MAX, tour = 0;
+  const uLot = lotsOf().slice().sort(lotCmp).filter(l => [...X.values()].some(x => x.lots.has(l.id))), uEnt = intervenants().filter(e => [...X.values()].some(x => x.ents.has(e.id))), uLoc = [...new Set(S.photos.map(p => (p.localisation || '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'fr', { numeric: true }));
+  const cherche = () => { const flt = S._phF || 'all', mots = norm(Q.t).split(/\s+/).filter(Boolean); return S.photos.filter(p => { const x = X.get(p.id), d = dayOf(p.date); return (flt === 'all' || (flt === 'todo' ? todo(p) : p.planId === flt)) && mots.every(w => x.t.includes(w)) && (!Q.lot || x.lots.has(Q.lot)) && (!Q.ent || x.ents.has(Q.ent)) && (!Q.loc || (p.localisation || '').trim() === Q.loc) && (!Q.du || d >= Q.du) && (!Q.au || d <= Q.au) && (!Q.us || (Q.us === 'q' ? x.q : Q.us === 'r' ? x.r : !x.q && !x.r)); }); };
+  const opt = (L, v, tous) => `<option value="">${tous}</option>` + L.map(([k, n]) => `<option value="${esc(k)}"${v === k ? ' selected' : ''}>${esc(n)}</option>`).join(''), CH = ['lot', 'ent', 'loc', 'us', 'du', 'au'], nF = () => CH.filter(k => Q[k]).length;
+  m.innerHTML = `<div class="bar"><button class="btn pri" id="bCam">${ICON.cam.replace('<svg', '<svg width="18" height="18" style="fill:none;stroke:currentColor;stroke-width:2"')} Prendre une photo</button><button class="btn" id="bGal">Importer des photos</button><span class="grow"></span><button class="btn" id="bPhPdf">PDF par destinataire</button></div>
+    ${S.photos.length ? `<div class="bar"><input type="search" id="phS" class="grow" style="min-width:180px" value="${esc(Q.t || '')}" placeholder="Chercher : pièce, entreprise, question…" aria-label="Chercher dans les photos"><button type="button" class="btn" id="phB" aria-expanded="${!!(S._phO || nF())}" aria-controls="phX">Filtres</button></div>
+    <div class="card phx" id="phX"${S._phO || nF() ? '' : ' hidden'}><label class="f">Lot<select data-pf="lot">${opt(uLot.map(l => [l.id, lotLabel(l.id)]), Q.lot, 'Tous')}</select></label><label class="f">Entreprise ou intervenant<select data-pf="ent">${opt(uEnt.map(e => [e.id, entLabel(e)]), Q.ent, 'Tous')}</select></label>
+      <label class="f">Local<select data-pf="loc">${opt(uLoc.map(l => [l, l]), Q.loc, 'Tous')}</select></label><label class="f">Utilisée dans<select data-pf="us">${opt([['q', 'Une question de CR'], ['r', 'Une réserve'], ['n', 'Ni question ni réserve']], Q.us, 'Indifférent')}</select></label>
+      <label class="f">Du<input type="date" data-pf="du" value="${Q.du || ''}"></label><label class="f">Au<input type="date" data-pf="au" value="${Q.au || ''}"></label></div>` : ''}
+    <div class="levels bar"><button class="chip" data-f="all">Toutes (${S.photos.length})</button><button class="chip" data-f="todo">À compléter (${S.photos.filter(todo).length})</button>${S.plans.map(p => `<button class="chip" data-f="${p.id}">${esc(p.nom)}</button>`).join('')}</div>
+    ${S.photos.length ? '<div class="row" style="gap:10px;margin-bottom:6px"><span class="small muted" id="phN" role="status"></span><button type="button" class="btn sm" id="phR" hidden>Effacer la recherche</button></div>' : ''}<div id="days"></div>`;
+  let list = [];
+  const montre = async () => {
+    const n = ++tour; list = cherche(); const vus = list.slice(0, max), byDay = new Map(); for (const p of vus) { const d = dayOf(p.date); if (!byDay.has(d)) byDay.set(d, []); byDay.get(d).push(p); }
+    $$('[data-f]', m).forEach(b => b.classList.toggle('on', b.dataset.f === (S._phF || 'all'))); $('#bPhPdf', m).disabled = !list.length;
+    const actif = !!((Q.t || '').trim() || nF()); if ($('#phB', m)) { $('#phB', m).textContent = 'Filtres' + (nF() ? ` (${nF()})` : ''); $('#phB', m).classList.toggle('pri', nF() > 0); $('#phR', m).hidden = !actif; $('#phN', m).textContent = `${list.length} photo${list.length > 1 ? 's' : ''}${actif ? ' sur ' + S.photos.length : ''}`; }
+    let h = ''; for (const [d, ps] of byDay) h += `<div class="day">${fmtDL(d)} · ${ps.length}</div><div class="thumbs">${await thumbsHTML(ps)}</div>`;
+    if (n !== tour || !m.isConnected) return; // une recherche plus récente a pris le relais
+    $('#days', m).innerHTML = h ? h + (list.length > max ? `<div class="bar" style="justify-content:center;margin-top:12px"><button type="button" class="btn" id="phP">Afficher les suivantes (${list.length - max})</button></div>` : '') : S.photos.length ? '<div class="empty"><b>Aucune photo ne correspond</b>Essayez un seul mot, ou effacez la recherche.</div>' : '<div class="empty"><b>Aucune photo</b>Le bouton appareil photo, en bas à droite, prend une photo : texte, localisation, destinataire, puis place sur le plan du niveau.</div>';
+    if ($('#phP', m)) $('#phP', m).onclick = () => { max += PH_MAX; montre(); };
+    $$('[data-ph]', m).forEach(b => b.onclick = () => photoSheet(photoById(b.dataset.ph)));
+  };
+  $('#bCam', m).onclick = () => takePhoto({}); $('#bGal', m).onclick = () => importPhotos(); $('#bPhPdf', m).onclick = () => exportPhotos(list);
+  $$('[data-f]', m).forEach(b => b.onclick = () => { S._phF = b.dataset.f; max = PH_MAX; montre(); });
+  if ($('#phS', m)) { let tm; $('#phS', m).oninput = e => { Q.t = e.target.value; max = PH_MAX; clearTimeout(tm); tm = setTimeout(montre, 180); };
+    $('#phB', m).onclick = e => { const x = $('#phX', m); x.hidden = !x.hidden; S._phO = !x.hidden; e.currentTarget.setAttribute('aria-expanded', !x.hidden); };
+    $$('[data-pf]', m).forEach(i => i.onchange = () => { Q[i.dataset.pf] = i.value; max = PH_MAX; montre(); });
+    $('#phR', m).onclick = () => { S._phQ = {}; S._phO = !$('#phX', m).hidden; tabPhotos(m); }; }
+  await montre();
 }
 /* prise de vue : appareil photo du téléphone, puis texte, destinataire et localisation */
 function takePhoto(ctx) { shoot(files => processFiles(files, ctx)); } // appareil du système (téléphone) ou prise de vue intégrée (tablette Linux, PC) : camera.js
@@ -424,6 +449,8 @@ function tabVisites(m) {
   $('#bImpCR').onclick = () => { const i = document.createElement('input'); i.type = 'file'; i.accept = '.docx,.pdf,.json,.doc,image/*'; i.onchange = async () => { const f = i.files[0]; if (!f) return; try { const v = /\.json$/i.test(f.name) ? await importCR(JSON.parse(await f.text())) : await importCRDoc(f); if (v) location.hash = `#/c/${S.ch.id}/v/${v.id}`; } catch (e) { toast('Import impossible : ' + (e.message || e)); } }; i.click(); };
   $('#bNv').onclick = async () => { const t = await pickCrType(); if (!t) return; const v = await newVisite(t); if ((v.observations || []).length) toast(`${v.observations.length} question(s) reprise(s) en questions en cours`); location.hash = `#/c/${S.ch.id}/v/${v.id}`; };
 }
+/* tableau des présences : une ligne par intervenant (condensé, d'office sur téléphone) ou avec lots et contact ; choix gardé sur l'appareil */
+const presCond = () => { let c = null; try { c = localStorage.getItem('tc-pres'); } catch (e) { } return c ? c === 'cond' : matchMedia('(max-width:600px)').matches; };
 async function viewVisite(app, id) {
   const v = S.visites.find(x => x.id === id); if (!v) { location.hash = `#/c/${S.ch.id}/visites`; return; } S._lastV = v.id;
   if (await injectPrev(v)) toast('Questions non réglées du compte-rendu précédent reprises en questions en cours');
@@ -433,7 +460,7 @@ async function viewVisite(app, id) {
     for (const o of qs) { if (qLot(o) !== last) { last = qLot(o); const l = lotById(last); h += `<div class="lothead"><span class="code">${esc(l ? l.code : '—')}</span>${esc(l ? l.nom : 'Généralités')}${l && entById(l.entrepriseId) ? `<span class="muted small">· ${esc(entById(l.entrepriseId).nom)}</span>` : ''}</div>`; } h += obsHTML(o, v); }
     return [qs.length, h]; };
   const used = new Set(v.observations.flatMap(o => o.photoIds || [])), dayPh = S.photos.filter(p => dayOf(p.date) === v.date && !used.has(p.id));
-  const presRow = e => `<tr><td><b>${esc(e.nom || '(sans nom)')}</b><div class="small muted">${esc([e.role === 'ENT' ? lotsOf().filter(l => l.entrepriseId === e.id).map(l => 'lot ' + l.code).join(', ') : '', e.contact ? e.contact + (e.fonction ? ' (' + e.fonction + ')' : '') : ''].filter(Boolean).join(' · '))}</div></td>
+  const presRow = e => `<tr class="prl"><td class="prn" title="${esc(e.nom || '')}"><b>${esc(e.nom || '(sans nom)')}</b><div class="small muted">${esc([e.role === 'ENT' ? lotsOf().filter(l => l.entrepriseId === e.id).map(l => 'lot ' + l.code).join(', ') : '', e.contact ? e.contact + (e.fonction ? ' (' + e.fonction + ')' : '') : ''].filter(Boolean).join(' · '))}</div></td>
     <td class="prc"><div class="pres" data-e="${e.id}">${Object.entries(PRES).map(([k, t]) => `<button type="button" data-v="${k}" class="${presOf(v, e.id) === k ? 'on' : ''}" title="${t}">${k}</button>`).join('')}</div></td>
     <td class="cvc"><input type="checkbox" data-conv="${e.id}"${convNext(v, e) ? ' checked' : ''} aria-label="Convoqué à la prochaine réunion" style="width:20px;height:20px"></td></tr>`;
   const S3 = Q_SECT.map(([k, t]) => [k, t, ...sect(k)]);
@@ -451,7 +478,7 @@ async function viewVisite(app, id) {
     <div class="card">${[['ok', approbText({ ...v, approb: 'ok' })], ['rem', approbText({ ...v, approb: 'rem' }).replace(/ :$/, '')], ['none', 'Ne rien afficher (premier compte-rendu de la série)']].map(([k, t]) => `<label class="row" style="gap:8px;align-items:flex-start;margin:4px 0;cursor:pointer"><input type="radio" name="approb" value="${k}"${approbOf(v) === k ? ' checked' : ''} style="width:18px;height:18px;margin-top:2px;flex:none"><span>${esc(t)}</span></label>`).join('')}
       ${approbOf(v) === 'rem' ? `<label class="f" style="margin-top:6px">Observations sur le compte-rendu précédent<textarea data-k="approbTxt" rows="4" placeholder="Entreprise X : au point C03.04, lire « … » au lieu de « … »">${esc(v.approbTxt || '')}</textarea></label>` : ''}</div>
     <h3 style="margin:18px 0 6px;font-size:16px">Présences et convocations</h3>
-    <div class="card">${ents.length ? `<div class="hint" style="margin-bottom:4px">O présent · N absent · R en retard · E excusé</div><table class="t prest"><thead><tr><th>Intervenant</th><th>Présence</th><th style="text-align:center">Convoqué prochaine réunion</th></tr></thead><tbody>${ents.map((e, i) => `${i === 0 || roleCat(ents[i - 1].role) !== roleCat(e.role) ? `<tr><td colspan="3" class="small" style="color:var(--accent);font-weight:700;padding-top:12px">${esc(catName(roleCat(e.role)))}</td></tr>` : ''}${presRow(e)}`).join('')}</tbody></table>` : '<div class="hint">Ajoutez les intervenants (onglet « Intervenants et lots », version complète) pour noter les présences.</div>'}
+    <div class="card">${ents.length ? `<div class="row" style="gap:8px;margin-bottom:4px"><span class="hint grow">O présent · N absent · R en retard · E excusé</span><button type="button" class="btn sm" id="bPrc" aria-pressed="${presCond()}">${presCond() ? 'Détailler' : 'Condenser'}</button></div><table class="t prest${presCond() ? ' cond' : ''}"><thead><tr><th>Intervenant</th><th>Présence</th><th style="text-align:center"><span class="lg">Convoqué prochaine réunion</span><span class="ct">Conv.</span></th></tr></thead><tbody>${ents.map((e, i) => `${i === 0 || roleCat(ents[i - 1].role) !== roleCat(e.role) ? `<tr><td colspan="3" class="small" style="color:var(--accent);font-weight:700;padding-top:12px">${esc(catName(roleCat(e.role)))}</td></tr>` : ''}${presRow(e)}`).join('')}</tbody></table>` : '<div class="hint">Ajoutez les intervenants (onglet « Intervenants et lots », version complète) pour noter les présences.</div>'}
       <label class="f" style="margin-top:8px">Autres participants<textarea data-k="autres" rows="2" placeholder="MOA : Mme X ; BET structure : M. Y">${esc(v.autres)}</textarea></label></div>
     </details>
     ${dayPh.length ? `<h3 style="margin:18px 0 6px;font-size:16px">Photos du ${fmtD(v.date)} non rattachées (${dayPh.length})</h3><div class="hint" style="margin-bottom:6px">Touchez une photo pour poser une question du jour à partir de son texte.</div><div class="thumbs" id="dayPh">${await thumbsHTML(dayPh)}</div>` : ''}
@@ -466,6 +493,8 @@ async function viewVisite(app, id) {
   let tm; const persist = () => { clearTimeout(tm); tm = setTimeout(() => save('visites', v), 400); };
   $$('[data-k]', app).forEach(i => i.oninput = () => { v[i.dataset.k] = i.value; persist(); });
   $$('.pres', app).forEach(g => g.onclick = e => { const b = e.target.closest('button'); if (!b) return; v.presents = v.presents || {}; const cur = presOf(v, g.dataset.e); v.presents[g.dataset.e] = cur === b.dataset.v ? '' : b.dataset.v; g.querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.v === v.presents[g.dataset.e])); persist(); });
+  if ($('#bPrc', app)) $('#bPrc', app).onclick = e => { const t = $('.prest', app), on = !t.classList.contains('cond'), b = e.currentTarget; t.classList.toggle('cond', on); $$('.prl', t).forEach(x => x.classList.remove('ouv')); b.textContent = on ? 'Détailler' : 'Condenser'; b.setAttribute('aria-pressed', on); try { localStorage.setItem('tc-pres', on ? 'cond' : 'det'); } catch (x) { } };
+  $$('.prn', app).forEach(n => n.onclick = () => { if (n.closest('.cond')) n.parentElement.classList.toggle('ouv'); }); // condensé : toucher un nom montre ses lots et son contact
   $$('[data-conv]', app).forEach(c => c.onchange = () => { v.convoques = v.convoques || {}; v.convoques[c.dataset.conv] = c.checked; persist(); });
   $$('[data-o]', app).forEach(el => { const o = v.observations.find(x => x.id === el.dataset.o);
     el.querySelectorAll('[data-ok]').forEach(i => i.oninput = i.onchange = () => { o[i.dataset.ok] = i.value;
