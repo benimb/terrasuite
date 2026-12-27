@@ -4,7 +4,7 @@
 
 TerraSuite réunit dans une seule application web tout le suivi d'un projet d'architecture, de l'esquisse à la fin de la garantie de parfait achèvement. Le projet est au centre : on le crée une fois, puis chaque phase reprend ses données (adresse, maître d'ouvrage, lots, entreprises).
 
-Adresse : [suite.terraform.archi](https://suite.terraform.archi/). Version décrite : TerraSuite 0.12.54 (bêta), décembre 2026.
+Adresse : [suite.terraform.archi](https://suite.terraform.archi/). Version décrite : TerraSuite 0.12.55 (bêta), décembre 2026.
 
 **Ce que contient la suite**
 
@@ -224,6 +224,7 @@ Photos prises sur place, localisées sur les plans, et comptes-rendus rédigés 
 4. **Dicter** : un micro se trouve à droite de chaque champ de saisie (sauf codes et numéros). Dans un texte, la dictée s'ajoute ; dans un champ d'une ligne, elle remplace. Sur la fiche d'une photo, le micro choisit aussi le lot (« lot 7 » ou « plâtrerie »), les destinataires (« Durand et Elec Services », « enlève Durand ») et l'émetteur. Dites « virgule », « point » en fin de phrase, « à la ligne » ; « R plus 2 » s'écrit R+2. Touchez de nouveau le micro pour finir, puis relisez. Chrome, Edge et Safari transcrivent en général par leur propre service, avec du réseau ; Firefox à jour, sur ordinateur, le fait sur l'appareil après un premier téléchargement. À défaut, utilisez le micro du clavier du téléphone. TerraSuite ne garde que le texte.
 5. **Diffusion** : PDF complet, PDF par destinataire, ou Excel.
 6. **Réserves** (onglet OPR) : relevées par lot sur les plans, avec photo ; reprises dans le PV d'OPR et la levée des réserves.
+7. **Vérifications** : listes de points à contrôler sur place (avant coulage, étanchéité, cloisons, visite préalable aux OPR…). « + Vérification » part d'un modèle fourni, à adapter à votre marché, ou d'un modèle de l'agence. Chaque point est conforme, non conforme ou sans objet ; un défaut reçoit remarque et photos, puis devient une question du compte-rendu ou une réserve. « Modèles » crée et modifie vos listes, communes à tous les chantiers. PDF en un bouton.
 
 Le bouton « Photo » de la barre du bas, sur téléphone, ouvre directement la visite du dernier projet consulté.
 

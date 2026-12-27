@@ -1,5 +1,5 @@
 /* TerraChantier : comptes-rendus de chantier, OPR et photos localisées sur plan */
-const APP_VERSION = '0.24';
+const APP_VERSION = '0.25';
 /* outils communs ($, esc, dates, ICON, ROLES, sheet, toast…) : common.js ; carnet de contacts : carnet.js */
 const intervenants = () => ((S.ch && S.ch.entreprises) || []).map(e => (e.role ? e : Object.assign(e, { role: 'ENT' }))).slice().sort((a, b) => roleRank(a.role) - roleRank(b.role) || (a.nom || '').localeCompare(b.nom || ''));
 /* mode terrain (téléphone) : prise de vues, CR, réserves ; la préparation (chantiers, plans, intervenants, lots) se fait dans la version complète */
@@ -34,7 +34,7 @@ async function loadChantier0(id) {
   if (S.ch && S.ch.id === id && S._fresh) return;
   S.ch = await DB.get('chantiers', id); if (!S.ch || S.ch.deleted) { S.ch = null; return; }
   [S.plans, S.photos, S.visites, S.reserves] = await Promise.all(['plans', 'photos', 'visites', 'reserves'].map(s => DB.all(s, id)));
-  S.plans.sort((a, b) => (a.ordre ?? 0) - (b.ordre ?? 0)); S.photos.sort((a, b) => (b.date || '').localeCompare(a.date || '')); S.visites.sort(vSort); S.reserves.sort((a, b) => a.numero - b.numero);
+  S.plans.sort((a, b) => (a.ordre ?? 0) - (b.ordre ?? 0)); S.photos.sort((a, b) => (b.date || '').localeCompare(a.date || '')); S.visites.sort(vSort); S.reserves.sort((a, b) => a.numero - b.numero); S.verifs = await vListe();
   if (Carnet.refreshChantier(S.ch)) await save('chantiers', S.ch);
   await numberQuestions(); // CR antérieurs à la 0.4 : questions numérotées
   S._fresh = true;
@@ -52,6 +52,7 @@ async function render() {
     const tab = r[2] || 'photos';
     if (tab === 'v' && r[3]) return viewVisite(app, r[3]);
     if (tab === 'r' && r[3]) return viewReserve(app, r[3]);
+    if (tab === 'k' && r[3]) return viewVerif(app, r[3]);
     return viewChantier(app, tab);
   }
   S.ch = null; S._fresh = false; await viewHome(app);
@@ -150,14 +151,14 @@ function viewChantier(app, tab) {
   /* dans TerraSuite : pas de barre propre (annuler, rétablir et réglages sont dans l'en-tête de la suite) et seuls les onglets de la rubrique :
      Chantier (comptes-rendus, photos, plans, intervenants) ou OPR (réserves, plans) ; les réserves n'ont qu'un chemin */
   const emb = window.self !== window.top, grp = window.__tsGrp || (tab === 'reserves' ? 'opr' : 'chantier');
-  const T = [['visites', 'Comptes-rendus'], ['photos', 'Photos' + (nP ? ` (${nP} à compléter)` : '')], ['reserves', 'Réserves' + (nR ? ` (${nR})` : '')], ['plans', 'Plans'], ['fiche', isField() ? 'Intervenants' : 'Intervenants et lots']]
-    .filter(([k]) => !emb || (grp === 'opr' ? ['reserves', 'plans'] : ['visites', 'photos', 'plans', 'fiche']).includes(k) || k === tab);
+  const T = [['visites', 'Comptes-rendus'], ['photos', 'Photos' + (nP ? ` (${nP} à compléter)` : '')], ['verifs', 'Vérifications'], ['reserves', 'Réserves' + (nR ? ` (${nR})` : '')], ['plans', 'Plans'], ['fiche', isField() ? 'Intervenants' : 'Intervenants et lots']]
+    .filter(([k]) => !emb || (grp === 'opr' ? ['reserves', 'verifs', 'plans'] : ['visites', 'photos', 'verifs', 'plans', 'fiche']).includes(k) || k === tab);
   app.innerHTML = (emb ? '' : topBar(esc(c.nom), [c.adresse, c.moa].filter(Boolean).join(' · '), { back: '#/' })) +
     `<nav class="tabs">${T.map(([k, t]) => `<a href="#/c/${c.id}/${k}" class="${k === tab ? 'on' : ''}">${t}</a>`).join('')}</nav><main id="main"></main>
     <button class="fab" id="fab" aria-label="Prendre une photo">${ICON.cam}</button>`;
   bindTop(app); $('#fab').onclick = () => takePhoto({});
   const m = $('#main');
-  ({ photos: tabPhotos, visites: tabVisites, reserves: tabReserves, plans: tabPlans, fiche: tabFiche }[tab] || tabPhotos)(m);
+  ({ photos: tabPhotos, visites: tabVisites, verifs: tabVerifs, reserves: tabReserves, plans: tabPlans, fiche: tabFiche }[tab] || tabPhotos)(m);
 }
 
 /* ---------- Photos ---------- */
@@ -171,6 +172,7 @@ function phIndex() {
   const U = new Map(), add = (id, x) => { if (!U.has(id)) U.set(id, []); U.get(id).push(x); };
   for (const v of S.visites) for (const o of v.observations || []) for (const id of o.photoIds || []) add(id, { k: 'q', lot: qLot(o), ents: qDest(o), t: `${crName(v)} ${qNum(o)} ${o.titre || ''} ${o.texte || ''}` });
   for (const r of S.reserves) for (const id of r.photoIds || []) add(id, { k: 'r', lot: r.lotId, ents: [lotEnt(r.lotId)], t: `reserve ${r.numero} ${r.description || ''} ${r.localisation || ''} ${r.commentaire || ''}` });
+  for (const v of S.verifs || []) for (const c of v.points) for (const id of c.photoIds || []) add(id, { k: 'k', lot: v.lotId, ents: [lotEnt(v.lotId)], t: `verification ${v.nom} ${c.t || ''} ${c.note || ''} ${v.localisation || ''}` });
   return new Map(S.photos.map(p => { const u = U.get(p.id) || [], lots = new Set([p.lotId, ...u.map(x => x.lot)].filter(Boolean)), ents = new Set([...(p.destinataires || []), p.emetteurId, ...u.flatMap(x => x.ents), ...[...lots].map(lotEnt)].filter(id => id && entById(id)));
     return [p.id, { lots, ents, q: u.some(x => x.k === 'q'), r: u.some(x => x.k === 'r'), t: norm([phTxt(p), phLoc(p), ...[...lots].map(lotLabel), ...[...ents].map(id => entById(id).nom), fmtD(p.date), ...u.map(x => x.t)].join(' ')) }]; }));
 }
@@ -293,7 +295,7 @@ function locateSheet(p, ctx = {}) {
   });
 }
 async function photoSheet(p) {
-  const url = await BlobURL(p.blobId), plan = planById(p.planId), uses = [...S.visites.flatMap(v => (v.observations || []).filter(o => (o.photoIds || []).includes(p.id)).map(o => `${crName(v)}, ${lotLabel(o.lotId)}`)), ...S.reserves.filter(r => (r.photoIds || []).includes(p.id)).map(r => `Réserve n° ${r.numero}`)];
+  const url = await BlobURL(p.blobId), plan = planById(p.planId), uses = [...S.visites.flatMap(v => (v.observations || []).filter(o => (o.photoIds || []).includes(p.id)).map(o => `${crName(v)}, ${lotLabel(o.lotId)}`)), ...S.reserves.filter(r => (r.photoIds || []).includes(p.id)).map(r => `Réserve n° ${r.numero}`), ...(S.verifs || []).filter(v => v.points.some(c => (c.photoIds || []).includes(p.id))).map(v => `${v.nom} du ${fmtD(v.date)}`)];
   const sh = sheet('Photo du ' + fmtD(p.date) + ' à ' + fmtT(p.date), `<img class="photo-big" id="pIm" src="${url}" alt="${esc(phTxt(p))}">
     <div class="row" style="flex-wrap:wrap"><button type="button" class="btn" id="pAn">${ICON.pen} Annoter</button><button type="button" class="btn" id="pOri" aria-pressed="false">Voir l'original</button><span class="small muted" id="pAnT"></span></div>${phFieldsHTML(p)}
     <div class="small muted">${plan ? 'Repère sur le plan : ' + esc(plan.nom) : 'Pas de repère sur un plan'}${p.gps ? ` · GPS ${p.gps.lat.toFixed(5)}, ${p.gps.lon.toFixed(5)}` : ''}${p.envoyeLe ? ' · transmise le ' + fmtD(p.envoyeLe) : ''}${uses.length ? '<br>Utilisée dans : ' + esc(uses.join(' ; ')) : ''}</div>`,
@@ -310,7 +312,8 @@ async function photoSheet(p) {
   $('#pLoc', sh.el).onclick = async () => { if (!(await keep(true))) return; sh.close(); await locateSheet(p, { forObs: true }); };
   $('#pRes', sh.el).onclick = async () => { if (!(await keep(true))) return; sh.close(); const r = await addReserveFromPhoto(p); location.hash = `#/c/${S.ch.id}/r/${r.id}`; };
   $('#pDel', sh.el).onclick = async () => { if (!confirm('Supprimer cette photo ?')) return; for (const v of S.visites) { let ch = false; for (const o of v.observations || []) if ((o.photoIds || []).includes(p.id)) { o.photoIds = o.photoIds.filter(x => x !== p.id); ch = true; } if (ch) await save('visites', v); }
-    for (const r of S.reserves) if ((r.photoIds || []).includes(p.id)) { r.photoIds = r.photoIds.filter(x => x !== p.id); await save('reserves', r); } p.deleted = true; await save('photos', p); sh.close(); render(); };
+    for (const r of S.reserves) if ((r.photoIds || []).includes(p.id)) { r.photoIds = r.photoIds.filter(x => x !== p.id); await save('reserves', r); }
+    for (const v of S.verifs || []) if (v.points.some(c => (c.photoIds || []).includes(p.id))) { v.points.forEach(c => { if (c.photoIds) c.photoIds = c.photoIds.filter(x => x !== p.id); }); await vDoc('verifs', v); } p.deleted = true; await save('photos', p); sh.close(); render(); };
 }
 /* transmission d'une photo à ses destinataires : partage du téléphone (messagerie, WhatsApp…) avec la photo, sinon message préparé */
 async function sharePhoto(p) {
