@@ -1,5 +1,5 @@
 /* TerraChantier : comptes-rendus de chantier, OPR et photos localisées sur plan */
-const APP_VERSION = '0.22.1';
+const APP_VERSION = '0.23';
 /* outils communs ($, esc, dates, ICON, ROLES, sheet, toast…) : common.js ; carnet de contacts : carnet.js */
 const intervenants = () => ((S.ch && S.ch.entreprises) || []).map(e => (e.role ? e : Object.assign(e, { role: 'ENT' }))).slice().sort((a, b) => roleRank(a.role) - roleRank(b.role) || (a.nom || '').localeCompare(b.nom || ''));
 /* mode terrain (téléphone) : prise de vues, CR, réserves ; la préparation (chantiers, plans, intervenants, lots) se fait dans la version complète */
@@ -227,10 +227,10 @@ async function processFiles(files, ctx) {
 function phFieldsHTML(p) {
   const L = intervenants(), em = emetteurOf(p);
   return `<label class="f">Texte<textarea id="fTx" rows="3" placeholder="Constat, demande, consigne à transmettre…">${esc(phTxt(p))}</textarea></label>
-    <div class="grid2"><label class="f">Localisation (pièce, repère)<input type="text" id="fLoc" list="dlLoc" value="${esc(p.localisation || '')}" placeholder="Chambre 3" autocomplete="off"></label><label class="f">Lot<select id="fLot">${lotOptions(p.lotId)}</select></label></div>
+    <div class="grid2"><label class="f">Localisation (pièce, repère)<input type="text" id="fLoc" list="dlLoc" value="${esc(p.localisation || '')}" placeholder="Chambre 3" autocomplete="off"></label><label class="f">Lot<select id="fLot" data-dic="lot">${lotOptions(p.lotId)}</select></label></div>
     <datalist id="dlLoc">${locList().map(l => `<option value="${esc(l)}">`).join('')}</datalist>
-    <div class="f"><span>Destinataire${(p.destinataires || []).length > 1 ? 's' : '(s)'}</span><div class="levels wrap" id="fDest">${L.filter(e => !em || e.id !== em.id).map(e => `<button type="button" class="chip${(p.destinataires || []).includes(e.id) ? ' on' : ''}" data-dst="${e.id}" title="${esc(roleName(e.role) + (e.contact ? ' · ' + e.contact : ''))}">${esc(e.nom || '?')}${e.role !== 'ENT' ? ` <small>${esc(e.role)}</small>` : ''}</button>`).join('')}<button type="button" class="chip" id="fDstK">+ Carnet</button></div></div>
-    <label class="row small muted" style="gap:6px">De :<select id="fEm" style="width:auto;max-width:100%">${L.map(e => `<option value="${e.id}"${em && em.id === e.id ? ' selected' : ''}>${esc(entLabel(e))}</option>`).join('')}${em ? '' : '<option value="" selected>(émetteur à choisir)</option>'}</select></label>`;
+    <div class="f"><span>Destinataire${(p.destinataires || []).length > 1 ? 's' : '(s)'}</span><div class="levels wrap" id="fDest" data-dic="dest">${L.filter(e => !em || e.id !== em.id).map(e => `<button type="button" class="chip${(p.destinataires || []).includes(e.id) ? ' on' : ''}" data-dst="${e.id}" title="${esc(roleName(e.role) + (e.contact ? ' · ' + e.contact : ''))}">${esc(e.nom || '?')}${e.role !== 'ENT' ? ` <small>${esc(e.role)}</small>` : ''}</button>`).join('')}<button type="button" class="chip" id="fDstK">+ Carnet</button></div></div>
+    <label class="row small muted" style="gap:6px">De :<select id="fEm" data-dic="em" style="width:auto;max-width:100%">${L.map(e => `<option value="${e.id}"${em && em.id === e.id ? ' selected' : ''}>${esc(entLabel(e))}</option>`).join('')}${em ? '' : '<option value="" selected>(émetteur à choisir)</option>'}</select></label>`;
 }
 function bindPhFields(el, p) {
   let dest = [...(p.destinataires || [])], touched = dest.length > 0;
@@ -574,7 +574,7 @@ async function viewReserve(app, id) {
   const plan = planById(r.planId);
   app.innerHTML = topBar(`Réserve n° ${r.numero}`, S.ch.nom, { back: `#/c/${S.ch.id}/reserves` }) + `<main>
     <div class="card" style="display:flex;flex-direction:column;gap:10px"><label class="f">Description<textarea data-k="description" rows="3">${esc(r.description)}</textarea></label>
-    <div class="grid2"><label class="f">Lot<select data-k="lotId">${lotOptions(r.lotId)}</select></label><label class="f">Localisation (pièce, repère)<input type="text" data-k="localisation" list="dlLoc" autocomplete="off" value="${esc(r.localisation)}" placeholder="Logement B12, salle de bains"></label><datalist id="dlLoc">${locList().map(l => `<option value="${esc(l)}">`).join('')}</datalist>
+    <div class="grid2"><label class="f">Lot<select data-k="lotId" data-dic="lot">${lotOptions(r.lotId)}</select></label><label class="f">Localisation (pièce, repère)<input type="text" data-k="localisation" list="dlLoc" autocomplete="off" value="${esc(r.localisation)}" placeholder="Logement B12, salle de bains"></label><datalist id="dlLoc">${locList().map(l => `<option value="${esc(l)}">`).join('')}</datalist>
       <label class="f">Phase<select data-k="phase">${Object.entries(PHASES).map(([k, t]) => `<option value="${k}"${r.phase === k ? ' selected' : ''}>${t}</option>`).join('')}</select></label><label class="f">Statut<select data-k="statut">${Object.entries(RES_ST).map(([k, t]) => `<option value="${k}"${r.statut === k ? ' selected' : ''}>${t}</option>`).join('')}</select></label>
       <label class="f">Constatée le<input type="date" data-k="dateConstat" value="${r.dateConstat || ''}"></label><label class="f">À lever avant le<input type="date" data-k="echeance" value="${r.echeance || ''}"></label><label class="f">Levée le<input type="date" data-k="dateLevee" value="${r.dateLevee || ''}"></label></div>
     <label class="f">Commentaire<textarea data-k="commentaire" rows="2">${esc(r.commentaire)}</textarea></label></div>
