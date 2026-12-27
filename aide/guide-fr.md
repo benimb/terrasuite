@@ -4,7 +4,7 @@
 
 TerraSuite réunit dans une seule application web tout le suivi d'un projet d'architecture, de l'esquisse à la fin de la garantie de parfait achèvement. Le projet est au centre : on le crée une fois, puis chaque phase reprend ses données (adresse, maître d'ouvrage, lots, entreprises).
 
-Adresse : [suite.terraform.archi](https://suite.terraform.archi/). Version décrite : TerraSuite 0.12.46 (bêta), décembre 2026.
+Adresse : [suite.terraform.archi](https://suite.terraform.archi/). Version décrite : TerraSuite 0.12.47 (bêta), décembre 2026.
 
 **Ce que contient la suite**
 
@@ -102,7 +102,7 @@ Un projet s'ouvre sur des onglets qui suivent les phases de la mission, plus deu
 
 **Partager l'état du projet** (Vue d'ensemble) : produit une page autonome (lots, marchés, autorisations, réunions, réserves ouvertes) à envoyer au maître d'ouvrage ou aux entreprises.
 
-**Plein écran** : une application ouverte dans un onglet du projet peut s'ouvrir en grand par le bouton « Plein écran » de l'en-tête.
+**Plein écran** : le bouton « Plein écran » de l'en-tête agrandit l'application ouverte sans rien fermer (étude, vue 3D, saisie en cours) ; le même bouton ou Échap en sort. Ctrl + clic l'ouvre dans un nouvel onglet.
 
 ## 4. Les applications
 

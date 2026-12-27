@@ -3,12 +3,12 @@
    plus le planning et la fiche, transversaux. Les modules existants (TerraGeo, TerraEstim, TerraPlanning, TerraChantier,
    TerraDocs, TerraContacts, TerraModel) s'ouvrent dans l'onglet, sur le projet ; leurs données sont synchronisées par ts-link.js et sync.js.
    Les bibliothèques communes à tous les projets (catalogue des produits, base de prix, articles de CCTP, contacts, veille AO) sont à part. */
-const TS_VERSION = '0.12.46';
+const TS_VERSION = '0.12.47';
 const TSApp = (() => {
   const SVG = {
     back: '<path d="M15 18l-6-6 6-6"/>', plus: '<path d="M12 5v14M5 12h14"/>', cam: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
     list: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>', home: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>', lib: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5V21h16"/>',
-    user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>', ext: '<path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/>',
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>', full: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', ext: '<path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/>',
     reload: '<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>'
   };
   /* maison pleine : un projet existant ; la même en pointillé : un projet à créer */
@@ -289,7 +289,7 @@ const TSApp = (() => {
     const ov = tab.id === 'apercu';
     const crumb = ov ? '' : `<span class="crumb"><span class="sep">›</span>${E(tab.nom)}${tab.subs.length > 1 ? `<span class="sep">›</span>${E(sub[1])}` : ''}</span>`;
     $m().innerHTML = `<div class="phead${ov ? '' : ' slim'}" style="--c:${tab.c}"><div class="t"><a class="btn icon back" href="#/projets" aria-label="Projets">${ico('back')}</a><div class="ttl">${ov ? `<div class="k">Projet${statut ? ' · ' + E(statut) : ''}${p.phase ? ' · phase ' + E(p.phase) : ''}</div>` : ''}<h1><span class="pn"><span class="cd">${E(p.code || '—')}</span><span class="nm"> · ${E(p.nom || 'Projet sans nom')}</span></span>${crumb}</h1>${ov ? `<div class="w">${E([p.adresse, [p.cp, p.ville].filter(Boolean).join(' ')].filter(Boolean).join(', ') || 'Adresse à renseigner dans la fiche')}</div>` : ''}</div>
-        <div class="acts">${url ? '<span class="fundo" id="fTools"></span>' : ''}${ov ? '' : `<button class="btn icon" id="pInfo" title="À quoi sert cette rubrique ?" aria-label="À quoi sert cette rubrique ?" aria-expanded="false">${ICO_INFO}</button>`}${url ? `<a class="btn icon wide" href="${E(url)}" target="_blank" rel="noopener" title="Ouvrir en plein écran, dans un nouvel onglet" aria-label="Plein écran">${ico('ext')}</a><button class="btn icon wide" id="reF" title="Recharger" aria-label="Recharger">${ico('reload')}</button>` : ''}${PHASE_ORDER.indexOf(curTab) >= PHASE_ORDER.indexOf('chantier') ? `<a class="btn visit" href="#/p/${p.id}/chantier/chantier" title="Visite de chantier">${ico('cam')}<span class="wide">Visite de chantier</span></a>` : ''}</div></div>
+        <div class="acts">${url ? '<span class="fundo" id="fTools"></span>' : ''}${ov ? '' : `<button class="btn icon" id="pInfo" title="À quoi sert cette rubrique ?" aria-label="À quoi sert cette rubrique ?" aria-expanded="false">${ICO_INFO}</button>`}${url ? `<a class="btn icon wide" href="${E(url)}" target="_blank" rel="noopener" data-full title="Plein écran" aria-label="Plein écran">${ico('full')}</a><button class="btn icon wide" id="reF" title="Recharger" aria-label="Recharger">${ico('reload')}</button>` : ''}${PHASE_ORDER.indexOf(curTab) >= PHASE_ORDER.indexOf('chantier') ? `<a class="btn visit" href="#/p/${p.id}/chantier/chantier" title="Visite de chantier">${ico('cam')}<span class="wide">Visite de chantier</span></a>` : ''}</div></div>
       <div class="mnav"><label class="phsel" style="--c:${tab.c}"><span class="dot" style="background:${tab.c}"></span><select id="phSel" aria-label="Rubrique du projet">${og}</select></label>${url ? '<span class="fundo"></span>' : ''}${ov ? '' : `<button class="btn icon minfo" id="pInfo2" aria-label="À quoi sert cette rubrique ?" aria-expanded="false">${ICO_INFO}</button>`}</div></div><div class="pintro" id="pIntro" hidden></div><div class="body" id="pbody"></div>`;
     document.getElementById('phSel').onchange = e => go(`#/p/${p.id}/${e.target.value}`);
     const body = document.getElementById('pbody');
@@ -318,6 +318,18 @@ const TSApp = (() => {
     else if (d.ts === 'projetSupprime') { loadProjets().then(() => go('#/projets')); }
   });
   addEventListener('hashchange', () => setImm(false));
+  /* plein écran : la suite entière s'agrandit, colonne de gauche masquée ; le module ouvert reste tel quel (étude, vue 3D, saisie en cours).
+     Ctrl + clic garde l'ouverture dans un nouvel onglet. Refusé par le navigateur : la colonne se masque seule. */
+  const isFull = () => document.documentElement.classList.contains('ts-full');
+  function syncFull() { const on = isFull(); document.querySelectorAll('[data-full]').forEach(a => { const t = on ? 'Quitter le plein écran' : 'Plein écran', x = a.querySelector('span'); a.title = t; a.setAttribute('aria-label', t); a.setAttribute('aria-pressed', on); a.classList.toggle('on', on); if (x) x.textContent = t; }); }
+  function setFull(on) {
+    const el = document.documentElement; el.classList.toggle('ts-full', on); syncFull();
+    if (!on) { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); return; }
+    /* maquette 3D : Échap y sert à abandonner une commande ; il reste au module quand le navigateur le permet (sortie par un appui long) */
+    if (el.requestFullscreen) el.requestFullscreen().then(() => { if (/TerraModel/.test((document.querySelector('.body.frame iframe') || {}).src || '') && navigator.keyboard && navigator.keyboard.lock) navigator.keyboard.lock(['Escape']).catch(() => {}); }).catch(() => {});
+  }
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) { document.documentElement.classList.remove('ts-full'); syncFull(); if (navigator.keyboard && navigator.keyboard.unlock) navigator.keyboard.unlock(); } });
+  document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('[data-full]'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return; e.preventDefault(); setFull(!isFull()); });
   /* adresse du module marquée de la version de la suite : après une mise à jour, le module est rechargé et non repris d'un cache */
   const withV = u => u.replace(/^([^#?]*)(\?[^#]*)?/, (m, a, q) => a + (q ? q + '&' : '?') + 'v=' + TS_VERSION);
   /* modules ouverts dans un cadre ; les derniers ouverts restent chargés (retour instantané) */
@@ -331,7 +343,7 @@ const TSApp = (() => {
       st.frames.set(url, f);
       while (st.frames.size > 4) { const k = st.frames.keys().next().value; st.frames.get(k).remove(); st.frames.delete(k); }
     } else { st.frames.delete(url); st.frames.set(url, f); if (click) clickIn(f, click); }
-    body.appendChild(f);
+    body.appendChild(f); syncFull();
     return f;
   }
   /* une seule barre par écran : annuler, rétablir et réglages du module affichés dans l'en-tête de la suite
@@ -517,7 +529,7 @@ const TSApp = (() => {
       return;
     }
     const b = LIBS.find(x => x.id === id) || LIBS[0];
-    $m().innerHTML = `<div class="phead"><div class="t"><a class="btn icon back" href="#/b" aria-label="Bibliothèques">${ico('back')}</a><div style="flex:1"><div class="k">Bibliothèque de l'agence · commune à tous les projets</div><h1>${E(b.nom)}</h1></div><div class="acts"><a class="btn sm wide" href="${E(b.url)}" target="_blank" rel="noopener">${ico('ext')}Plein écran</a></div></div><div style="height:12px"></div></div><div class="body frame" id="lbody"></div>`;
+    $m().innerHTML = `<div class="phead"><div class="t"><a class="btn icon back" href="#/b" aria-label="Bibliothèques">${ico('back')}</a><div style="flex:1"><div class="k">Bibliothèque de l'agence · commune à tous les projets</div><h1>${E(b.nom)}</h1></div><div class="acts"><a class="btn sm wide" href="${E(b.url)}" target="_blank" rel="noopener" data-full title="Plein écran">${ico('full')}<span>Plein écran</span></a></div></div><div style="height:12px"></div></div><div class="body frame" id="lbody"></div>`;
     mountFrame(document.getElementById('lbody'), b.url + (extra ? '#' + extra : ''), extra ? null : b.click);
   }
 
@@ -527,7 +539,7 @@ const TSApp = (() => {
     if (!b) { $m().innerHTML = `<div class="phead"><div class="t"><a class="btn icon back" href="#/" aria-label="Accueil">${ico('back')}</a><div><div class="k">Sans projet</div><h1>Utiliser une application</h1><div class="w">Pour un essai, une étude rapide ou un travail hors projet. Ce qui est fait ici reste dans l'application ; on peut le rattacher plus tard à un projet depuis l'application.</div></div></div><div style="height:14px"></div></div>
       <div class="body"><div class="wrap" style="max-width:980px"><div class="grid">${APPS.map(a => `<a class="card pcard" href="#/a/${a.id}" style="min-height:0"><span class="h" style="display:flex;align-items:center;gap:10px">${appIco(a, 36)}${E(a.nom)}</span><span class="d" style="color:var(--muted);font-size:14px">${E(a.d)}</span></a>`).join('')}</div>
       <p class="hint" style="margin-top:16px">Les bibliothèques communes (catalogue des produits, base de prix, articles de CCTP, contacts, veille AO) sont dans <a href="#/b">Bibliothèques</a>.</p></div></div>`; return; }
-    $m().innerHTML = `<div class="phead"><div class="t"><a class="btn icon back" href="#/a" aria-label="Applications">${ico('back')}</a><div style="flex:1"><div class="k">Application seule · sans projet</div><h1>${E(b.nom)}</h1></div><div class="acts"><a class="btn sm wide" href="${E(b.url)}" target="_blank" rel="noopener">${ico('ext')}Plein écran</a></div></div><div style="height:12px"></div></div><div class="body frame" id="abody"></div>`;
+    $m().innerHTML = `<div class="phead"><div class="t"><a class="btn icon back" href="#/a" aria-label="Applications">${ico('back')}</a><div style="flex:1"><div class="k">Application seule · sans projet</div><h1>${E(b.nom)}</h1></div><div class="acts"><a class="btn sm wide" href="${E(b.url)}" target="_blank" rel="noopener" data-full title="Plein écran">${ico('full')}<span>Plein écran</span></a></div></div><div style="height:12px"></div></div><div class="body frame" id="abody"></div>`;
     mountFrame(document.getElementById('abody'), b.url, null);
   }
 
