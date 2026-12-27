@@ -3,7 +3,7 @@
    plus le planning et la fiche, transversaux. Les modules existants (TerraGeo, TerraEstim, TerraPlanning, TerraChantier,
    TerraDocs, TerraContacts, TerraModel) s'ouvrent dans l'onglet, sur le projet ; leurs données sont synchronisées par ts-link.js et sync.js.
    Les bibliothèques communes à tous les projets (catalogue des produits, base de prix, articles de CCTP, contacts, veille AO) sont à part. */
-const TS_VERSION = '0.12.55';
+const TS_VERSION = '0.12.56';
 const TSApp = (() => {
   const SVG = {
     back: '<path d="M15 18l-6-6 6-6"/>', plus: '<path d="M12 5v14M5 12h14"/>', cam: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
@@ -65,7 +65,7 @@ const TSApp = (() => {
     desc: "Descriptif : articles de CCTP reliés aux lignes de l'estimation et aux produits prescrits ; CCTP Word par lot du marché.",
     produits: "Produits prescrits pour ce projet (TerraDocs) : fiches techniques, DoP, FDES, avis techniques, classés par lot.",
     offres: "Devis d'entreprises : DPGF reçues, importées et comparées à l'estimation ; entreprise retenue par lot.",
-    chantier: "Visites et comptes-rendus (TerraChantier) : photos localisées sur les plans, CR numérotés par type de réunion, questions suivies d'un CR à l'autre.",
+    chantier: "Visites et comptes-rendus (TerraChantier) : photos localisées sur les plans, CR numérotés par type de réunion, questions suivies d'un CR à l'autre, points de contrôle avant les OPR.",
     opr: "Réserves (TerraChantier) : relevées par lot sur les plans, avec photos ; reprises dans le PV d'OPR et dans la levée des réserves.",
     planning: "Planning du projet (TerraPlanning) : études et chantier, entreprises par lot reprises des lots du marché ; export MS Project.",
     fiche: "Fiche du projet : code, adresse, maître d'ouvrage, intervenants, lots du marché et entreprises retenues, repris par toutes les rubriques."

@@ -1,4 +1,4 @@
-/* TerraChantier : vérifications (listes de points à contrôler, réutilisables d'un chantier à l'autre).
+/* TerraChantier : points de contrôle (listes de points à contrôler, réutilisables d'un chantier à l'autre).
    Une vérification est une fiche « docs » (app chantier, coll verifs) rattachée au chantier ; un modèle de l'agence, une fiche coll verifmod.
    Elles suivent la synchronisation commune, sans rien changer au serveur. */
 'use strict';
@@ -6,6 +6,21 @@ const VMOD_CH = '00000000-0000-4000-8000-0000000000c5'; // rattachement commun d
 const VE = { o: ['Conforme', 'ok'], n: ['Non conforme', 'ko'], s: ['Sans objet', 'so'] };
 /* modèles fournis : points de méthode, sans valeur chiffrée ; ligne terminée par « : » = titre */
 const VMODELES = [
+  ['Tour de chantier : tenue et sécurité', `Accès :
+Clôture et affichage réglementaire en place
+Circulations dégagées et éclairées
+Protections :
+Garde-corps et protections des trémies en place
+Échafaudages réceptionnés, affichage à jour
+Port des équipements de protection
+Installations :
+Base vie propre et utilisable
+Coffrets électriques fermés et contrôlés
+Extincteurs présents et accessibles
+Tenue :
+Matériaux stockés à l'abri et stables
+Déchets triés et évacués
+Ouvrages finis protégés`, 'Pendant tout le chantier'],
   ['Avant coulage d\'un ouvrage en béton', `Documents :
 Plans de coffrage et de ferraillage au dernier indice sur place
 Avis du bureau de contrôle et du bureau d'études reçus
@@ -22,7 +37,7 @@ Réservations positionnées suivant les plans
 Fourreaux, boîtiers et inserts fixés
 Coulage :
 Béton commandé conforme au marché
-Conditions météo compatibles, cure prévue`],
+Conditions météo compatibles, cure prévue`, 'Gros œuvre et clos couvert'],
   ['Étanchéité de toiture-terrasse', `Support :
 Support propre, sec et sans aspérité
 Pentes et points bas vérifiés
@@ -39,7 +54,7 @@ Recouvrements et soudures contrôlés
 Traversées et émergences étanchées
 Réception :
 Essai d'étanchéité réalisé, procès-verbal remis
-Protection de l'étanchéité avant intervention des autres lots`],
+Protection de l'étanchéité avant intervention des autres lots`, 'Gros œuvre et clos couvert'],
   ['Pose des menuiseries extérieures', `Avant pose :
 Modèle, teinte et vitrage conformes à la commande
 Dimensions et équerrage des baies vérifiés
@@ -52,7 +67,7 @@ Raccord avec l'étanchéité à l'air et l'isolant
 Finitions :
 Manœuvre et fermeture des ouvrants
 Évacuation des eaux des profils dégagée
-Vitrages et profils sans rayure ni choc, protections en place`],
+Vitrages et profils sans rayure ni choc, protections en place`, 'Gros œuvre et clos couvert'],
   ['Cloisons et doublages avant fermeture', `Ossature :
 Implantation conforme aux plans
 Ossature fixée, entraxes respectés
@@ -64,20 +79,20 @@ Traversées de parois rebouchées avec le degré coupe-feu demandé
 Isolation :
 Isolant continu, sans vide ni tassement
 Membrane et adhésifs d'étanchéité à l'air continus
-Accord des autres lots pour fermer`],
-  ['Électricité avant réception', `Tableau :
-Tableau accessible, circuits repérés
-Schéma présent dans le tableau
-Protections différentielles essayées
-Appareillage :
-Prises, commandes et points lumineux conformes aux plans
-Hauteurs conformes aux règles d'accessibilité applicables
-Appareillage fixé et d'aplomb
-Sécurité :
-Liaisons équipotentielles réalisées
-Éclairage de sécurité et alarme essayés
-Attestation de conformité remise`],
-  ['Plomberie et ventilation avant réception', `Alimentation :
+Accord des autres lots pour fermer`, 'Second œuvre'],
+  ['Supports de sols et carrelage', `Support :
+Planéité et niveau vérifiés
+Support sec, propre et sans fissure active
+Joints du gros œuvre repérés
+Pièces humides :
+Étanchéité sous carrelage en place
+Pentes vers les évacuations
+Pose :
+Calepinage validé
+Joints périphériques et de fractionnement respectés
+Absence de carreau sonnant creux ou de désaffleur
+Seuils et raccords avec les autres sols`, 'Second œuvre'],
+  ['Plomberie et ventilation avant les OPR', `Alimentation :
 Essai de pression réalisé, procès-verbal remis
 Vannes d'arrêt accessibles et repérées
 Absence de fuite aux raccords
@@ -90,34 +105,19 @@ Joints d'étanchéité réalisés
 Eau chaude réglée à chaque point de puisage
 Ventilation :
 Bouches posées et débits mesurés
-Entrées d'air présentes, portes détalonnées`],
-  ['Supports de sols et carrelage', `Support :
-Planéité et niveau vérifiés
-Support sec, propre et sans fissure active
-Joints du gros œuvre repérés
-Pièces humides :
-Étanchéité sous carrelage en place
-Pentes vers les évacuations
-Pose :
-Calepinage validé
-Joints périphériques et de fractionnement respectés
-Absence de carreau sonnant creux ou de désaffleur
-Seuils et raccords avec les autres sols`],
-  ['Tour de chantier : tenue et sécurité', `Accès :
-Clôture et affichage réglementaire en place
-Circulations dégagées et éclairées
-Protections :
-Garde-corps et protections des trémies en place
-Échafaudages réceptionnés, affichage à jour
-Port des équipements de protection
-Installations :
-Base vie propre et utilisable
-Coffrets électriques fermés et contrôlés
-Extincteurs présents et accessibles
-Tenue :
-Matériaux stockés à l'abri et stables
-Déchets triés et évacués
-Ouvrages finis protégés`],
+Entrées d'air présentes, portes détalonnées`, 'Avant les OPR'],
+  ['Électricité avant les OPR', `Tableau :
+Tableau accessible, circuits repérés
+Schéma présent dans le tableau
+Protections différentielles essayées
+Appareillage :
+Prises, commandes et points lumineux conformes aux plans
+Hauteurs conformes aux règles d'accessibilité applicables
+Appareillage fixé et d'aplomb
+Sécurité :
+Liaisons équipotentielles réalisées
+Éclairage de sécurité et alarme essayés
+Attestation de conformité remise`, 'Avant les OPR'],
   ['Visite préalable aux OPR d\'un logement', `Entrée et portes :
 Portes, serrures et butées fonctionnent
 Seuils et plinthes terminés
@@ -133,7 +133,7 @@ Ventilation en fonctionnement
 Extérieurs :
 Balcon ou terrasse propre, évacuations dégagées
 Garde-corps fixes
-Nettoyage terminé`]
+Nettoyage terminé`, 'Avant les OPR']
 ];
 const vLit = txt => String(txt || '').split(/\n/).map(l => l.trim()).filter(Boolean).map(l => /:$/.test(l) ? { id: DB.uid(), s: l.replace(/\s*:$/, '') } : { id: DB.uid(), t: l });
 const vEcrit = pts => pts.map(p => p.s ? p.s + ' :' : p.t).join('\n');
@@ -145,21 +145,21 @@ const vMods = async () => (await vTous('verifmod', VMOD_CH)).sort((a, b) => a.no
 
 async function tabVerifs(m) {
   const L = S.verifs = await vListe(); if (!m.isConnected) return;
-  m.innerHTML = `<div class="bar"><h2 class="grow" style="font-size:18px">Vérifications</h2><button class="btn" id="vMo">Modèles</button><button class="btn pri" id="vNv">+ Vérification</button></div>
+  m.innerHTML = `<div class="bar"><h2 class="grow" style="font-size:18px">Points de contrôle</h2><button class="btn" id="vMo">Modèles</button><button class="btn pri" id="vNv">+ Contrôle</button></div>
     <div class="list">${L.map(v => { const T = vPts(v).length, f = T - vNb(v, ''), n = vNb(v, 'n'); return `<a class="card ch" href="#/c/${S.ch.id}/k/${v.id}" style="text-decoration:none;color:inherit"><span class="grow"><b>${esc(v.nom)}</b><span class="small muted" style="display:block">${esc([fmtD(v.date), v.localisation, v.lotId && lotLabel(v.lotId)].filter(Boolean).join(' · '))}</span></span>
-      <span class="small" style="text-align:right">${f} sur ${T}${n ? `<br><b style="color:var(--warn)">${n} non conforme${n > 1 ? 's' : ''}</b>` : f === T && T ? '<br><b style="color:var(--ok)">Terminée</b>' : ''}</span></a>`; }).join('') || '<div class="empty"><b>Aucune vérification</b>Choisissez une liste de points (avant coulage, étanchéité, cloisons…), cochez sur place, et transformez chaque défaut en question du compte-rendu ou en réserve.</div>'}</div>`;
+      <span class="small" style="text-align:right">${f} sur ${T}${n ? `<br><b style="color:var(--warn)">${n} non conforme${n > 1 ? 's' : ''}</b>` : f === T && T ? '<br><b style="color:var(--ok)">Terminée</b>' : ''}</span></a>`; }).join('') || '<div class="empty"><b>Aucun contrôle</b>À faire pendant les travaux, avant les OPR. Choisissez une liste de points (avant coulage, étanchéité, cloisons…), cochez sur place, et transformez chaque défaut en question du compte-rendu ou en réserve.</div>'}</div>`;
   $('#vNv', m).onclick = vChoix; $('#vMo', m).onclick = vModeles;
 }
 const vRang = (nom, n, attr) => `<button type="button" class="card ch" style="text-align:left;cursor:pointer;width:100%" ${attr}><span class="grow"><b>${esc(nom)}</b><span class="small muted" style="display:block">${n} point${n > 1 ? 's' : ''}</span></span></button>`;
 async function vChoix() {
   const M = await vMods(), nb = t => vLit(t).filter(p => p.t).length;
-  const sh = sheet('Nouvelle vérification', `${M.length ? `<h3 class="fsec">Modèles de l'agence</h3><div class="list">${M.map((x, i) => vRang(x.nom, nb(x.texte), `data-m="${i}"`)).join('')}</div>` : ''}<h3 class="fsec">Modèles fournis</h3><p class="hint" style="margin:0 0 6px">Points de méthode à adapter à votre marché. « Modèles » permet d'en faire votre propre version.</p><div class="list">${VMODELES.map(([n, t], i) => vRang(n, nb(t), `data-v="${i}"`)).join('')}</div>`, '<button class="btn" data-close>Annuler</button><button class="btn" id="vVide">Liste vide</button>');
+  const sh = sheet('Nouveau contrôle', `${M.length ? `<h3 class="fsec">Modèles de l'agence</h3><div class="list">${M.map((x, i) => vRang(x.nom, nb(x.texte), `data-m="${i}"`)).join('')}</div>` : ''}<p class="hint" style="margin:10px 0 0">Modèles fournis, dans l'ordre du chantier : points de méthode à adapter à votre marché. « Modèles » permet d'en faire votre propre version.</p>${VMODELES.map(([n, t, f], i) => `${i && VMODELES[i - 1][2] === f ? '' : `${i ? '</div>' : ''}<h3 class="fsec">${f}</h3><div class="list">`}${vRang(n, nb(t), `data-v="${i}"`)}`).join('')}</div>`, '<button class="btn" data-close>Annuler</button><button class="btn" id="vVide">Liste vide</button>');
   const cree = async (nom, texte) => { const v = { id: DB.uid(), nom, date: today(), cree: new Date().toISOString(), lotId: '', localisation: '', redacteur: S.auteur || (emetteurOf() || {}).contact || '', points: vLit(texte), note: '' }; await vDoc('verifs', v); sh.close(); location.hash = `#/c/${S.ch.id}/k/${v.id}`; };
-  $$('[data-m]', sh.el).forEach(b => b.onclick = () => cree(M[b.dataset.m].nom, M[b.dataset.m].texte)); $$('[data-v]', sh.el).forEach(b => b.onclick = () => cree(...VMODELES[b.dataset.v])); $('#vVide', sh.el).onclick = () => cree('Vérification', '');
+  $$('[data-m]', sh.el).forEach(b => b.onclick = () => cree(M[b.dataset.m].nom, M[b.dataset.m].texte)); $$('[data-v]', sh.el).forEach(b => b.onclick = () => cree(...VMODELES[b.dataset.v])); $('#vVide', sh.el).onclick = () => cree('Contrôle', '');
 }
 async function vModeles() {
   const M = await vMods();
-  const sh = sheet('Modèles de vérification', `<div class="list">${M.map((x, i) => vRang(x.nom, vLit(x.texte).filter(p => p.t).length, `data-m="${i}"`)).join('') || '<div class="hint">Aucun modèle de l\'agence pour l\'instant. Partez d\'une liste vide ou d\'un modèle fourni.</div>'}</div><label class="f" style="margin-top:12px">Partir d'un modèle fourni<select id="vBase"><option value="">Choisir…</option>${VMODELES.map(([n], i) => `<option value="${i}">${esc(n)}</option>`).join('')}</select></label>`, '<button class="btn" data-close>Fermer</button><button class="btn pri" id="vMn">+ Modèle vide</button>');
+  const sh = sheet('Modèles de points de contrôle', `<div class="list">${M.map((x, i) => vRang(x.nom, vLit(x.texte).filter(p => p.t).length, `data-m="${i}"`)).join('') || '<div class="hint">Aucun modèle de l\'agence pour l\'instant. Partez d\'une liste vide ou d\'un modèle fourni.</div>'}</div><label class="f" style="margin-top:12px">Partir d'un modèle fourni<select id="vBase"><option value="">Choisir…</option>${VMODELES.map(([n], i) => `<option value="${i}">${esc(n)}</option>`).join('')}</select></label>`, '<button class="btn" data-close>Fermer</button><button class="btn pri" id="vMn">+ Modèle vide</button>');
   $$('[data-m]', sh.el).forEach(b => b.onclick = () => { sh.close(); vEdite(M[b.dataset.m]); }); $('#vMn', sh.el).onclick = () => { sh.close(); vEdite({ nom: '', texte: '' }); };
   $('#vBase', sh.el).onchange = e => { const [nom, texte] = VMODELES[e.target.value]; sh.close(); vEdite({ nom, texte }); };
 }
@@ -167,7 +167,7 @@ function vEdite(x) {
   const sh = sheet(x.id ? 'Modifier le modèle' : 'Nouveau modèle', `<label class="f">Nom du modèle<input type="text" id="veN" value="${esc(x.nom)}" placeholder="Réception de façade"></label><label class="f" style="margin-top:8px">Points à vérifier<textarea id="veT" rows="14" placeholder="Support :&#10;Support propre et sec&#10;Finitions :&#10;Teinte conforme à l'échantillon">${esc(x.texte)}</textarea></label><p class="hint">Un point par ligne. Une ligne terminée par « : » devient un titre. En dictée, dites « à la ligne » entre deux points.</p>`,
     `${x.id ? '<button class="btn danger" id="veD">Supprimer</button>' : ''}<span class="grow"></span><button class="btn" data-close>Annuler</button><button class="btn pri" id="veO">Enregistrer</button>`);
   $('#veO', sh.el).onclick = async () => { const nom = $('#veN', sh.el).value.trim(), texte = $('#veT', sh.el).value.trim(); if (!nom) return toast('Donnez un nom au modèle'); if (!vLit(texte).some(p => p.t)) return toast('Ajoutez au moins un point'); await vDoc('verifmod', { id: x.id || DB.uid(), nom, texte }); sh.close(); toast('Modèle enregistré pour tous les chantiers'); };
-  if ($('#veD', sh.el)) $('#veD', sh.el).onclick = async () => { if (!confirm(`Supprimer le modèle « ${x.nom} » ? Les vérifications déjà faites sont gardées.`)) return; await vDoc('verifmod', { ...x, supprime: true }); sh.close(); toast('Modèle supprimé'); };
+  if ($('#veD', sh.el)) $('#veD', sh.el).onclick = async () => { if (!confirm(`Supprimer le modèle « ${x.nom} » ? Les contrôles déjà faits sont gardés.`)) return; await vDoc('verifmod', { ...x, supprime: true }); sh.close(); toast('Modèle supprimé'); };
 }
 
 async function viewVerif(app, id) {
@@ -196,20 +196,20 @@ async function viewVerif(app, id) {
     sur('cam', () => shoot(async files => { await processFiles(files, { forObs: true, silent: true, lotId: v.lotId, localisation: v.localisation, texte: [p.t, p.note].filter(Boolean).join(' : '), des: async ph => { p.photoIds = [...(p.photoIds || []), ph.id]; await enr(); } }); await redess(); }));
     sur('ph', async () => { const ids = await pickPhotos(p.photoIds || [], v.date); if (ids) { p.photoIds = ids; await enr(); await redess(); } });
     sur('q', async () => { const c = await visiteDuJour(), o = newObs(c, v.lotId, p.note || p.t, [...(p.photoIds || [])], v.localisation); o.titre = p.t; c.observations.push(o); await save('visites', c); p.suite = `Question ${qNum(o)}`; p.e = 'n'; await enr(); await redess(); toast(`Question ${qNum(o)} ajoutée au ${crName(c)}`); });
-    sur('res', async () => { const f = (p.photoIds || []).map(photoById).find(x => x && x.planId), r = await newReserve({ lotId: v.lotId, description: [p.t, p.note].filter(Boolean).join(' : '), localisation: v.localisation, photoIds: [...(p.photoIds || [])], ...(f ? { planId: f.planId, x: f.x, y: f.y } : {}) }); p.suite = `Réserve n° ${r.numero}`; p.e = 'n'; await enr(); await redess(); toast(`Réserve n° ${r.numero} créée`); });
-    sur('del', async () => { if (!confirm(`Retirer « ${p.t} » de cette vérification ?`)) return; v.points = v.points.filter(x => x !== p); await enr(); el.remove(); $('#vSom', app).textContent = somme(); });
+    sur('res', async () => { const f = (p.photoIds || []).map(photoById).find(x => x && x.planId), r = await newReserve({ phase: 'chantier', lotId: v.lotId, description: [p.t, p.note].filter(Boolean).join(' : '), localisation: v.localisation, photoIds: [...(p.photoIds || [])], ...(f ? { planId: f.planId, x: f.x, y: f.y } : {}) }); p.suite = `Réserve n° ${r.numero}`; p.e = 'n'; await enr(); await redess(); toast(`Réserve n° ${r.numero} créée`); });
+    sur('del', async () => { if (!confirm(`Retirer « ${p.t} » de ce contrôle ?`)) return; v.points = v.points.filter(x => x !== p); await enr(); el.remove(); $('#vSom', app).textContent = somme(); });
     const ph = (p.photoIds || []).map(photoById).filter(Boolean); if (ph.length) { $('.vph', el).innerHTML = await thumbsHTML(ph); $$('.vph [data-ph]', el).forEach(b => b.onclick = () => photoSheet(photoById(b.dataset.ph))); } };
   await Promise.all($$('.vpt', app).map(pose));
   const ajoute = async () => { const i = $('#vAj', app), t = i.value.trim(); if (!t) return i.focus(); const p = { id: DB.uid(), t }; v.points.push(p); i.value = ''; await enr(); $('#vPl', app).insertAdjacentHTML('beforeend', pointH(p)); await pose($('#vPl', app).lastElementChild); $('#vSom', app).textContent = somme(); };
   $('#vAjo', app).onclick = ajoute; $('#vAj', app).onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); ajoute(); } };
   $('#vPdf', app).onclick = async () => { if (S._flush) await S._flush(); exportVerif(v); };
   $('#vMod', app).onclick = () => vEdite({ nom: v.nom, texte: vEcrit(v.points) });
-  $('#vSup', app).onclick = async () => { if (!confirm(`Supprimer la vérification « ${v.nom} » ? Les photos, questions et réserves créées sont gardées.`)) return; clearTimeout(tm); tm = 0; v.supprime = true; await enr(); location.hash = `#/c/${S.ch.id}/verifs`; };
+  $('#vSup', app).onclick = async () => { if (!confirm(`Supprimer le contrôle « ${v.nom} » ? Les photos, questions et réserves créées sont gardées.`)) return; clearTimeout(tm); tm = 0; v.supprime = true; await enr(); location.hash = `#/c/${S.ch.id}/verifs`; };
 }
 
 async function exportVerif(v) {
   toast('Préparation du PDF…'); const ctx = pdfDoc(`${v.nom} du ${fmtD(v.date)}`), { doc, M, W } = ctx, n = vNb(v, 'n'), reste = vNb(v, ''), T = vPts(v).length;
-  await pdfHeader(ctx, v.nom, [`Vérification du ${fmtDL(v.date)}${v.redacteur ? ' par ' + v.redacteur : ''}`, [v.localisation, v.lotId && 'Lot ' + lotLabel(v.lotId)].filter(Boolean).join(' · '), `${T - reste} point(s) vérifié(s) sur ${T} · ${n} non conforme(s)${reste ? ` · ${reste} non vérifié(s)` : ''}`]);
+  await pdfHeader(ctx, v.nom, [`Contrôle du ${fmtDL(v.date)}${v.redacteur ? ' par ' + v.redacteur : ''}`, [v.localisation, v.lotId && 'Lot ' + lotLabel(v.lotId)].filter(Boolean).join(' · '), `${T - reste} point(s) vérifié(s) sur ${T} · ${n} non conforme(s)${reste ? ` · ${reste} non vérifié(s)` : ''}`]);
   const C = { o: [47, 143, 91], n: [194, 65, 12], s: [110, 110, 110], '': [150, 150, 150] }; let nph = 1;
   for (const p of v.points) {
     if (p.s) { ctx.need(20); ctx.y += 1; doc.setFillColor(240, 235, 247); doc.rect(M, ctx.y, W - 2 * M, 6.5, 'F'); doc.setFont('helvetica', 'bold'); doc.setFontSize(9.5); doc.setTextColor(90, 55, 140); doc.text(pdfTxt(p.s), M + 2, ctx.y + 4.5); ctx.y += 8.5; continue; }

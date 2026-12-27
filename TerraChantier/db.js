@@ -1,7 +1,7 @@
 /* TerraSuite en ligne (TerraChantier, TerraContacts) : base locale (IndexedDB), commune aux deux applications.
    Chaque fiche porte un identifiant unique, sa date de mise à jour et un drapeau « à synchroniser ».
    Une suppression est un marquage (deleted), pour qu'elle se propage aux autres appareils. */
-const UNDO_LAB = { chantiers: 'fiche du chantier', plans: 'plan', photos: 'photo', visites: 'compte-rendu', reserves: 'réserve', contacts: 'contact', docs: 'vérification' };
+const UNDO_LAB = { chantiers: 'fiche du chantier', plans: 'plan', photos: 'photo', visites: 'compte-rendu', reserves: 'réserve', contacts: 'contact', docs: 'contrôle' };
 const DB = (() => {
   const NAME = 'terrachantier', VER = 4, STORES = ['chantiers', 'plans', 'photos', 'visites', 'reserves', 'contacts', 'projets', 'docs']; // « contacts » : carnet TerraContacts (v2) ; « projets » : projets de l'agence (v3) ; « docs » : données des autres applications (v4, ts-link.js)
   let dbp = null;
