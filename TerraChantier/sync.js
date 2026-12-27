@@ -66,7 +66,7 @@ const Sync = (() => {
       if (got && typeof Carnet !== 'undefined') await Carnet.load(true);
       if (got && typeof TSLink !== 'undefined') TSLink.received(got);
       recv.forEach(f => { try { f(got); } catch (x) {} });
-      if (typeof S !== 'undefined' && S && typeof render === 'function') { if (got && !document.querySelector('.sheet-bg') && !/\/v\/|\/r\//.test(location.hash)) { S._fresh = false; render(); } else if (got) S._fresh = false; }
+      if (typeof S !== 'undefined' && S && typeof render === 'function') { if (got && !document.querySelector('.sheet-bg') && !/\/v\/|\/r\/|\/k\//.test(location.hash)) { S._fresh = false; render(); } else if (got) S._fresh = false; }
     } catch (e) { console.warn('sync', e); set('err', 'Synchronisation interrompue : ' + (e.message || e)); }
     finally { busy = false; if (again) { again = false; setTimeout(run, 500); } }
   }
