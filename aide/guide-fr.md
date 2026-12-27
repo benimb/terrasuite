@@ -4,7 +4,7 @@
 
 TerraSuite réunit dans une seule application web tout le suivi d'un projet d'architecture, de l'esquisse à la fin de la garantie de parfait achèvement. Le projet est au centre : on le crée une fois, puis chaque phase reprend ses données (adresse, maître d'ouvrage, lots, entreprises).
 
-Adresse : [suite.terraform.archi](https://suite.terraform.archi/). Version décrite : TerraSuite 0.12.55 (bêta), décembre 2026.
+Adresse : [suite.terraform.archi](https://suite.terraform.archi/). Version décrite : TerraSuite 0.12.56 (bêta), décembre 2026.
 
 **Ce que contient la suite**
 
@@ -223,8 +223,8 @@ Photos prises sur place, localisées sur les plans, et comptes-rendus rédigés 
 3. **Compte-rendu** : « + Nouveau compte-rendu », par type de réunion (chantier, préparation, OPC, synthèse, maîtrise d'ouvrage, interne). Les présences tiennent sur une ligne par intervenant avec « Condenser » (d'office au téléphone) ; touchez un nom pour voir ses lots et son contact. Les questions non réglées du CR précédent sont reprises en questions en cours. « Importer un CR (Word, PDF, photo) » reprend un compte-rendu existant, Word (.docx ou ancien .doc), PDF, ou photo d'un CR papier : numéro, date, présences et questions par lot sont relevés, à relire avant de créer le CR. Un PDF scanné ou une photo est lu par reconnaissance du texte, sur l'appareil, sans envoi : relisez les chiffres et les dates.
 4. **Dicter** : un micro se trouve à droite de chaque champ de saisie (sauf codes et numéros). Dans un texte, la dictée s'ajoute ; dans un champ d'une ligne, elle remplace. Sur la fiche d'une photo, le micro choisit aussi le lot (« lot 7 » ou « plâtrerie »), les destinataires (« Durand et Elec Services », « enlève Durand ») et l'émetteur. Dites « virgule », « point » en fin de phrase, « à la ligne » ; « R plus 2 » s'écrit R+2. Touchez de nouveau le micro pour finir, puis relisez. Chrome, Edge et Safari transcrivent en général par leur propre service, avec du réseau ; Firefox à jour, sur ordinateur, le fait sur l'appareil après un premier téléchargement. À défaut, utilisez le micro du clavier du téléphone. TerraSuite ne garde que le texte.
 5. **Diffusion** : PDF complet, PDF par destinataire, ou Excel.
-6. **Réserves** (onglet OPR) : relevées par lot sur les plans, avec photo ; reprises dans le PV d'OPR et la levée des réserves.
-7. **Vérifications** : listes de points à contrôler sur place (avant coulage, étanchéité, cloisons, visite préalable aux OPR…). « + Vérification » part d'un modèle fourni, à adapter à votre marché, ou d'un modèle de l'agence. Chaque point est conforme, non conforme ou sans objet ; un défaut reçoit remarque et photos, puis devient une question du compte-rendu ou une réserve. « Modèles » crée et modifie vos listes, communes à tous les chantiers. PDF en un bouton.
+6. **Points de contrôle** (rubrique Chantier, avant les OPR) : listes de points à contrôler pendant les travaux, avant qu'un ouvrage soit recouvert. « + Contrôle » part d'un modèle fourni, rangé dans l'ordre du chantier et à adapter à votre marché, ou d'un modèle de l'agence. Chaque point est conforme, non conforme ou sans objet ; un défaut reçoit remarque et photos, puis devient une question du compte-rendu ou une réserve. « Modèles » crée et modifie vos listes, communes à tous les chantiers. PDF en un bouton.
+7. **Réserves** (rubrique OPR) : relevées par lot sur les plans, avec photo ; reprises dans le PV d'OPR, puis dans la levée des réserves (rubrique Réception).
 
 Le bouton « Photo » de la barre du bas, sur téléphone, ouvre directement la visite du dernier projet consulté.
 

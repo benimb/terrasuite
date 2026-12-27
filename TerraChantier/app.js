@@ -1,5 +1,5 @@
 /* TerraChantier : comptes-rendus de chantier, OPR et photos localisées sur plan */
-const APP_VERSION = '0.25';
+const APP_VERSION = '0.25.1';
 /* outils communs ($, esc, dates, ICON, ROLES, sheet, toast…) : common.js ; carnet de contacts : carnet.js */
 const intervenants = () => ((S.ch && S.ch.entreprises) || []).map(e => (e.role ? e : Object.assign(e, { role: 'ENT' }))).slice().sort((a, b) => roleRank(a.role) - roleRank(b.role) || (a.nom || '').localeCompare(b.nom || ''));
 /* mode terrain (téléphone) : prise de vues, CR, réserves ; la préparation (chantiers, plans, intervenants, lots) se fait dans la version complète */
@@ -151,8 +151,8 @@ function viewChantier(app, tab) {
   /* dans TerraSuite : pas de barre propre (annuler, rétablir et réglages sont dans l'en-tête de la suite) et seuls les onglets de la rubrique :
      Chantier (comptes-rendus, photos, plans, intervenants) ou OPR (réserves, plans) ; les réserves n'ont qu'un chemin */
   const emb = window.self !== window.top, grp = window.__tsGrp || (tab === 'reserves' ? 'opr' : 'chantier');
-  const T = [['visites', 'Comptes-rendus'], ['photos', 'Photos' + (nP ? ` (${nP} à compléter)` : '')], ['verifs', 'Vérifications'], ['reserves', 'Réserves' + (nR ? ` (${nR})` : '')], ['plans', 'Plans'], ['fiche', isField() ? 'Intervenants' : 'Intervenants et lots']]
-    .filter(([k]) => !emb || (grp === 'opr' ? ['reserves', 'verifs', 'plans'] : ['visites', 'photos', 'verifs', 'plans', 'fiche']).includes(k) || k === tab);
+  const T = [['visites', 'Comptes-rendus'], ['photos', 'Photos' + (nP ? ` (${nP} à compléter)` : '')], ['verifs', 'Points de contrôle'], ['reserves', 'Réserves' + (nR ? ` (${nR})` : '')], ['plans', 'Plans'], ['fiche', isField() ? 'Intervenants' : 'Intervenants et lots']]
+    .filter(([k]) => !emb || (grp === 'opr' ? ['reserves', 'plans'] : ['visites', 'photos', 'verifs', 'plans', 'fiche']).includes(k) || k === tab);
   app.innerHTML = (emb ? '' : topBar(esc(c.nom), [c.adresse, c.moa].filter(Boolean).join(' · '), { back: '#/' })) +
     `<nav class="tabs">${T.map(([k, t]) => `<a href="#/c/${c.id}/${k}" class="${k === tab ? 'on' : ''}">${t}</a>`).join('')}</nav><main id="main"></main>
     <button class="fab" id="fab" aria-label="Prendre une photo">${ICON.cam}</button>`;
