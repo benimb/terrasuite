@@ -4,7 +4,7 @@
 
 TerraSuite réunit dans une seule application web tout le suivi d'un projet d'architecture, de l'esquisse à la fin de la garantie de parfait achèvement. Le projet est au centre : on le crée une fois, puis chaque phase reprend ses données (adresse, maître d'ouvrage, lots, entreprises).
 
-Adresse : [suite.terraform.archi](https://suite.terraform.archi/). Version décrite : TerraSuite 0.12.56 (bêta), décembre 2026.
+Adresse : [suite.terraform.archi](https://suite.terraform.archi/). Version décrite : TerraSuite 0.12.57 (bêta), décembre 2026.
 
 **Ce que contient la suite**
 
@@ -61,6 +61,7 @@ Dans la vue d'ensemble, le badge de chaque carte indique l'avancement de la miss
 
 - Sur PC, la colonne de gauche liste les projets et donne accès aux bibliothèques communes.
 - Sur téléphone, la barre du bas donne Accueil, Projets, Photo et Bibliothèques.
+- Sur téléphone, le bouton coloré en haut d'un projet ouvre toutes les rubriques : une ligne par phase, à sa couleur, dans l'ordre de la mission.
 - Chaque bouton montre au survol (ou par un appui long au doigt) son nom, son raccourci clavier et une ligne d'explication.
 - Chaque rubrique affiche une aide courte à la première visite ; le bouton ⓘ de l'en-tête la rouvre.
 - Le champ « Chercher » en haut de la colonne de gauche, puis Entrée, cherche dans toute l'agence : projets, contacts, produits, articles de CCTP, comptes-rendus et réserves.

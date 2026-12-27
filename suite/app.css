@@ -256,7 +256,6 @@ tfoot td{border-top:2px solid var(--line)}
   .btn.back{width:44px;height:44px}
   .mnav{display:flex;gap:8px;align-items:center;padding:8px 0 10px;overflow:hidden}
   .phsel{flex:none;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 10px 0 12px;border:1px solid var(--c);border-radius:10px;background:var(--surface);position:relative}
-  .phsel select{border:0;background:transparent;font-weight:700;font-size:15px;height:42px;padding-right:4px;max-width:46vw;appearance:auto}
   .mnav .subs{padding:0;flex:1;min-width:0}
   .mnav .sub{height:44px;border-radius:22px;padding:0 16px;font-size:14px}
 }
@@ -316,7 +315,6 @@ tfoot td{border-top:2px solid var(--line)}
   /* sous-rubriques : toutes visibles, sur une ou deux lignes, au lieu d'un ruban qui défile */
   .mnav{flex-wrap:wrap;overflow:visible}
   .mnav .phsel{flex:1 1 100%}
-  .phsel select{max-width:none;flex:1}
   .mnav .subs{flex-wrap:wrap;overflow:visible;gap:6px}
   .mnav .sub{height:38px;border-radius:19px;padding:0 14px;font-size:13.5px}
   /* l'appareil photo est dans la barre du bas */
@@ -376,12 +374,10 @@ tfoot td{border-top:2px solid var(--line)}
   .phead.slim .pn .nm,.phead.slim .crumb,.phead.slim .acts{display:none}
   .phead.slim .mnav{flex:1 1 auto;min-width:0;padding:0}
   .phead.slim .phsel{flex:1 1 auto;min-width:0;height:40px}
-  .phead.slim .phsel select{font-size:14px;height:38px;min-width:0;width:100%}
 }
 @media (max-width:899px){
   .phead.slim .t{flex:0 0 auto;max-width:42%}
   .mnav .phsel{box-sizing:border-box;max-width:100%;min-width:0}
-  .mnav .phsel select{min-width:0;width:100%;text-overflow:ellipsis}
 }
 /* 0.10.3 : sous les boutons d'Android (barre de navigation), le module s'arrête au-dessus */
 @media (max-width:899px){ .ts.inapp .ts-main,.ts.immersive .ts-main{padding-bottom:var(--safe-b)} }
@@ -415,3 +411,24 @@ tfoot td{border-top:2px solid var(--line)}
   .mnav .fundo .btn.icon{width:38px;height:40px}
 }
 @media (max-width:600px){.mnav .fundo [data-fu=r]{display:none}}
+
+/* 0.12.57 : choix de la rubrique au téléphone, une ligne par phase à sa couleur */
+.phsel{cursor:pointer;font-weight:700;font-size:14px;text-align:left}
+.phsel .pht{flex:none;background:var(--c);color:#fff;border-radius:6px;padding:3px 7px;font-size:12px;line-height:1.3;white-space:nowrap}
+.phsel .phn{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.phsel .phv{flex:none;width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px);margin:0 3px}
+.phpan{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.38)}
+.phbox{position:absolute;left:8px;right:8px;max-width:560px;margin:0 auto;overflow:auto;overscroll-behavior:contain;background:var(--surface);border-radius:14px;box-shadow:var(--shadow);padding:6px}
+.phtr{display:flex;gap:4px;align-items:center;padding-bottom:5px}.phx{margin-left:auto;flex:none;width:36px;height:36px;border:0;background:none;color:var(--muted);font-size:15px;cursor:pointer}
+.phbox a{display:inline-flex;align-items:center;min-height:34px;padding:0 9px;border-radius:8px;font-size:13px;font-weight:500;line-height:1.2;color:var(--ink);text-decoration:none;white-space:nowrap}
+.phtr a{font-weight:600;color:var(--accent-deep)}.phtr a.on{background:var(--accent);color:var(--accent-ink)}
+.phl{display:flex;border-top:1px solid var(--line2);padding:3px 0;gap:4px}
+.phc{flex:none;width:78px;background:var(--c);color:#fff;border-radius:8px;padding:3px 7px;font-size:12.5px;font-weight:700;line-height:1.2;display:flex;flex-direction:column;justify-content:center}.phc small{font-weight:500;font-size:10.5px}
+.phs{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center}
+.phs a.on{background:var(--c);color:#fff;font-weight:700}
+@media (hover:hover){.phbox a:not(.on):hover{background:var(--line2)}}
+.mnav .phsel{background:var(--c);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;align-content:center;gap:0 6px;padding:0 9px;min-height:42px}
+.phsel .pht{background:none;padding:0;font-size:11px;font-weight:600;line-height:1.2;grid-column:1;align-self:end}
+.phsel .phn{font-size:13px;line-height:1.25;grid-column:1}.phsel .pht + .phn{align-self:start}
+.phsel .phv{grid-column:2;grid-row:1 / span 2}
+.phead:not(.slim) .mnav .phsel .phn{font-size:15px}
