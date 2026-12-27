@@ -3,7 +3,7 @@
    plus le planning et la fiche, transversaux. Les modules existants (TerraGeo, TerraEstim, TerraPlanning, TerraChantier,
    TerraDocs, TerraContacts, TerraModel) s'ouvrent dans l'onglet, sur le projet ; leurs données sont synchronisées par ts-link.js et sync.js.
    Les bibliothèques communes à tous les projets (catalogue des produits, base de prix, articles de CCTP, contacts, veille AO) sont à part. */
-const TS_VERSION = '0.12.56';
+const TS_VERSION = '0.12.57';
 const TSApp = (() => {
   const SVG = {
     back: '<path d="M15 18l-6-6 6-6"/>', plus: '<path d="M12 5v14M5 12h14"/>', cam: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
@@ -23,16 +23,16 @@ const TSApp = (() => {
   const T_GEO = p => `TerraGeo/TerraGeo.html#projet=${p.id}`, T_EST = ph => p => `TerraEstim/TerraEstim.html#projet=${p.id}&phase=${ph}`, T_CH = t => p => `TerraChantier/index.html#/projet/${p.id}/${t}`, T_MOD = p => `TerraModel/TerraModel.html#projet=${p.id}`;
   const TABS = [
     { id: 'apercu', nom: "Vue d'ensemble", c: '#176bcb', subs: [['apercu', "Vue d'ensemble", 'native']] },
-    { id: 'esq', nom: 'ESQ', c: '#8a5a12', subs: [['prog', 'Programme', 'native'], ['site', 'Site', 'frame', T_GEO], ['plu', 'Règles du PLU', 'native'], ['secu', 'Incendie, accessibilité', 'native'], ['m3d', 'Maquette 3D', 'frame', T_MOD], ['esq', 'Estimation', 'frame', T_EST('ESQ'), '[data-tab=est]']] },
-    { id: 'avp', nom: 'AVP', c: '#a16207', subs: [['plans', 'Plans et notice', 'native'], ['estimA', 'Estimation', 'frame', T_EST('AVP'), '[data-tab=est]'], ['auto', 'PC, DP, modificatifs', 'native']] },
-    { id: 'pro', nom: 'PRO / DCE', c: '#2f8f5b', subs: [['estim', 'Estimation', 'frame', T_EST('PRO'), '[data-tab=est]'], ['desc', 'Descriptif (CCTP)', 'frame', T_EST('PRO'), '[data-tab=cctp]'], ['produits', 'Produits', 'frame', p => `TerraDocs/TerraDocs.html#projet=${p.id}`], ['dce', 'Dossier DCE', 'native']] },
-    { id: 'act', nom: 'Analyse des offres', c: '#0f766e', subs: [['offres', "Devis d'entreprises", 'frame', p => `TerraEstim/TerraEstim.html#dpgf=${p.id}`], ['rapport', "Rapport d'analyse", 'native'], ['marches', 'Marchés', 'native']] },
+    { id: 'esq', nom: 'ESQ', c: '#a16207', subs: [['prog', 'Programme', 'native'], ['site', 'Site', 'frame', T_GEO], ['plu', 'Règles du PLU', 'native'], ['secu', 'Incendie, accessibilité', 'native'], ['m3d', 'Maquette 3D', 'frame', T_MOD], ['esq', 'Estimation', 'frame', T_EST('ESQ'), '[data-tab=est]']] },
+    { id: 'avp', nom: 'AVP', c: '#5f7a0a', subs: [['plans', 'Plans et notice', 'native'], ['estimA', 'Estimation', 'frame', T_EST('AVP'), '[data-tab=est]'], ['auto', 'PC, DP, modificatifs', 'native']] },
+    { id: 'pro', nom: 'PRO / DCE', c: '#15803d', subs: [['estim', 'Estimation', 'frame', T_EST('PRO'), '[data-tab=est]'], ['desc', 'Descriptif (CCTP)', 'frame', T_EST('PRO'), '[data-tab=cctp]'], ['produits', 'Produits', 'frame', p => `TerraDocs/TerraDocs.html#projet=${p.id}`], ['dce', 'Dossier DCE', 'native']] },
+    { id: 'act', nom: 'Analyse des offres', c: '#0e7490', subs: [['offres', "Devis d'entreprises", 'frame', p => `TerraEstim/TerraEstim.html#dpgf=${p.id}`], ['rapport', "Rapport d'analyse", 'native'], ['marches', 'Marchés', 'native']] },
     { id: 'chantier', nom: 'Chantier', c: '#7a4fb0', subs: [['chantier', 'Visites et CR', 'frame', T_CH('visites')], ['os', 'Ordres de service', 'native'], ['situations', 'Situations', 'native']] },
     { id: 'opr', nom: 'OPR', c: '#c2410c', subs: [['opr', 'Réserves', 'frame', T_CH('reserves')], ['pvopr', "PV d'OPR", 'native']] },
-    { id: 'recep', nom: 'Réception', c: '#b45309', subs: [['pv', 'PV de réception, levée des réserves', 'native'], ['doe', 'DOE, DIUO', 'native']] },
+    { id: 'recep', nom: 'Réception', c: '#be185d', subs: [['pv', 'PV de réception, levée des réserves', 'native'], ['doe', 'DOE, DIUO', 'native']] },
     { id: 'gpa', nom: 'GPA', c: '#6b7280', subs: [['gpa', 'Désordres signalés', 'native'], ['fingpa', 'Fin de GPA', 'native']] },
     { id: 'planning', nom: 'Planning', c: '#2f6fb5', tr: true, subs: [['planning', 'Planning', 'frame', p => `TerraPlanning/TerraPlanning.html#projet=${p.id}`]] },
-    { id: 'projet', nom: 'Fiche et intervenants', c: '#9a3b6b', tr: true, subs: [['fiche', 'Fiche, intervenants, lots du marché', 'frame', p => `TerraChantier/contacts.html#/projets/${p.id}`]] }
+    { id: 'projet', nom: 'Fiche et intervenants', c: '#3b5b8c', tr: true, subs: [['fiche', 'Fiche, intervenants, lots du marché', 'frame', p => `TerraChantier/contacts.html#/projets/${p.id}`]] }
   ];
   const SOON = {
     m3d: ['Maquette 3D', "Modeleur de volumes posé sur la parcelle du site : niveaux, toitures, ouvertures. Ses surfaces alimenteront l'estimation sommaire et ses niveaux les plans du chantier."],
@@ -273,6 +273,19 @@ const TSApp = (() => {
   }
 
   /* ---------- projet ---------- */
+  /* téléphone et tablette : panneau des rubriques, une ligne par phase à sa couleur, dans l'ordre de la mission, au lieu de la longue liste du système */
+  const PH_COURT = { act: 'Offres' }, SUB_COURT = { auto: 'PC, DP', secu: 'Incendie, accès', pv: 'PV, levée des réserves', offres: 'Devis', rapport: 'Analyse', gpa: 'Désordres' };
+  function phasePanel(p, tab, sub, cur) {
+    const lien = (t, s, txt) => `<a href="#/p/${p.id}/${t.id}/${s[0]}"${t.id === tab.id && s[0] === sub[0] ? ' class="on" aria-current="page"' : ''}>${E(txt)}</a>`;
+    const d = document.createElement('div'); d.className = 'phpan'; d.innerHTML = `<div class="phbox" role="dialog" aria-modal="true" aria-label="Rubriques du projet"><div class="phtr">${TABS.filter(t => t.tr || t.id === 'apercu').map(t => lien(t, t.subs[0], t.id === 'projet' ? 'Fiche' : t.nom)).join('')}<button type="button" class="phx" aria-label="Fermer">✕</button></div>
+      ${TABS.filter(t => !t.tr && t.id !== 'apercu').map(t => `<div class="phl${t.id === tab.id ? ' ici' : ''}" style="--c:${t.c}"><div class="phc">${E(PH_COURT[t.id] || t.nom)}${t.id === cur ? '<small>en cours</small>' : ''}</div><div class="phs">${t.subs.map(s => lien(t, s, SUB_COURT[s[0]] || s[1])).join('')}</div></div>`).join('')}</div>`;
+    const btn = document.getElementById('phSel'), box = d.firstElementChild;
+    const fin = () => { d.remove(); removeEventListener('hashchange', fin); document.removeEventListener('keydown', k, true); if (btn && btn.isConnected) btn.focus({ preventScroll: true }); };
+    const k = e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); fin(); } else if (e.key === 'Tab') { const F = [...box.querySelectorAll('a,button')], a = document.activeElement; if (e.shiftKey && a === F[0]) { e.preventDefault(); F[F.length - 1].focus(); } else if (!e.shiftKey && a === F[F.length - 1]) { e.preventDefault(); F[0].focus(); } } };
+    d.onclick = e => { if (e.target === d || e.target.closest('a,.phx')) fin(); };
+    box.style.top = btn.getBoundingClientRect().bottom + 6 + 'px'; box.style.maxHeight = `calc(100dvh - ${Math.round(btn.getBoundingClientRect().bottom + 14)}px)`;
+    document.body.appendChild(d); addEventListener('hashchange', fin); document.addEventListener('keydown', k, true); (box.querySelector('a.on') || box.querySelector('a')).focus({ preventScroll: true });
+  }
   async function drawProject(id, tabId, subId) {
     const p = st.projets.find(x => x.id === id) || await TSP.get(id);
     if (!p) { $m().innerHTML = `<div class="body"><p class="empty">Projet introuvable sur cet appareil. Il apparaîtra après la synchronisation s'il a été créé ailleurs.</p><a class="btn" href="#/">Projets</a></div>`; return; }
@@ -283,15 +296,12 @@ const TSApp = (() => {
     if (!st.projets.some(x => x.id === p.id)) drawProjSide(p);
     const statut = (TSP.STATUTS.find(s => s[0] === p.statut) || [, ''])[1];
     const url = sub[2] === 'frame' ? sub[3](p) : '';
-    /* téléphone et tablette : choix de la rubrique dans une liste, sous-onglets en pastilles */
-    /* une seule liste : chaque rubrique (phase) avec ses sous-rubriques, « ESQ › Site » */
-    const og = TABS.map(t => t.subs.length > 1 ? `<optgroup label="${E(t.nom)}">${t.subs.map(s => `<option value="${t.id}/${s[0]}"${t.id === tab.id && s[0] === sub[0] ? ' selected' : ''}>${E(t.nom)} › ${E(s[1])}</option>`).join('')}</optgroup>` : `<option value="${t.id}/${t.subs[0][0]}"${t.id === tab.id ? ' selected' : ''}>${E(t.nom)}</option>`).join('');
     const ov = tab.id === 'apercu';
     const crumb = ov ? '' : `<span class="crumb"><span class="sep">›</span>${E(tab.nom)}${tab.subs.length > 1 ? `<span class="sep">›</span>${E(sub[1])}` : ''}</span>`;
     $m().innerHTML = `<div class="phead${ov ? '' : ' slim'}" style="--c:${tab.c}"><div class="t"><a class="btn icon back" href="#/projets" aria-label="Projets">${ico('back')}</a><div class="ttl">${ov ? `<div class="k">Projet${statut ? ' · ' + E(statut) : ''}${p.phase ? ' · phase ' + E(p.phase) : ''}</div>` : ''}<h1><span class="pn"><span class="cd">${E(p.code || '—')}</span><span class="nm"> · ${E(p.nom || 'Projet sans nom')}</span></span>${crumb}</h1>${ov ? `<div class="w">${E([p.adresse, [p.cp, p.ville].filter(Boolean).join(' ')].filter(Boolean).join(', ') || 'Adresse à renseigner dans la fiche')}</div>` : ''}</div>
         <div class="acts">${url ? '<span class="fundo" id="fTools"></span>' : ''}${ov ? '' : `<button class="btn icon" id="pInfo" title="À quoi sert cette rubrique ?" aria-label="À quoi sert cette rubrique ?" aria-expanded="false">${ICO_INFO}</button>`}${url ? `<a class="btn icon wide" href="${E(url)}" target="_blank" rel="noopener" data-full title="Plein écran" aria-label="Plein écran">${ico('full')}</a><button class="btn icon wide" id="reF" title="Recharger" aria-label="Recharger">${ico('reload')}</button>` : ''}${PHASE_ORDER.indexOf(curTab) >= PHASE_ORDER.indexOf('chantier') ? `<a class="btn visit" href="#/p/${p.id}/chantier/chantier" title="Visite de chantier">${ico('cam')}<span class="wide">Visite de chantier</span></a>` : ''}</div></div>
-      <div class="mnav"><label class="phsel" style="--c:${tab.c}"><span class="dot" style="background:${tab.c}"></span><select id="phSel" aria-label="Rubrique du projet">${og}</select></label>${url ? '<span class="fundo"></span>' : ''}${ov ? '' : `<button class="btn icon minfo" id="pInfo2" aria-label="À quoi sert cette rubrique ?" aria-expanded="false">${ICO_INFO}</button>`}</div></div><div class="pintro" id="pIntro" hidden></div><div class="body" id="pbody"></div>`;
-    document.getElementById('phSel').onchange = e => go(`#/p/${p.id}/${e.target.value}`);
+      <div class="mnav"><button type="button" class="phsel" id="phSel" style="--c:${tab.c}" aria-haspopup="dialog" aria-label="Rubrique du projet : ${E(tab.nom)}${tab.subs.length > 1 ? ', ' + E(sub[1]) : ''}">${tab.tr || ov ? '' : `<span class="pht">${E(PH_COURT[tab.id] || tab.nom)}</span>`}<span class="phn">${E(tab.subs.length > 1 ? SUB_COURT[sub[0]] || sub[1] : tab.nom)}</span><span class="phv" aria-hidden="true"></span></button>${url ? '<span class="fundo"></span>' : ''}${ov ? '' : `<button class="btn icon minfo" id="pInfo2" aria-label="À quoi sert cette rubrique ?" aria-expanded="false">${ICO_INFO}</button>`}</div></div><div class="pintro" id="pIntro" hidden></div><div class="body" id="pbody"></div>`;
+    document.getElementById('phSel').onclick = () => phasePanel(p, tab, sub, curTab);
     const body = document.getElementById('pbody');
     introBar(sub, tab);
     st.imm = IMMERSIVE.has(sub[0]); setImm(false);
