@@ -177,3 +177,5 @@ label.f.adr{position:relative}
 /* dictée */
 .dictee{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px}.dictee .btn{min-height:36px}.dictee .btn.on{background:var(--warn);border-color:var(--warn);color:#fff}.dictee .dic-et{flex:1 1 160px;min-width:0;overflow-wrap:anywhere}.dic-on{color:var(--accent)}.dic-ko{color:var(--warn)}
 @media (pointer:coarse){.dictee .btn{min-height:44px}}
+.dictee.dic-mini{margin:0;flex:none}.dic-mini .btn{padding:8px 10px}@media (pointer:coarse){.dic-mini .btn{min-width:44px;justify-content:center}}
+div.dic-et:empty{display:none}
