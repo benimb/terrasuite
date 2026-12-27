@@ -173,3 +173,7 @@ label.f.adr{position:relative}
 .an-out button.on{background:var(--accent);color:var(--accent-ink)}
 .btn[hidden]{display:none}
 @media (max-width:480px){.an-top{gap:6px;padding:8px}.an-top .btn{padding:8px 9px;font-size:13.5px}}
+
+/* dictée */
+.dictee{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px}.dictee .btn{min-height:36px}.dictee .btn.on{background:var(--warn);border-color:var(--warn);color:#fff}.dictee .dic-et{flex:1 1 160px;min-width:0;overflow-wrap:anywhere}.dic-on{color:var(--accent)}.dic-ko{color:var(--warn)}
+@media (pointer:coarse){.dictee .btn{min-height:44px}}
