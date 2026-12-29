@@ -52,7 +52,7 @@
   addEventListener('error', e => {
     const t = e.target;
     if (t && t !== window && (t.tagName === 'SCRIPT' || t.tagName === 'LINK' || t.tagName === 'IMG')) {
-      const u = t.src || t.href || ''; if (!u || !u.startsWith(location.origin)) return; // images externes (logos de fabricants…) : attendues parfois absentes
+      const u = t.src || t.href || ''; if (!u || !u.startsWith(location.origin) || u.split('#')[0] === location.href.split('#')[0]) return; /* src vide : l'adresse de la page, pas un fichier de la suite (#51) */ // images externes (logos de fabricants…) : attendues parfois absentes
       record('fichier', 'Fichier de la suite non chargé : ' + file(u), u); return;
     }
     if (!e.message || /^Script error\.?$/.test(e.message) || /ResizeObserver loop/.test(e.message)) return;
