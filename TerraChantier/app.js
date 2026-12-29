@@ -1,5 +1,5 @@
 /* TerraChantier : comptes-rendus de chantier, OPR et photos localisées sur plan */
-const APP_VERSION = '0.25.2';
+const APP_VERSION = '0.25.3';
 /* outils communs ($, esc, dates, ICON, ROLES, sheet, toast…) : common.js ; carnet de contacts : carnet.js */
 const intervenants = () => ((S.ch && S.ch.entreprises) || []).map(e => (e.role ? e : Object.assign(e, { role: 'ENT' }))).slice().sort((a, b) => roleRank(a.role) - roleRank(b.role) || (a.nom || '').localeCompare(b.nom || ''));
 /* mode terrain (téléphone) : prise de vues, CR, réserves ; la préparation (chantiers, plans, intervenants, lots) se fait dans la version complète */
@@ -163,7 +163,7 @@ function viewChantier(app, tab) {
 
 /* ---------- Photos ---------- */
 async function thumbsHTML(list, { sel, pick } = {}) {
-  const urls = await Promise.all(list.map(p => ImgURL(p.thumbId || p.blobId)));
+  const urls = await Promise.all(list.map(p => ImgURL(p.thumbId, p.blobId)));
   return list.map((p, i) => { const tag = phTodo(p) ? '<span class="tag warn">à compléter</span>' : !p.planId ? '<span class="tag warn">à localiser</span>' : `<span class="tag">${esc(phLoc(p))}</span>`;
     return `<button type="button" class="th${sel && sel.has(p.id) ? ' sel' : ''}" data-ph="${p.id}" title="${esc([phLoc(p), phTxt(p), phDest(p).length ? 'À : ' + phDest(p).map(e => e.nom).join(', ') : ''].filter(Boolean).join('\n'))}"><img src="${urls[i]}" alt="${esc(phTxt(p) || 'Photo')}" loading="lazy">${tag}${pick ? `<span class="ck">${sel && sel.has(p.id) ? '✓' : ''}</span>` : ''}</button>`; }).join('');
 }
@@ -257,7 +257,7 @@ function bindPhFields(el, p) {
 /* fenêtre de prise de vue : texte, destinataire, localisation, puis repère sur le plan du niveau (et point visé, facultatif) */
 function locateSheet(p, ctx = {}) {
   return new Promise(async res => {
-    const url = await ImgURL(p.thumbId || p.blobId); let plan = planById(p.planId) || planById(S.lastPlan) || S.plans[0], pt = p.planId ? { x: p.x, y: p.y, dir: p.dir } : null, aimNext = false;
+    const url = await ImgURL(p.thumbId, p.blobId); let plan = planById(p.planId) || planById(S.lastPlan) || S.plans[0], pt = p.planId ? { x: p.x, y: p.y, dir: p.dir } : null, aimNext = false;
     const fixedType = ctx.forObs || ctx.forReserve;
     const sh = sheet(fixedType ? 'Photo' : 'Nouvelle photo', `
       <div class="row"><button type="button" class="btn" id="lAn">${ICON.pen} Annoter la photo</button><span class="small muted">flèche, cercle, texte, cote</span></div>
@@ -268,7 +268,7 @@ function locateSheet(p, ctx = {}) {
       : `<div class="hint">Aucun plan importé : indiquez le niveau dans la localisation (par exemple « Chambre 3, R+2 »).</div>`}`,
       `${S.plans.length ? '<button class="btn" id="lNo">Sans repère sur plan</button>' : ''}<span class="grow"></span>${fixedType ? '' : '<button class="btn" id="lNext">Enregistrer, photo suivante</button>'}<button class="btn pri" id="lOk">Enregistrer</button>`, { wide: true });
     const collect = bindPhFields(sh.el, p); $('#fTx', sh.el).focus();
-    $('#lAn', sh.el).onclick = async () => { if (await Annot.ouvre(p)) $('#lIm', sh.el).src = await ImgURL(p.thumbId || p.blobId); };
+    $('#lAn', sh.el).onclick = async () => { if (await Annot.ouvre(p)) $('#lIm', sh.el).src = await ImgURL(p.thumbId, p.blobId); };
     let type = ctx.type || 'photo';
     $$('[data-t]', sh.el).forEach(b => b.onclick = () => { type = b.dataset.t; $$('[data-t]', sh.el).forEach(x => x.classList.toggle('on', x === b)); });
     let pv = null; const marks = () => { if (!pv) return; const other = S.photos.filter(q => q.planId === plan.id && q.id !== p.id).map(q => ({ x: q.x, y: q.y, kind: '', label: '', title: phTxt(q) }));
@@ -544,7 +544,7 @@ function obsHTML(o, v) {
 const miniCache = new Map();
 async function miniPlan(p) { const pl = planById(p.planId); if (!pl || p.x == null) return ''; const k = [p.id, p.planId, p.x, p.y, p.dir].join('|'); if (!miniCache.has(k)) miniCache.set(k, await planMini(pl, p, 240, 240)); return miniCache.get(k); }
 async function phCardsHTML(list) {
-  const out = await Promise.all(list.map(async p => { const [u, m] = await Promise.all([ImgURL(p.thumbId || p.blobId), miniPlan(p)]);
+  const out = await Promise.all(list.map(async p => { const [u, m] = await Promise.all([ImgURL(p.thumbId, p.blobId), miniPlan(p)]);
     return `<div class="phc" data-pc="${p.id}"><div class="row" style="gap:6px;align-items:stretch"><button type="button" class="phc-img" data-ph="${p.id}"><img src="${u}" alt=""></button>${m ? `<button type="button" class="phc-plan" data-pl="${p.id}" title="${esc((planById(p.planId) || {}).nom || '')}"><img src="${m}" alt="Plan de localisation"></button>` : `<button type="button" class="phc-plan none" data-pl="${p.id}">Placer sur le plan</button>`}</div>
       <input type="text" data-ploc="${p.id}" list="dlLoc" value="${esc(p.localisation || '')}" placeholder="Localisation : chambre 3, R+2" autocomplete="off"><div class="small muted">${esc((planById(p.planId) || {}).nom ? 'Niveau ' + planById(p.planId).nom : '')}</div></div>`; }));
   return out.join('');
@@ -611,7 +611,7 @@ function placeOnPlan(planId, pt, title) {
 
 /* ---------- Plans ---------- */
 async function tabPlans(m) {
-  const urls = await Promise.all(S.plans.map(p => ImgURL(p.thumbId)));
+  const urls = await Promise.all(S.plans.map(p => ImgURL(p.thumbId, p.blobId)));
   if (isField()) { m.innerHTML = `<div class="bar"><h2 class="grow" style="font-size:18px">Plans de niveaux</h2></div><div class="list">${S.plans.map((p, i) => `<button class="card row" style="text-align:left;cursor:pointer" data-open="${p.id}"><img src="${urls[i]}" alt="" style="width:86px;height:64px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:6px"><span class="grow"><b>${esc(p.nom)}</b><div class="small muted">${S.photos.filter(x => x.planId === p.id).length} photo(s) · ${S.reserves.filter(x => x.planId === p.id).length} réserve(s)</div></span></button>`).join('') || '<div class="empty"><b>Aucun plan</b>Les plans s\'importent dans la version complète (PC ou tablette).</div>'}</div>`;
     $$('[data-open]', m).forEach(b => b.onclick = () => planSheet(planById(b.dataset.open))); return; }
   m.innerHTML = `<div class="bar"><h2 class="grow" style="font-size:18px">Plans de niveaux</h2><button class="btn pri" id="bPdf">+ Plan PDF</button><button class="btn" id="bPImg">+ Plan en image</button></div>
