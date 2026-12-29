@@ -1512,7 +1512,7 @@ function levelNum(t) { t = String(t || '').toLowerCase().replace(/\s/g, ''); if 
 
 </script>
 <script>
-const APP_VERSION = '0.53';
+const APP_VERSION = '0.53.1';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const NF2 = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 /* unités : la maquette est en mètres ; les longueurs s'affichent et se saisissent dans l'unité choisie (m, cm, mm) ; surfaces en m², volumes en m³ */
@@ -6175,6 +6175,45 @@ function renFacade(T, S, cam) {
   g.name = 'Tranche du sol'; g.position.set(S.ctr[0] - f.x * S.rad * 1.4, S.ctr[1] - f.y * S.rad * 1.4, S.bas - L / 2); g.quaternion.copy(cam.quaternion); S.root.add(g); }
 function renSize() { const c = renCfg(), w = view.clientWidth, h = view.clientHeight, asp = w / Math.max(1, h); if (c.taille === 'hd') return [1920, Math.round(1920 / asp)]; if (c.taille === '4k') return [3840, Math.round(3840 / asp)]; const k = Math.min(2, window.devicePixelRatio || 1); return [Math.round(w * k), Math.round(h * k)]; }
 
+/* ---- préparation du moteur (0.53.1) ----
+   Le programme de la carte graphique est long à compiler sous Windows, et three-gpu-pathtracer le compilait quatre fois au premier rendu (une fois par réglage, puis une fois
+   de plus en bloquant la page). Ici : une seule compilation, en arrière-plan, d'un programme allégé qui sert à la perspective comme aux vues parallèles. */
+/* programme allégé : vernis, velours, irisation et textures que renMat n'emploie jamais sont retirés ; l'éclairage direct (soleil ou ciel) n'est écrit qu'une fois. null si le texte du moteur a changé */
+function renSlim(s) { let ok = true; const R = (a, b) => { const t = s.replace(a, b); if (t === s) ok = false; s = t; };
+  const i = s.indexOf('vec3 directLightContribution('), e = s.indexOf('return result;', i), j = s.indexOf('}', e) + 1; if (i < 0 || e < i) return null;
+  s = s.slice(0, i) + `vec3 directLightContribution( vec3 worldWo, SurfaceRecord surf, RenderState state, vec3 rayOrigin ) {
+  vec3 result = vec3( 0.0 ), emission = vec3( 0.0 ), direction = vec3( 0.0, 0.0, 1.0 ); float pdf = 0.0, dist = INFINITY; bool delta = false;
+  if ( lightsDenom != 0.0 && rand( 5 ) < float( lights.count ) / lightsDenom ) {
+    LightRecord lightRec = randomLightSample( lights.tex, iesProfiles, lights.count, rayOrigin, rand3( 6 ) );
+    pdf = lightRec.pdf; direction = lightRec.direction; dist = lightRec.dist; emission = lightRec.emission;
+    delta = lightRec.type == SPOT_LIGHT_TYPE || lightRec.type == DIR_LIGHT_TYPE || lightRec.type == POINT_LIGHT_TYPE;
+  } else if ( envMapInfo.totalSum != 0.0 && environmentIntensity != 0.0 ) {
+    pdf = sampleEquirectProbability( rand2( 7 ), emission, direction ); direction = invEnvRotation3x3 * direction; emission *= environmentIntensity;
+  }
+  if ( ! surf.volumeParticle && dot( surf.faceNormal, direction ) < 0.0 ) pdf = 0.0;
+  Ray r; r.origin = rayOrigin; r.direction = direction; vec3 attenuatedColor;
+  if ( pdf > 0.0 && isDirectionValid( direction, surf.normal, surf.faceNormal ) && ! attenuateHit( state, r, dist, attenuatedColor ) ) {
+    vec3 sampleColor; float matPdf = bsdfResult( worldWo, direction, surf, sampleColor );
+    if ( matPdf > 0.0 && all( greaterThanEqual( sampleColor, vec3( 0.0 ) ) ) ) { pdf /= lightsDenom; result = attenuatedColor * emission * state.throughputColor * sampleColor * ( delta ? 1.0 : misHeuristic( pdf, matPdf ) ) / pdf; }
+  }
+  return result;
+}` + s.slice(j);
+  R(/vec3 iridescenceF = evalIridescence\([\s\S]*?\);\s*F = mix\( F, iridescenceF,\s*surf\.iridescence \);/, '');
+  R(/color \*= mix\( 1\.0, sheenAlbedoScaling\([\s\S]*?surf\.sheen \);\s*color \+= sheenColor\([^;]*;/, '');
+  R(/if \( clearcoatWi\.z >= 0\.0 && clearcoatWeight > 0\.0 \) \{[\s\S]*?\n\s*\}/, '');
+  R(/clearcoatWeight = surf\.clearcoat \*[^;]*;/, 'clearcoatWeight = 0.0;');
+  R(/material\.(clearcoat\w*|sheen\w*|iridescence\w*|specular\w*|transmission|alpha|metalness|emissive)Map != - 1/g, 'false');
+  /* perspective ou parallèle : reconnue à la matrice de projection, sans second programme */
+  R(/#if CAMERA_TYPE == 1([\s\S]*?)#else([\s\S]*?)#endif/, 'if ( invProjectionMatrix[ 2 ][ 3 ] == 0.0 ) {$1} else {$2}');
+  return ok ? s : null; }
+function renTune(pt) { const P = pt._pathTracer, m = P && P.material; if (!m || !m.setDefine || !P.compileMaterial) return; pt.rasterizeScene = false;
+  const f = renSlim(m.fragmentShader); if (f) m.fragmentShader = f; else console.warn('rendu : programme du moteur non reconnu, gardé en entier');
+  /* réglages réunis, une seule compilation, pour l'image de travail du moteur (et non pour l'écran) */
+  const set = q => { let sale = true; q.setDefine = (k, v) => { if ((f && k === 'CAMERA_TYPE' && q === m) || q.defines[k] === v) return false; q.defines[k] = v; sale = true; return true; }; return () => { if (sale) { sale = false; q.needsUpdate = true; } }; }, go = set(m);
+  if (pt._lowResPathTracer) set(pt._lowResPathTracer.material);
+  m.onBeforeRender = () => { m.setDefine('FEATURE_DOF', m.physicalCamera.bokehSize === 0 ? 0 : 1); m.setDefine('FEATURE_BACKGROUND_MAP', m.backgroundMap ? 1 : 0); m.setDefine('FEATURE_FOG', m.materials.features.isUsed('FOG') ? 1 : 0); go(); };
+  const cm = P.compileMaterial; P.compileMaterial = function () { const R = REN.r, t = R.getRenderTarget(); R.setRenderTarget(P._primaryTarget); try { return cm.call(P); } finally { R.setRenderTarget(t); } }; }
+
 /* ---- rendu ---- */
 async function renStart(cj) {
   if (ST.ctx) { setStatus('Fermez d\'abord le groupe ouvert', 'err'); return false; } renStop(true); renDrop(); setStatus('Chargement du moteur de rendu…');
@@ -6182,13 +6221,16 @@ async function renStart(cj) {
   const T = L.THREE, [W, H] = renSize(); let cnv = REN.cnv;
   if (!cnv) { cnv = REN.cnv = document.createElement('canvas'); cnv.id = 'renC'; cnv.title = 'Rendu réaliste : clic pour revenir à la maquette'; view.appendChild(cnv); cnv.onpointerdown = () => renClose(); }
   if (!REN.r || REN.r.domElement !== cnv) { try { REN.r = new T.WebGLRenderer({ canvas: cnv, antialias: false, preserveDrawingBuffer: true }); } catch (e) { setStatus('WebGL 2 indisponible : rendu impossible sur cet appareil', 'err'); return false; } REN.r.toneMapping = T.ACESFilmicToneMapping; REN.r.toneMappingExposure = 0.85; }
-  REN.r.setPixelRatio(1); REN.r.setSize(W, H, false); cnv.hidden = false;
+  REN.r.setPixelRatio(1); REN.r.setSize(W, H, false); cnv.hidden = true; // la maquette reste visible jusqu'à la première passe
   setStatus('Préparation de la scène…'); const S = await renScene(T); if (!S) { setStatus('Rien à rendre : maquette vide', 'err'); cnv.hidden = true; return false; }
   const cam = renCam(T, S, W, H, cj); renFacade(T, S, cam); S.sc.updateMatrixWorld(true);
-  if (!REN.pt) { REN.pt = new L.WebGLPathTracer(REN.r); } const pt = REN.pt; Object.assign(pt, { renderDelay: 0, minSamples: 1, fadeDuration: 0, dynamicLowRes: false, renderScale: 1, synchronizeRenderSize: true, bounces: 6, transmissiveBounces: 8, filterGlossyFactor: 0.5 });
+  if (!REN.pt) { REN.pt = new L.WebGLPathTracer(REN.r); renTune(REN.pt); } const pt = REN.pt; Object.assign(pt, { renderDelay: 0, minSamples: 1, fadeDuration: 0, dynamicLowRes: false, renderScale: 1, synchronizeRenderSize: true, bounces: 6, transmissiveBounces: 8, filterGlossyFactor: 0.5 });
   try { pt.setScene(S.sc, cam); } catch (e) { setStatus('Scène refusée par le moteur : ' + e.message, 'err'); return false; }
   REN.sc = S; REN.cam = cam; REN.on = true; REN.done = false; REN.t0 = performance.now(); const target = +renCfg().q || 256; setStatus(`Rendu en cours (${target} passes)…`);
-  return new Promise(ok => { const loop = () => { if (!REN.on) { ok(false); return; } pt.renderSample(); const n = Math.floor(pt.samples);
+  let wait = -1, first = false; return new Promise(ok => { const loop = () => { if (!REN.on) { ok(false); return; } pt.renderSample(); const n = Math.floor(pt.samples);
+      if (pt.isCompiling) { const w = Math.floor((performance.now() - REN.t0) / 1000); if (w !== wait) { wait = w; renNote(`Préparation du moteur : ${w} s${w > 3 ? ' (peut durer une minute sur un petit ordinateur, la première fois ; la maquette reste utilisable)' : ''}`); if (w === 1) setStatus('Préparation du moteur de rendu…'); } REN.raf = requestAnimationFrame(loop); return; }
+      if (wait >= 0) { wait = -1; renNote(''); setStatus(`Rendu en cours (${target} passes)…`); }
+      if (REN.cnv.hidden) { if (n < 1) { if (!first) { first = true; renNote('Première passe…'); } REN.raf = requestAnimationFrame(loop); return; } renNote(''); REN.cnv.hidden = false; renPanel(); }
       if (n % 4 === 0) renProg(n, target); if (n >= target) { renProg(n, target); renEnd(n).then(ok); return; } REN.raf = requestAnimationFrame(loop); };
     REN.raf = requestAnimationFrame(loop); renPanel(); }); }
 /* fin du calcul : débruitage s'il est coché, puis image terminée */
@@ -6235,7 +6277,7 @@ function renNote(t) { REN.note = t; const p = $('#renProg'); if (p && t) p.textC
 
 const renT = () => { const s = Math.round((performance.now() - REN.t0) / 1000); return (s >= 60 ? Math.floor(s / 60) + ' min ' : '') + (s % 60) + ' s'; };
 function renProg(n, t) { const p = $('#renProg'); if (p) p.textContent = `${Math.min(n, t)} / ${t} passes · ${renT()}`; }
-function renStop(quiet) { if (REN.den) { REN.den.abort(); REN.den = null; REN.note = ''; } if (REN.raf) cancelAnimationFrame(REN.raf); REN.raf = 0; const was = REN.on; REN.on = false; if (was && !quiet) { setStatus('Rendu arrêté'); renPanel(); } }
+function renStop(quiet) { REN.note = ''; if (REN.den) { REN.den.abort(); REN.den = null; } if (REN.raf) cancelAnimationFrame(REN.raf); REN.raf = 0; const was = REN.on; REN.on = false; if (was && !quiet) { setStatus('Rendu arrêté'); renPanel(); } }
 function renClose() { renStop(true); if (REN.cnv) REN.cnv.hidden = true; REN.done = false; renDrop(); renPanel(); }
 function renName(sfx) { return (PR.projet ? projLabel(PR.projet) : 'maquette') + (sfx ? ' - ' + sfx : '') + ' - rendu.png'; }
 function renSave(nom) { return new Promise(ok => { if (!REN.cnv || REN.cnv.hidden) { ok(false); return; } REN.cnv.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = renName(nom); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 3000); ok(true); }, 'image/png'); }); }
