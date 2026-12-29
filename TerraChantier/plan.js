@@ -68,7 +68,7 @@ class PlanView {
     el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
     this.ro = new ResizeObserver(() => { if (this.w && !this.touched) this.fit(); else this.apply(); }); this.ro.observe(el);
   }
-  async load(plan) { this.plan = plan; this.w = plan.w; this.h = plan.h; this.img.src = await BlobURL(plan.blobId); this.img.style.width = plan.w + 'px'; this.img.style.height = plan.h + 'px'; this.touched = false; this.fit(); }
+  async load(plan) { this.plan = plan; this.w = plan.w; this.h = plan.h; this.img.src = await ImgURL(plan.blobId); this.img.style.width = plan.w + 'px'; this.img.style.height = plan.h + 'px'; this.touched = false; this.fit(); }
   fit() { const W = this.el.clientWidth, H = this.el.clientHeight; if (!W || !this.w) return; this.s = Math.min(W / this.w, H / this.h) * .96; this.tx = (W - this.w * this.s) / 2; this.ty = (H - this.h * this.s) / 2; this.apply(); }
   zoomAt(cx, cy, f, ap = true) { const s2 = Math.max(.02, Math.min(4, this.s * f)); f = s2 / this.s; this.tx = cx - (cx - this.tx) * f; this.ty = cy - (cy - this.ty) * f; this.s = s2; this.touched = true; if (ap) this.apply(); }
   center(x, y, s) { const W = this.el.clientWidth, H = this.el.clientHeight; if (s) this.s = s; this.tx = W / 2 - x * this.w * this.s; this.ty = H / 2 - y * this.h * this.s; this.touched = true; this.apply(); }
