@@ -3,12 +3,13 @@
    plus le planning et la fiche, transversaux. Les modules existants (TerraGeo, TerraEstim, TerraPlanning, TerraChantier,
    TerraDocs, TerraContacts, TerraModel) s'ouvrent dans l'onglet, sur le projet ; leurs données sont synchronisées par ts-link.js et sync.js.
    Les bibliothèques communes à tous les projets (catalogue des produits, base de prix, articles de CCTP, contacts, veille AO) sont à part. */
-const TS_VERSION = '0.12.63';
+const TS_VERSION = '0.12.64';
 const TSApp = (() => {
   const SVG = {
     back: '<path d="M15 18l-6-6 6-6"/>', plus: '<path d="M12 5v14M5 12h14"/>', cam: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
     list: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>', home: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>', lib: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5V21h16"/>',
     user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>', full: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', ext: '<path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/>',
+    map: '<path d="M9 4L3 6.5v13L9 17l6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13M15 6.5v13"/>',
     reload: '<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>'
   };
   /* maison pleine : un projet existant ; la même en pointillé : un projet à créer */
@@ -116,7 +117,7 @@ const TSApp = (() => {
   const st = { projets: [], q: '', route: [], frames: new Map(), installEvt: null, counts: {} };
   const $m = () => document.getElementById('main');
   const go = h => { if (location.hash !== h) location.hash = h; else draw(); };
-  const CTX = { main: () => $m(), ico: n => ico(n), projets: () => st.projets, go: h => go(h), reload: () => loadProjets() };
+  const CTX = { main: () => $m(), ico: n => ico(n), projets: () => st.projets, go: h => go(h), reload: () => loadProjets(), phase: p => tabOf(PH2TAB[p.phase]) };
 
   /* ---------- données d'un projet, lues dans les bases de l'appareil ---------- */
   function idbGet(dbName, store, key) {
@@ -204,7 +205,7 @@ const TSApp = (() => {
   function drawBottom() {
     const r = st.route[0] || '';
     const a = (h, n, i, on, cls = '') => `<a href="${h}" class="${on ? 'on ' : ''}${cls}">${ico(i)}${n}</a>`;
-    document.getElementById('bottom').innerHTML = a('#/', 'Accueil', 'home', r === '' || r === 'agence' || r === 'compte') + a('#/projets', 'Projets', 'list', r === 'projets' || r === 'p') + a('#/photo', 'Photo', 'cam', false, 'photo') + a('#/b', 'Bibliothèques', 'lib', r === 'b');
+    document.getElementById('bottom').innerHTML = a('#/', 'Accueil', 'home', r === '' || r === 'agence' || r === 'compte') + a('#/projets', 'Projets', 'list', r === 'projets' || r === 'p' || r === 'carte') + a('#/photo', 'Photo', 'cam', false, 'photo') + a('#/b', 'Bibliothèques', 'lib', r === 'b');
   }
   function paintSync() {
     const el = document.getElementById('syncSt'); if (!el || typeof Sync === 'undefined') return; Sync.paint();
@@ -233,7 +234,7 @@ const TSApp = (() => {
         <button class="choice" id="newP3"><span class="ci">${HOUSE(true)}</span><span class="ct">Créer un projet</span><span class="cd">Code, nom, phase : le reste se complète au fil des phases</span></button>`}
       </div>
       ${act.length ? '' : '<div id="homeX" class="homex" style="margin-top:22px"></div>'}
-      <div class="hlinks">${act.length ? '<a href="#/semaine">Cette semaine</a>' : '<a href="#/a">Toutes les applications seules</a>'}<a href="#/agence">${ag ? "Profil de l'agence" : "Renseigner le profil de l'agence"}</a><a href="#/b">Bibliothèques</a><a href="#/compte">Compte et appareils</a><a href="aide/index.html" target="_blank" rel="noopener">Aide</a><a href="aide/legal.html" target="_blank" rel="noopener">Mentions légales et confidentialité</a></div>
+      <div class="hlinks">${act.length ? '<a href="#/semaine">Cette semaine</a><a href="#/carte">Carte des projets</a>' : '<a href="#/a">Toutes les applications seules</a>'}<a href="#/agence">${ag ? "Profil de l'agence" : "Renseigner le profil de l'agence"}</a><a href="#/b">Bibliothèques</a><a href="#/compte">Compte et appareils</a><a href="aide/index.html" target="_blank" rel="noopener">Aide</a><a href="aide/legal.html" target="_blank" rel="noopener">Mentions légales et confidentialité</a></div>
     </div></div>`;
     document.getElementById('newP3').onclick = newProject;
     const exP = document.getElementById('exP');
@@ -262,7 +263,7 @@ const TSApp = (() => {
   async function drawHome() {
     const q = norm(st.q), L = st.projets.filter(p => p.statut !== 'archive' && (!q || norm([p.code, p.nom, p.ville].join(' ')).includes(q)));
     const tabNom = p => { const t = tabOf(PH2TAB[p.phase]); return t ? t.nom : (p.phase || ''); };
-    $m().innerHTML = `<div class="phead"><div class="t"><a class="btn icon back" href="#/" aria-label="Accueil">${ico('back')}</a><div style="flex:1"><div class="k">Travailler sur un projet</div><h1>Projets</h1><div class="w">${st.projets.length} projet(s) de l'agence</div></div><div class="acts"><button class="btn pri" id="newP2">${ico('plus')}Nouveau projet</button></div></div><div style="height:14px"></div></div>
+    $m().innerHTML = `<div class="phead"><div class="t"><a class="btn icon back" href="#/" aria-label="Accueil">${ico('back')}</a><div style="flex:1"><div class="k">Travailler sur un projet</div><h1>Projets</h1><div class="w">${st.projets.length} projet(s) de l'agence</div></div><div class="acts"><a class="btn" href="#/carte">${ico('map')}Carte</a><button class="btn pri" id="newP2">${ico('plus')}Nouveau projet</button></div></div><div style="height:14px"></div></div>
       <div class="body"><div class="wrap">
         <div class="pl-mobile"><input class="inp" id="pq2" type="search" placeholder="Chercher un projet" value="${E(st.q)}" aria-label="Chercher un projet" style="margin-bottom:12px">
           ${L.map(p => `<a class="mitem" href="#/p/${p.id}"><span><b>${E(p.code || '—')}</b><span class="nm">${E(p.nom || '')}${p.ville ? ' · ' + E(p.ville) : ''}</span></span><span class="ph">${E(tabNom(p) || '—')}</span></a>`).join('') || '<p class="empty">Aucun projet. Créez-en un avec « Nouveau projet ».</p>'}</div>
@@ -433,7 +434,7 @@ const TSApp = (() => {
     el.innerHTML = `<div class="site${photo ? ' two' : ''}">
       ${A ? `<a class="air" href="#/p/${p.id}/esq/site" title="Ouvrir l'étude de site"><img src="${A.url}" alt="Photo aérienne du site" loading="lazy" onerror="this.closest('.air').classList.add('err')">${A.svg}<span class="cap">${E(lab || (loc.monde ? 'Photo aérienne Esri' : 'Photo aérienne IGN'))}</span></a>` : ''}
       ${photo ? `<div class="ph"><img src="${photo}" alt="Photo du site"></div>` : ''}
-      <div class="tools"><label class="btn sm">${photo ? 'Changer la photo' : 'Photo du site…'}<input type="file" accept="image/*" hidden id="sitePh"></label>${photo ? '<button class="btn sm" id="sitePhDel">Retirer</button>' : ''}</div></div>`;
+      <div class="tools">${loc ? `<a class="btn sm" href="#/carte/${p.id}">Carte et itinéraire</a>` : ''}<label class="btn sm">${photo ? 'Changer la photo' : 'Photo du site…'}<input type="file" accept="image/*" hidden id="sitePh"></label>${photo ? '<button class="btn sm" id="sitePhDel">Retirer</button>' : ''}</div></div>`;
     const put = async v => { const cur = await TSP.get(p.id) || p; cur.photoSite = v; await TSP.put(cur); Object.assign(p, cur); drawSite(p, D, el); };
     el.querySelector('#sitePh').onchange = e => { const f = e.target.files[0]; if (!f) return; const im = new Image(), u = URL.createObjectURL(f);
       im.onload = () => { const s = Math.min(1, 1600 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * s); c.height = Math.round(im.height * s); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); put(c.toDataURL('image/jpeg', 0.8)); };
@@ -620,6 +621,7 @@ const TSApp = (() => {
     if (r[0] === 'compte') return drawCompte();
     if (r[0] === 'agence') return drawAgence();
     if (r[0] === 'projets') return drawHome();
+    if (r[0] === 'carte') return TSCarte.draw(CTX, r[1]);
     if (r[0] === 'nouveau') { history.replaceState(null, '', '#/projets'); st.route = ['projets']; drawSide(); drawHome(); return newProject(); }
     return drawAccueil();
   }
