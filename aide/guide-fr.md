@@ -4,7 +4,7 @@
 
 TerraSuite réunit dans une seule application web tout le suivi d'un projet d'architecture, de l'esquisse à la fin de la garantie de parfait achèvement. Le projet est au centre : on le crée une fois, puis chaque phase reprend ses données (adresse, maître d'ouvrage, lots, entreprises).
 
-Adresse : [suite.terraform.archi](https://suite.terraform.archi/). Version décrite : TerraSuite 0.12.57 (bêta), décembre 2026.
+Adresse : [suite.terraform.archi](https://suite.terraform.archi/). Version décrite : TerraSuite 0.12.58 (bêta), décembre 2026.
 
 **Ce que contient la suite**
 
@@ -161,7 +161,7 @@ Autres commandes utiles : Grouper (Ctrl+G), Copier (Ctrl+C), Coller (Ctrl+V), Co
 **Présentation et sorties**
 
 - Vues enregistrées et caméras (compatibles avec TerraGeo), annotations sur la vue figée ou sur un tableau blanc.
-- Rendu réaliste par lancer de rayons (soleil, ciel, ombres douces, reflets), image PNG ; aspect (non métallique, métal, verre) et brillance réglables par matériau dans le panneau Matériaux. Les motifs du rendu (brique, tuile, bois, zinc…) s'affichent aussi dans la vue de travail (Affichage › Motifs). Il s'arrête quand on tourne la vue, sauf option contraire.
+- Rendu réaliste par lancer de rayons (soleil, ciel, ombres douces, reflets), image PNG ; plans, façades et axonométries en vraie projection parallèle ; débruitage en fin de calcul (case « Effacer le grain », navigateur avec WebGPU) ou à la demande après un arrêt ; aspect (non métallique, métal, verre) et brillance réglables par matériau dans le panneau Matériaux. Les motifs du rendu (brique, tuile, bois, zinc…) s'affichent aussi dans la vue de travail (Affichage › Motifs). Il s'arrête quand on tourne la vue, sauf option contraire.
 - Planche A3 de réunion : perspective, plan des reculs, chiffres du projet, ensoleillement au 21 décembre.
 - Plans de permis : plan de masse (PC2), coupe (PC3), façades (PC5), à l'échelle, avec cartouche.
 - Fichier › Mise en page et PDF : pages A4 à A0, fenêtres de vues à l'échelle.
