@@ -51,4 +51,5 @@ const DB = (() => {
 /* Photo ou plan absent de l'appareil et du serveur : vignette « photo absente » plutôt qu'une image vide (src="" vise l'adresse de la page, incident #51). */
 const IMG_ABSENTE = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="90" viewBox="0 0 120 90"><rect width="120" height="90" fill="#eef1f4"/><path d="M42 30h10l4-6h8l4 6h10v30H42z" fill="none" stroke="#8a96a3" stroke-width="3"/><circle cx="60" cy="45" r="8" fill="none" stroke="#8a96a3" stroke-width="3"/><path d="M38 66 82 22" stroke="#8a96a3" stroke-width="3"/><text x="60" y="82" font-family="sans-serif" font-size="10" fill="#5b6670" text-anchor="middle">photo absente</text></svg>');
 const BlobURL = (() => { const m = new Map(); return async id => { if (!id) return ''; if (m.has(id)) return m.get(id); let b = await DB.getBlob(id); if (!b && typeof Sync !== 'undefined') b = await Sync.fetchBlob(id); if (!b) return ''; const u = URL.createObjectURL(b); m.set(id, u); return u; }; })();
-const ImgURL = async id => (await BlobURL(id)) || IMG_ABSENTE;
+/* plusieurs identifiants : le premier disponible (vignette, puis photo ou plan entier) */
+const ImgURL = async (...ids) => { for (const id of ids) { const u = await BlobURL(id); if (u) return u; } return IMG_ABSENTE; };
