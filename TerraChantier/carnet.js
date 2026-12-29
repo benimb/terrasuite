@@ -83,7 +83,7 @@ const Carnet = (() => {
     $('#pAdd', el).onclick = () => { collect(); c.personnes.push({ id: DB.uid(), civ: '', prenom: '', nom: '', fonction: '', mobile: '', tel: '', email: '', principal: !c.personnes.length }); drawP(); const n = $$('[data-p]', el).pop(); if (n) { $('[data-pf=prenom]', n).focus(); n.scrollIntoView({ block: 'center' }); } };
     bindP();
     if (isAg) {
-      if (c.logoId) BlobURL(c.logoId).then(u => { if ($('#agLogo', el)) $('#agLogo', el).src = u; });
+      if (c.logoId) BlobURL(c.logoId).then(u => { if (u && $('#agLogo', el)) $('#agLogo', el).src = u; });
       $('#agLogoB', el).onclick = () => { const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.onchange = async () => { const f = inp.files[0]; if (!f) return; const blob = f.size < 1.5e6 ? f : (await shrinkImage(f, 800, .92)).blob; collect(); c.logoId = await DB.putBlob(blob); /* fichier d origine : transparence gardée */ el.dispatchEvent(new Event('redraw')); }; inp.click(); };
       if ($('#agLogoX', el)) $('#agLogoX', el).onclick = () => { collect(); c.logoId = ''; el.dispatchEvent(new Event('redraw')); };
     }

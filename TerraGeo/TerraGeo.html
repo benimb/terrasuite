@@ -229,7 +229,7 @@ body.wide3d .work{grid-template-columns:1fr} body.wide3d .side{display:none}
 <style>.ts-embed #homeLink,.ts-embed #back,.ts-embed .suite-btn{display:none!important}</style>
 <script src="../TerraChantier/terrasuite-compte.js" onerror="this.remove()"></script>
 <script>
-const APP_VERSION = '0.32';
+const APP_VERSION = '0.32.1';
 /* ================= Outils ================= */
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -240,7 +240,7 @@ const today = () => new Date().toLocaleDateString('fr-FR');
 async function getJSON(url, opt = {}) {
   const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), opt.timeout || 20000);
   try {
-    const r = await fetch(url, { signal: ctl.signal, headers: { Accept: 'application/json' } });
+    const r = await fetch(url, { signal: ctl.signal, headers: { Accept: 'application/json' }, tsSecours: !!opt.secours });
     if (!r.ok) { let m = ''; try { m = (await r.text()).slice(0, 200); } catch (e) {} throw new Error(`HTTP ${r.status}${m ? ' : ' + m : ''}`); }
     return await r.json();
   } catch (e) { throw new Error(e.name === 'AbortError' ? 'délai dépassé' : (e.message === 'Failed to fetch' ? 'service injoignable (réseau ou blocage du navigateur)' : e.message)); }
@@ -405,7 +405,7 @@ function photonProps(ft) { const p = ft.properties || {}; const rue = [p.housenu
   const label = [p.name && p.name !== p.street ? p.name : '', rue, [p.postcode, ville].filter(Boolean).join(' '), p.country].filter(Boolean).join(', ');
   return { label: label || p.name || '', context: [p.state, p.country].filter(Boolean).join(', '), type: p.osm_value || p.type || '', city: ville, citycode: '', postcode: p.postcode || '', pays: String(p.countrycode || '').toUpperCase() }; }
 const horsFrance = f => !!(f && f.pays && f.pays !== 'FR');
-async function paysAt(lon, lat) { try { const r = await getJSON(API.photonRev(lon, lat)); const ft = (r.features || [])[0]; return ft ? photonProps(ft) : null; } catch (e) { return null; } }
+async function paysAt(lon, lat) { try { const r = await getJSON(API.photonRev(lon, lat), { secours: true }); const ft = (r.features || [])[0]; return ft ? photonProps(ft) : null; } catch (e) { return null; } }
 /* parcelle dessinée à la main (hors de France, ou terrain non cadastré) : polygone, surface calculée */
 function ringArea(ring) { const R = 6378137, k = Math.PI / 180; let a = 0; for (let i = 0; i < ring.length - 1; i++) { const [x1, y1] = ring[i], [x2, y2] = ring[i + 1]; a += (x2 - x1) * k * (2 + Math.sin(y1 * k) + Math.sin(y2 * k)); } return Math.abs(a * R * R / 2); }
 const DRAW = { on: false, pts: [], line: null };
@@ -443,7 +443,7 @@ async function doSearch(q) {
   if (m) return pickRef(m[1].toUpperCase(), m[3].toUpperCase().padStart(2, '0'), m[4].padStart(4, '0'), m[2]);
   setStatus('Recherche de l\'adresse…');
   try {
-    const [r, w] = await Promise.all([getJSON(API.ban(q)).catch(() => ({ features: [] })), getJSON(API.photon(q)).catch(() => ({ features: [] }))]);
+    const [r, w] = await Promise.all([getJSON(API.ban(q)).catch(() => ({ features: [] })), getJSON(API.photon(q), { secours: true }).catch(() => ({ features: [] }))]);
     const fr = (r.features || []).filter(f => (f.properties.score || 1) > .45);
     const mo = (w.features || []).map(ft => ({ geometry: ft.geometry, properties: photonProps(ft) })).filter(ft => ft.properties.pays && ft.properties.pays !== 'FR');
     const fs = [...fr, ...mo].slice(0, 8);
