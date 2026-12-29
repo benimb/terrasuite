@@ -229,7 +229,7 @@ body.wide3d .work{grid-template-columns:1fr} body.wide3d .side{display:none}
 <style>.ts-embed #homeLink,.ts-embed #back,.ts-embed .suite-btn{display:none!important}</style>
 <script src="../TerraChantier/terrasuite-compte.js" onerror="this.remove()"></script>
 <script>
-const APP_VERSION = '0.32.1';
+const APP_VERSION = '0.32.2';
 /* ================= Outils ================= */
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -246,6 +246,20 @@ async function getJSON(url, opt = {}) {
   } catch (e) { throw new Error(e.name === 'AbortError' ? 'délai dépassé' : (e.message === 'Failed to fetch' ? 'service injoignable (réseau ou blocage du navigateur)' : e.message)); }
   finally { clearTimeout(tm); }
 }
+/* Géorisques : fermetures annoncées par le BRGM (dates incluses). Pendant ces périodes, un échec n'ouvre pas de ticket et la fiche l'explique. */
+const GR_MAINT = [['2026-12-24', '2026-12-28'], ['2026-12-31', '2027-01-04']];
+const GR_KEYS = ['risques', 'sismique', 'radon', 'rga', 'catnat'];
+const frD = d => d.split('-').reverse().join('/');
+function grMaint(t = new Date()) { const d = t.toISOString().slice(0, 10); return GR_MAINT.find(([a, b]) => d >= a && d <= b) || null; }
+function grJobs(f, lon, lat) { const o = { secours: true };
+  return { risques: () => getJSON(API.grRisques(lon, lat), o), sismique: () => getJSON(API.grSismique(lon, lat), o), radon: () => f.insee ? getJSON(API.grRadon(f.insee), o) : Promise.resolve(null), rga: () => getJSON(API.grRga(lon, lat), o), catnat: () => f.insee ? getJSON(API.grCatnat(f.insee), o) : Promise.resolve(null) }; }
+/* un seul relevé pour tout Géorisques (au lieu d'un ticket par adresse), sauf pendant une maintenance annoncée */
+function grCheck(f) { const R = f.res || {}, bad = GR_KEYS.filter(k => R[k] && !R[k].ok); if (!bad.length || grMaint() || !window.TSIncidents) return;
+  try { window.TSIncidents.record('service', 'Service injoignable : georisques.gouv.fr', 'https://georisques.gouv.fr/api/v1/', null, bad.join(', ') + ' : ' + R[bad[0]].error); } catch (e) {} }
+const grDown = R => GR_KEYS.every(k => !R[k] || !R[k].ok) && GR_KEYS.some(k => R[k]);
+async function grRetry(f) { const [lon, lat] = f.center.map(x => +x.toFixed(6)); setStatus('Géorisques : nouvel essai…');
+  await Promise.all(Object.entries(grJobs(f, lon, lat)).map(async ([k, fn]) => { try { const raw = await fn(); f.res[k] = { ok: true, data: normalize(k, raw), at: Date.now() }; } catch (e) { f.res[k] = { ok: false, error: e.message, at: Date.now() }; } }));
+  grCheck(f); const d = grDown(f.res); setStatus(d ? 'Géorisques ne répond toujours pas' : 'Géorisques : risques collectés', d ? 'err' : 'ok'); save(); if (F() === f) { renderAll(); drawFiche(); } }
 const gj = g => encodeURIComponent(JSON.stringify(g));
 /* arrondit une géométrie pour raccourcir les URL */
 function roundGeom(g, d = 6) { const f = c => typeof c[0] === 'number' ? c.map(x => +x.toFixed(d)) : c.map(f); return { type: g.type, coordinates: f(g.coordinates) }; }
@@ -543,11 +557,7 @@ async function enrich(f, addrProps) {
     psc: () => Promise.all(['prescription-surf', 'prescription-lin', 'prescription-pct'].map(ep => getJSON(API.gpu(ep, g)).catch(e => ({ error: e.message })))),
     info: () => Promise.all(['info-surf', 'info-lin', 'info-pct'].map(ep => getJSON(API.gpu(ep, g)).catch(e => ({ error: e.message })))),
     sup: () => Promise.all(['assiette-sup-s', 'assiette-sup-l', 'assiette-sup-p'].map(ep => getJSON(API.gpu(ep, g)).catch(e => ({ error: e.message })))),
-    risques: () => getJSON(API.grRisques(lon, lat)),
-    sismique: () => getJSON(API.grSismique(lon, lat)),
-    radon: () => f.insee ? getJSON(API.grRadon(f.insee)) : Promise.resolve(null),
-    rga: () => getJSON(API.grRga(lon, lat)),
-    catnat: () => f.insee ? getJSON(API.grCatnat(f.insee)) : Promise.resolve(null)
+    ...grJobs(f, lon, lat)
   };
   osmFor(f, lon, lat); // OpenStreetMap, plus lent, collecté à part sans bloquer la fiche
   panoFor(f, lon, lat);
@@ -560,8 +570,8 @@ async function enrich(f, addrProps) {
     if (k === 'adresse' && f.res.adresse.ok && !f.adresse) { const a = f.res.adresse.data[0]; if (a) f.adresse = a.label; }
     if (k === 'zones' || k === 'adresse' || k === 'osm') { renderAll(); drawFiche(); }
   }));
-  const errs = Object.values(f.res).filter(r => !r.ok).length;
-  setStatus(errs ? `Collecte terminée, ${errs} source(s) en erreur` : 'Collecte terminée', errs ? 'err' : 'ok');
+  const errs = Object.values(f.res).filter(r => !r.ok).length; grCheck(f);
+  setStatus(errs ? `Collecte terminée, ${errs} source(s) en erreur${grDown(f.res) ? (grMaint() ? ' (Géorisques en maintenance)' : ' (Géorisques injoignable)') : ''}` : 'Collecte terminée', errs ? 'err' : 'ok');
   save(); renderAll(); drawFiche();
 }
 const feats = r => (r && r.features) || [];
@@ -745,7 +755,9 @@ const pick = (o, ...ks) => { for (const k of ks) if (o && o[k] !== undefined && 
 function stTag(r) { if (!r) return '<span class="st">en cours…</span>'; return r.ok ? '<span class="st ok">collecté</span>' : `<span class="st err" title="${esc(r.error)}">erreur</span>`; }
 function rawBlock(r) { if (!r) return ''; return `<details><summary>Données brutes</summary><pre class="raw">${esc(r.ok ? JSON.stringify(stripGeom(r.data), null, 1) : r.error)}</pre></details>`; }
 function stripGeom(d) { return JSON.parse(JSON.stringify(d, (k, v) => k === 'geometry' ? '[géométrie]' : v)); }
-function errLine(r) { return r && !r.ok ? `<p class="hint" style="color:var(--err)">Source injoignable : ${esc(r.error)}</p>` : ''; }
+function grNote(R) { if (!grDown(R)) return ''; const m = grMaint();
+  return `<div class="hint" style="border:1px solid var(--err);border-radius:8px;padding:8px 10px;margin-bottom:8px"><b>${m ? `Géorisques est fermé pour maintenance du ${frD(m[0])} au ${frD(m[1])}` : 'Géorisques ne répond pas'}</b> (service de l'État, hors TerraSuite). ${m ? 'Les risques de cette fiche seront à reprendre après cette date.' : 'Panne passagère ou maintenance : réessayez plus tard.'} <button class="btn sm" id="bGrRetry" type="button">Réessayer Géorisques</button></div>`; }
+function errLine(r) { return r && !r.ok && !r.quiet ? `<p class="hint" style="color:var(--err)">Source injoignable : ${esc(r.error)}</p>` : ''; }
 function card(title, r, body, extra = '') { return `<section class="card"><h3>${title}${r === undefined ? '' : stTag(r)}${extra}</h3><div class="b">${body}${errLine(r)}${r ? rawBlock(r) : ''}</div></section>`; }
 
 function renderAll() {
@@ -789,7 +801,7 @@ function renderAll() {
     ${card('Prescriptions', R.psc, list(R.psc, ['libelle', 'txt']))}
     ${card('Informations', R.info, list(R.info, ['libelle', 'txt']))}
     ${card('Servitudes d\'utilité publique', R.sup, list(R.sup, ['nomsuplitt', 'libelle', 'nomass', 'suptype']) + '<p class="hint">AC1 : abords de monument historique (avis de l\'ABF), AC2 : site inscrit ou classé, PM1 : plan de prévention des risques, EL7 : alignement, I3/I4 : gaz, électricité.</p>')}
-    ${card('Risques', R.risques, `${risqList.length ? '<div>' + risqList.map(x => `<span class="tag warn">${esc(pick(x, 'libelle_risque_long', 'libelle', 'num_risque'))}</span>`).join('') + '</div>' : (R.risques && R.risques.ok ? '<p class="hint">Aucun risque recensé par la commune (GASPAR).</p>' : '')}
+    ${card('Risques', grDown(R) && R.risques ? { ...R.risques, quiet: true } : R.risques, `${grNote(R)}${risqList.length ? '<div>' + risqList.map(x => `<span class="tag warn">${esc(pick(x, 'libelle_risque_long', 'libelle', 'num_risque'))}</span>`).join('') + '</div>' : (R.risques && R.risques.ok ? '<p class="hint">Aucun risque recensé par la commune (GASPAR).</p>' : '')}
       <dl class="kv"><dt>Sismicité</dt><dd>${sis ? esc(pick(sis, 'zone_sismicite', 'code_zone', 'libelle')) : (R.sismique && !R.sismique.ok ? '<span style="color:var(--err)">indisponible</span>' : '—')}</dd>
       <dt>Radon</dt><dd>${rad ? 'potentiel de catégorie ' + esc(pick(rad, 'classe_potentiel', 'classe')) : (R.radon && !R.radon.ok ? '<span style="color:var(--err)">indisponible</span>' : '—')}</dd>
       <dt>Retrait-gonflement des argiles</dt><dd>${rga ? esc(pick(rga, 'exposition', 'libelle', 'code_exposition', 'codeExposition')) : (R.rga && !R.rga.ok ? '<span style="color:var(--err)">indisponible</span>' : '—')}</dd>
@@ -821,6 +833,7 @@ function bindFiche() {
   if (horsFrance(f)) $$('#side section.card').forEach(c => { const h = c.querySelector('h3'); if (h && /^(Document d'urbanisme|Zonage|Prescriptions|Informations|Servitudes|Risques|Règles relevées)/.test(h.textContent)) c.remove(); });
   $$('#side [data-rmp]').forEach(b => b.onclick = async () => { const i = f.parcelles.findIndex(p => p.idu === b.dataset.rmp); if (i < 0) return; f.parcelles.splice(i, 1); if (f.parcelles.length) { f.center = centroid(mergeGeoms(f.parcelles.map(p => p.geometry))); await enrich(f); } else { f.res = {}; save(); renderAll(); drawFiche(); } });
   $('#bRefresh').onclick = () => { if (f.center) enrich(f); };
+  if ($('#bGrRetry')) $('#bGrRetry').onclick = () => { if (f.center) grRetry(f); };
   $('#bFit').onclick = fitFiche;
 }
 
