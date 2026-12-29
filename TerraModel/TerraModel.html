@@ -1512,7 +1512,7 @@ function levelNum(t) { t = String(t || '').toLowerCase().replace(/\s/g, ''); if 
 
 </script>
 <script>
-const APP_VERSION = '0.52.1';
+const APP_VERSION = '0.53';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const NF2 = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 /* unités : la maquette est en mètres ; les longueurs s'affichent et se saisissent dans l'unité choisie (m, cm, mm) ; surfaces en m², volumes en m³ */
@@ -3114,7 +3114,7 @@ const HELP = `<h3>L'essentiel (0.52)</h3><table>
 <tr><td>Programme</td><td>Plus › Programme : programme du projet (TerraSuite, ESQ › Programme, où Claude peut analyser celui du maître d'ouvrage), sinon programme saisi ou importé dans la maquette (nom, nombre, surface utile, niveau, exigences). Comparaison en direct : surface utile, plancher à prévoir (SU ÷ 0,82, réglable), plancher brut de la maquette et écart, aussi dans le bandeau des indicateurs. « Répartir dans les volumes » (sélectionnés, sinon tous) : noyaux (escalier, ascenseur, gaines) d'après la surface d'étage, aux mêmes places à tous les niveaux ; locaux posés niveau par niveau en blocs colorés, au niveau demandé sinon de bas en haut, les locaux cités dans les exigences d'un autre restant voisins ; étiquettes ; reste en circulations ; locaux sans place signalés ; distance maximale au noyau le plus proche (alerte au-delà de 40 m, contrôle indicatif). Blocs sur le calque Programme, à reprendre à la main, hors des surfaces de la maquette. « Rayons X » pour les voir à travers les volumes.</td></tr>
 <tr><td>Ensoleillement</td><td>Plus › Ensoleillement (ou Options, ou bouton du panneau des variantes) : heures de soleil direct pour le 20 mars, le 21 juin, le 21 décembre ou la date du panneau Ombres, au lieu et au fuseau de ce panneau, par quart d'heure. Carte de couleurs posée sur les faces et sur le sol autour (parcelle ou maquette, plus une marge, quand il n'y a pas de terrain modélisé) ; pas de 0,5 à 4 m. Tableau : façades par orientation, toitures et sol (surface, moyenne, minimum, part au-dessus du seuil, part sans soleil). Les groupes du calque Existant sont comptés comme voisins : heures avec et sans le projet, perte. « Planche des trois dates » : PNG de la vue actuelle aux trois dates, avec légende et chiffres. Le résultat s'efface dès que la maquette change.</td></tr>
 <tr><td>Indicateurs</td><td>Bandeau en haut de la vue, dès qu'une enveloppe du PLU est posée : emprise (en rouge au-delà de l'emprise autorisée), CES, surface de plancher brute (niveaux du panneau Niveaux, sinon sections tous les étages), COS, rendement par rapport à l'enveloppe, reste libre au sol (en rouge sous la pleine terre exigée). Recalculé à chaque modification ; × ou Options › Indicateurs pour le masquer ou le rétablir.</td></tr>
-<tr><td>Rendu réaliste</td><td>Plus › Rendu réaliste ou Fichier › Rendu réaliste : image par lancer de rayons (three-gpu-pathtracer, licence MIT), avec la lumière du soleil (date, heure et lieu du panneau Ombres) et du ciel, ombres douces, reflets et verre transparent. Matériaux reconnus par leur nom (verre, métal, zinc, eau, béton, bois…), textures reprises ; l'aspect (non métallique, métal, verre) et la brillance se règlent par matériau dans le panneau Matériaux (« Au rendu ») ; les motifs s'affichent aussi dans la vue de travail (Affichage › Motifs, décochable). Qualité : aperçu (32 passes), bonne (256), haute (1 024) ; taille : fenêtre, 1 920 ou 3 840 px de large ; fond ciel ou blanc ; sol. L'image s'affine à l'écran ; « Enregistrer l'image » en PNG ; « Toutes les vues » : une image par vue enregistrée. Clic sur l'image ou Échap pour revenir à la maquette. « Exporter en glTF » : fichier GLB (maquette, matériaux, soleil, caméra) pour Blender (Cycles) ou LuxCoreRender. Le moteur (1 Mo) est chargé au premier rendu ; il demande WebGL 2.</td></tr>
+<tr><td>Rendu réaliste</td><td>Plus › Rendu réaliste ou Fichier › Rendu réaliste : image par lancer de rayons (three-gpu-pathtracer, licence MIT), avec la lumière du soleil (date, heure et lieu du panneau Ombres) et du ciel, ombres douces, reflets et verre transparent. Matériaux reconnus par leur nom (verre, métal, zinc, eau, béton, bois…), textures reprises ; l'aspect (non métallique, métal, verre) et la brillance se règlent par matériau dans le panneau Matériaux (« Au rendu ») ; les motifs s'affichent aussi dans la vue de travail (Affichage › Motifs, décochable). Qualité : aperçu (32 passes), bonne (256), haute (1 024) ; taille : fenêtre, 1 920 ou 3 840 px de large ; fond ciel ou blanc ; sol. L'image s'affine à l'écran, puis le grain restant est effacé (case Débruitage ; « Débruiter maintenant » si le calcul est arrêté avant la fin ; demande un navigateur avec WebGPU). Plans, façades et axonométries : vraie projection parallèle. « Enregistrer l'image » en PNG ; « Toutes les vues » : une image par vue enregistrée. Clic sur l'image ou Échap pour revenir à la maquette. « Exporter en glTF » : fichier GLB (maquette, matériaux, soleil, caméra) pour Blender (Cycles) ou LuxCoreRender. Le moteur (1 Mo) est chargé au premier rendu ; il demande WebGL 2.</td></tr>
 <tr><td>Relief du site</td><td>Plus › Relief du site (maquette d'un projet placé dans l'étude de site TerraGeo) : terrain repris de l'altimétrie IGN autour du point d'insertion (rayon au choix), altitudes rapportées au niveau 0 du projet, limites des parcelles drapées dessus. Un nouvel appel remplace le terrain précédent.</td></tr>
 <tr><td>Texte 3D</td><td>Plus › Texte 3D : clic sur une face ou au sol, puis le texte, la hauteur des lettres et l'épaisseur (0 : à plat). Le texte devient un groupe.</td></tr>
 <tr><td>Correction</td><td>Juste après un rectangle, un cercle ou un pousser/tirer, une nouvelle saisie au clavier corrige la cote.</td></tr></table>
@@ -6027,7 +6027,7 @@ var KPIT = null; const kpiLater = () => { clearTimeout(KPIT); KPIT = setTimeout(
 var REN = { lib: null, on: false, r: null, pt: null, cnv: null, t0: 0, raf: 0, done: false, sc: null };
 const REN_SRC = ['lib/terra-rendu.js', 'https://cdn.jsdelivr.net/gh/benimb/terrasuite@main/TerraModel/lib/terra-rendu.js'];
 const REN_Q = { 32: 'aperçu', 256: 'bonne', 1024: 'haute' };
-const renCfg = () => ({ q: 256, taille: 'ecran', fond: 'ciel', sol: true, soleil: true, ...(rootM().ren || {}) });
+const renCfg = () => ({ q: 256, taille: 'ecran', fond: 'ciel', sol: true, soleil: true, debruit: true, ...(rootM().ren || {}) });
 async function renLib() { if (REN.lib) return REN.lib; let err; for (const u of REN_SRC) { try { REN.lib = await import(new URL(u, location.href).href); return REN.lib; } catch (e) { err = e; } } throw err || new Error('moteur introuvable'); }
 
 /* matériau physique d'après le matériau TerraModel (0.34.1 : verre mince transparent, métaux réfléchissants, motifs procéduraux) */
@@ -6154,35 +6154,89 @@ async function renScene1(T, opt) {
   const sun = c.soleil ? renSun() : null; if (sun) { const L = new T.DirectionalLight('#FFF3E0', 2.6 * Math.min(1, 0.4 + Math.sin(sun.alt) * 1.3)); L.name = 'Soleil'; L.position.set(...ctr.map((v, i) => v + sun.dir[i] * rad * 4)); L.target.position.set(...ctr); root.add(L, L.target); }
   const sky = new REN.lib.GradientEquirectTexture(); sky.topColor.set('#6FA3DA'); sky.bottomColor.set('#E9E6DF'); sky.exponent = 2; sky.update(); sc.environment = renEnv(T); sc.environmentIntensity = sun ? 0.6 : 1.15;
   sc.background = c.fond === 'blanc' ? new T.Color('#ffffff') : sky; sc.backgroundIntensity = 1;
-  return { sc, root, ctr, rad };
+  return { sc, root, ctr, rad, bas: root.children.some(o => o.name === 'Sol') ? lo[2] - 0.003 : null };
 }
-/* caméra : celle de la vue (vue parallèle : perspective très fermée, de loin, même cadrage) */
-function renCam(T, root, W, H, cj) {
-  cj = cj || camJSON(); const cam = new T.PerspectiveCamera(cj.fov || camP.fov, W / H, 0.05, 100000), q = new THREE.Quaternion().fromArray(cj.q), f = new THREE.Vector3(0, 0, -1).applyQuaternion(q);
-  let p = cj.p.slice(); if (cj.o) { const h = (camO.top - camO.bottom) / Math.max(1e-6, cj.z || camO.zoom), fov = 3, d = (h / 2) / Math.tan(fov * Math.PI / 360); cam.fov = fov; p = [p[0] - f.x * d, p[1] - f.y * d, p[2] - f.z * d]; cam.far = d * 4 + 100000; }
-  cam.position.set(...p); cam.quaternion.fromArray(cj.q); cam.updateProjectionMatrix(); root.add(cam); return cam; }
+/* caméra : celle de la vue ; vue parallèle (plan, façade, axonométrie) : vraie projection parallèle (0.53) */
+function renCam(T, S, W, H, cj) {
+  cj = cj || camJSON(); const q = new THREE.Quaternion().fromArray(cj.q), f = new THREE.Vector3(0, 0, -1).applyQuaternion(q); let cam, p = cj.p.slice();
+  if (cj.o) {
+    const h = (camO.top - camO.bottom) / Math.max(1e-6, cj.z || camO.zoom) / 2, w = h * W / H, R = S.rad, down = -f.z;
+    cam = new T.OrthographicCamera(-w, w, h, -h, 0.01, 1);
+    /* recul le long de la vue, compté depuis le centre de la maquette (à 4 km, la précision des rayons baisse) ; en vue plongeante, assez loin pour que le bas du cadre parte au-dessus du sol */
+    const back = Math.min(R * 60, Math.max(R * 2, down > 0.02 ? h * Math.sqrt(Math.max(0, 1 - down * down)) / down + R * 2 : 0)), t = (S.ctr[0] - p[0]) * f.x + (S.ctr[1] - p[1]) * f.y + (S.ctr[2] - p[2]) * f.z - back;
+    p = [p[0] + f.x * t, p[1] + f.y * t, p[2] + f.z * t]; cam.far = back + R * 45;
+  } else cam = new T.PerspectiveCamera(cj.fov || camP.fov, W / H, 0.05, 100000);
+  cam.position.set(...p); cam.quaternion.fromArray(cj.q); cam.updateProjectionMatrix(); S.root.add(cam); return cam; }
+/* façade en vue parallèle : tous les rayons sont horizontaux, ils ne voient ni le sol (vu par la tranche) ni le dégradé du ciel. On ajoute la tranche du sol, devant la maquette et sous son point bas, et un ciel uni */
+function renFacade(T, S, cam) {
+  const f = new T.Vector3(0, 0, -1).applyQuaternion(cam.quaternion); if (!cam.isOrthographicCamera || Math.abs(f.z) > 0.02) return;
+  if (renCfg().fond !== 'blanc') S.sc.background = new T.Color('#B9D0E6');
+  if (S.bas == null) return; const L = S.rad * 40, g = new T.Mesh(new T.PlaneGeometry(L, L), new T.MeshPhysicalMaterial({ color: '#000000', emissive: '#A9A398', roughness: 1, specularIntensity: 0, side: T.DoubleSide }));
+  g.name = 'Tranche du sol'; g.position.set(S.ctr[0] - f.x * S.rad * 1.4, S.ctr[1] - f.y * S.rad * 1.4, S.bas - L / 2); g.quaternion.copy(cam.quaternion); S.root.add(g); }
 function renSize() { const c = renCfg(), w = view.clientWidth, h = view.clientHeight, asp = w / Math.max(1, h); if (c.taille === 'hd') return [1920, Math.round(1920 / asp)]; if (c.taille === '4k') return [3840, Math.round(3840 / asp)]; const k = Math.min(2, window.devicePixelRatio || 1); return [Math.round(w * k), Math.round(h * k)]; }
 
 /* ---- rendu ---- */
 async function renStart(cj) {
-  if (ST.ctx) { setStatus('Fermez d\'abord le groupe ouvert', 'err'); return false; } renStop(true); setStatus('Chargement du moteur de rendu…');
+  if (ST.ctx) { setStatus('Fermez d\'abord le groupe ouvert', 'err'); return false; } renStop(true); renDrop(); setStatus('Chargement du moteur de rendu…');
   let L; try { L = await renLib(); } catch (e) { setStatus('Moteur de rendu introuvable (connexion ?) : ' + e.message, 'err'); return false; }
   const T = L.THREE, [W, H] = renSize(); let cnv = REN.cnv;
   if (!cnv) { cnv = REN.cnv = document.createElement('canvas'); cnv.id = 'renC'; cnv.title = 'Rendu réaliste : clic pour revenir à la maquette'; view.appendChild(cnv); cnv.onpointerdown = () => renClose(); }
   if (!REN.r || REN.r.domElement !== cnv) { try { REN.r = new T.WebGLRenderer({ canvas: cnv, antialias: false, preserveDrawingBuffer: true }); } catch (e) { setStatus('WebGL 2 indisponible : rendu impossible sur cet appareil', 'err'); return false; } REN.r.toneMapping = T.ACESFilmicToneMapping; REN.r.toneMappingExposure = 0.85; }
   REN.r.setPixelRatio(1); REN.r.setSize(W, H, false); cnv.hidden = false;
   setStatus('Préparation de la scène…'); const S = await renScene(T); if (!S) { setStatus('Rien à rendre : maquette vide', 'err'); cnv.hidden = true; return false; }
-  const cam = renCam(T, S.root, W, H, cj); S.sc.updateMatrixWorld(true);
+  const cam = renCam(T, S, W, H, cj); renFacade(T, S, cam); S.sc.updateMatrixWorld(true);
   if (!REN.pt) { REN.pt = new L.WebGLPathTracer(REN.r); } const pt = REN.pt; Object.assign(pt, { renderDelay: 0, minSamples: 1, fadeDuration: 0, dynamicLowRes: false, renderScale: 1, synchronizeRenderSize: true, bounces: 6, transmissiveBounces: 8, filterGlossyFactor: 0.5 });
   try { pt.setScene(S.sc, cam); } catch (e) { setStatus('Scène refusée par le moteur : ' + e.message, 'err'); return false; }
-  REN.sc = S; REN.on = true; REN.done = false; REN.t0 = performance.now(); const target = +renCfg().q || 256; setStatus(`Rendu en cours (${target} passes)…`);
+  REN.sc = S; REN.cam = cam; REN.on = true; REN.done = false; REN.t0 = performance.now(); const target = +renCfg().q || 256; setStatus(`Rendu en cours (${target} passes)…`);
   return new Promise(ok => { const loop = () => { if (!REN.on) { ok(false); return; } pt.renderSample(); const n = Math.floor(pt.samples);
-      if (n % 4 === 0) renProg(n, target); if (n >= target) { REN.on = false; REN.done = true; renProg(n, target); setStatus(`Rendu terminé : ${n} passes, ${renT()}`, 'ok'); renPanel(); ok(true); return; } REN.raf = requestAnimationFrame(loop); };
+      if (n % 4 === 0) renProg(n, target); if (n >= target) { renProg(n, target); renEnd(n).then(ok); return; } REN.raf = requestAnimationFrame(loop); };
     REN.raf = requestAnimationFrame(loop); renPanel(); }); }
+/* fin du calcul : débruitage s'il est coché, puis image terminée */
+async function renEnd(n) { const t = renT(); let d = ''; if (renCfg().debruit) { const r = await renDenoise(); if (r === null) return false; d = r === true ? ', débruité' : ''; if (r !== true) d = ` ; débruitage impossible : ${r}`; }
+  REN.on = false; REN.done = true; setStatus(`Rendu terminé : ${n} passes, ${t}${d}`, 'ok'); renPanel(); return true; }
+
+/* ---- débruitage (0.53) ----
+   Réseau Open Image Denoise (Intel), exécuté sur la carte graphique par oidn-webgpu (WebGPU), chargé à la demande : lib/terra-debruit.js et lib/rt_hdr_calb_cnrm.tza (2 Mo).
+   Trois images en entrée : le rendu en lumière linéaire, avant le réglage des tons, puis la couleur propre des matériaux et l'orientation des faces, calculées sans bruit à la même vue :
+   joints, arêtes et textures restent nets. Le rendu brut est conservé : la case du panneau passe de l'un à l'autre. */
+async function renDnLib() { if (REN.dnp) return REN.dnp;
+  return REN.dnp = (async () => { if (!navigator.gpu || !await navigator.gpu.requestAdapter()) throw new Error('ce navigateur ou cet appareil n\'a pas WebGPU'); let err;
+    for (const u of REN_SRC) { try { const b = new URL(u, location.href), m = await import(new URL('terra-debruit.js', b).href); return await m.loadDenoiser(new URL('rt_hdr_calb_cnrm.tza', b), { hdr: true }); } catch (e) { err = e; } } throw err; })().catch(e => { REN.dnp = null; throw e; }); }
+/* couleur propre et orientation, vues à travers les vitrages */
+async function renAux(T, W, H) {
+  const R = REN.r, S = REN.sc, cam = REN.cam.clone(), old = [], bg = S.sc.background, env = S.sc.environment, tgt = R.getRenderTarget(), cc = R.getClearColor(new T.Color()), ca = R.getClearAlpha(), rt = new T.WebGLRenderTarget(W, H, { samples: 4 }), out = [];
+  if (cam.isPerspectiveCamera) { cam.near = 0.1; cam.far = new T.Vector3(...S.ctr).distanceTo(cam.position) + S.rad * 45; cam.updateProjectionMatrix(); } REN.cam.matrixWorld.decompose(cam.position, cam.quaternion, cam.scale); cam.updateMatrixWorld(true);
+  S.sc.traverse(o => { if (o.isMesh) old.push([o, o.material, o.visible]); });
+  try { S.sc.background = S.sc.environment = null;
+    for (const k of ['albedo', 'normal']) {
+      for (const [o, m] of old) { if (m.transmission > 0.9) { o.visible = false; continue; } o.material = k === 'albedo' ? new T.MeshBasicMaterial({ color: m.color, map: m.map, side: T.DoubleSide, toneMapped: false, transparent: m.transparent, opacity: m.opacity }) : new T.MeshNormalMaterial({ normalMap: m.normalMap, side: T.DoubleSide }); }
+      R.setClearColor(new T.Color().setScalar(k === 'normal' ? 0.5 : 0), 0); R.setRenderTarget(rt); R.clear(); R.render(S.sc, cam); const b = new Uint8Array(W * H * 4); await R.readRenderTargetPixelsAsync(rt, 0, 0, W, H, b); out.push({ data: new Uint8ClampedArray(b.buffer), width: W, height: H });
+      for (const [o, m] of old) { if (o.material !== m) o.material.dispose(); } }
+  } finally { for (const [o, m, v] of old) { o.material = m; o.visible = v; } S.sc.background = bg; S.sc.environment = env; R.setRenderTarget(tgt); R.setClearColor(cc, ca); rt.dispose(); }
+  return out; }
+/* rend true (débruité), null (interrompu) ou le motif de l'échec */
+async function renDenoise() {
+  if (REN.den) REN.den.abort(); const ab = REN.den = new AbortController(), off = () => ab.signal.aborted; REN.on = true; renPanel(); renNote('Débruitage…'); setStatus('Débruitage…');
+  try { const D = await renDnLib(); if (off()) return null; const T = REN.lib.THREE, t = REN.pt.target, W = t.width, H = t.height;
+    const color = new Float32Array(W * H * 4); await REN.r.readRenderTargetPixelsAsync(t, 0, 0, W, H, color); if (off()) return null;
+    const [albedo, normal] = await renAux(T, W, H); if (off()) return null;
+    const { output } = await D.denoise({ color: { data: color, width: W, height: H }, albedo, normal }, { signal: ab.signal, progress: p => renNote(`Débruitage : ${Math.round(100 * (p.index + 1) / p.count)} %`) }); if (off()) return null;
+    const d = output.data; for (let i = 3; i < d.length; i += 4) d[i] = color[i];
+    renDrop(); const x = REN.dn = new T.DataTexture(d, W, H, T.RGBAFormat, T.FloatType); x.needsUpdate = true; renShow(true); return true;
+  } catch (e) { if (off()) return null; console.warn('débruitage', e); REN.dnp = null; return e.message || String(e); }
+  finally { if (REN.den === ab) { REN.den = null; renNote(''); } } }
+function renDrop() { if (REN.dn) { REN.dn.dispose(); REN.dn = null; } REN.dnOn = false; }
+/* affiche l'image débruitée ou le rendu brut, avec le même réglage des tons que le moteur */
+function renShow(dn) { const T = REN.lib.THREE; if (!REN.q) { REN.q = new T.Mesh(new T.PlaneGeometry(2, 2), new T.MeshBasicMaterial({ depthTest: false, depthWrite: false })); REN.q.frustumCulled = false; REN.qc = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1); }
+  const m = REN.q.material; m.map = dn ? REN.dn : REN.pt.target.texture; m.needsUpdate = true; REN.r.render(REN.q, REN.qc); REN.dnOn = !!dn; }
+/* à la demande : rendu arrêté avant la fin, ou case cochée après coup */
+async function renDnNow() { if (REN.on || !REN.pt || !REN.cnv || REN.cnv.hidden) return; if (REN.dn) { renShow(true); renPanel(); return; } const r = await renDenoise(); if (r === null) return; REN.on = false; setStatus(r === true ? 'Image débruitée' : 'Débruitage impossible : ' + r, r === true ? 'ok' : 'err'); renPanel(); }
+function renNote(t) { REN.note = t; const p = $('#renProg'); if (p && t) p.textContent = t; }
+
 const renT = () => { const s = Math.round((performance.now() - REN.t0) / 1000); return (s >= 60 ? Math.floor(s / 60) + ' min ' : '') + (s % 60) + ' s'; };
 function renProg(n, t) { const p = $('#renProg'); if (p) p.textContent = `${Math.min(n, t)} / ${t} passes · ${renT()}`; }
-function renStop(quiet) { if (REN.raf) cancelAnimationFrame(REN.raf); REN.raf = 0; const was = REN.on; REN.on = false; if (was && !quiet) { setStatus('Rendu arrêté'); renPanel(); } }
-function renClose() { renStop(true); if (REN.cnv) REN.cnv.hidden = true; REN.done = false; renPanel(); }
+function renStop(quiet) { if (REN.den) { REN.den.abort(); REN.den = null; REN.note = ''; } if (REN.raf) cancelAnimationFrame(REN.raf); REN.raf = 0; const was = REN.on; REN.on = false; if (was && !quiet) { setStatus('Rendu arrêté'); renPanel(); } }
+function renClose() { renStop(true); if (REN.cnv) REN.cnv.hidden = true; REN.done = false; renDrop(); renPanel(); }
 function renName(sfx) { return (PR.projet ? projLabel(PR.projet) : 'maquette') + (sfx ? ' - ' + sfx : '') + ' - rendu.png'; }
 function renSave(nom) { return new Promise(ok => { if (!REN.cnv || REN.cnv.hidden) { ok(false); return; } REN.cnv.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = renName(nom); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 3000); ok(true); }, 'image/png'); }); }
 /* toutes les vues enregistrées, l'une après l'autre */
@@ -6191,7 +6245,7 @@ async function renAll() { const L = ST.scenes.slice(); if (!L.length) { setStatu
   setStatus(`${L.length} images enregistrées`, 'ok'); }
 /* export glTF binaire de la scène (pour Blender, LuxCoreRender…) */
 async function renGLTF() { let L; try { L = await renLib(); } catch (e) { setStatus('Moteur introuvable : ' + e.message, 'err'); return; } const T = L.THREE, S = await renScene(T, { gltf: 1 }); if (!S) { setStatus('Maquette vide', 'err'); return; }
-  const [W, H] = renSize(), cam = renCam(T, S.root, W, H); cam.name = 'Vue'; S.sc.background = null; S.sc.environment = null;
+  const [W, H] = renSize(), cam = renCam(T, S, W, H); cam.name = 'Vue'; S.sc.background = null; S.sc.environment = null;
   const out = await new L.GLTFExporter().parseAsync(S.sc, { binary: true, onlyVisible: true }), b = new Blob([out], { type: 'model/gltf-binary' }), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = (PR.projet ? projLabel(PR.projet) : 'maquette') + '.glb'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 3000);
   setStatus('Export glTF (GLB) : maquette, matériaux, soleil et caméra, en mètres, Y vers le haut', 'ok'); }
 
@@ -6203,22 +6257,23 @@ function renPanel() {
       <tr><th>Qualité</th><td><select class="btn sm" data-k="q">${opt({ 32: 'Aperçu (32 passes)', 256: 'Bonne (256 passes)', 1024: 'Haute (1 024 passes)' }, c.q)}</select></td></tr>
       <tr><th>Taille</th><td><select class="btn sm" data-k="taille">${opt({ ecran: 'Fenêtre', hd: '1 920 px de large', '4k': '3 840 px de large' }, c.taille)}</select> <small class="hint0">${W} × ${H}</small></td></tr>
       <tr><th>Fond</th><td><select class="btn sm" data-k="fond">${opt({ ciel: 'Ciel', blanc: 'Blanc' }, c.fond)}</select> <label><input type="checkbox" data-k="sol"${c.sol ? ' checked' : ''}> Sol</label></td></tr>
-      <tr><th>Soleil</th><td><label><input type="checkbox" data-k="soleil"${c.soleil ? ' checked' : ''}> ${escH((sc.d ? ensFmtD(sc.d) : 'aujourd\'hui') + ', ' + String(Math.floor(sc.h ?? 14)).padStart(2, '0') + ':' + String(Math.round(((sc.h ?? 14) % 1) * 60)).padStart(2, '0'))}</label>${s ? '' : ' <small class="err">couché</small>'} <button class="btn sm" data-a="sun" title="Date, heure et lieu : panneau Ombres">Régler…</button></td></tr></tbody></table>
+      <tr><th>Soleil</th><td><label><input type="checkbox" data-k="soleil"${c.soleil ? ' checked' : ''}> ${escH((sc.d ? ensFmtD(sc.d) : 'aujourd\'hui') + ', ' + String(Math.floor(sc.h ?? 14)).padStart(2, '0') + ':' + String(Math.round(((sc.h ?? 14) % 1) * 60)).padStart(2, '0'))}</label>${s ? '' : ' <small class="err">couché</small>'} <button class="btn sm" data-a="sun" title="Date, heure et lieu : panneau Ombres">Régler…</button></td></tr>
+      <tr><th>Débruitage</th><td><label title="Efface le grain qui reste après le calcul ; à décocher pour voir le rendu brut"><input type="checkbox" data-k="debruit"${c.debruit ? ' checked' : ''}> Effacer le grain</label>${REN.cnv && !REN.cnv.hidden && !REN.on && !REN.dnOn && c.debruit ? ' <button class="btn sm" data-a="dn" title="Débruiter l\'image affichée, même si le calcul a été arrêté avant la fin">Débruiter maintenant</button>' : ''}</td></tr></tbody></table>
     <div class="r">${REN.on ? '<button class="btn sm pri" data-a="stop">■ Arrêter</button>' : '<button class="btn sm pri" data-a="go">▶ Lancer le rendu</button>'}<button class="btn sm" data-a="save"${REN.cnv && !REN.cnv.hidden ? '' : ' disabled'}>Enregistrer l'image</button>${REN.cnv && !REN.cnv.hidden ? '<button class="btn sm" data-a="close">Revenir à la maquette</button>' : ''}</div>
-    <div class="hint0" id="renProg">${REN.done ? 'Rendu terminé.' : ''}</div>
+    <div class="hint0" id="renProg">${REN.note || (REN.done ? (REN.dnOn ? 'Rendu terminé, débruité.' : 'Rendu terminé.') : '')}</div>
     <div class="r"><button class="btn sm" data-a="all" title="Une image par vue enregistrée, avec son affichage">Toutes les vues (${ST.scenes.length})</button><button class="btn sm" data-a="gltf" title="Pour Blender (Cycles) ou LuxCoreRender">Exporter en glTF</button></div>
-    <div class="hint0">Lancer de rayons (three-gpu-pathtracer, licence MIT) : lumière du soleil et du ciel, ombres douces, reflets, verre. Le premier lancement charge le moteur (1 Mo). Plus la carte graphique est puissante, plus l'image s'affine vite ; « Aperçu » pour cadrer, « Haute » pour la planche. Matériaux reconnus par leur nom : verre, métal, zinc, eau, béton, bois… Clic sur l'image pour revenir à la maquette.</div>`);
+    <div class="hint0">Lancer de rayons (three-gpu-pathtracer, licence MIT) : lumière du soleil et du ciel, ombres douces, reflets, verre. Le premier lancement charge le moteur (1 Mo). Plus la carte graphique est puissante, plus l'image s'affine vite ; « Aperçu » pour cadrer, « Bonne » suffit le plus souvent avec le débruitage, « Haute » pour la planche. Vue parallèle (plan, façade, axonométrie) : rendue en vraie projection parallèle. Débruitage : Open Image Denoise (Intel, Apache 2.0) par oidn-webgpu (MIT), sur l'appareil, 2 Mo au premier usage, navigateur avec WebGPU. Matériaux reconnus par leur nom : verre, métal, zinc, eau, béton, bois… Clic sur l'image pour revenir à la maquette.</div>`);
   el.onclick = async ev => { const b = ev.target.closest('button'); if (!b) return; const a = b.dataset.a;
     if (a === 'x') { el.hidden = true; renClose(); } else if (a === 'go') renStart(); else if (a === 'stop') renStop(); else if (a === 'save') { if (await renSave()) setStatus('Image enregistrée (PNG)', 'ok'); } else if (a === 'close') renClose();
-    else if (a === 'all') renAll(); else if (a === 'gltf') renGLTF(); else if (a === 'sun') { el.hidden = true; renClose(); $('#sunP').hidden = false; sunPanel(); } };
-  el.onchange = ev => { const k = ev.target.dataset.k; if (!k) return; const R0 = rootM(); R0.ren = { ...renCfg(), [k]: ev.target.type === 'checkbox' ? ev.target.checked : ev.target.value }; save(); renPanel(); };
+    else if (a === 'dn') renDnNow(); else if (a === 'all') renAll(); else if (a === 'gltf') renGLTF(); else if (a === 'sun') { el.hidden = true; renClose(); $('#sunP').hidden = false; sunPanel(); } };
+  el.onchange = ev => { const k = ev.target.dataset.k; if (!k) return; const R0 = rootM(); R0.ren = { ...renCfg(), [k]: ev.target.type === 'checkbox' ? ev.target.checked : ev.target.value }; save(); if (k === 'debruit' && REN.cnv && !REN.cnv.hidden && !REN.on) { if (ev.target.checked) { renDnNow(); return; } if (REN.dnOn) renShow(false); } renPanel(); };
 }
 function renOpen() { if (ST.ctx) { setStatus('Fermez d\'abord le groupe ouvert'); return; } dockOthers(x => { if (x.id !== 'vpanel') x.hidden = true; }); $('#renP').hidden = false; renPanel(); cv.focus(); }
 (function init15() {
   for (const id of ['bRen', 'bRenM']) { const b = $('#' + id); if (b) b.onclick = renOpen; }
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && REN.cnv && !REN.cnv.hidden) renClose(); }, true);
   const ch = changed; changed = function () { ch.apply(this, arguments); if (REN.cnv && !REN.cnv.hidden && !REN.batch) renClose(); };
-  window.TM15 = { renStart, renStop, renClose, renSave, renAll, renGLTF, renOpen, renScene, renLib, get st() { return REN; } };
+  window.TM15 = { renDenoise, renDnNow, renShow, renCam, renStart, renStop, renClose, renSave, renAll, renGLTF, renOpen, renScene, renLib, get st() { return REN; } };
 })();
 
 /* ================= TerraModel 0.26 : décaler des traits (comme AutoCAD), retour à la sélection =================
@@ -7046,7 +7101,7 @@ function dockOthers(cb) { if (!dockOn()) document.querySelectorAll('aside.vpanel
     }
     // bandeau d'avancement
     const on = vis || (REAL.live && REN.on); chip.hidden = !on || !$('#renP').hidden;
-    if (!chip.hidden && REN.pt) { const t = +renCfg().q || 256, n = Math.min(t, Math.floor(REN.pt.samples || 0)); chip.querySelector('i').style.width = Math.round(100 * n / t) + '%'; chip.querySelector('.n').textContent = REN.done ? 'terminé' : `${n} / ${t} passes`; }
+    if (!chip.hidden && REN.pt) { const t = +renCfg().q || 256, n = Math.min(t, Math.floor(REN.pt.samples || 0)); chip.querySelector('i').style.width = Math.round(100 * n / t) + '%'; chip.querySelector('.n').textContent = REN.note || (REN.done ? 'terminé' : `${n} / ${t} passes`); }
     syncSeg();
   }, 200);
   // modification de la maquette pendant un rendu suivi : il reprend
