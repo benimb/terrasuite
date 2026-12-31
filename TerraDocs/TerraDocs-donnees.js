@@ -1,8 +1,8 @@
 window.TD_DONNEES = {
  "app": "TerraDocs",
  "format": 1,
- "stamp": "base-publique-2026-12-11g",
- "label": "base publique : menuiseries et façades (Technal, Kawneer, Schüco, Jansen, Secco Sistemi, Reynaers, panoramah!, Sunflex, Alphacan…)",
+ "stamp": "base-publique-2026-12-16",
+ "label": "base publique : menuiseries et façades (Technal, Kawneer, Schüco, Jansen, Secco Sistemi, Reynaers, panoramah!, Sunflex, Alphacan, Forster…) ; ArcelorMittal (panneaux sandwich, plateaux, planchers) ; Rigidal Systems",
  "lots": [
   {
    "id": "L00",
@@ -31,7 +31,8 @@ window.TD_DONNEES = {
     "Mastics et joints",
     "Ciments, bétons",
     "Briques et pavés de verre",
-    "Coffrages"
+    "Coffrages",
+    "Planchers collaborants et bacs acier"
    ]
   },
   {
@@ -58,7 +59,8 @@ window.TD_DONNEES = {
     "Tuiles terre cuite",
     "Bacs acier, supports d'étanchéité",
     "Tuiles de verre",
-    "Panneaux de toiture isolants (sarking)"
+    "Panneaux de toiture isolants (sarking)",
+    "Panneaux sandwich de couverture"
    ]
   },
   {
@@ -87,7 +89,8 @@ window.TD_DONNEES = {
     "Verre de façade (allèges émaillées, bardage verre)",
     "Verre profilé en U",
     "Membranes et textiles de façade",
-    "Écrans pare-pluie (façades ventilées)"
+    "Écrans pare-pluie (façades ventilées)",
+    "Panneaux sandwich de bardage"
    ]
   },
   {
@@ -120,7 +123,8 @@ window.TD_DONNEES = {
     "Garde-corps, escaliers, passerelles",
     "Structures textiles tendues, ombrières",
     "Portes coupe-feu, coupe-fumée",
-    "Équipements de sécurité, guichets, transfert de fonds"
+    "Équipements de sécurité, guichets, transfert de fonds",
+    "Balcons préfabriqués"
    ]
   },
   {
@@ -239,7 +243,8 @@ window.TD_DONNEES = {
     "Tableaux et distribution",
     "Câbles",
     "Éclairage de sécurité",
-    "Commandes de désenfumage (DAC, DCS, armoires, centrales)"
+    "Commandes de désenfumage (DAC, DCS, armoires, centrales)",
+    "Luminaires"
    ]
   },
   {
@@ -53570,6 +53575,2744 @@ window.TD_DONNEES = {
    "verifie": "",
    "cree": "2026-12-11",
    "maj": "2026-12-11"
+  },
+  {
+   "id": "daisalux-evacuation",
+   "lot": "L16",
+   "nom": "Blocs d'éclairage d'évacuation Daisalux (NAOS, IKUS, VIR, LISU)",
+   "fabricant": "Daisalux",
+   "reference": "NAOS, IKUS, VIR, LISU",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "éclairage de sécurité",
+    "BAES",
+    "évacuation",
+    "ERP"
+   ],
+   "liens": [
+    {
+     "type": "cat",
+     "url": "https://www.daisalux.com/cats/senalizacion/proy/pdf/dx_senalizacion_fr.pdf",
+     "titre": "Catalogue éclairage d'évacuation"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.daisalux.com/dam/Catalogues/Technical/dx-catalogue-technique-fr.pdf",
+     "titre": "Catalogue technique"
+    }
+   ],
+   "sous": "Éclairage de sécurité",
+   "perf": "",
+   "projets": "",
+   "notes": "",
+   "verifie": "",
+   "cree": "2026-12-15",
+   "maj": "2026-12-15"
+  },
+  {
+   "id": "daisalux-hydra-argos-nova",
+   "lot": "L16",
+   "nom": "Blocs autonomes d'éclairage de sécurité Daisalux Hydra, Argos, Nova (évacuation et ambiance)",
+   "fabricant": "Daisalux",
+   "reference": "Hydra, Argos, Nova",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "éclairage de sécurité",
+    "BAES",
+    "ambiance",
+    "SATI"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.batiproduits.com/fiche/produits/gamme-d-appareil-d-eclairage-de-securite-avec-s-p69060683.html",
+     "titre": "Hydra Sati (Batiproduits)"
+    },
+    {
+     "type": "site",
+     "url": "https://www.batiproduits.com/fiche/produits/gamme-d-appareils-d-eclairage-de-securite-tel-p69060718.html",
+     "titre": "Argos (Batiproduits)"
+    },
+    {
+     "type": "site",
+     "url": "https://www.batiproduits.com/fiche/produits/gamme-d-appareils-d-eclairage-de-securite-p69060713.html",
+     "titre": "Nova (Batiproduits)"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.daisalux.com/dam/Catalogues/Technical/dx-catalogue-technique-fr.pdf",
+     "titre": "Catalogue technique"
+    }
+   ],
+   "sous": "Éclairage de sécurité",
+   "perf": "Saillie ou encastré, autonomie 1 à 3 h",
+   "projets": "",
+   "notes": "",
+   "verifie": "",
+   "cree": "2026-12-15",
+   "maj": "2026-12-15"
+  },
+  {
+   "id": "daisalux-architectural",
+   "lot": "L16",
+   "nom": "Éclairage de sécurité intégré Daisalux (IZAR, SPICA, ZINER, BLOCK, LENS, LINEAR)",
+   "fabricant": "Daisalux",
+   "reference": "IZAR, SPICA, ZINER, BLOCK, LENS, LINEAR",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "éclairage de sécurité",
+    "intégration",
+    "architectural"
+   ],
+   "liens": [
+    {
+     "type": "cat",
+     "url": "https://www.daisalux.com/cats/daisalux/proy/pdf/dx_brandbook_fr.pdf",
+     "titre": "Brandbook Daisalux"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.daisalux.com/dam/News/dx-news-2026-fr.pdf",
+     "titre": "Daisalux News 2026 (LINEAR, IZAR)"
+    },
+    {
+     "type": "site",
+     "url": "https://www.batiproduits.com/fiche/produits/blocs-d-eclairage-de-securite-a-leds-p69060738.html",
+     "titre": "Série Block (Batiproduits)"
+    }
+   ],
+   "sous": "Éclairage de sécurité",
+   "perf": "SPICA Ø 20 mm, IZAR Ø 46 mm",
+   "projets": "",
+   "notes": "",
+   "verifie": "",
+   "cree": "2026-12-15",
+   "maj": "2026-12-15"
+  },
+  {
+   "id": "thorn-voyager",
+   "lot": "L16",
+   "nom": "Luminaires et blocs de sécurité Thorn Voyager (One, Style, Blade 2, Square)",
+   "fabricant": "Thorn",
+   "reference": "Voyager",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "éclairage de sécurité",
+    "signalisation",
+    "évacuation"
+   ],
+   "liens": [
+    {
+     "type": "cat",
+     "url": "https://www.thornlighting.com.au/PDB/resources/teaser/FR/TLG_Emergency_Lighting.pdf",
+     "titre": "Éclairage de sécurité Thorn (brochure)"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.thornlighting.fi//PDB/resources/teaser/FR/TLG_VoyagerStyle.pdf",
+     "titre": "Voyager Style"
+    },
+    {
+     "type": "ft",
+     "url": "https://www.thornlighting.com/en/about-us/press/voyager-blade-2/20201104_press-release-voyager-blade-2_fr.pdf",
+     "titre": "Voyager Blade 2"
+    }
+   ],
+   "sous": "Éclairage de sécurité",
+   "perf": "Batterie individuelle ou source centrale",
+   "projets": "",
+   "notes": "",
+   "verifie": "",
+   "cree": "2026-12-15",
+   "maj": "2026-12-15"
+  },
+  {
+   "id": "thorn-omega-pro-2",
+   "lot": "L16",
+   "nom": "Luminaire LED Thorn Omega Pro 2 (encastré, apparent, suspendu)",
+   "fabricant": "Thorn",
+   "reference": "Omega Pro 2",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "luminaire",
+    "LED",
+    "bureaux",
+    "enseignement"
+   ],
+   "liens": [
+    {
+     "type": "cat",
+     "url": "https://www.thornlighting.com//PDB/resources/teaser/FR/TLG_Omega_Pro_2.pdf",
+     "titre": "Omega Pro 2 (brochure)"
+    },
+    {
+     "type": "ft",
+     "url": "https://res.cloudinary.com/sonepar-fr/raw/upload/s--Zg502Kp1--/v1/documents/19/92913226_product_datasheet.pdf",
+     "titre": "Omega Pro 2 3800 lm DALI-2 (exemple)"
+    }
+   ],
+   "sous": "Luminaires",
+   "perf": "597 x 597 mm, DALI-2 ou Bluetooth, jusqu'à 139 lm/W",
+   "projets": "",
+   "notes": "",
+   "verifie": "",
+   "cree": "2026-12-15",
+   "maj": "2026-12-15"
+  },
+  {
+   "id": "thorn-aquaforce-pro",
+   "lot": "L16",
+   "nom": "Luminaire LED étanche Thorn Aquaforce Pro",
+   "fabricant": "Thorn",
+   "reference": "Aquaforce Pro",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "luminaire",
+    "étanche",
+    "parking",
+    "locaux techniques"
+   ],
+   "liens": [
+    {
+     "type": "cat",
+     "url": "https://www.thornlighting.com//PDB/resources/teaser/FR/TLG_Aquaforce-Pro.pdf",
+     "titre": "Aquaforce Pro (brochure)"
+    },
+    {
+     "type": "ft",
+     "url": "https://res.cloudinary.com/sonepar-fr/raw/upload/s--a8Iq_zHj--/v1/documents/19/96630754_product_datasheet.pdf",
+     "titre": "Aquaforce Pro 30 W (exemple)"
+    }
+   ],
+   "sous": "Luminaires",
+   "perf": "IP66, PC ou PMMA",
+   "projets": "",
+   "notes": "",
+   "verifie": "",
+   "cree": "2026-12-15",
+   "maj": "2026-12-15"
+  },
+  {
+   "id": "fagerhult-notor",
+   "lot": "L16",
+   "nom": "Luminaires LED linéaires Fagerhult Notor (suspendu, saillie, encastré)",
+   "fabricant": "Fagerhult",
+   "reference": "Notor 36, Notor 65, Notor 78",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "luminaire",
+    "LED",
+    "linéaire",
+    "bureaux"
+   ],
+   "liens": [
+    {
+     "type": "cat",
+     "url": "https://fagerhult.ae/globalassets/global/downloads/brochures/fr/notor_fr-_lowres.pdf",
+     "titre": "Notor (brochure)"
+    },
+    {
+     "type": "site",
+     "url": "https://www.fagerhult.com/fr/telechargements/",
+     "titre": "Téléchargements Fagerhult (brochures, FDES/EPD)"
+    }
+   ],
+   "sous": "Luminaires",
+   "perf": "Optiques Beta Opti, Delta ou Opal, lignes continues, 1200 ou 2400 mm",
+   "projets": "",
+   "notes": "",
+   "verifie": "",
+   "cree": "2026-12-15",
+   "maj": "2026-12-15"
+  },
+  {
+   "id": "fagerhult-multilume",
+   "lot": "L16",
+   "nom": "Luminaires LED encastrés Fagerhult Multilume (Slim, Hydro G3, Re:Think)",
+   "fabricant": "Fagerhult",
+   "reference": "Multilume",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "luminaire",
+    "LED",
+    "encastré",
+    "dalle"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.fagerhult.com/fr/telechargements/",
+     "titre": "Téléchargements Fagerhult (brochures, FDES/EPD)"
+    }
+   ],
+   "sous": "Luminaires",
+   "perf": "Hydro G3 : 600 x 600 ou 300 x 1200",
+   "projets": "",
+   "notes": "",
+   "verifie": "",
+   "cree": "2026-12-15",
+   "maj": "2026-12-15"
+  },
+  {
+   "id": "fagerhult-pleiad-g4",
+   "lot": "L16",
+   "nom": "Downlights LED Fagerhult Pleiad G4",
+   "fabricant": "Fagerhult",
+   "reference": "Pleiad G4",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "downlight",
+    "LED",
+    "encastré"
+   ],
+   "liens": [
+    {
+     "type": "cat",
+     "url": "https://fagerhult.nz/globalassets/global/downloads/brochures/fr/pleiadg4_fr_lowres.pdf",
+     "titre": "Pleiad G4 (brochure)"
+    },
+    {
+     "type": "site",
+     "url": "https://www.fagerhult.com/fr/telechargements/",
+     "titre": "Téléchargements Fagerhult (brochures, FDES/EPD)"
+    }
+   ],
+   "sous": "Luminaires",
+   "perf": "Ø 125, 165, 205 ; version saillie",
+   "projets": "",
+   "notes": "",
+   "verifie": "",
+   "cree": "2026-12-15",
+   "maj": "2026-12-15"
+  },
+  {
+   "id": "amcf-ondatherm-th",
+   "lot": "L04",
+   "nom": "Panneau sandwich de couverture Ondatherm TH (forte hygrométrie)",
+   "fabricant": "ArcelorMittal",
+   "reference": "Ondatherm® TH",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "panneau sandwich",
+    "couverture",
+    "PIR",
+    "forte hygrométrie"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://buildingsolutions-france.arcelormittal.com/fr/produit/toiture/panneaux-sandwich-de-couverture/ondatherm-th",
+     "titre": "Page produit ArcelorMittal"
+    },
+    {
+     "type": "dop",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/8963279880222/DOP-AMCF-3-co-002-07-ONDATHERM-TH.pdf",
+     "titre": "DoP Ondatherm TH"
+    },
+    {
+     "type": "ft",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10352648749086/FT-Ondatherm-T-TH-Ed.-8B-Septembre-2025.pdf",
+     "titre": "Fiche produit Ondatherm T et TH"
+    },
+    {
+     "type": "cert",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/8879487418398/Certificat-Acermi-15-193-988-7-Ondatherm-T-TH-TI-Promisol-T-et-Archisol-AMC01-Validit-31-d-cembre-2026.pdf",
+     "titre": "Certificat ACERMI Ondatherm T/TH/TI, Promisol T, Archisol (AMC01)"
+    },
+    {
+     "type": "pose",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10352648781854/MeO-Panneaux-Couverture-Ed.-8B-Septembre-2025.pdf",
+     "titre": "Mise en œuvre des panneaux de couverture"
+    },
+    {
+     "type": "pose",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10352648880158/Valeurs-minis-Recouvrement-PS-Couverture-Ed.-8B-Septembre-2025.pdf",
+     "titre": "Pentes et recouvrements minimaux des panneaux de couverture"
+    },
+    {
+     "type": "bim",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10182652985374/2D-DWG-Ondatherm-TH.dwg",
+     "titre": "2D DWG Ondatherm TH"
+    },
+    {
+     "type": "fdes",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10611036291102/FDES-PS-couverture-PU-80-120.pdf",
+     "titre": "FDES panneaux sandwich de couverture PUR-PIR 80 à 120 mm"
+    },
+    {
+     "type": "cat",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10352648814622/Pdts-Couverture-Ed.-8B-Septembre-2025-BD.pdf",
+     "titre": "Brochure Produits de couverture"
+    }
+   ],
+   "sous": "Panneaux sandwich de couverture",
+   "perf": "Largeur utile 1 000 mm ; âme PIR Hexacore 30 à 140 mm ; parements 0,60 / 0,40 mm ; fixations apparentes ; locaux à forte et très forte hygrométrie",
+   "projets": "",
+   "notes": "ArcelorMittal Building Solutions France. Documentation (DoP, FT, FDES, DWG) sur la page produit ; objets BIM sur BIM&CO.",
+   "verifie": "2026-12-16",
+   "cree": "2026-12-16",
+   "maj": "2026-12-16"
+  },
+  {
+   "id": "amcf-ondatherm-t",
+   "lot": "L04",
+   "nom": "Panneau sandwich de couverture Ondatherm T",
+   "fabricant": "ArcelorMittal",
+   "reference": "Ondatherm® T",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "panneau sandwich",
+    "couverture",
+    "PIR"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://buildingsolutions-france.arcelormittal.com/fr/produit/toiture/panneaux-sandwich-de-couverture/ondatherm-t",
+     "titre": "Page produit ArcelorMittal"
+    },
+    {
+     "type": "dop",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/8963280076830/DOP-AMCF-3-co-001-09-ONDATHERM-T.pdf",
+     "titre": "DoP Ondatherm T"
+    },
+    {
+     "type": "at",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/8917701492766/DTA-Ondatherm.pdf",
+     "titre": "DTA Ondatherm T"
+    },
+    {
+     "type": "ft",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10352648749086/FT-Ondatherm-T-TH-Ed.-8B-Septembre-2025.pdf",
+     "titre": "Fiche produit Ondatherm T et TH"
+    },
+    {
+     "type": "ft",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/9696365674526/FT-Rage-Ondatherm-T-version-4.pdf",
+     "titre": "Fiche technique RAGE Ondatherm T"
+    },
+    {
+     "type": "cert",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/8879487418398/Certificat-Acermi-15-193-988-7-Ondatherm-T-TH-TI-Promisol-T-et-Archisol-AMC01-Validit-31-d-cembre-2026.pdf",
+     "titre": "Certificat ACERMI Ondatherm T/TH/TI, Promisol T, Archisol (AMC01)"
+    },
+    {
+     "type": "pose",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10352648781854/MeO-Panneaux-Couverture-Ed.-8B-Septembre-2025.pdf",
+     "titre": "Mise en œuvre des panneaux de couverture"
+    },
+    {
+     "type": "pose",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10352648880158/Valeurs-minis-Recouvrement-PS-Couverture-Ed.-8B-Septembre-2025.pdf",
+     "titre": "Pentes et recouvrements minimaux des panneaux de couverture"
+    },
+    {
+     "type": "bim",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/8909242662942/2D-DWG-Ondatherm-T.dwg",
+     "titre": "2D DWG Ondatherm T"
+    },
+    {
+     "type": "fdes",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/9965200179230/FDES-Ondatherm-T-T-iQ-et-Maukatherm-T-iQ-epaisseur-de-80-140-mm-2-parements-acier-XCarb-de-sources-recyclees-et-renouvelables.pdf",
+     "titre": "FDES Ondatherm T 80 à 140 mm, acier XCarb"
+    },
+    {
+     "type": "cat",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10352648814622/Pdts-Couverture-Ed.-8B-Septembre-2025-BD.pdf",
+     "titre": "Brochure Produits de couverture"
+    }
+   ],
+   "sous": "Panneaux sandwich de couverture",
+   "perf": "Largeur utile 1 000 mm ; âme PIR Hexacore ; parements 0,60 / 0,40 mm ; Broof(t3) ; réaction au feu B-s1,d0 ; fixations apparentes ; faible à moyenne hygrométrie",
+   "projets": "",
+   "notes": "ArcelorMittal Building Solutions France. Documentation (DoP, FT, FDES, DWG) sur la page produit ; objets BIM sur BIM&CO.",
+   "verifie": "2026-12-16",
+   "cree": "2026-12-16",
+   "maj": "2026-12-16"
+  },
+  {
+   "id": "amcf-ondatherm-t-iq",
+   "lot": "L04",
+   "nom": "Panneau sandwich de couverture Ondatherm T iQ+",
+   "fabricant": "ArcelorMittal",
+   "reference": "Ondatherm® T iQ+",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "panneau sandwich",
+    "couverture",
+    "PIR",
+    "iQ+"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://buildingsolutions-france.arcelormittal.com/fr/produit/toiture/panneaux-sandwich-de-couverture/ondatherm-t-iq",
+     "titre": "Page produit ArcelorMittal"
+    },
+    {
+     "type": "dop",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/9002463363102/DOP-AMCF-3-co-004-06-ONDATHERM-T-iQ-.pdf",
+     "titre": "DoP Ondatherm T iQ+"
+    },
+    {
+     "type": "ft",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10352649207838/FT-Ondatherm-T-iQ-TH-iQ-Ed.-8B-Septembre-2025.pdf",
+     "titre": "Fiche produit Ondatherm T iQ+"
+    },
+    {
+     "type": "cert",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/9829793136670/Certificat-Acermi-23-193-1638-2-Ondatherm-T-TH-iQ-Promisol-T-iQ-Archisol-iQ-Validit-31-D-cembre-2026.pdf",
+     "titre": "Certificat ACERMI Ondatherm T/TH, Promisol T, Archisol (isolant iQ+)"
+    },
+    {
+     "type": "pose",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10352648781854/MeO-Panneaux-Couverture-Ed.-8B-Septembre-2025.pdf",
+     "titre": "Mise en œuvre des panneaux de couverture"
+    },
+    {
+     "type": "bim",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10178456256542/2D-DWG-Ondatherm-T-iQ-.dwg",
+     "titre": "2D DWG Ondatherm T iQ+"
+    },
+    {
+     "type": "fdes",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/9965201555486/FDES-Ondatherm-T-T-iQ-et-Maukatherm-T-iQ-epaisseur-de-80-140-mm-2-parements-acier-XCarb-de-sources-recyclees-et-renouvelables.pdf",
+     "titre": "FDES Ondatherm T iQ+ 80 à 140 mm, acier XCarb"
+    },
+    {
+     "type": "cat",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10352648814622/Pdts-Couverture-Ed.-8B-Septembre-2025-BD.pdf",
+     "titre": "Brochure Produits de couverture"
+    }
+   ],
+   "sous": "Panneaux sandwich de couverture",
+   "perf": "Largeur utile 1 000 mm ; âme PIR iQ+ λ 0,019 W/m.K, 80 à 140 mm ; parements 0,60 / 0,40 mm ; fixations apparentes",
+   "projets": "",
+   "notes": "ArcelorMittal Building Solutions France. Documentation (DoP, FT, FDES, DWG) sur la page produit ; objets BIM sur BIM&CO.",
+   "verifie": "2026-12-16",
+   "cree": "2026-12-16",
+   "maj": "2026-12-16"
+  },
+  {
+   "id": "amcf-ondatherm-l",
+   "lot": "L04",
+   "nom": "Panneau sandwich de couverture économique Ondatherm L",
+   "fabricant": "ArcelorMittal",
+   "reference": "Ondatherm® L",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "panneau sandwich",
+    "couverture",
+    "PIR",
+    "agricole"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://buildingsolutions-france.arcelormittal.com/fr/produit/toiture/panneaux-sandwich-de-couverture/ondatherm-l",
+     "titre": "Page produit ArcelorMittal"
+    },
+    {
+     "type": "dop",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/9110621126686/DOP-AMCF-3-co-006-02-ONDATHERM-L.pdf",
+     "titre": "DoP Ondatherm L"
+    },
+    {
+     "type": "ft",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10352649240606/FT-Ondatherm-L-Ed.-8B-Septembre-2025.pdf",
+     "titre": "Fiche produit Ondatherm L"
+    },
+    {
+     "type": "pose",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10352648781854/MeO-Panneaux-Couverture-Ed.-8B-Septembre-2025.pdf",
+     "titre": "Mise en œuvre des panneaux de couverture"
+    },
+    {
+     "type": "bim",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10182348013598/2D-DWG-Ondatherm-L.dwg",
+     "titre": "2D DWG Ondatherm L"
+    },
+    {
+     "type": "fdes",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/8879487451166/FDES-PS-couverture-PU-50-70.pdf",
+     "titre": "FDES panneaux sandwich de couverture PUR-PIR 50 à 70 mm"
+    },
+    {
+     "type": "cat",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10352648814622/Pdts-Couverture-Ed.-8B-Septembre-2025-BD.pdf",
+     "titre": "Brochure Produits de couverture"
+    }
+   ],
+   "sous": "Panneaux sandwich de couverture",
+   "perf": "Largeur utile 1 000 mm ; âme PIR 40, 60 ou 80 mm ; parements 0,40 / 0,40 mm ; 4 teintes ; fixations visibles ; marché agricole",
+   "projets": "",
+   "notes": "ArcelorMittal Building Solutions France. Documentation (DoP, FT, FDES, DWG) sur la page produit ; objets BIM sur BIM&CO.",
+   "verifie": "2026-12-16",
+   "cree": "2026-12-16",
+   "maj": "2026-12-16"
+  },
+  {
+   "id": "amcf-maukatherm-t-iq",
+   "lot": "L04",
+   "nom": "Panneau sandwich de couverture d'aspect joint debout Maukatherm T iQ+",
+   "fabricant": "ArcelorMittal",
+   "reference": "Maukatherm® T iQ+",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "panneau sandwich",
+    "couverture",
+    "joint debout",
+    "PIR",
+    "iQ+"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://buildingsolutions-france.arcelormittal.com/fr/produit/toiture/panneaux-sandwich-de-couverture/maukatherm-t-iq",
+     "titre": "Page produit ArcelorMittal"
+    },
+    {
+     "type": "at",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/9884785442846/ATEx-A-3290-V1-MAUKATHERM-T-iQ-.Validit-30.01.2027.pdf",
+     "titre": "ATEx A-3290 V1 Maukatherm T iQ+ (validité 30/01/2027)"
+    },
+    {
+     "type": "dop",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/9259854069790/DOP-AMCF-3-co-007-08-MAUKATHERM-T-iQ-.pdf",
+     "titre": "DoP Maukatherm T iQ+"
+    },
+    {
+     "type": "cert",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/9829792874526/Certificat-Acermi-23-193-1640-3-Maukatherm-T-iQ-Maukatherm-iQ-Validit-31-D-cembre-2026.pdf",
+     "titre": "Certificat ACERMI Maukatherm T iQ+"
+    },
+    {
+     "type": "ft",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10352649306142/FT-Maukatherm-T-iQ-Ed.-8B-Septembre-2025.pdf",
+     "titre": "Fiche produit Maukatherm T iQ+"
+    },
+    {
+     "type": "pose",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10352649404446/MeO-Maukatherm-T-iQ-Ed.-8B-Septembre-2025.pdf",
+     "titre": "Mise en œuvre Maukatherm T iQ+"
+    },
+    {
+     "type": "pose",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10352649273374/Pi-ces-Finition-Maukatherm-T-iQ-Ed.-8B-Septembre-2025.pdf",
+     "titre": "Pièces de finition Maukatherm T iQ+"
+    },
+    {
+     "type": "bim",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/9396243726366/2D-DWG-Maukatherm-T-iQ-.dwg",
+     "titre": "2D DWG Maukatherm T iQ+"
+    },
+    {
+     "type": "fdes",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/9965198114846/FDES-Ondatherm-T-T-iQ-et-Maukatherm-T-iQ-epaisseur-de-80-140-mm-2-parements-acier-XCarb-de-sources-recyclees-et-renouvelables.pdf",
+     "titre": "FDES Maukatherm T iQ+ 100 mm, acier XCarb"
+    },
+    {
+     "type": "cat",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10349000032286/D-pliant-Maukatherm-T-iQ-Ed.-1A-Septembre-2025.pdf",
+     "titre": "Dépliant Maukatherm T iQ+"
+    }
+   ],
+   "sous": "Panneaux sandwich de couverture",
+   "perf": "Aspect joint debout, fixations cachées ; largeur utile 1 000 mm ; âme iQ+ 70, 100 ou 140 mm (Uc 0,27 / 0,189 / 0,135 W/m².K)",
+   "projets": "",
+   "notes": "ArcelorMittal Building Solutions France. Documentation (DoP, FT, FDES, DWG) sur la page produit ; objets BIM sur BIM&CO.",
+   "verifie": "2026-12-16",
+   "cree": "2026-12-16",
+   "maj": "2026-12-16"
+  },
+  {
+   "id": "amcf-ondarock-t",
+   "lot": "L04",
+   "nom": "Panneau sandwich de couverture laine de roche Ondarock T",
+   "fabricant": "ArcelorMittal",
+   "reference": "Ondarock® T",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "panneau sandwich",
+    "couverture",
+    "laine de roche",
+    "incombustible"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://buildingsolutions-france.arcelormittal.com/fr/produit/toiture/panneaux-sandwich-de-couverture/ondarock-t",
+     "titre": "Page produit ArcelorMittal"
+    },
+    {
+     "type": "at",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/9968376184862/DTA-2.3-24-1840-V1-ONDAROCK-T-Validit-30-juin-2027.pdf",
+     "titre": "DTA 2.3/24-1840_V1 Ondarock T (validité 30/06/2027)"
+    },
+    {
+     "type": "dop",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/9555753041950/DOP-AMCB-3-co-002-03-ONDAROCK-T.pdf",
+     "titre": "DoP Ondarock T"
+    },
+    {
+     "type": "ft",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10352649469982/FT-Ondarock-T-Ed.-8B-Septembre-2025.pdf",
+     "titre": "Fiche produit Ondarock T"
+    },
+    {
+     "type": "pose",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10352648781854/MeO-Panneaux-Couverture-Ed.-8B-Septembre-2025.pdf",
+     "titre": "Mise en œuvre des panneaux de couverture"
+    },
+    {
+     "type": "bim",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/9444451221534/2D-DWG-ONDAROCK-T.dwg",
+     "titre": "2D DWG Ondarock T"
+    },
+    {
+     "type": "fdes",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10675482427422/FDES-XCarb-Ondarock-50-100.pdf",
+     "titre": "FDES Ondarock 50 à 100 mm, acier XCarb"
+    },
+    {
+     "type": "fdes",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10675482460190/FDES-XCarb-Ondarock-120-200.pdf",
+     "titre": "FDES Ondarock 120 à 200 mm, acier XCarb"
+    },
+    {
+     "type": "cat",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10352648814622/Pdts-Couverture-Ed.-8B-Septembre-2025-BD.pdf",
+     "titre": "Brochure Produits de couverture"
+    }
+   ],
+   "sous": "Panneaux sandwich de couverture",
+   "perf": "Largeur 1 000 mm ; âme laine de roche 50 à 240 mm ; Uc 0,429 W/m².K en 100 mm ; A2-s1,d0 ; parements 0,60 / 0,50 mm ; fixations apparentes",
+   "projets": "",
+   "notes": "ArcelorMittal Building Solutions France. Documentation (DoP, FT, FDES, DWG) sur la page produit ; objets BIM sur BIM&CO.",
+   "verifie": "2026-12-16",
+   "cree": "2026-12-16",
+   "maj": "2026-12-16"
+  },
+  {
+   "id": "amcf-ondarock-t-acoustic",
+   "lot": "L04",
+   "nom": "Panneau sandwich de couverture acoustique Ondarock T Acoustic",
+   "fabricant": "ArcelorMittal",
+   "reference": "Ondarock® T Acoustic",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "panneau sandwich",
+    "couverture",
+    "laine de roche",
+    "acoustique"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://buildingsolutions-france.arcelormittal.com/fr/produit/toiture/panneaux-sandwich-de-couverture/ondarock-t-acoustic",
+     "titre": "Page produit ArcelorMittal"
+    },
+    {
+     "type": "ft",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10352649437214/FT-Ondarock-T-Acoustic-Ed.-8B-Septembre-2025.pdf",
+     "titre": "Fiche produit Ondarock T Acoustic"
+    },
+    {
+     "type": "pose",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10352648781854/MeO-Panneaux-Couverture-Ed.-8B-Septembre-2025.pdf",
+     "titre": "Mise en œuvre des panneaux de couverture"
+    },
+    {
+     "type": "fdes",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10020969480222/Double-skin-steel-faced-sandwich-panels-with-a-core-made-of-mineral-wool.pdf",
+     "titre": "EPD PPA Europe panneaux sandwich acier âme laine de roche"
+    },
+    {
+     "type": "cat",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10352648814622/Pdts-Couverture-Ed.-8B-Septembre-2025-BD.pdf",
+     "titre": "Brochure Produits de couverture"
+    }
+   ],
+   "sous": "Panneaux sandwich de couverture",
+   "perf": "Parement intérieur perforé (vide 23 %) ; âme laine de roche A1 60 à 240 mm ; parements 0,60 / 0,60 mm ; faible hygrométrie",
+   "projets": "",
+   "notes": "ArcelorMittal Building Solutions France. Documentation (DoP, FT, FDES, DWG) sur la page produit ; objets BIM sur BIM&CO.",
+   "verifie": "2026-12-16",
+   "cree": "2026-12-16",
+   "maj": "2026-12-16"
+  },
+  {
+   "id": "amcf-promisol-t",
+   "lot": "L06",
+   "nom": "Panneau sandwich de bardage Promisol T (nervures trapézoïdales)",
+   "fabricant": "ArcelorMittal",
+   "reference": "Promisol® T",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "panneau sandwich",
+    "bardage",
+    "PIR"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://buildingsolutions-france.arcelormittal.com/fr/produit/mur-et-facade/panneaux-sandwich-de-bardage/promisol-t",
+     "titre": "Page produit ArcelorMittal"
+    },
+    {
+     "type": "dop",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/8963141009438/DOP-AMCF-3-bc-001-08-PROMISOL-T.pdf",
+     "titre": "DoP Promisol T"
+    },
+    {
+     "type": "ft",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10364268150814/FT-Promisol-T1000-Ed.-6A-Septembre-2025.pdf",
+     "titre": "Fiche produit Promisol T1000"
+    },
+    {
+     "type": "cert",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/8879487418398/Certificat-Acermi-15-193-988-7-Ondatherm-T-TH-TI-Promisol-T-et-Archisol-AMC01-Validit-31-d-cembre-2026.pdf",
+     "titre": "Certificat ACERMI Ondatherm T/TH/TI, Promisol T, Archisol (AMC01)"
+    },
+    {
+     "type": "pose",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10364268216350/MeO-Panneaux-Bardage-Ed.-6A-Septembre-2025.pdf",
+     "titre": "Mise en œuvre des panneaux sandwich de bardage"
+    },
+    {
+     "type": "pose",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10364268281886/Pi-ces-Finitions-Panneaux-Bardage-Ed.-6A-Septembre-2025.pdf",
+     "titre": "Pièces de finition des panneaux sandwich de bardage"
+    },
+    {
+     "type": "bim",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/8909241253918/2D-DWG-Promisol-T1000.dwg",
+     "titre": "2D DWG Promisol T"
+    },
+    {
+     "type": "fdes",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/9965194051614/FDES-Promisol-S-S-iQ-Promisol-T-Promisol-V-V-iQ-epaisseur-de-100-200-mm-2-parements-acier-XCarb-de-sources-recyclees-et-renouvelables.pdf",
+     "titre": "FDES Promisol T 100 à 140 mm, acier XCarb"
+    },
+    {
+     "type": "cat",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10366245765150/Pdts-Bardage-Ed.-6A-Septembre-2025-BD.pdf",
+     "titre": "Brochure Produits de bardage"
+    }
+   ],
+   "sous": "Panneaux sandwich de bardage",
+   "perf": "Largeur utile 1 000 mm ; façades inclinées jusqu'à 30° ; âme PIR 30 à 140 mm ; Uc jusqu'à 0,160 W/m².K ; pose verticale ou horizontale",
+   "projets": "",
+   "notes": "ArcelorMittal Building Solutions France. Documentation (DoP, FT, FDES, DWG) sur la page produit ; objets BIM sur BIM&CO.",
+   "verifie": "2026-12-16",
+   "cree": "2026-12-16",
+   "maj": "2026-12-16"
+  },
+  {
+   "id": "amcf-promisol-s",
+   "lot": "L06",
+   "nom": "Panneau sandwich de bardage à fixations cachées Promisol S",
+   "fabricant": "ArcelorMittal",
+   "reference": "Promisol® S",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "panneau sandwich",
+    "bardage",
+    "PIR",
+    "fixations cachées"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://buildingsolutions-france.arcelormittal.com/fr/produit/mur-et-facade/panneaux-sandwich-de-bardage/promisol-s",
+     "titre": "Page produit ArcelorMittal"
+    },
+    {
+     "type": "dop",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/8963140976670/DOP-AMCF-3-bc-005-05-PROMISOL-S-AMC01.pdf",
+     "titre": "DoP Promisol S AMC01"
+    },
+    {
+     "type": "ft",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10364268380190/FT-Promisol-S1000-Ed.-6A-Septembre-2025.pdf",
+     "titre": "Fiche produit Promisol S1000"
+    },
+    {
+     "type": "ft",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10364268412958/FT-Promisol-S900-Ed.-6A-Septembre-2025.pdf",
+     "titre": "Fiche produit Promisol S900"
+    },
+    {
+     "type": "cert",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/8879488040990/Certificat-Acermi-16-193-1154-7-Promisol-S-AMC01-Validit-31-d-cembre-2026.pdf",
+     "titre": "Certificat ACERMI Promisol S"
+    },
+    {
+     "type": "cert",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/9644770459678/Certificat-QB42-02-01-01-V4-Promisol-S-AMC01.pdf",
+     "titre": "Certificat QB Promisol S"
+    },
+    {
+     "type": "pose",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10364268216350/MeO-Panneaux-Bardage-Ed.-6A-Septembre-2025.pdf",
+     "titre": "Mise en œuvre des panneaux sandwich de bardage"
+    },
+    {
+     "type": "pose",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10348998983710/Guide-MeO-Promisol-S-en-ITE-Ed.-1A-Septembre-2025.pdf",
+     "titre": "Guide de mise en œuvre Promisol S en ITE"
+    },
+    {
+     "type": "pose",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10364268281886/Pi-ces-Finitions-Panneaux-Bardage-Ed.-6A-Septembre-2025.pdf",
+     "titre": "Pièces de finition des panneaux sandwich de bardage"
+    },
+    {
+     "type": "bim",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/8909237682206/2D-Promisol-S1000.dwg",
+     "titre": "2D DWG Promisol S1000"
+    },
+    {
+     "type": "fdes",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/9965191069726/FDES-Promisol-S-S-iQ-Promisol-T-Promisol-V-V-iQ-epaisseur-de-100-200-mm-2-parements-acier-XCarb-de-sources-recyclees-et-renouvelables.pdf",
+     "titre": "FDES Promisol S 100 à 120 mm, acier XCarb"
+    },
+    {
+     "type": "cat",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10366245765150/Pdts-Bardage-Ed.-6A-Septembre-2025-BD.pdf",
+     "titre": "Brochure Produits de bardage"
+    }
+   ],
+   "sous": "Panneaux sandwich de bardage",
+   "perf": "Largeurs utiles 900 ou 1 000 mm ; finitions nervurée, micronervurée, lisse, Linéa ; Uc jusqu'à 0,187 W/m².K ; B-s2,d0 (B-s1,d0 sur demande) ; FM 4880 / 4881",
+   "projets": "",
+   "notes": "ArcelorMittal Building Solutions France. Documentation (DoP, FT, FDES, DWG) sur la page produit ; objets BIM sur BIM&CO.",
+   "verifie": "2026-12-16",
+   "cree": "2026-12-16",
+   "maj": "2026-12-16"
+  },
+  {
+   "id": "amcf-promisol-v",
+   "lot": "L06",
+   "nom": "Panneau sandwich de bardage à fixations apparentes Promisol V",
+   "fabricant": "ArcelorMittal",
+   "reference": "Promisol® V",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "panneau sandwich",
+    "bardage",
+    "PIR"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://buildingsolutions-france.arcelormittal.com/fr/produit/mur-et-facade/panneaux-sandwich-de-bardage/promisol-v",
+     "titre": "Page produit ArcelorMittal"
+    },
+    {
+     "type": "dop",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/8963141042206/DOP-AMCF-3-bc-003-07-PROMISOL-V-AMC01.pdf",
+     "titre": "DoP Promisol V AMC01"
+    },
+    {
+     "type": "ft",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10364268445726/FT-Promisol-V1150-Ed.-6A-Septembre-2025.pdf",
+     "titre": "Fiche produit Promisol V1150"
+    },
+    {
+     "type": "cert",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/8879487778846/Certificat-Acermi-16-193-1152-7-Promisol-V-Frigotherm-AMC01-Validit-31-d-cembre-2026.pdf",
+     "titre": "Certificat ACERMI Promisol V"
+    },
+    {
+     "type": "cert",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/9644768952350/Certificat-QB42-02-03-03-V4-Promisol-V-AMC01.pdf",
+     "titre": "Certificat QB Promisol V"
+    },
+    {
+     "type": "pose",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10364268216350/MeO-Panneaux-Bardage-Ed.-6A-Septembre-2025.pdf",
+     "titre": "Mise en œuvre des panneaux sandwich de bardage"
+    },
+    {
+     "type": "pose",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10364268281886/Pi-ces-Finitions-Panneaux-Bardage-Ed.-6A-Septembre-2025.pdf",
+     "titre": "Pièces de finition des panneaux sandwich de bardage"
+    },
+    {
+     "type": "bim",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/8909242826782/2D-Promisol-V1150.dwg",
+     "titre": "2D DWG Promisol V1150"
+    },
+    {
+     "type": "fdes",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/9965195427870/FDES-Promisol-S-S-iQ-Promisol-T-Promisol-V-V-iQ-epaisseur-de-100-200-mm-2-parements-acier-XCarb-de-sources-recyclees-et-renouvelables.pdf",
+     "titre": "FDES Promisol V 100 à 200 mm, acier XCarb"
+    },
+    {
+     "type": "cat",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10366245765150/Pdts-Bardage-Ed.-6A-Septembre-2025-BD.pdf",
+     "titre": "Brochure Produits de bardage"
+    }
+   ],
+   "sous": "Panneaux sandwich de bardage",
+   "perf": "Largeur utile 1 150 mm ; finitions nervurée ou micronervurée ; Uc jusqu'à 0,114 W/m².K ; double emboîtement dès 100 mm ; FM 4880 / 4881",
+   "projets": "",
+   "notes": "ArcelorMittal Building Solutions France. Documentation (DoP, FT, FDES, DWG) sur la page produit ; objets BIM sur BIM&CO.",
+   "verifie": "2026-12-16",
+   "cree": "2026-12-16",
+   "maj": "2026-12-16"
+  },
+  {
+   "id": "amcf-archisol",
+   "lot": "L06",
+   "nom": "Mur tout-en-un Archisol (panneau isolant + peau extérieure rapportée)",
+   "fabricant": "ArcelorMittal",
+   "reference": "Archisol®",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "panneau sandwich",
+    "bardage",
+    "PIR",
+    "façade rapportée"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://buildingsolutions-france.arcelormittal.com/fr/produit/mur-et-facade/panneaux-sandwich-de-bardage/archisol",
+     "titre": "Page produit ArcelorMittal"
+    },
+    {
+     "type": "at",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/9976830263326/ATEx-de-cas-a-3315-V1-Archisol-Validit-30-mai-2027.pdf",
+     "titre": "ATEx de cas a 3315 V1 Archisol (validité 30/05/2027)"
+    },
+    {
+     "type": "dop",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/8929289666590/DOP-AMCF-3-ba-001-07-ARCHISOL.pdf",
+     "titre": "DoP Archisol"
+    },
+    {
+     "type": "ft",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10364268511262/FT-Archisol-Ed.-6A-Septembre-2025.pdf",
+     "titre": "Fiche produit Archisol"
+    },
+    {
+     "type": "ft",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10355044909086/FT-Systeme-Archisol-Ed.-8A-Septembre-2025.pdf",
+     "titre": "Fiche produit Système Archisol"
+    },
+    {
+     "type": "cert",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/8879487418398/Certificat-Acermi-15-193-988-7-Ondatherm-T-TH-TI-Promisol-T-et-Archisol-AMC01-Validit-31-d-cembre-2026.pdf",
+     "titre": "Certificat ACERMI Ondatherm T/TH/TI, Promisol T, Archisol (AMC01)"
+    },
+    {
+     "type": "pose",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10364268478494/MeO-Archisol-Ed.-6A-Septembre-2025.pdf",
+     "titre": "Mise en œuvre Archisol"
+    },
+    {
+     "type": "bim",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/9551265071134/2D-DWG-Archisol.dwg",
+     "titre": "2D DWG Archisol"
+    },
+    {
+     "type": "fdes",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/8879487582238/FDES-PS-bardage-PU-60-80.pdf",
+     "titre": "FDES panneaux sandwich de bardage PUR-PIR 60 à 80 mm"
+    },
+    {
+     "type": "cat",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10348999606302/Archisol-Ed.-2AFR-Septembre-2025.pdf",
+     "titre": "Brochure Archisol"
+    }
+   ],
+   "sous": "Panneaux sandwich de bardage",
+   "perf": "Largeur utile 1 000 mm ; âme PIR ; Uc jusqu'à 0,157 W/m².K ; étanchéité à l'air sans membrane ; B-s2,d0 ; pose en trame croisée ou parallèle ; peau extérieure au choix",
+   "projets": "",
+   "notes": "ArcelorMittal Building Solutions France. Documentation (DoP, FT, FDES, DWG) sur la page produit ; objets BIM sur BIM&CO.",
+   "verifie": "2026-12-16",
+   "cree": "2026-12-16",
+   "maj": "2026-12-16"
+  },
+  {
+   "id": "amcf-promisol-l",
+   "lot": "L06",
+   "nom": "Panneau sandwich de bardage économique Promisol L",
+   "fabricant": "ArcelorMittal",
+   "reference": "Promisol® L",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "panneau sandwich",
+    "bardage",
+    "PIR",
+    "agricole"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://buildingsolutions-france.arcelormittal.com/fr/produit/mur-et-facade/panneaux-sandwich-de-bardage/promisol-l",
+     "titre": "Page produit ArcelorMittal"
+    },
+    {
+     "type": "ft",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10364268609566/FT-Promisol-L-Ed.-6A-Septembre-2025.pdf",
+     "titre": "Fiche produit Promisol L"
+    },
+    {
+     "type": "pose",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10364268216350/MeO-Panneaux-Bardage-Ed.-6A-Septembre-2025.pdf",
+     "titre": "Mise en œuvre des panneaux sandwich de bardage"
+    },
+    {
+     "type": "pose",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10364268281886/Pi-ces-Finitions-Panneaux-Bardage-Ed.-6A-Septembre-2025.pdf",
+     "titre": "Pièces de finition des panneaux sandwich de bardage"
+    },
+    {
+     "type": "fdes",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/8879487582238/FDES-PS-bardage-PU-60-80.pdf",
+     "titre": "FDES panneaux sandwich de bardage PUR-PIR 60 à 80 mm"
+    },
+    {
+     "type": "cat",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10366245765150/Pdts-Bardage-Ed.-6A-Septembre-2025-BD.pdf",
+     "titre": "Brochure Produits de bardage"
+    }
+   ],
+   "sous": "Panneaux sandwich de bardage",
+   "perf": "Largeur utile 1 150 mm ; âme PIR 40, 60 ou 80 mm ; parements 0,40 / 0,40 mm ; 6 teintes ; fixations visibles ; marché agricole",
+   "projets": "",
+   "notes": "ArcelorMittal Building Solutions France. Documentation (DoP, FT, FDES, DWG) sur la page produit ; objets BIM sur BIM&CO.",
+   "verifie": "2026-12-16",
+   "cree": "2026-12-16",
+   "maj": "2026-12-16"
+  },
+  {
+   "id": "amcf-promirock-s",
+   "lot": "L06",
+   "nom": "Panneau sandwich de bardage laine de roche à fixations cachées Promirock S",
+   "fabricant": "ArcelorMittal",
+   "reference": "Promirock® S",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "panneau sandwich",
+    "bardage",
+    "laine de roche",
+    "incombustible",
+    "fixations cachées"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://buildingsolutions-france.arcelormittal.com/fr/produit/mur-et-facade/panneaux-sandwich-de-bardage/promirock-s",
+     "titre": "Page produit ArcelorMittal"
+    },
+    {
+     "type": "at",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10137085280286/DTA-Promirock-S-2.3-24-1841-V1-Validit-31-octobre-2027.pdf",
+     "titre": "DTA 2.3/24-1841_V1 Promirock S"
+    },
+    {
+     "type": "dop",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/9555753467934/DOP-AMCB-3-cb-004-02-PROMIROCK-S.pdf",
+     "titre": "DoP Promirock S"
+    },
+    {
+     "type": "ft",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10364268675102/FT-Promirock-S1000-Ed.-6A-Septembre-2025.pdf",
+     "titre": "Fiche produit Promirock S1000"
+    },
+    {
+     "type": "pose",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10364268216350/MeO-Panneaux-Bardage-Ed.-6A-Septembre-2025.pdf",
+     "titre": "Mise en œuvre des panneaux sandwich de bardage"
+    },
+    {
+     "type": "bim",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/9444452204574/2D-DWG-PROMIROCK-S.dwg",
+     "titre": "2D DWG Promirock S"
+    },
+    {
+     "type": "fdes",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10673666359326/FDES-XCarb-Promirock-50-150.pdf",
+     "titre": "FDES Promirock 50 à 150 mm, acier XCarb"
+    },
+    {
+     "type": "cat",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10366245765150/Pdts-Bardage-Ed.-6A-Septembre-2025-BD.pdf",
+     "titre": "Brochure Produits de bardage"
+    }
+   ],
+   "sous": "Panneaux sandwich de bardage",
+   "perf": "Largeur 1 000 mm ; âme laine de roche 60 à 300 mm ; Uc 0,215 W/m².K en 200 mm ; A2-s1,d0 ; parements 0,60 / 0,50 mm",
+   "projets": "",
+   "notes": "ArcelorMittal Building Solutions France. Documentation (DoP, FT, FDES, DWG) sur la page produit ; objets BIM sur BIM&CO.",
+   "verifie": "2026-12-16",
+   "cree": "2026-12-16",
+   "maj": "2026-12-16"
+  },
+  {
+   "id": "amcf-promirock-v",
+   "lot": "L06",
+   "nom": "Panneau sandwich de bardage laine de roche à fixations apparentes Promirock V",
+   "fabricant": "ArcelorMittal",
+   "reference": "Promirock® V",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "panneau sandwich",
+    "bardage",
+    "laine de roche",
+    "incombustible"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://buildingsolutions-france.arcelormittal.com/fr/produit/mur-et-facade/panneaux-sandwich-de-bardage/promirock-v",
+     "titre": "Page produit ArcelorMittal"
+    },
+    {
+     "type": "at",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10137085181982/DTA-Promirock-V-2.3-24-1839-V1-validit-30-juin-2027.pdf",
+     "titre": "DTA 2.3/24-1839_V1 Promirock V"
+    },
+    {
+     "type": "dop",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/9555752845342/DOP-AMCB-3-cb-005-03-PROMIROCK-V.pdf",
+     "titre": "DoP Promirock V"
+    },
+    {
+     "type": "ft",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10364268740638/FT-Promirock-V1150-Ed.-6A-Septembre-2025.pdf",
+     "titre": "Fiche produit Promirock V1150"
+    },
+    {
+     "type": "pose",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10364268216350/MeO-Panneaux-Bardage-Ed.-6A-Septembre-2025.pdf",
+     "titre": "Mise en œuvre des panneaux sandwich de bardage"
+    },
+    {
+     "type": "bim",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/9444452466718/2D-DWG-PROMIROCK-V.dwg",
+     "titre": "2D DWG Promirock V"
+    },
+    {
+     "type": "fdes",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10673646567454/FDES-XCarb-Promirock-50-150.pdf",
+     "titre": "FDES Promirock 50 à 150 mm, acier XCarb"
+    },
+    {
+     "type": "cat",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10366245765150/Pdts-Bardage-Ed.-6A-Septembre-2025-BD.pdf",
+     "titre": "Brochure Produits de bardage"
+    }
+   ],
+   "sous": "Panneaux sandwich de bardage",
+   "perf": "Largeur utile 1 150 mm ; âme laine de roche 50 à 300 mm ; Uc 0,287 W/m².K en 150 mm ; A2-s1,d0 ; parements 0,60 / 0,50 mm",
+   "projets": "",
+   "notes": "ArcelorMittal Building Solutions France. Documentation (DoP, FT, FDES, DWG) sur la page produit ; objets BIM sur BIM&CO.",
+   "verifie": "2026-12-16",
+   "cree": "2026-12-16",
+   "maj": "2026-12-16"
+  },
+  {
+   "id": "amcf-promirock-v-acoustic",
+   "lot": "L06",
+   "nom": "Panneau sandwich de bardage acoustique Promirock V Acoustic",
+   "fabricant": "ArcelorMittal",
+   "reference": "Promirock® V Acoustic",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "panneau sandwich",
+    "bardage",
+    "laine de roche",
+    "acoustique",
+    "cloison"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://buildingsolutions-france.arcelormittal.com/fr/produit/mur-et-facade/panneaux-sandwich-de-bardage/promirock-v-acoustic",
+     "titre": "Page produit ArcelorMittal"
+    },
+    {
+     "type": "dop",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/9555752845342/DOP-AMCB-3-cb-005-03-PROMIROCK-V.pdf",
+     "titre": "DoP Promirock V"
+    },
+    {
+     "type": "ft",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10364268707870/FT-Promirock-V-Acoustic-Ed.-6A-Septembre-2025.pdf",
+     "titre": "Fiche produit Promirock V Acoustic"
+    },
+    {
+     "type": "fdes",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/9604996333598/FDES-PS-bardage-LdR-80-120.pdf",
+     "titre": "FDES panneaux sandwich de bardage laine de roche 80 à 120 mm"
+    },
+    {
+     "type": "cat",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10366245765150/Pdts-Bardage-Ed.-6A-Septembre-2025-BD.pdf",
+     "titre": "Brochure Produits de bardage"
+    }
+   ],
+   "sous": "Panneaux sandwich de bardage",
+   "perf": "Parement intérieur perforé (les deux en cloison) ; largeur 1 150 mm ; âme laine de roche A1 60 à 200 mm ; Uc jusqu'à 0,215 W/m².K",
+   "projets": "",
+   "notes": "ArcelorMittal Building Solutions France. Documentation (DoP, FT, FDES, DWG) sur la page produit ; objets BIM sur BIM&CO.",
+   "verifie": "2026-12-16",
+   "cree": "2026-12-16",
+   "maj": "2026-12-16"
+  },
+  {
+   "id": "amcf-d2b-promisol",
+   "lot": "L06",
+   "nom": "Façade préfabriquée D2B Promisol (mur-rideau en panneaux Promisol S)",
+   "fabricant": "ArcelorMittal",
+   "reference": "D2B® Promisol®",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "façade préfabriquée",
+    "hors site",
+    "panneau sandwich",
+    "ITE"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://buildingsolutions-france.arcelormittal.com/fr/produit/prefabrique/mur-rideau-prefabrique/d2b-promisol",
+     "titre": "Page produit ArcelorMittal"
+    },
+    {
+     "type": "at",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10171147452446/ATEx-3151-V1-D2B-ITE-Promisol-validit-22-juillet-2027.pdf",
+     "titre": "ATEx 3151 V1 D2B ITE Promisol (validité 22/07/2027)"
+    },
+    {
+     "type": "ft",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10369518403614/FT-D2B-Promisol-Ed.-1A-Septembre-2025-AMBSF.pdf",
+     "titre": "Fiche produit D2B Promisol"
+    },
+    {
+     "type": "cat",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10348999802910/D2B-Ed.-4-F-vrier-2026.pdf",
+     "titre": "Brochure D2B"
+    }
+   ],
+   "sous": "Panneaux sandwich de bardage",
+   "perf": "Longueur max 12 000 mm, hauteur standard 2 700 mm ; R jusqu'à 7,41 m².K/W (Up 0,135) ; air A4, eau R6 ; chocs M50/900 J ; menuiseries en tunnel ou en applique",
+   "projets": "",
+   "notes": "ArcelorMittal Building Solutions France. Documentation (DoP, FT, FDES, DWG) sur la page produit ; objets BIM sur BIM&CO.",
+   "verifie": "2026-12-16",
+   "cree": "2026-12-16",
+   "maj": "2026-12-16"
+  },
+  {
+   "id": "amcf-d2b-archisol",
+   "lot": "L06",
+   "nom": "Façade préfabriquée D2B Archisol (panneaux Archisol + peau extérieure)",
+   "fabricant": "ArcelorMittal",
+   "reference": "D2B® Archisol®",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "façade préfabriquée",
+    "hors site",
+    "panneau sandwich",
+    "ITE"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://buildingsolutions-france.arcelormittal.com/fr/produit/prefabrique/mur-rideau-prefabrique/d2b-archisol",
+     "titre": "Page produit ArcelorMittal"
+    },
+    {
+     "type": "at",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10171147649054/ATEx-3330-V1-D2B-ITE-Archisol-validit-22-juillet-2027.pdf",
+     "titre": "ATEx 3330 V1 D2B ITE Archisol (validité 22/07/2027)"
+    },
+    {
+     "type": "ft",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10369518436382/FT-D2B-Archisol-Ed.-1A-Septembre-2025-AMBSF.pdf",
+     "titre": "Fiche produit D2B Archisol"
+    },
+    {
+     "type": "cat",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10348999802910/D2B-Ed.-4-F-vrier-2026.pdf",
+     "titre": "Brochure D2B"
+    }
+   ],
+   "sous": "Panneaux sandwich de bardage",
+   "perf": "Longueur max 12 000 mm, hauteur standard 2 700 mm ; R jusqu'à 9,43 m².K/W (Up 0,106) ; air A4, eau R6 ; chocs M50/900 J ; peau extérieure au choix",
+   "projets": "",
+   "notes": "ArcelorMittal Building Solutions France. Documentation (DoP, FT, FDES, DWG) sur la page produit ; objets BIM sur BIM&CO.",
+   "verifie": "2026-12-16",
+   "cree": "2026-12-16",
+   "maj": "2026-12-16"
+  },
+  {
+   "id": "amcf-d2b-canopee",
+   "lot": "L08",
+   "nom": "Balcon préfabriqué autoportant D2B Canopée",
+   "fabricant": "ArcelorMittal",
+   "reference": "D2B® Canopée",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "balcon",
+    "préfabriqué",
+    "acier galvanisé"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://buildingsolutions-france.arcelormittal.com/fr/produit/prefabrique/balcons-prefabriques/d2b-canopee",
+     "titre": "Page produit ArcelorMittal"
+    },
+    {
+     "type": "dop",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10715943141406/DOP-AMCF-4-fl-013-01.pdf",
+     "titre": "DoP D2B Canopée"
+    },
+    {
+     "type": "cat",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10348999933982/D2B-Canop-e-Ed.-3A-Septembre-2025.pdf",
+     "titre": "Brochure D2B Canopée"
+    }
+   ],
+   "sous": "Balcons préfabriqués",
+   "perf": "Largeur max 6 000 mm, portée max 3 000 mm ; ossature acier galvanisé à chaud auto-stable, platelage bois classe IV ; A2-s1,d0 ; ressaut 20 mm (PMR) ; évacuations EP intégrées",
+   "projets": "",
+   "notes": "ArcelorMittal Building Solutions France. Documentation (DoP, FT, FDES, DWG) sur la page produit ; objets BIM sur BIM&CO.",
+   "verifie": "2026-12-16",
+   "cree": "2026-12-16",
+   "maj": "2026-12-16"
+  },
+  {
+   "id": "amcf-hacierba-1-400-90",
+   "lot": "L06",
+   "nom": "Plateau de bardage double peau Hacierba 1.400.90",
+   "fabricant": "ArcelorMittal",
+   "reference": "Hacierba® 1.400.90",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "plateau",
+    "bardage double peau",
+    "acier"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://buildingsolutions-france.arcelormittal.com/fr/produit/mur-et-facade/plateaux-de-bardage/hacierba-1-400-90",
+     "titre": "Page produit ArcelorMittal"
+    },
+    {
+     "type": "dop",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/8885021835294/Declaration-des-performances-plateaux-de-bardage-AMCF-1-cp-005-05.pdf",
+     "titre": "DoP plateaux de bardage"
+    },
+    {
+     "type": "ft",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10366248157214/FT-Hacierba-1.400.90-Ed.-6A-Septembre-2025.pdf",
+     "titre": "Fiche produit Hacierba 1.400.90"
+    },
+    {
+     "type": "ft",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10366248189982/FT-Hacierba-1.400.90C-Ed.-6A-Septembre-2025.pdf",
+     "titre": "Fiche produit Hacierba 1.400.90C (perforé)"
+    },
+    {
+     "type": "pose",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10366246879262/MeO-Plateaux-Bardage-Ed.-6A-Septembre-2025.pdf",
+     "titre": "Mise en œuvre des plateaux de bardage"
+    },
+    {
+     "type": "bim",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/8909241024542/Hacierba-1.400.90.dwg",
+     "titre": "2D DWG Hacierba 1.400.90"
+    },
+    {
+     "type": "fdes",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/9192476508190/FDES-Plateau-de-bardage-ou-de-couverture-en-acier-de-masse-surfacique-comprise-entre-11-0-et-16-35-kg.m-.pdf",
+     "titre": "FDES plateaux de bardage et couverture acier (11 à 16,35 kg/m²)"
+    },
+    {
+     "type": "cat",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10366245765150/Pdts-Bardage-Ed.-6A-Septembre-2025-BD.pdf",
+     "titre": "Brochure Produits de bardage"
+    }
+   ],
+   "sous": "Bardages",
+   "perf": "Largeur utile 400 mm ; portée 7,95 m (zone 1) en 0,75 mm sur 2 travées ; version perforée C pour l'absorption acoustique ; base des systèmes Globalwall",
+   "projets": "",
+   "notes": "ArcelorMittal Building Solutions France. Documentation (DoP, FT, FDES, DWG) sur la page produit ; objets BIM sur BIM&CO.",
+   "verifie": "2026-12-16",
+   "cree": "2026-12-16",
+   "maj": "2026-12-16"
+  },
+  {
+   "id": "amcf-hacierba-1-450-70",
+   "lot": "L06",
+   "nom": "Plateau de bardage double peau Hacierba 1.450.70",
+   "fabricant": "ArcelorMittal",
+   "reference": "Hacierba® 1.450.70",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "plateau",
+    "bardage double peau",
+    "acier"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://buildingsolutions-france.arcelormittal.com/fr/produit/mur-et-facade/plateaux-de-bardage/hacierba-1-450-70",
+     "titre": "Page produit ArcelorMittal"
+    },
+    {
+     "type": "dop",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/8885021835294/Declaration-des-performances-plateaux-de-bardage-AMCF-1-cp-005-05.pdf",
+     "titre": "DoP plateaux de bardage"
+    },
+    {
+     "type": "ft",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10366246944798/FT-Hacierba-1.450.70-Ed.-6A-Septembre-2025.pdf",
+     "titre": "Fiche produit Hacierba 1.450.70"
+    },
+    {
+     "type": "ft",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10366246977566/FT-Hacierba-1.450.70C-Ed.-6A-Septembre-2025.pdf",
+     "titre": "Fiche produit Hacierba 1.450.70C (perforé)"
+    },
+    {
+     "type": "pose",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10366246879262/MeO-Plateaux-Bardage-Ed.-6A-Septembre-2025.pdf",
+     "titre": "Mise en œuvre des plateaux de bardage"
+    },
+    {
+     "type": "bim",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/8909241581598/Hacierba-1.450.70.dwg",
+     "titre": "2D DWG Hacierba 1.450.70"
+    },
+    {
+     "type": "fdes",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/9192476508190/FDES-Plateau-de-bardage-ou-de-couverture-en-acier-de-masse-surfacique-comprise-entre-11-0-et-16-35-kg.m-.pdf",
+     "titre": "FDES plateaux de bardage et couverture acier (11 à 16,35 kg/m²)"
+    },
+    {
+     "type": "cat",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10366245765150/Pdts-Bardage-Ed.-6A-Septembre-2025-BD.pdf",
+     "titre": "Brochure Produits de bardage"
+    }
+   ],
+   "sous": "Bardages",
+   "perf": "Largeur utile 450 mm ; portée 6,05 m (zone 1) en 0,75 mm sur 2 travées ; version perforée C",
+   "projets": "",
+   "notes": "ArcelorMittal Building Solutions France. Documentation (DoP, FT, FDES, DWG) sur la page produit ; objets BIM sur BIM&CO.",
+   "verifie": "2026-12-16",
+   "cree": "2026-12-16",
+   "maj": "2026-12-16"
+  },
+  {
+   "id": "amcf-hacierba-1-500-90",
+   "lot": "L06",
+   "nom": "Plateau de bardage double peau Hacierba 1.500.90 (et Energy Plus)",
+   "fabricant": "ArcelorMittal",
+   "reference": "Hacierba® 1.500.90",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "plateau",
+    "bardage double peau",
+    "acier"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://buildingsolutions-france.arcelormittal.com/fr/produit/mur-et-facade/plateaux-de-bardage/hacierba-1-500-90",
+     "titre": "Page produit ArcelorMittal"
+    },
+    {
+     "type": "dop",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/8885021835294/Declaration-des-performances-plateaux-de-bardage-AMCF-1-cp-005-05.pdf",
+     "titre": "DoP plateaux de bardage"
+    },
+    {
+     "type": "ft",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10366247370782/FT-Hacierba-1.500.90-Ed.-6A-Septembre-2025.pdf",
+     "titre": "Fiche produit Hacierba 1.500.90"
+    },
+    {
+     "type": "ft",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10366247305246/FT-Hacierba-1.500.90-Energy-Plus-Ed.-6A-Septembre-2025.pdf",
+     "titre": "Fiche produit Hacierba 1.500.90 Energy Plus"
+    },
+    {
+     "type": "pose",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10366246879262/MeO-Plateaux-Bardage-Ed.-6A-Septembre-2025.pdf",
+     "titre": "Mise en œuvre des plateaux de bardage"
+    },
+    {
+     "type": "bim",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/8909238894622/Hacierba-1.500.90.dwg",
+     "titre": "2D DWG Hacierba 1.500.90"
+    },
+    {
+     "type": "fdes",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/9192476508190/FDES-Plateau-de-bardage-ou-de-couverture-en-acier-de-masse-surfacique-comprise-entre-11-0-et-16-35-kg.m-.pdf",
+     "titre": "FDES plateaux de bardage et couverture acier (11 à 16,35 kg/m²)"
+    },
+    {
+     "type": "cat",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10348999573534/Hacierba-1.500.90-Energy-Plus-Ed.-2B-Septembre-2025-P-P.pdf",
+     "titre": "Brochure Hacierba 1.500.90 Energy Plus"
+    }
+   ],
+   "sous": "Bardages",
+   "perf": "Largeur utile 500 mm ; portée 6,90 m (zone 1) en 0,75 mm sur 2 travées ; version perforée C ; variante Energy Plus",
+   "projets": "",
+   "notes": "ArcelorMittal Building Solutions France. Documentation (DoP, FT, FDES, DWG) sur la page produit ; objets BIM sur BIM&CO.",
+   "verifie": "2026-12-16",
+   "cree": "2026-12-16",
+   "maj": "2026-12-16"
+  },
+  {
+   "id": "amcf-hacierba-1-600-raid",
+   "lot": "L06",
+   "nom": "Plateaux de bardage Hacierba 1.600 avec raidisseurs (100, 130, 150)",
+   "fabricant": "ArcelorMittal",
+   "reference": "Hacierba® 1.600.100 / 130 / 150",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "plateau",
+    "bardage double peau",
+    "triple peau",
+    "acier"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://buildingsolutions-france.arcelormittal.com/fr/produit/mur-et-facade/plateaux-de-bardage/hacierba-1-600-100-avec-raidisseurs",
+     "titre": "Page produit ArcelorMittal"
+    },
+    {
+     "type": "ft",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10366247960606/FT-Hacierba-1.600.100-Raid-Ed.-6A-Septembre-2025.pdf",
+     "titre": "Fiche produit Hacierba 1.600.100 avec raidisseurs"
+    },
+    {
+     "type": "ft",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10366248026142/FT-Hacierba-1.600.130-Raid-Ed.-6A-Septembre-2025.pdf",
+     "titre": "Fiche produit Hacierba 1.600.130 avec raidisseurs"
+    },
+    {
+     "type": "ft",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10366248058910/FT-Hacierba-1.600.150-Raid-Ed.-6A-Septembre-2025.pdf",
+     "titre": "Fiche produit Hacierba 1.600.150 avec raidisseurs"
+    },
+    {
+     "type": "pose",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10366246879262/MeO-Plateaux-Bardage-Ed.-6A-Septembre-2025.pdf",
+     "titre": "Mise en œuvre des plateaux de bardage"
+    },
+    {
+     "type": "bim",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10238774181918/Hacierba-1.600.100-avec-raidisseurs.dwg",
+     "titre": "2D DWG Hacierba 1.600.100"
+    },
+    {
+     "type": "bim",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10238774411294/Hacierba-1.600.130-avec-raidisseurs.dwg",
+     "titre": "2D DWG Hacierba 1.600.130"
+    },
+    {
+     "type": "bim",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10238774509598/Hacierba-1.600.150-avec-raidisseurs.dwg",
+     "titre": "2D DWG Hacierba 1.600.150"
+    },
+    {
+     "type": "cat",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10366245765150/Pdts-Bardage-Ed.-6A-Septembre-2025-BD.pdf",
+     "titre": "Brochure Produits de bardage"
+    }
+   ],
+   "sous": "Bardages",
+   "perf": "Largeur utile 600 mm ; hauteurs 100, 130 ou 150 mm avec raidisseurs ; peau intérieure de bardage double ou triple peau ; versions perforées P",
+   "projets": "",
+   "notes": "ArcelorMittal Building Solutions France. Documentation (DoP, FT, FDES, DWG) sur la page produit ; objets BIM sur BIM&CO.",
+   "verifie": "2026-12-16",
+   "cree": "2026-12-16",
+   "maj": "2026-12-16"
+  },
+  {
+   "id": "amcf-supportwall",
+   "lot": "L06",
+   "nom": "Plateaux supports de parement Supportwall (1.400.90, 1.450.70, 1.500.90)",
+   "fabricant": "ArcelorMittal",
+   "reference": "Supportwall",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "plateau",
+    "support de parement",
+    "acier"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://buildingsolutions-france.arcelormittal.com/fr/produit/mur-et-facade/plateaux-de-bardage/supportwall-1-400-90",
+     "titre": "Page produit ArcelorMittal"
+    },
+    {
+     "type": "dop",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/8885021835294/Declaration-des-performances-plateaux-de-bardage-AMCF-1-cp-005-05.pdf",
+     "titre": "DoP plateaux de bardage"
+    },
+    {
+     "type": "ft",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10366247239710/FT-Supportwall-1.400.90-Ed.-6A-Septembre-2025.pdf",
+     "titre": "Fiche produit Supportwall 1.400.90"
+    },
+    {
+     "type": "ft",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10366247075870/FT-Supportwall-1.450.70-Ed.-6A-Septembre-2025.pdf",
+     "titre": "Fiche produit Supportwall 1.450.70"
+    },
+    {
+     "type": "ft",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10366247796766/FT-Supportwall-1.500.90-Ed.-6A-Septembre-2025.pdf",
+     "titre": "Fiche produit Supportwall 1.500.90"
+    },
+    {
+     "type": "pose",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10366246879262/MeO-Plateaux-Bardage-Ed.-6A-Septembre-2025.pdf",
+     "titre": "Mise en œuvre des plateaux de bardage"
+    },
+    {
+     "type": "bim",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/8909241057310/Supportwall-1.400.90.dwg",
+     "titre": "2D DWG Supportwall 1.400.90"
+    },
+    {
+     "type": "fdes",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/9192476508190/FDES-Plateau-de-bardage-ou-de-couverture-en-acier-de-masse-surfacique-comprise-entre-11-0-et-16-35-kg.m-.pdf",
+     "titre": "FDES plateaux de bardage et couverture acier (11 à 16,35 kg/m²)"
+    },
+    {
+     "type": "cat",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10366245765150/Pdts-Bardage-Ed.-6A-Septembre-2025-BD.pdf",
+     "titre": "Brochure Produits de bardage"
+    }
+   ],
+   "sous": "Bardages",
+   "perf": "Plateaux posés horizontalement, support de parements métalliques (Coque MD, ST Evolution, cassettes) ou de panneaux Promisol S ; façades verticales, faible ou moyenne hygrométrie",
+   "projets": "",
+   "notes": "ArcelorMittal Building Solutions France. Documentation (DoP, FT, FDES, DWG) sur la page produit ; objets BIM sur BIM&CO.",
+   "verifie": "2026-12-16",
+   "cree": "2026-12-16",
+   "maj": "2026-12-16"
+  },
+  {
+   "id": "amcf-cofradal",
+   "lot": "L02",
+   "nom": "Plancher composite acier-béton isolé Cofradal 200 / 260",
+   "fabricant": "ArcelorMittal",
+   "reference": "Cofradal®",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "plancher",
+    "acier",
+    "béton",
+    "grande portée",
+    "acoustique"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://buildingsolutions-france.arcelormittal.com/fr/produit/planchers/planchers-collaborants/cofradal",
+     "titre": "Page produit ArcelorMittal"
+    },
+    {
+     "type": "at",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/8879488958494/Avis-Technique-Cofradal-N-3.1-11-687-V3.pdf",
+     "titre": "Avis technique Cofradal 3.1/11-687_V3"
+    },
+    {
+     "type": "dop",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/8879488991262/DOP-AMCF-4-fl-005-03-Cofradal.pdf",
+     "titre": "DoP Cofradal 200 et 260"
+    },
+    {
+     "type": "ft",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/9629398073374/01-cahier-technique-COFRADAL-V18-JANVIER-2026.pdf",
+     "titre": "Cahier technique Cofradal"
+    },
+    {
+     "type": "ft",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10348999409694/FT-Cofradal-200-260-Ed.-22-Juin-2026.pdf",
+     "titre": "Fiche produit Cofradal 200 et 260"
+    },
+    {
+     "type": "pose",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10348999376926/MeO-Cofradal-200-260-Ed.-22-Juin-2026.pdf",
+     "titre": "Mise en œuvre Cofradal 200 et 260"
+    },
+    {
+     "type": "fdes",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10483262816286/FDES-plancher-COFRADAL-200-Xcarb.pdf",
+     "titre": "FDES plancher Cofradal 200, acier XCarb"
+    },
+    {
+     "type": "fdes",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10483262914590/FDES-plancher-COFRADAL-260-Xcarb.pdf",
+     "titre": "FDES plancher Cofradal 260, acier XCarb"
+    },
+    {
+     "type": "cat",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10348999114782/Planchers-Ed.-22-Juin-2026-BD.pdf",
+     "titre": "Brochure Planchers"
+    }
+   ],
+   "sous": "Planchers collaborants et bacs acier",
+   "perf": "Hauteur 200 ou 260 mm ; portée jusqu'à 8,0 m ; REI 120 ; dalle allégée jusqu'à 50 % ; Up 0,78 W/m²K ; version Décibel αw 0,85",
+   "projets": "",
+   "notes": "ArcelorMittal Building Solutions France. Documentation (DoP, FT, FDES, DWG) sur la page produit ; objets BIM sur BIM&CO.",
+   "verifie": "2026-12-16",
+   "cree": "2026-12-16",
+   "maj": "2026-12-16"
+  },
+  {
+   "id": "amcf-cofraplus-220",
+   "lot": "L02",
+   "nom": "Plancher collaborant grande portée Cofraplus 220",
+   "fabricant": "ArcelorMittal",
+   "reference": "Cofraplus® 220",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "plancher collaborant",
+    "acier",
+    "grande portée"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://buildingsolutions-france.arcelormittal.com/fr/produit/planchers/planchers-collaborants/cofraplus-220",
+     "titre": "Page produit ArcelorMittal"
+    },
+    {
+     "type": "dop",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/8879489777694/DOP-AMCF-4-fl-004-05-Cofraplus-220.pdf",
+     "titre": "DoP Cofraplus 220"
+    },
+    {
+     "type": "ft",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/9951889621022/Cahier-technique-Cofraplus-220-V12-13-mai-2024.pdf",
+     "titre": "Cahier technique Cofraplus 220 V12"
+    },
+    {
+     "type": "ft",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10348999082014/FT-Cofraplus-220-Ed.-22-Juin-2026.pdf",
+     "titre": "Fiche produit Cofraplus 220"
+    },
+    {
+     "type": "pose",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10348999049246/MeO-Cofraplus-220-Ed.-22-Juin-2026.pdf",
+     "titre": "Mise en œuvre Cofraplus 220"
+    },
+    {
+     "type": "pose",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/9105424908318/R-gles-professionnelles-bacs-collaborants.pdf",
+     "titre": "Règles professionnelles planchers collaborants"
+    },
+    {
+     "type": "bim",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/8879489744926/Cofraplus-220.dwg",
+     "titre": "2D DWG Cofraplus 220"
+    },
+    {
+     "type": "fdes",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10068611563550/FDES-Plancher-collaborant-en-acier-XCarb-de-masse-surfacique-comprise-entre-8-5-et-16-35-kgs.m-.pdf",
+     "titre": "FDES plancher collaborant Cofraplus / Cofrastra, acier XCarb"
+    },
+    {
+     "type": "cat",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10348999147550/Cofraplus-220-Ed.-1A-Septembre-2025-P-P.pdf",
+     "titre": "Brochure Cofraplus 220"
+    }
+   ],
+   "sous": "Planchers collaborants et bacs acier",
+   "perf": "Portée 5,50 m sans étais, 9,0 m avec étais ; profil 12,5 kg/ml manuportable ; ossature acier, béton ou bois ; stabilité au feu 60 à 120 min",
+   "projets": "",
+   "notes": "ArcelorMittal Building Solutions France. Documentation (DoP, FT, FDES, DWG) sur la page produit ; objets BIM sur BIM&CO.",
+   "verifie": "2026-12-16",
+   "cree": "2026-12-16",
+   "maj": "2026-12-16"
+  },
+  {
+   "id": "amcf-cofraplus-80",
+   "lot": "L02",
+   "nom": "Plancher collaborant Cofraplus 80",
+   "fabricant": "ArcelorMittal",
+   "reference": "Cofraplus® 80",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "plancher collaborant",
+    "acier"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://buildingsolutions-france.arcelormittal.com/fr/produit/planchers/planchers-collaborants/cofraplus-80",
+     "titre": "Page produit ArcelorMittal"
+    },
+    {
+     "type": "cert",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/9836069781534/Certificat-QB-80.03-0001-336-961-Cofraplus-80.pdf",
+     "titre": "Certificat QB Cofraplus 80"
+    },
+    {
+     "type": "dop",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/9155116859422/DOP-AMCF-4-fl-012-02-cofraplus-80.pdf",
+     "titre": "DoP Cofraplus 80"
+    },
+    {
+     "type": "ft",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10348999868446/FT-Cofraplus-80-Ed.-22-Juin-2026.pdf",
+     "titre": "Fiche produit Cofraplus 80"
+    },
+    {
+     "type": "ft",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10530376351774/Abaque-Planchers-collaborants-Ed.-2-Septembre-2026.pdf",
+     "titre": "Abaque de prédimensionnement planchers collaborants"
+    },
+    {
+     "type": "pose",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10348999180318/MeO-Planchers-Collaborants-Ed.-22-Juin-2026.pdf",
+     "titre": "Mise en œuvre des planchers collaborants"
+    },
+    {
+     "type": "pose",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/9105424908318/R-gles-professionnelles-bacs-collaborants.pdf",
+     "titre": "Règles professionnelles planchers collaborants"
+    },
+    {
+     "type": "bim",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/9395398180894/Cofraplus-80.dwg",
+     "titre": "2D DWG Cofraplus 80"
+    },
+    {
+     "type": "fdes",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10068611563550/FDES-Plancher-collaborant-en-acier-XCarb-de-masse-surfacique-comprise-entre-8-5-et-16-35-kgs.m-.pdf",
+     "titre": "FDES plancher collaborant Cofraplus / Cofrastra, acier XCarb"
+    },
+    {
+     "type": "cat",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10348999901214/Cofraplus-80-Ed.-2A-FR-Septembre-2025.pdf",
+     "titre": "Brochure Cofraplus 80"
+    }
+   ],
+   "sous": "Planchers collaborants et bacs acier",
+   "perf": "Profil 9 à 12 kg/ml ; portée 4,50 m sans étais, 6,50 m avec étais ; moins 30 % d'acier et de béton ; queue d'aronde (Cofrafix) ; version pré-percée pour poutres mixtes",
+   "projets": "",
+   "notes": "ArcelorMittal Building Solutions France. Documentation (DoP, FT, FDES, DWG) sur la page produit ; objets BIM sur BIM&CO.",
+   "verifie": "2026-12-16",
+   "cree": "2026-12-16",
+   "maj": "2026-12-16"
+  },
+  {
+   "id": "amcf-cofraplus-60",
+   "lot": "L02",
+   "nom": "Plancher collaborant Cofraplus 60+",
+   "fabricant": "ArcelorMittal",
+   "reference": "Cofraplus® 60+",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "plancher collaborant",
+    "acier"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://buildingsolutions-france.arcelormittal.com/fr/produit/planchers/planchers-collaborants/cofraplus-60",
+     "titre": "Page produit ArcelorMittal"
+    },
+    {
+     "type": "dop",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/8879489318942/DOP-AMCF-4-fl-002-05-Cofraplus-60-005-.pdf",
+     "titre": "DoP Cofraplus 60+"
+    },
+    {
+     "type": "ft",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10325591687198/FT-Cofraplus-60-Ed.-22-Juin-2026.pdf",
+     "titre": "Fiche produit Cofraplus 60+"
+    },
+    {
+     "type": "ft",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10530376351774/Abaque-Planchers-collaborants-Ed.-2-Septembre-2026.pdf",
+     "titre": "Abaque de prédimensionnement planchers collaborants"
+    },
+    {
+     "type": "pose",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10348999180318/MeO-Planchers-Collaborants-Ed.-22-Juin-2026.pdf",
+     "titre": "Mise en œuvre des planchers collaborants"
+    },
+    {
+     "type": "pose",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/9105424908318/R-gles-professionnelles-bacs-collaborants.pdf",
+     "titre": "Règles professionnelles planchers collaborants"
+    },
+    {
+     "type": "bim",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10250503225374/Cofraplus-60-.dwg",
+     "titre": "2D DWG Cofraplus 60+"
+    },
+    {
+     "type": "fdes",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10370492497950/FDES-profil-de-plancher-AMCF-Xcarb.pdf",
+     "titre": "FDES plancher collaborant Cofraplus / Cofrastra, acier XCarb"
+    },
+    {
+     "type": "cat",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10348999114782/Planchers-Ed.-22-Juin-2026-BD.pdf",
+     "titre": "Brochure Planchers"
+    }
+   ],
+   "sous": "Planchers collaborants et bacs acier",
+   "perf": "Portée 3,40 m sans étais, 6,50 m avec étais ; largeurs utiles 1 035 mm (5 ondes) ou 828 mm (4 ondes) ; Rw 46 à 53 dB ; revêtement ZMevolution",
+   "projets": "",
+   "notes": "ArcelorMittal Building Solutions France. Documentation (DoP, FT, FDES, DWG) sur la page produit ; objets BIM sur BIM&CO.",
+   "verifie": "2026-12-16",
+   "cree": "2026-12-16",
+   "maj": "2026-12-16"
+  },
+  {
+   "id": "amcf-cofrastra-40",
+   "lot": "L02",
+   "nom": "Plancher collaborant mince à géométrie rentrante Cofrastra 40",
+   "fabricant": "ArcelorMittal",
+   "reference": "Cofrastra® 40",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "plancher collaborant",
+    "acier",
+    "dalle mince"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://buildingsolutions-france.arcelormittal.com/fr/produit/planchers/planchers-collaborants/cofrastra-40",
+     "titre": "Page produit ArcelorMittal"
+    },
+    {
+     "type": "cert",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/9644771573790/Certificat-QB-90-801-COFRASTRA-40.pdf",
+     "titre": "Certificat QB Cofrastra 40"
+    },
+    {
+     "type": "dop",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/8879488598046/DOP-AMCF-4-fl-001-04-Cofrastra-40.pdf",
+     "titre": "DoP Cofrastra 40"
+    },
+    {
+     "type": "ft",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10348999213086/FT-Cofrastra-40-Ed.-22-Juin-2026.pdf",
+     "titre": "Fiche produit Cofrastra 40"
+    },
+    {
+     "type": "ft",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10530376351774/Abaque-Planchers-collaborants-Ed.-2-Septembre-2026.pdf",
+     "titre": "Abaque de prédimensionnement planchers collaborants"
+    },
+    {
+     "type": "pose",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10348999180318/MeO-Planchers-Collaborants-Ed.-22-Juin-2026.pdf",
+     "titre": "Mise en œuvre des planchers collaborants"
+    },
+    {
+     "type": "pose",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/9105424908318/R-gles-professionnelles-bacs-collaborants.pdf",
+     "titre": "Règles professionnelles planchers collaborants"
+    },
+    {
+     "type": "bim",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/8879488630814/Cofrastra-40.dwg",
+     "titre": "2D DWG Cofrastra 40"
+    },
+    {
+     "type": "fdes",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10068611563550/FDES-Plancher-collaborant-en-acier-XCarb-de-masse-surfacique-comprise-entre-8-5-et-16-35-kgs.m-.pdf",
+     "titre": "FDES plancher collaborant Cofraplus / Cofrastra, acier XCarb"
+    },
+    {
+     "type": "cat",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10348999114782/Planchers-Ed.-22-Juin-2026-BD.pdf",
+     "titre": "Brochure Planchers"
+    }
+   ],
+   "sous": "Planchers collaborants et bacs acier",
+   "perf": "Largeur utile 750 mm, pas 150 mm ; portée 2,50 m sans étais, 4,50 m avec étais ; Rw 46 à 53 dB (65 dB en système Décibel) ; suspension par Cofrafix ; ZMevolution",
+   "projets": "",
+   "notes": "ArcelorMittal Building Solutions France. Documentation (DoP, FT, FDES, DWG) sur la page produit ; objets BIM sur BIM&CO.",
+   "verifie": "2026-12-16",
+   "cree": "2026-12-16",
+   "maj": "2026-12-16"
+  },
+  {
+   "id": "amcf-cofrasol",
+   "lot": "L02",
+   "nom": "Bacs de coffrage perdu Cofrasol (25, 40, 60+)",
+   "fabricant": "ArcelorMittal",
+   "reference": "Cofrasol 25 / 40 / 60+",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "coffrage perdu",
+    "bac acier",
+    "plancher"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://buildingsolutions-france.arcelormittal.com/fr/produit/planchers/planchers-de-coffrage/cofrasol-40",
+     "titre": "Page produit ArcelorMittal"
+    },
+    {
+     "type": "ft",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10348999344158/FT-Cofrasol-25-Ed.-22-Juin-2026.pdf",
+     "titre": "Fiche produit Cofrasol 25"
+    },
+    {
+     "type": "ft",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10348999475230/FT-Cofrasol-40-Ed.-22-Juin-2026.pdf",
+     "titre": "Fiche produit Cofrasol 40"
+    },
+    {
+     "type": "ft",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10348999442462/FT-Cofrasol-60-Ed.-22-Juin-2026.pdf",
+     "titre": "Fiche produit Cofrasol 60+"
+    },
+    {
+     "type": "bim",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/8879490859038/Cofrasol-25.dwg",
+     "titre": "2D DWG Cofrasol 25"
+    },
+    {
+     "type": "bim",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/8879489220638/Cofrasol-40.dwg",
+     "titre": "2D DWG Cofrasol 40"
+    },
+    {
+     "type": "fdes",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10251912085534/FDES-Coffrage-perdu-de-masse-surfacique-de-4-7-9-39-de-b-ton-de-105-280-et-armatures-de-1-5-15-0.pdf",
+     "titre": "FDES coffrage perdu acier (4,7 à 9,39 kg/m²)"
+    },
+    {
+     "type": "cat",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10348999114782/Planchers-Ed.-22-Juin-2026-BD.pdf",
+     "titre": "Brochure Planchers"
+    }
+   ],
+   "sous": "Planchers collaborants et bacs acier",
+   "perf": "Coffrage autoportant non collaborant ; Cofrasol 25 : portée 1,0 à 1,90 m, dalles minces et rénovation ; Cofrasol 60+ : portée jusqu'à 3 m sans étaiement",
+   "projets": "",
+   "notes": "ArcelorMittal Building Solutions France. Documentation (DoP, FT, FDES, DWG) sur la page produit ; objets BIM sur BIM&CO.",
+   "verifie": "2026-12-16",
+   "cree": "2026-12-16",
+   "maj": "2026-12-16"
+  },
+  {
+   "id": "amcf-supportsol",
+   "lot": "L02",
+   "nom": "Planchers secs bac acier + panneau bois Supportsol (40, 56, 74, 133, 170)",
+   "fabricant": "ArcelorMittal",
+   "reference": "Supportsol® 40 / 56 / 74 / 133 / 170",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "plancher sec",
+    "bac acier",
+    "sans béton"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://buildingsolutions-france.arcelormittal.com/fr/produit/planchers/planchers-secs/supportsol-74",
+     "titre": "Page produit ArcelorMittal"
+    },
+    {
+     "type": "dop",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/8939748655134/DOP-AMCF-4-fl-007-01-Supportsol-40.pdf",
+     "titre": "DoP Supportsol 40"
+    },
+    {
+     "type": "dop",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/8939748687902/DOP-AMCF-4-fl-008-01-Supportsol-56.pdf",
+     "titre": "DoP Supportsol 56"
+    },
+    {
+     "type": "dop",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/8939748720670/DOP-AMCF-4-fl-009-01-Supportsol-74.pdf",
+     "titre": "DoP Supportsol 74"
+    },
+    {
+     "type": "ft",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10348999278622/FT-Supportsol-40-Ed.-22-Juin-2026.pdf",
+     "titre": "Fiche produit Supportsol 40"
+    },
+    {
+     "type": "ft",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10348999311390/FT-Supportsol-56-Ed.-22-Juin-2026.pdf",
+     "titre": "Fiche produit Supportsol 56"
+    },
+    {
+     "type": "ft",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10348999540766/FT-Supportsol-74-Ed.-22-Juin-2026.pdf",
+     "titre": "Fiche produit Supportsol 74"
+    },
+    {
+     "type": "ft",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10348999770142/FT-Supportsol-133-Ed.-22-Juin-2026.pdf",
+     "titre": "Fiche produit Supportsol 133"
+    },
+    {
+     "type": "ft",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10348999639070/FT-Supportsol-170-Ed.-22-Juin-2026.pdf",
+     "titre": "Fiche produit Supportsol 170"
+    },
+    {
+     "type": "bim",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/8912336945182/Supportsol-170.dwg",
+     "titre": "2D DWG Supportsol 170"
+    },
+    {
+     "type": "fdes",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10007100751902/FDES-Plancher-sec-masse-surfacique-de-6-78-9-59-kg.m-et-panneau-OSB-de-16-20-mm.pdf",
+     "titre": "FDES plancher sec (bac 6,78 à 9,59 kg/m² + OSB)"
+    },
+    {
+     "type": "fdes",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10007103832094/FDES-Plancher-sec-masse-surfacique-de-9-60-17-03-kg.m-et-panneau-OSB-de-16-20-mm.pdf",
+     "titre": "FDES plancher sec (bac 9,60 à 17,03 kg/m² + OSB)"
+    },
+    {
+     "type": "cat",
+     "url": "https://cdn.buildingsolutions.arcelormittal.com/datasheet/10348999114782/Planchers-Ed.-22-Juin-2026-BD.pdf",
+     "titre": "Brochure Planchers"
+    }
+   ],
+   "sous": "Planchers collaborants et bacs acier",
+   "perf": "Profil trapézoïdal + panneau bois vissé (non fourni), sans béton ; portées de 0,80 m (Supportsol 40) à 3,0 m simple / 4,50 m double travée (Supportsol 170) ; 7 à 17 kg/m²",
+   "projets": "",
+   "notes": "ArcelorMittal Building Solutions France. Documentation (DoP, FT, FDES, DWG) sur la page produit ; objets BIM sur BIM&CO.",
+   "verifie": "2026-12-16",
+   "cree": "2026-12-16",
+   "maj": "2026-12-16"
+  },
+  {
+   "id": "forster-unico",
+   "lot": "L07",
+   "nom": "Fenêtres, portes et coulissants à rupture thermique forster unico",
+   "fabricant": "Forster",
+   "reference": "forster unico",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "inox",
+    "fenêtre",
+    "porte",
+    "coulissant",
+    "rupture de pont thermique"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.forstersystems.com/products/windows/unico",
+     "titre": "Fenêtres forster unico"
+    },
+    {
+     "type": "site",
+     "url": "https://www.forstersystems.com/products/doors/unico",
+     "titre": "Portes forster unico"
+    },
+    {
+     "type": "site",
+     "url": "https://www.forstersystems.com/products/sliding-systems/unico",
+     "titre": "Levant-coulissant forster unico"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.forster-profile.ch/fileadmin/media/forster-profile/documents/broschueren/908337_bro_imagebroschuere_profile_fr.pdf",
+     "titre": "Brochure Forster Profilsysteme (FR)"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.forster-profile.ch/fileadmin/media/forster-profile/documents/broschueren/9912046_bro_innovationen_fr.pdf",
+     "titre": "Brochure Innovations Forster (FR)"
+    },
+    {
+     "type": "autre",
+     "url": "https://www.forstersystems.com/downloads",
+     "titre": "Téléchargements Forster (DWG, bibliothèques, notices)"
+    }
+   ],
+   "sous": "Acier",
+   "perf": "Profilés 100 % acier ou inox, isolation sans isolant synthétique ; RC 2-3 (EN 1627), FB4 NS (EN 1522), version coupe-feu ; formes cintrées ; levant-coulissant",
+   "projets": "",
+   "notes": "Profilés acier et inox Forster (Forster Profilsysteme AG, Romanshorn, Suisse ; ex-forster-profile.ch, désormais forstersystems.com). Site produit en anglais, brochures en français.",
+   "verifie": "2026-12-16",
+   "cree": "2026-12-16",
+   "maj": "2026-12-16"
+  },
+  {
+   "id": "forster-unico-xs",
+   "lot": "L07",
+   "nom": "Fenêtres et portes acier à rupture thermique très fines forster unico xs",
+   "fabricant": "Forster",
+   "reference": "forster unico xs",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "fenêtre",
+    "porte",
+    "profil fin",
+    "rupture de pont thermique",
+    "réhabilitation"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.forstersystems.com/products/windows/unico-xs",
+     "titre": "Fenêtres forster unico xs"
+    },
+    {
+     "type": "site",
+     "url": "https://www.forstersystems.com/products/doors/unico-xs",
+     "titre": "Portes forster unico xs"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.forster-profile.ch/fileadmin/media/forster-profile/documents/broschueren/9912046_bro_innovationen_fr.pdf",
+     "titre": "Brochure Innovations Forster (FR)"
+    },
+    {
+     "type": "autre",
+     "url": "https://www.forstersystems.com/downloads",
+     "titre": "Téléchargements Forster (DWG, bibliothèques, notices)"
+    }
+   ],
+   "sous": "Acier",
+   "perf": "Profilés 100 % acier, faces très étroites, ferrures cachées ; versions affleurante et à recouvrement ; isolation thermique et acoustique ; bâti ancien, lofts, ateliers",
+   "projets": "",
+   "notes": "Profilés acier et inox Forster (Forster Profilsysteme AG, Romanshorn, Suisse ; ex-forster-profile.ch, désormais forstersystems.com). Site produit en anglais, brochures en français.",
+   "verifie": "2026-12-16",
+   "cree": "2026-12-16",
+   "maj": "2026-12-16"
+  },
+  {
+   "id": "forster-omnia",
+   "lot": "L07",
+   "nom": "Fenêtres et portes acier hautement isolées forster omnia",
+   "fabricant": "Forster",
+   "reference": "forster omnia",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "fenêtre",
+    "porte",
+    "haute performance thermique"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.forstersystems.com/products/windows/omnia",
+     "titre": "Fenêtres forster omnia"
+    },
+    {
+     "type": "site",
+     "url": "https://www.forstersystems.com/products/doors/omnia",
+     "titre": "Portes forster omnia"
+    },
+    {
+     "type": "autre",
+     "url": "https://www.forstersystems.com/downloads",
+     "titre": "Téléchargements Forster (DWG, bibliothèques, notices)"
+    }
+   ],
+   "sous": "Acier",
+   "perf": "Profondeur 85 mm ; 100 % acier ; isolation renforcée ; options anti-effraction et coupe-feu",
+   "projets": "",
+   "notes": "Profilés acier et inox Forster (Forster Profilsysteme AG, Romanshorn, Suisse ; ex-forster-profile.ch, désormais forstersystems.com). Site produit en anglais, brochures en français.",
+   "verifie": "2026-12-16",
+   "cree": "2026-12-16",
+   "maj": "2026-12-16"
+  },
+  {
+   "id": "forster-thermfix-vario",
+   "lot": "L07",
+   "nom": "Façade montants-traverses acier forster thermfix vario",
+   "fabricant": "Forster",
+   "reference": "forster thermfix vario",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "inox",
+    "mur-rideau",
+    "verrière",
+    "coupe-feu"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.forstersystems.com/products/facades/thermfix-vario",
+     "titre": "Façade forster thermfix vario"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.forster-profile.ch/fileadmin/media/forster-profile/documents/broschueren/908337_bro_imagebroschuere_profile_fr.pdf",
+     "titre": "Brochure Forster Profilsysteme (FR)"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.forster-profile.ch/fileadmin/media/forster-profile/documents/broschueren/9912046_bro_innovationen_fr.pdf",
+     "titre": "Brochure Innovations Forster (FR)"
+    },
+    {
+     "type": "autre",
+     "url": "https://www.forstersystems.com/downloads",
+     "titre": "Téléchargements Forster (DWG, bibliothèques, notices)"
+    }
+   ],
+   "sous": "Murs-rideaux et verrières",
+   "perf": "Montants-traverses acier côté intérieur ; vue à partir de 45 mm ; isolation niveau passif ; coupe-feu jusqu'à EI 90 ; RC 2-3, FB4 NS",
+   "projets": "",
+   "notes": "Profilés acier et inox Forster (Forster Profilsysteme AG, Romanshorn, Suisse ; ex-forster-profile.ch, désormais forstersystems.com). Site produit en anglais, brochures en français.",
+   "verifie": "2026-12-16",
+   "cree": "2026-12-16",
+   "maj": "2026-12-16"
+  },
+  {
+   "id": "forster-thermfix-light",
+   "lot": "L07",
+   "nom": "Façade et verrière en applique forster thermfix light",
+   "fabricant": "Forster",
+   "reference": "forster thermfix light",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "mur-rideau",
+    "verrière",
+    "applique",
+    "coupe-feu"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.forstersystems.com/products/facades/thermfix-light",
+     "titre": "Façade forster thermfix light"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.forster-profile.ch/fileadmin/media/forster-profile/documents/flyers/938364-66_FLY_thermfix-light_FR_optimiert.pdf",
+     "titre": "Dépliant forster thermfix light (FR)"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.forster-profile.ch/fileadmin/media/forster-profile/documents/broschueren/908337_bro_imagebroschuere_profile_fr.pdf",
+     "titre": "Brochure Forster Profilsysteme (FR)"
+    },
+    {
+     "type": "autre",
+     "url": "https://www.forstersystems.com/downloads",
+     "titre": "Téléchargements Forster (DWG, bibliothèques, notices)"
+    }
+   ],
+   "sous": "Murs-rideaux et verrières",
+   "perf": "Système en applique sur ossature acier, aluminium ou bois ; façade verticale ou verrière inclinée ; coupe-feu jusqu'à EI 60 (vitrage incliné EI 30)",
+   "projets": "",
+   "notes": "Profilés acier et inox Forster (Forster Profilsysteme AG, Romanshorn, Suisse ; ex-forster-profile.ch, désormais forstersystems.com). Site produit en anglais, brochures en français.",
+   "verifie": "2026-12-16",
+   "cree": "2026-12-16",
+   "maj": "2026-12-16"
+  },
+  {
+   "id": "forster-fuego-light",
+   "lot": "L08",
+   "nom": "Portes, cloisons vitrées et coulissants coupe-feu forster fuego light",
+   "fabricant": "Forster",
+   "reference": "forster fuego light",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "inox",
+    "coupe-feu",
+    "pare-fumée",
+    "porte",
+    "cloison vitrée"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.forstersystems.com/products/doors/fuego-light",
+     "titre": "Portes forster fuego light"
+    },
+    {
+     "type": "site",
+     "url": "https://www.forstersystems.com/products/windows/fuego-light",
+     "titre": "Vitrages forster fuego light"
+    },
+    {
+     "type": "site",
+     "url": "https://www.forstersystems.com/products/sliding-systems/fuego-light",
+     "titre": "Coulissants forster fuego light"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.forster-profile.ch/fileadmin/media/forster-profile/documents/broschueren/9912046_bro_innovationen_fr.pdf",
+     "titre": "Brochure Innovations Forster (FR)"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.forster-profile.ch/fileadmin/media/forster-profile/documents/broschueren/908337_bro_imagebroschuere_profile_fr.pdf",
+     "titre": "Brochure Forster Profilsysteme (FR)"
+    },
+    {
+     "type": "autre",
+     "url": "https://www.forstersystems.com/downloads",
+     "titre": "Téléchargements Forster (DWG, bibliothèques, notices)"
+    }
+   ],
+   "sous": "Portes coupe-feu, coupe-fumée",
+   "perf": "EI 30 / EI 60, pare-fumée ; RC 2-3, pare-balles ; vitrages bord à bord verre-verre ; portes tôlées affleurantes ; usage intérieur",
+   "projets": "",
+   "notes": "Profilés acier et inox Forster (Forster Profilsysteme AG, Romanshorn, Suisse ; ex-forster-profile.ch, désormais forstersystems.com). Site produit en anglais, brochures en français.",
+   "verifie": "2026-12-16",
+   "cree": "2026-12-16",
+   "maj": "2026-12-16"
+  },
+  {
+   "id": "forster-presto",
+   "lot": "L08",
+   "nom": "Portes, fenêtres et vitrages acier non isolés forster presto (50, 60s, xs)",
+   "fabricant": "Forster",
+   "reference": "forster presto",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "acier",
+    "inox",
+    "porte",
+    "cloison vitrée",
+    "intérieur",
+    "pare-flammes"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.forstersystems.com/products/windows/presto-50",
+     "titre": "forster presto 50"
+    },
+    {
+     "type": "site",
+     "url": "https://www.forstersystems.com/products/doors/presto-60s",
+     "titre": "forster presto 60s"
+    },
+    {
+     "type": "site",
+     "url": "https://www.forstersystems.com/products/doors/presto-xs",
+     "titre": "forster presto xs"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.forster-profile.ch/fileadmin/media/forster-profile/documents/broschueren/9912046_bro_innovationen_fr.pdf",
+     "titre": "Brochure Innovations Forster (FR)"
+    },
+    {
+     "type": "cat",
+     "url": "https://www.forster-profile.ch/fileadmin/media/forster-profile/documents/broschueren/908337_bro_imagebroschuere_profile_fr.pdf",
+     "titre": "Brochure Forster Profilsysteme (FR)"
+    },
+    {
+     "type": "autre",
+     "url": "https://www.forstersystems.com/downloads",
+     "titre": "Téléchargements Forster (DWG, bibliothèques, notices)"
+    }
+   ],
+   "sous": "Portes et cloisons acier",
+   "perf": "Non isolé, usage intérieur ; presto 50 : fenêtres et portes ; presto 60s : profils 2 mm, RC 3, anti-panique ; presto xs : profils très fins, affleurant ou à recouvrement ; E 30 à E 120",
+   "projets": "",
+   "notes": "Profilés acier et inox Forster (Forster Profilsysteme AG, Romanshorn, Suisse ; ex-forster-profile.ch, désormais forstersystems.com). Site produit en anglais, brochures en français.",
+   "verifie": "2026-12-16",
+   "cree": "2026-12-16",
+   "maj": "2026-12-16"
+  },
+  {
+   "id": "rigidal-ziplok",
+   "lot": "L04",
+   "nom": "Couverture et bardage à joint debout zippé Rigidal Ziplok",
+   "fabricant": "Rigidal Systems",
+   "reference": "Ziplok 300 / 400",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "aluminium",
+    "acier",
+    "joint debout",
+    "couverture",
+    "bardage",
+    "cintrable"
+   ],
+   "liens": [
+    {
+     "type": "ft",
+     "url": "https://cms.esi.info/Media/documents/74503_1339592916193.pdf",
+     "titre": "Ziplok, système de couverture à joint debout zippé (2010)"
+    },
+    {
+     "type": "pose",
+     "url": "https://docplayer.net/57647164-Ziplok-d-e-s-i-g-n-a-n-d-i-n-s-t-a-l-l-a-t-i-o-n-g-u-i-d-e.html",
+     "titre": "Ziplok, guide de conception et de pose"
+    },
+    {
+     "type": "site",
+     "url": "https://www.barbourproductsearch.info/rigisystems-comp102789.html",
+     "titre": "Fiche RigiSystems (Barbour Product Search)"
+    }
+   ],
+   "sous": "Bacs acier, supports d'étanchéité",
+   "perf": "Joint debout zippé à fixations cachées sur pattes (Thermohalter) ; aluminium ou acier ; cintrable, bacs coniques ; longueur usine jusqu'à 27 m, profilage sur site au-delà ; avis BBA",
+   "projets": "",
+   "notes": "Rigidal Systems Ltd (RigiSystems), Worcester (Royaume-Uni) ; usine associée Rigidal Industries à Dubaï ; bureau ouvert en France en 2006. Site du fabricant introuvable en ligne (rigidal.co.uk n'est plus actif) : documentation ancienne, à faire confirmer par le fabricant ou son distributeur.",
+   "verifie": "",
+   "cree": "2026-12-16",
+   "maj": "2026-12-16"
+  },
+  {
+   "id": "rigidal-tradzinc",
+   "lot": "L06",
+   "nom": "Bardage aluminium d'aspect zinc Rigidal Tradzinc",
+   "fabricant": "Rigidal Systems",
+   "reference": "Tradzinc",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "aluminium",
+    "joint debout",
+    "aspect zinc",
+    "bardage"
+   ],
+   "liens": [
+    {
+     "type": "site",
+     "url": "https://www.barbourproductsearch.info/tradzinc-is-the-latest-cladding-product-from-news011463.html",
+     "titre": "Présentation Tradzinc (Barbour Product Search)"
+    }
+   ],
+   "sous": "Bardages",
+   "perf": "Dérivé du Ziplok à plage plane ; traitement de surface imitant le vieillissement du zinc naturel",
+   "projets": "",
+   "notes": "Rigidal Systems Ltd (RigiSystems), Worcester (Royaume-Uni) ; usine associée Rigidal Industries à Dubaï ; bureau ouvert en France en 2006. Site du fabricant introuvable en ligne (rigidal.co.uk n'est plus actif) : documentation ancienne, à faire confirmer par le fabricant ou son distributeur.",
+   "verifie": "",
+   "cree": "2026-12-16",
+   "maj": "2026-12-16"
+  },
+  {
+   "id": "rigidal-profils",
+   "lot": "L06",
+   "nom": "Bacs nervurés et ondulés aluminium et acier Rigidal (couverture, bardage, plateaux)",
+   "fabricant": "Rigidal Systems",
+   "reference": "Profils Rigidal",
+   "statut": "ref",
+   "fav": false,
+   "tags": [
+    "aluminium",
+    "acier",
+    "bac nervuré",
+    "bardage",
+    "couverture"
+   ],
+   "liens": [
+    {
+     "type": "ft",
+     "url": "https://cms.esi.info/Media/documents/RigiS_Alumprofiledclad_ML.pdf",
+     "titre": "Aluminium and steel profiled cladding systems (2006)"
+    }
+   ],
+   "sous": "Bardages",
+   "perf": "Profils trapézoïdaux et sinusoïdaux aluminium et acier, cintrables (lisse ou crimpé) ; plateaux à fixations cachées ; système Lokfold (joints debout traditionnels, tasseaux)",
+   "projets": "",
+   "notes": "Rigidal Systems Ltd (RigiSystems), Worcester (Royaume-Uni) ; usine associée Rigidal Industries à Dubaï ; bureau ouvert en France en 2006. Site du fabricant introuvable en ligne (rigidal.co.uk n'est plus actif) : documentation ancienne, à faire confirmer par le fabricant ou son distributeur.",
+   "verifie": "",
+   "cree": "2026-12-16",
+   "maj": "2026-12-16"
   }
  ],
  "complements": [
@@ -54910,6 +57653,25 @@ window.TD_DONNEES = {
   "meo (ex-mc france)": {
    "site": "fenetremeo.com",
    "notes": "MéO, ex-MC France (devenue MéO en 2020, groupe Liébot), usine à Cugand (85) ; créateur du concept de menuiserie bois-aluminium en 1983, 1er fabricant français de fenêtres et portes d'entrée bois-aluminium, vente aux professionnels installateurs. Relevé le 11/12/2026 par recherche (dépliant général 2019, dossier de presse 2020, Batiweb) : gammes à vérifier sur fenetremeo.com."
+  },
+  "daisalux": {
+   "site": "daisalux.com",
+   "docs": "https://www.daisalux.com/cats/senalizacion/proy/pdf/dx_senalizacion_fr.pdf"
+  },
+  "thorn": {
+   "site": "thornlighting.fr"
+  },
+  "fagerhult": {
+   "site": "fagerhult.com/fr",
+   "docs": "https://www.fagerhult.com/fr/telechargements/"
+  },
+  "forster": {
+   "site": "forstersystems.com",
+   "docs": "https://www.forstersystems.com/downloads",
+   "notes": "Forster Profilsysteme AG (Romanshorn, Suisse), profilés acier et inox : unico, unico xs, omnia, presto, fuego light, thermfix vario / light. Ancien site forster-profile.ch (brochures FR)."
+  },
+  "rigidal systems": {
+   "notes": "Rigidal Systems Ltd (RigiSystems), Worcester (Royaume-Uni) ; usine associée Rigidal Industries à Dubaï ; bureau ouvert en France en 2006. Site du fabricant introuvable en ligne (rigidal.co.uk n'est plus actif) : documentation ancienne, à faire confirmer par le fabricant ou son distributeur. Tél. +44 1905 750500."
   }
  },
  "liensRemplaces": {
