@@ -1,8 +1,8 @@
 # Accès des entreprises sans compte, version LT : serveur
 
-Étape 1 sur 4 : la partie serveur. Aucun bouton n'apparaît encore dans TerraSuite.
+Étapes 1 à 3 sur 4 : serveur (installé le 31/12/2026), écran de l'architecte (`partage.js`, masqué ; essai : `index.html?partage=1`) et page de l'entreprise (`entreprise.html`, `entreprise/`, `entreprise-sw.js` à la racine du dépôt). Reste l'étape 4 : retour des réponses dans TerraChantier, confidentialité, guide.
 
-## Ce que contient l'étape
+## Partie serveur
 - `acces-entreprises.sql` : tables, droits, plafonds, ménage. N'ajoute que des éléments nouveaux ; peut être relancé.
 - `relais/entreprise.ts` : le relais, seul point d'entrée des entreprises (fonction Edge Supabase).
 - `relais/essais/` : essais d'intrusion sur données fictives.
