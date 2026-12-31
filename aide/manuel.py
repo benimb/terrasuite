@@ -7,7 +7,7 @@ import markdown
 
 ICI = pathlib.Path(__file__).parent
 MD = (ICI / 'guide-fr.md').read_text(encoding='utf-8')
-VERSION = '0.12.46'
+VERSION = re.search(r'TerraSuite (\d+\.\d+\.\d+)', MD)[1]  # version écrite dans guide-fr.md
 DATE = 'décembre 2026'
 
 
@@ -36,6 +36,8 @@ APPS = [
         ('suite-applications', 'Utiliser une application sans projet : maquette, parcelle, planning, estimation, visites.')]),
     ('TerraSuite', 'Le projet au centre', '#176bcb', ('## ', r'3\. Le projet', 2), [
         ('suite-projet', "Vue d'ensemble d'un projet : une carte par phase (badge : avancement de la mission ; ligne en gras : ce qui est saisi)."),
+        ('suite-telephone', 'Au téléphone : la vue d\'ensemble, et toutes les rubriques, une ligne par phase à sa couleur.'),
+        ('suite-carte', 'Carte et itinéraire : le projet à la couleur de sa phase, itinéraire Waze ou Google Maps, plan ou photo aérienne.'),
         ('suite-permis', 'AVP › PC, DP, modificatifs : dates, délais et état de chaque autorisation.'),
         ('suite-os', 'Chantier › Ordres de service : numérotation, nature, lot, montant et délai.')]),
     ('TerraModel', 'Maquette 3D', '#087BBD', ('### ', r'4\.1 ', 3), [
@@ -55,9 +57,11 @@ APPS = [
         ('planning-saisie', 'Saisie : tâches, durées, dates et liens, avec le Gantt à côté.'),
         ('planning-mise-en-page', 'Mise en page : format, colonnes, cartouche, puis export PDF.')]),
     ('TerraChantier', 'Visites, comptes-rendus, réserves', '#0D72DF', ('### ', r'4\.5 ', 3), [
-        ('chantier-cr', 'Compte-rendu : réunion, approbation et présences repliables, boutons de présence larges pour le chantier.'),
-        ('chantier-comptes-rendus', 'Chantier › Visites et CR : comptes-rendus numérotés, photos, plans, intervenants ; annuler, rétablir et réglages dans l\'en-tête.'),
-        ('chantier-reserves', 'OPR › Réserves : par lot, filtrées par état et par phase ; export Excel et PDF.')]),
+        ('chantier-cr', 'Compte-rendu : réunion, approbation et présences repliables, questions par lot, micro à droite de chaque champ pour dicter.'),
+        ('chantier-comptes-rendus', 'Chantier › Visites et CR : comptes-rendus numérotés, import d\'un CR Word, PDF ou photo ; onglets Photos, Points de contrôle, Plans.'),
+        ('chantier-reserves', 'OPR › Réserves : par lot, filtrées par état et par phase ; export Excel et PDF.'),
+        ('chantier-points', 'Points de contrôle : conforme, non conforme ou sans objet ; un défaut devient question ou réserve.'),
+        ('chantier-telephone', 'Au téléphone : questions à dicter, présences sur une ligne par intervenant.')]),
     ('TerraDocs', 'Produits et fiches techniques', '#108372', ('### ', r'4\.6 ', 3), [
         ('docs-explorer', 'Explorer : cliquer une partie de la maison pour trouver les produits du lot.'),
         ('docs-produits', 'Produits classés par lot, avec leurs documents (fiches techniques, DoP, FDES, avis techniques).')]),
@@ -98,14 +102,17 @@ page('<h1>Présentation</h1>' + md(section(r'1\. Présentation', 2)), titre='Pr�
 
 
 # --- une double page par application : gauche = texte, droite = captures
-COUPES = {'TerraModel': "**Fonctions d'étude**"}  # texte trop long pour une page : seconde double page à partir de ce titre
+# texte trop long pour une page : seconde double page à partir de ce titre (sous-titre de la seconde page, captures gardées sur la première)
+COUPES = {'TerraSuite': ("**Ce que fait chaque rubrique**", "Les rubriques, la carte des projets", 2),
+          'TerraModel': ("**Fonctions d'étude**", "Fonctions d'étude, présentation, échanges", 2)}
 DOUBLES = []
 for nom, sous, coul, sec, caps in APPS:
     txt = section(sec[1], sec[2])
     if nom in COUPES:
-        assert COUPES[nom] in txt, nom
-        a, b = txt.split(COUPES[nom], 1)
-        DOUBLES += [(nom, sous, coul, a, caps[:2]), (nom + ' (suite)', "Fonctions d'étude, présentation, échanges", coul, COUPES[nom] + b, caps[2:])]
+        titre, sous2, n = COUPES[nom]
+        assert titre in txt, nom
+        a, b = txt.split(titre, 1)
+        DOUBLES += [(nom, sous, coul, a, caps[:n]), (nom + ' (suite)', sous2, coul, titre + b, caps[n:])]
     else:
         DOUBLES.append((nom, sous, coul, txt, caps))
 for nom, sous, coul, txt, caps in DOUBLES:
@@ -113,7 +120,7 @@ for nom, sous, coul, txt, caps in DOUBLES:
          'gauche' + (' dense' if len(txt) > 2600 else '') + (' serre' if len(txt) > 3500 else ''), nom, coul)
     g, *autres = caps
     page(f'<div class="ahead r" style="--c:{coul}"><div class="an">{nom}</div><div class="as">{'En images' if nom != 'Premiers pas' else 'Les écrans du départ'}</div></div>'
-         + capture(*g, grande=True) + (capture(*autres[0], grande=True) if len(autres) == 1 else '<div class="paire">' + ''.join(capture(*c) for c in autres) + '</div>'), 'droite', nom, coul)
+         + capture(*g, grande=True) + (capture(*autres[0], grande=True) if len(autres) == 1 else '<div class="paire">' + ''.join(capture(*c) for c in autres) + '</div>'), 'droite' + (' nb' if len(caps) > 3 else ''), nom, coul)
 
 # --- données communes, pratique
 page('<h1>Données communes et sauvegarde</h1>' + md(section(r'5\. Données communes', 2)), titre='Données communes')
@@ -173,7 +180,7 @@ a{color:var(--a)}
 .ahead.r{justify-content:flex-end}
 figure{margin:0 0 4mm}figure img{display:block;width:100%;border:1px solid var(--l);border-radius:2mm}
 figcaption{font-size:8.3pt;color:var(--m);margin-top:1.5mm;line-height:1.35}
-.paire{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.paire{display:grid;grid-template-columns:1fr 1fr;gap:0 5mm}.nb figure.g{width:80%;margin:0 auto 3mm}.nb .paire figure{margin-bottom:3mm}
 .manque{aspect-ratio:16/10;border:1.5px dashed var(--c);border-radius:2mm;display:flex;align-items:center;justify-content:center;color:var(--c);font-weight:600}
 .cover{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 8mm}
 .clogo svg{width:34mm;height:34mm}.cwm{font:700 46pt 'Space Grotesk',sans-serif;margin-top:6mm}.cwm span{color:var(--a)}

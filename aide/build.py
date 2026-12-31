@@ -6,6 +6,7 @@ import markdown
 
 ICI = pathlib.Path(__file__).parent
 md = (ICI / 'guide-fr.md').read_text(encoding='utf-8')
+VERSION = re.search(r'TerraSuite (\d+\.\d+\.\d+)', md)[1]
 titre = md.splitlines()[0].lstrip('# ').strip()
 corps = '\n'.join(md.splitlines()[1:])
 conv = markdown.Markdown(extensions=['tables', 'toc', 'sane_lists'], extension_configs={'toc': {'toc_depth': '2-3'}})
@@ -69,7 +70,7 @@ mark{{background:#ffe7a8}}
 <a class="b" href="TerraSuite-guide-utilisateur.pdf" download>PDF</a>
 <a class="b" href="../index.html">Retour à TerraSuite</a></header>
 <div class="w"><nav class="toc" aria-label="Sommaire">{toc}</nav>
-<main><h1>{html.escape(titre)}</h1><p class="sub">Version 0.12.2 (bêta) · décembre 2026</p>
+<main><h1>{html.escape(titre)}</h1><p class="sub">Version {VERSION} (bêta) · décembre 2026</p>
 {h}
 </main></div>
 <script>
