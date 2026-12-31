@@ -1,4 +1,5 @@
 /* Essais d'intrusion du relais « entreprise », sur données fictives : vrai PostgreSQL, vrai Deno ; interface REST et stockage de Supabase simulés.
+   SERVEUR=1 : ne lance pas les essais, laisse le serveur fictif ouvert pour les écrans.
    Usage : PGBIN=/usr/lib/postgresql/16/bin node essais.mjs   (modules npm nécessaires : pg, deno ; à lancer sans être root) */
 import { execFileSync, spawn } from 'node:child_process';
 import { createServer } from 'node:http';
@@ -27,8 +28,9 @@ async function sous(role, sub, fn) { const c = await pool.connect(); try { await
 const signes = new Map(); let panneStockage = false;
 createServer(async (q, r) => {
   const B = []; for await (const x of q) B.push(x); const b = Buffer.concat(B), u = new URL(q.url, 'http://x'), k = q.headers.apikey, au = (q.headers.authorization || '').replace('Bearer ', '');
-  const fin = (s, o, t = 'application/json') => { r.writeHead(s, { 'content-type': t }); r.end(Buffer.isBuffer(o) ? o : JSON.stringify(o)); };
+  const fin = (s, o, t = 'application/json') => { r.writeHead(s, { 'content-type': t, 'access-control-allow-origin': '*', 'access-control-allow-headers': '*, authorization', 'access-control-allow-methods': '*' }); r.end(Buffer.isBuffer(o) ? o : JSON.stringify(o)); };
   const role = k === SECRET ? 'service_role' : k === PUBLIQUE ? (au.startsWith('u:') ? 'authenticated' : 'anon') : null, sub = au.startsWith('u:') ? au.slice(2) : '';
+  if (q.method === 'OPTIONS') return fin(200, {});
   try {
     if (u.pathname.startsWith('/storage/v1/object/sign/') && q.method === 'GET') { const s = signes.get(u.searchParams.get('token')); if (!s || s.fin < Date.now()) return fin(400, { e: 'jeton' }); return fin(200, (await sql('select contenu from storage.objects where bucket_id=$1 and name=$2', [s.b, s.n]))[0].contenu, 'image/jpeg'); }
     if (!role) return fin(401, { message: 'clé' });
@@ -36,13 +38,15 @@ createServer(async (q, r) => {
     if ((m = u.pathname.match(/^\/rest\/v1\/rpc\/(\w+)$/))) { const a = JSON.parse(b.toString() || '{}'), K = Object.keys(a);
       const R = await sous(role, sub, async c => { const t = (await c.query('select proretset s from pg_proc where proname=$1', [m[1]])).rows[0]; const x = await c.query(`select * from public.${m[1]}(${K.map((n, i) => `"${n}" => $${i + 1}`).join(',')})`, K.map(n => a[n] !== null && typeof a[n] === 'object' && n === 'p_points' ? JSON.stringify(a[n]) : a[n])); return t && t.s ? x.rows : x.rows[0][m[1]]; }); return fin(200, R ?? null); }
     if ((m = u.pathname.match(/^\/rest\/v1\/(\w+)$/))) { const sel = u.searchParams.get('select') || '*';
-      if (q.method === 'GET') return fin(200, await sous(role, sub, async c => (await c.query(`select ${sel} from public.${m[1]}`)).rows));
+      if (q.method === 'GET') return fin(200, await sous(role, sub, async c => { const f = [...u.searchParams].filter(([, v]) => v.startsWith('eq.')); return (await c.query(`select ${sel} from public.${m[1]}` + (f.length ? ' where ' + f.map(([n], i) => `"${n}"::text=$${i + 1}`).join(' and ') : ''), f.map(x => x[1].slice(3)))).rows; }));
       return fin(200, await sous(role, sub, async c => (await c.query(q.method === 'DELETE' ? `delete from public.${m[1]}` : u.searchParams.get('q'))).rowCount)); }
     if ((m = u.pathname.match(/^\/storage\/v1\/object\/sign\/([\w-]+)$/))) { const { paths, expiresIn } = JSON.parse(b), o = [];
       for (const n of paths) { const x = await sous(role, sub, async c => (await c.query('select 1 from storage.objects where bucket_id=$1 and name=$2', [m[1], n])).rowCount); if (!x) { o.push({ path: n, error: 'absent', signedURL: null }); continue; } const t = uid(); signes.set(t, { b: m[1], n, fin: Date.now() + expiresIn * 1000 }); o.push({ path: n, signedURL: `/object/sign/${m[1]}/${n}?token=${t}` }); } return fin(200, o); }
     if ((m = u.pathname.match(/^\/storage\/v1\/object\/([\w-]+)\/(.+)$/)) && q.method === 'POST') { if (panneStockage) return fin(500, {}); const [s] = await sql('select * from storage.buckets where id=$1', [m[1]]);
-      if (s.file_size_limit && b.length > +s.file_size_limit) return fin(413, {}); if (s.allowed_mime_types && !s.allowed_mime_types.includes(q.headers['content-type'])) return fin(415, {});
-      await sous(role, sub, c => c.query('insert into storage.objects (bucket_id,name,contenu) values ($1,$2,$3)' + (q.headers['x-upsert'] === 'true' ? ' on conflict (bucket_id,name) do update set contenu=excluded.contenu' : ''), [m[1], m[2], b])); return fin(200, {}); }
+      /* le navigateur envoie un formulaire (supabase-js), le relais envoie la photo seule */
+      let img = b, ty = q.headers['content-type']; if (ty.startsWith('multipart/')) { const f = [...(await new Response(b, { headers: { 'content-type': ty } }).formData()).values()].find(x => typeof x !== 'string'); img = Buffer.from(await f.arrayBuffer()); ty = f.type; }
+      if (s.file_size_limit && img.length > +s.file_size_limit) return fin(413, {}); if (s.allowed_mime_types && !s.allowed_mime_types.includes(ty)) return fin(415, {});
+      await sous(role, sub, c => c.query('insert into storage.objects (bucket_id,name,contenu) values ($1,$2,$3)' + (q.headers['x-upsert'] === 'true' ? ' on conflict (bucket_id,name) do update set contenu=excluded.contenu' : ''), [m[1], m[2], img])); return fin(200, { Id: uid(), Key: m[1] + '/' + m[2] }); }
     if ((m = u.pathname.match(/^\/storage\/v1\/object\/([\w-]+)$/)) && q.method === 'DELETE') { const { prefixes } = JSON.parse(b); return fin(200, await sous(role, sub, async c => { await c.query(`select set_config('storage.allow_delete_query','true',true)`); return (await c.query('delete from storage.objects where bucket_id=$1 and name=any($2) returning name', [m[1], prefixes])).rows; })); }
     if ((m = u.pathname.match(/^\/storage\/v1\/object\/authenticated\/([\w-]+)\/(.+)$/))) { const x = await sous(role, sub, async c => (await c.query('select contenu from storage.objects where bucket_id=$1 and name=$2', [m[1], m[2]])).rows[0]); return x ? fin(200, x.contenu, 'image/jpeg') : fin(404, {}); }
     fin(404, {});
@@ -67,6 +71,9 @@ const repond = (c, point, o = {}) => { const f = new FormData(); f.set('a', 'rep
 const seg = (m, d) => Buffer.concat([Buffer.from([0xff, m, (d.length + 2) >> 8, (d.length + 2) & 255]), d]);
 const jpeg = (o = {}) => Buffer.concat([Buffer.from([0xff, 0xd8]), seg(0xe1, Buffer.from('Exif\0\0GPS-48.7650-2.2780')), seg(0xfe, Buffer.from('COMMENTAIRE-CACHE')), seg(0xdb, Buffer.alloc(65, 1)),
   seg(0xc0, Buffer.from([8, (o.h || 480) >> 8, (o.h || 480) & 255, (o.w || 640) >> 8, (o.w || 640) & 255, 1, 1, 0x11, 0])), seg(0xc4, Buffer.alloc(20, 1)), seg(0xda, Buffer.from([1, 1, 0, 0, 63, 0])), Buffer.alloc(o.poids || 200, 0x55), Buffer.from([0xff, 0x00, 0x12]), Buffer.from([0xff, 0xd9]), Buffer.from('APRES-LA-FIN<script>')]);
+
+/* SERVEUR=1 : laisse tourner la base, la passerelle et le relais, pour essayer les écrans dans un navigateur */
+if (process.env.SERVEUR) { const u = uid(); await sql('insert into auth.users (id) values ($1)', [u]); const ag = (await rpc(u, 'ts_creer_agence', { p_nom: 'Agence Essai', p_user: 'Essai' })).d; console.log(JSON.stringify({ passerelle: `http://127.0.0.1:${GP}`, relais: RELAIS, cle: PUBLIQUE, utilisateur: u, agence: ag })); await new Promise(() => {}); }
 
 try {
   /* deux agences ; dans la première, un projet et deux entreprises */
