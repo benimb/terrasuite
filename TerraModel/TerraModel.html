@@ -1512,7 +1512,7 @@ function levelNum(t) { t = String(t || '').toLowerCase().replace(/\s/g, ''); if 
 
 </script>
 <script>
-const APP_VERSION = '0.53.1';
+const APP_VERSION = '0.53.2';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const NF2 = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 /* unités : la maquette est en mètres ; les longueurs s'affichent et se saisissent dans l'unité choisie (m, cm, mm) ; surfaces en m², volumes en m³ */
@@ -3135,7 +3135,7 @@ const HELP = `<h3>L'essentiel (0.52)</h3><table>
 <tr><td>Texture</td><td>Barre de sélection, faces texturées : « Texture… » décale, tourne, met à l'échelle et étire (hauteur / largeur) l'image sur les faces choisies ; « Régler à la souris » : glisser sur la face déplace l'image, Maj : la tourne, Ctrl : l'agrandit ou la réduit, autour du point saisi.</td></tr>
 <tr><td>Niveaux</td><td>Niveaux du projet (RDC, R+1…, ou « Répartir » par hauteur d'étage) et surface de plancher brute de chacun, reprise par l'estimation. « Plan » : coupe à 1,20 m au-dessus du niveau, vue de dessus.</td></tr>
 <tr><td>Affichage</td><td>Calques posés sur les groupes (Existant, Projet, Tracé…) à afficher ou masquer ; objets masqués ; guides ; coupe.</td></tr>
-<tr><td>B</td><td>Peindre : choisissez un matériau (bibliothèque : enduits, béton, brique, bois, zinc, verre, végétal ; existant, projet, à démolir) ou créez une couleur, puis cliquez les faces ou les groupes. Ctrl : tout le volume ; Maj : toutes les faces du même matériau ; Alt : pipette. Le matériau suit les faces divisées et tirées. « + Texture (image) » : une photo de matériau ou un motif, plaqué à sa taille réelle (largeur de l'image demandée, modifiable par « Taille… »).</td></tr>
+<tr><td>B</td><td>Peindre : choisissez un matériau (bibliothèque : enduits, béton, brique, bois, zinc, RheinZink joint debout bleu-gris et graphite, métal déployé (ajouré), verre, végétal ; existant, projet, à démolir) ou créez une couleur, puis cliquez les faces ou les groupes. Ctrl : tout le volume ; Maj : toutes les faces du même matériau ; Alt : pipette. Le matériau suit les faces divisées et tirées. « + Texture (image) » : une photo de matériau ou un motif, plaqué à sa taille réelle (largeur de l'image demandée, modifiable par « Taille… »).</td></tr>
 <tr><td>Style</td><td>Dans « Affichage » : matériaux, monochrome, rayons X (faces transparentes), filaire, sans arêtes.</td></tr>
 <tr><td>Ombres</td><td>Soleil au lieu du projet (adresse localisée dans la fiche du projet, sinon Paris), ou au lieu donné à la main (« Placer la maquette… » : adresse ou coordonnées, en France ou ailleurs), à la date et à l'heure choisies ; raccourcis 20 mars, 21 juin, 21 décembre. Fuseau : heure légale française, ou décalage sur le temps universel (proposé d'après le lieu). Lumière et ombre réglables, ombres sur les faces et au sol séparées. « Journée » fait défiler les heures, du lever au coucher. Azimut et hauteur du soleil affichés.</td></tr>
 <tr><td>Composants</td><td>Un groupe devient composant (barre de sélection, « Composant ») : ses copies restent liées, modifier une instance (double-clic) modifie les autres à la fermeture, même tournées ou retournées. « Rendre unique » détache une instance. Panneau « Composants » : sélectionner toutes les instances, en placer une nouvelle, renommer.</td></tr>
@@ -3176,22 +3176,37 @@ const HELP = `<h3>L'essentiel (0.52)</h3><table>
 const PRESETS = [
   ['enduit', 'Enduit blanc', '#EEEAE2'], ['enduit-ocre', 'Enduit ocre', '#D9B98A'], ['beton', 'Béton', '#B9B6AE'], ['brique', 'Brique rouge', '#A4553D'], ['brique-claire', 'Brique claire', '#D8C3A0'],
   ['pierre', 'Pierre', '#D7CDB8'], ['bois', 'Bois clair', '#C9A36B'], ['bois-fonce', 'Bois foncé', '#7A5232'], ['zinc', 'Zinc', '#8E9599'], ['tuile', 'Tuile', '#B05A3A'], ['ardoise', 'Ardoise', '#4A4F57'],
-  ['metal', 'Métal noir', '#3A3A3A'], ['verre', 'Verre', '#9EC9DE', 0.4], ['vegetal', 'Végétal', '#7FA05A'], ['gazon', 'Gazon', '#8DB255'], ['eau', 'Eau', '#6FA8C7', 0.7],
+  ['metal', 'Métal noir', '#3A3A3A'], ['rheinzink', 'RheinZink bleu-gris (joint debout)', '#7E868A', 1, 'rz'], ['rheinzink-graphite', 'RheinZink graphite (joint debout)', '#55595D', 1, 'rz'], ['metal-deploye', 'Métal déployé', '#9A9FA3', 1, 'md'], ['verre', 'Verre', '#9EC9DE', 0.4], ['vegetal', 'Végétal', '#7FA05A'], ['gazon', 'Gazon', '#8DB255'], ['eau', 'Eau', '#6FA8C7', 0.7],
   ['existant', 'Existant (gris)', '#BDBDBD'], ['projet', 'Projet (ocre)', '#E2B66B'], ['demoli', 'À démolir (rouge)', '#E06A5A', 0.6], ['enveloppe', 'Enveloppe du PLU', '#8E6BD8', 0.3]
 ];
-const presetOf = id => { const p = PRESETS.find(x => x[0] === id); return p ? { nom: p[1], c: p[2], a: p[3] || 1 } : null; };
+/* textures dessinées des matériaux de la bibliothèque : rz joint debout (entraxe 0,50 m), md métal déployé (maille 62 × 30 mm, trous transparents : ta) */
+const PROCT = new Map();
+function procTex(k, c) {
+  const key = k + c; if (PROCT.has(key)) return PROCT.get(key); if (typeof document === 'undefined') return null;
+  const cv = document.createElement('canvas'), g = cv.getContext('2d'), rgb = [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)), sh = f => `rgb(${rgb.map(v => Math.max(0, Math.min(255, Math.round(v * f)))).join(',')})`; let r;
+  if (k === 'rz') { cv.width = 128; cv.height = 256; g.fillStyle = c; g.fillRect(0, 0, 128, 256);
+    for (let x = 0; x < 128; x++) { g.fillStyle = sh(0.99 + 0.03 * Math.sin(x * 0.11)); g.globalAlpha = 0.4; g.fillRect(x, 0, 1, 256); } g.globalAlpha = 1;
+    g.fillStyle = sh(0.6); g.fillRect(0, 0, 2, 256); g.fillStyle = sh(1.25); g.fillRect(2, 0, 2, 256); g.fillStyle = sh(0.8); g.fillRect(4, 0, 3, 256); g.fillStyle = sh(0.88); g.fillRect(125, 0, 3, 256);
+    r = { tex: cv.toDataURL('image/png'), tw: 0.5, th: 1 }; }
+  else { cv.width = 248; cv.height = 120; g.strokeStyle = c; g.lineWidth = 16; g.lineJoin = 'bevel'; const W = 248, H = 120;
+    for (const [ox, oy] of [[0, 0], [W / 2, H / 2], [-W / 2, H / 2], [W / 2, -H / 2], [-W / 2, -H / 2], [W, 0], [-W, 0], [0, H], [0, -H]]) { g.beginPath(); g.moveTo(ox, oy - H / 2); g.lineTo(ox + W / 2, oy); g.lineTo(ox, oy + H / 2); g.lineTo(ox - W / 2, oy); g.closePath(); g.stroke(); }
+    g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 3; for (const [ox, oy] of [[0, 0], [W / 2, H / 2], [-W / 2, H / 2], [W / 2, -H / 2], [-W / 2, -H / 2], [W, 0], [-W, 0], [0, H], [0, -H]]) { g.beginPath(); g.moveTo(ox - W / 2 + 6, oy - 3); g.lineTo(ox - 6, oy - H / 2 - 3); g.stroke(); }
+    r = { tex: cv.toDataURL('image/png'), tw: 0.124, th: 0.06, ta: 1 }; }
+  PROCT.set(key, r); return r;
+}
+const presetOf = id => { const p = PRESETS.find(x => x[0] === id); if (!p) return null; const o = { nom: p[1], c: p[2], a: p[3] || 1 }; if (p[4]) Object.assign(o, procTex(p[4], p[2]) || {}); return o; };
 const matOf = (m, id) => (id && (String(id).startsWith('lay:') ? layMat(m, String(id).slice(4)) : (m.mat && m.mat[id]) || presetOf(id))) || null; // lay: couleur du calque (affichage « couleur par calque »)
 ST.paint = 'brique'; ST.style = 'mat';
 const MC = new Map();
 function faceMat(id, back) {
-  const st = ST.style, d = id ? matOf(rootM(), id) : null, tx = d && d.tex && (st === 'mat' || st === 'noedge') && !back;
+  const st = ST.style, d = id ? matOf(rootM(), id) : null, tx = d && d.tex && (st === 'mat' || st === 'noedge') && (!back || d.ta);
   /* motifs du rendu dans la vue de travail (0.50) : brique, tuile, ardoise, zinc, bois, pierre, béton, enduit, végétal reconnus par le nom, si l'option est cochée */
   const K = !tx && d && !back && (st === 'mat' || st === 'noedge') && motV() && (d.a || 1) >= 1 ? renKind((String(id) + ' ' + (d.nom || '')).toLowerCase()) : null;
   const k = (back ? 'b' : 'f') + '|' + st + '|' + (d ? d.c + '|' + (d.a || 1) : '') + (tx ? '|t' + id + d.tex.length + '|' + d.tw + '|' + d.th : '') + (K ? '|p' + K[0] : '');
   if (MC.has(k)) return MC.get(k);
   const op = st === 'xray' ? 0.42 : d && st !== 'mono' ? (d.a || 1) : 1, color = back ? (css('--back') || '#A9B7C6') : d && st !== 'mono' ? d.c : (css('--face') || '#F2EFE9');
   const mt = new THREE.MeshLambertMaterial({ color, side: back ? THREE.BackSide : THREE.FrontSide, transparent: op < 1, opacity: op, depthWrite: op >= 1, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
-  if (tx) { mt.map = texOf(id, d); mt.color.set('#ffffff'); }
+  if (tx) { mt.map = texOf(id, d); mt.color.set('#ffffff'); if (d.ta) { mt.alphaTest = 0.05; mt.transparent = true; mt.depthWrite = false; } /* ajouré : de loin, les mailles se fondent en voile au lieu de disparaître */ }
   else if (K) { try { const P = renProc(THREE, K, d.c), t = P.map; t.repeat.set(P.rep[0], P.rep[1]); if (!('colorSpace' in t) && THREE.sRGBEncoding) t.encoding = THREE.sRGBEncoding; mt.map = t; mt.color.set('#ffffff'); } catch (e) {} }
   MC.set(k, mt); return mt;
 }
@@ -3923,7 +3938,7 @@ function arcTangent(p) { if (!p || !G.AT) return null; const t = G.AT.find(x => 
 var TEXC = new Map();
 function texOf(id, d) {
   const k = id + '|' + d.tex.length; let t = TEXC.get(k);
-  if (!t) { t = new THREE.TextureLoader().load(d.tex, () => req()); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; if ('colorSpace' in t) t.colorSpace = 'srgb'; else t.encoding = THREE.sRGBEncoding; TEXC.set(k, t); }
+  if (!t) { t = new THREE.TextureLoader().load(d.tex, () => req()); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; if ('colorSpace' in t) t.colorSpace = 'srgb'; TEXC.set(k, t); } /* pas de sRGBEncoding : la vue sort sans conversion, l'image serait assombrie */
   t.repeat.set(1 / Math.max(0.01, +d.tw || 1), 1 / Math.max(0.01, +d.th || 1)); return t;
 }
 function texNew() {
@@ -6130,7 +6145,7 @@ async function renMat(T, id) {
   if (asp === 'verre') { Object.assign(m, { transmission: 1, roughness: rough, ior: 1.5, thickness: 0, metalness: 0, specularIntensity: 1, transparent: false, opacity: 1 }); const c = new T.Color(d.c || '#DCEBF0'); c.lerp(new T.Color('#ffffff'), 0.85); m.color.copy(c); }
   else if (asp === 'metal') { const c = new T.Color(d.c || '#9aa0a4'), hsl = {}; c.getHSL(hsl); if (hsl.l < 0.45) c.setHSL(hsl.h, hsl.s, 0.3 + hsl.l * 0.5); Object.assign(m, { metalness: 1, transmission: 0, roughness: rough }); m.color.copy(c); }
   else if (asp === 'mat') Object.assign(m, { metalness: 0, transmission: 0, roughness: rough });
-  if (d && d.tex) { try { const t = await new T.TextureLoader().loadAsync(d.tex); t.wrapS = t.wrapT = T.RepeatWrapping; t.colorSpace = T.SRGBColorSpace; m.map = t; m.color.set('#ffffff'); } catch (e) {} return { m, rep: [1 / Math.max(0.01, +d.tw || 1), 1 / Math.max(0.01, +d.th || 1)] }; }
+  if (d && d.tex) { try { const t = await new T.TextureLoader().loadAsync(d.tex); t.wrapS = t.wrapT = T.RepeatWrapping; t.colorSpace = T.SRGBColorSpace; m.map = t; m.color.set('#ffffff'); if (d.ta) { m.alphaTest = 0.5; m.transparent = true; } } catch (e) {} return { m, rep: [1 / Math.max(0.01, +d.tw || 1), 1 / Math.max(0.01, +d.th || 1)] }; }
   const K = m.metalness || m.transmission ? null : renKind(nom);
   if (K && renCfg().motifs !== false) { const P = renProc(T, K, d ? d.c : '#cccccc'); m.map = P.map; m.normalMap = P.normalMap; m.roughnessMap = P.roughnessMap; m.roughness = asp === 'mat' && d.br != null ? Math.min(1, rough * 1.2) : 1; m.color.set('#ffffff'); rep = P.rep; } // brillance réglée : la carte de rugosité du motif est mise à l'échelle
   return { m, rep };
