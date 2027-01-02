@@ -3,7 +3,7 @@
    plus le planning et la fiche, transversaux. Les modules existants (TerraGeo, TerraEstim, TerraPlanning, TerraChantier,
    TerraDocs, TerraContacts, TerraModel) s'ouvrent dans l'onglet, sur le projet ; leurs données sont synchronisées par ts-link.js et sync.js.
    Les bibliothèques communes à tous les projets (catalogue des produits, base de prix, articles de CCTP, contacts, veille AO) sont à part. */
-const TS_VERSION = '0.12.67';
+const TS_VERSION = '0.12.68';
 const TSApp = (() => {
   const SVG = {
     back: '<path d="M15 18l-6-6 6-6"/>', plus: '<path d="M12 5v14M5 12h14"/>', cam: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
@@ -24,7 +24,7 @@ const TSApp = (() => {
   const T_GEO = p => `TerraGeo/TerraGeo.html#projet=${p.id}`, T_EST = ph => p => `TerraEstim/TerraEstim.html#projet=${p.id}&phase=${ph}`, T_CH = t => p => `TerraChantier/index.html#/projet/${p.id}/${t}`, T_MOD = p => `TerraModel/TerraModel.html#projet=${p.id}`;
   const TABS = [
     { id: 'apercu', nom: "Vue d'ensemble", c: '#176bcb', subs: [['apercu', "Vue d'ensemble", 'native']] },
-    { id: 'esq', nom: 'ESQ', c: '#a16207', subs: [['prog', 'Programme', 'native'], ['site', 'Site', 'frame', T_GEO], ['plu', 'Règles du PLU', 'native'], ['secu', 'Incendie, accessibilité', 'native'], ['m3d', 'Maquette 3D', 'frame', T_MOD], ['esq', 'Estimation', 'frame', T_EST('ESQ'), '[data-tab=est]']] },
+    { id: 'esq', nom: 'ESQ', c: '#a16207', subs: [['prog', 'Programme', 'native'], ['releve', "Relevé de l'existant", 'native'], ['site', 'Site', 'frame', T_GEO], ['plu', 'Règles du PLU', 'native'], ['secu', 'Incendie, accessibilité', 'native'], ['m3d', 'Maquette 3D', 'frame', T_MOD], ['esq', 'Estimation', 'frame', T_EST('ESQ'), '[data-tab=est]']] },
     { id: 'avp', nom: 'AVP', c: '#5f7a0a', subs: [['plans', 'Plans et notice', 'native'], ['estimA', 'Estimation', 'frame', T_EST('AVP'), '[data-tab=est]'], ['auto', 'PC, DP, modificatifs', 'native']] },
     { id: 'pro', nom: 'PRO / DCE', c: '#15803d', subs: [['estim', 'Estimation', 'frame', T_EST('PRO'), '[data-tab=est]'], ['desc', 'Descriptif (CCTP)', 'frame', T_EST('PRO'), '[data-tab=cctp]'], ['produits', 'Produits', 'frame', p => `TerraDocs/TerraDocs.html#projet=${p.id}`], ['dce', 'Dossier DCE', 'native']] },
     { id: 'act', nom: 'Analyse des offres', c: '#0e7490', subs: [['offres', "Devis d'entreprises", 'frame', p => `TerraEstim/TerraEstim.html#dpgf=${p.id}`], ['rapport', "Rapport d'analyse", 'native'], ['marches', 'Marchés', 'native']] },
@@ -54,6 +54,7 @@ const TSApp = (() => {
   const ICO_GEAR = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
   const ICO_INFO = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>';
   const HELPS = {
+    releve: "Visite d'un logement existant : pièces, photos, cotes et liaisons, puis plan approximatif (ébauche automatique ou plan de Claude d'après les photos), export PDF à l'échelle et DXF.",
     prog: "Locaux et surfaces utiles par bâtiment et niveau, saisis ou importés d'une analyse ; comparés en direct à la maquette 3D.",
     site: "Étude de la parcelle (TerraGeo) : cadastre, PLU, servitudes, risques, vue 3D. La parcelle choisie sert à l'enveloppe du PLU, au bandeau du projet et à l'indice de prix du lieu.",
     plu: "« Récupérer le règlement » lit le règlement de la zone du projet ; les règles retenues (hauteur, emprise, reculs, pleine terre) alimentent l'enveloppe constructible de la maquette 3D.",
@@ -275,7 +276,7 @@ const TSApp = (() => {
 
   /* ---------- projet ---------- */
   /* téléphone et tablette : panneau des rubriques, une ligne par phase à sa couleur, dans l'ordre de la mission, au lieu de la longue liste du système */
-  const PH_COURT = { act: 'Offres' }, SUB_COURT = { auto: 'PC, DP', secu: 'Incendie, accès', pv: 'PV, levée des réserves', offres: 'Devis', rapport: 'Analyse', gpa: 'Désordres' };
+  const PH_COURT = { act: 'Offres' }, SUB_COURT = { auto: 'PC, DP', secu: 'Incendie, accès', releve: 'Relevé', pv: 'PV, levée des réserves', offres: 'Devis', rapport: 'Analyse', gpa: 'Désordres' };
   function phasePanel(p, tab, sub, cur) {
     const lien = (t, s, txt) => `<a href="#/p/${p.id}/${t.id}/${s[0]}"${t.id === tab.id && s[0] === sub[0] ? ' class="on" aria-current="page"' : ''}>${E(txt)}</a>`;
     const d = document.createElement('div'); d.className = 'phpan'; d.innerHTML = `<div class="phbox" role="dialog" aria-modal="true" aria-label="Rubriques du projet"><div class="phtr">${TABS.filter(t => t.tr || t.id === 'apercu').map(t => lien(t, t.subs[0], t.id === 'projet' ? 'Fiche' : t.nom)).join('')}<button type="button" class="phx" aria-label="Fermer">✕</button></div>
